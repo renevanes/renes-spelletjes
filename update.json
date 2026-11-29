@@ -1,11 +1,11 @@
 {
-  "versionCode": 94,
-  "versionName": "1.93",
+  "versionCode": 95,
+  "versionName": "1.94",
   "nativeLevel": 12,
-  "notes": "Logigram: de aanwijzingen en hints zijn in gewoner Nederlands geschreven. Zo staat er nu \"Anna heeft geen kat en ook geen hond\" in plaats van \"noch \u2026 noch \u2026\", en \"Anna en Bram: de een \u2026 en de ander \u2026\" in plaats van \"Van Anna en Bram \u2026\".",
+  "notes": "Op het hoofdscherm staat nu \"Laatst gespeeld\" met de spellen die je het laatst speelde (standaard 4). Bij Instellingen \u2192 Hoofdscherm kies je hoeveel dat er zijn, en zet je alles op het hoofdscherm los aan of uit: Verder waar je was, Favorieten, Vandaag, Zoeken, Soorten spellen, Alle spellen, de knoppen onderaan en meer.",
   "web": "web/index.html",
-  "webSha256": "b344c0d35a3c2955c63bd2b3da01ddc15cd5461663028f59eda8108fbf85482e",
-  "webSig": "MEUCIQD/2e3DuEauExSlGB5s6+9Y7USLYMGAQg583XaNix+MmwIgPPAzHQ7rnVVzUjFXaPPojo+lnOXmwVD7eWJOApLlnYc=",
+  "webSha256": "2dcf2e43f03528f445a232fb587f9f493a5f0e88ed8afdbe0e60ed19c3db83d0",
+  "webSig": "MEYCIQCHeln0gAdMNmzkwTGd/Uf/gj7IVlYoW9k6rbbPrEV53gIhAPB4RLtHHPoBoSjm49jLZx2yMbih/03CJqeJiljd4qhx",
   "apk": "apk/Renes-spelletjes.apk",
   "feedbackUrl": "",
   "nativeHash": "157e7255acef0f79f0480b8faf45ec752ee5481ed6800a979dae8c05fceca91c"
