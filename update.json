@@ -1,11 +1,11 @@
 {
-  "versionCode": 93,
-  "versionName": "1.92",
+  "versionCode": 94,
+  "versionName": "1.93",
   "nativeLevel": 12,
-  "notes": "Logigram: in het lijnenpaneel zet je nu ook losse groepen, rijen en kolommen aan of uit. Met \"Losse lijnen kiezen\" tik je in het rooster op een lijn, een \u2713 of een naam om die lijnen te verbergen of terug te zetten. Het paneel scrolt nu, zodat je alle opties kunt bereiken.",
+  "notes": "Logigram: de aanwijzingen en hints zijn in gewoner Nederlands geschreven. Zo staat er nu \"Anna heeft geen kat en ook geen hond\" in plaats van \"noch \u2026 noch \u2026\", en \"Anna en Bram: de een \u2026 en de ander \u2026\" in plaats van \"Van Anna en Bram \u2026\".",
   "web": "web/index.html",
-  "webSha256": "240bc88e814aaa2e548cd729193c096fcf1353eb035892d975562a28c6576590",
-  "webSig": "MEUCIQChl3bBNtpfPm6Deh5rayR5uACSw1BFEArdNSXeziVQzwIgSjGNwcDUQBZS/A3Qc5ORqqgynC7C4vLaxu05WzdT8CA=",
+  "webSha256": "b344c0d35a3c2955c63bd2b3da01ddc15cd5461663028f59eda8108fbf85482e",
+  "webSig": "MEUCIQD/2e3DuEauExSlGB5s6+9Y7USLYMGAQg583XaNix+MmwIgPPAzHQ7rnVVzUjFXaPPojo+lnOXmwVD7eWJOApLlnYc=",
   "apk": "apk/Renes-spelletjes.apk",
   "feedbackUrl": "",
   "nativeHash": "157e7255acef0f79f0480b8faf45ec752ee5481ed6800a979dae8c05fceca91c"
