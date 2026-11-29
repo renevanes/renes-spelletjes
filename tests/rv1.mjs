@@ -17,7 +17,7 @@ await p.evaluate(() => appBack()); await p.waitForTimeout(200); console.log('aft
 // 3. Patience: play a move, wipe Patience via settings with the in-app confirm, check it stays wiped after reload
 await p.tap('#tilePatience'); await p.waitForTimeout(500); await p.evaluate(() => appBack()); await p.waitForTimeout(300);
 console.log('patience save before wipe:', await p.evaluate(() => !!localStorage.getItem('patience.save')));
-await p.click('#setBtn'); await p.waitForTimeout(300);
+await p.click('#setBtn'); await p.waitForTimeout(300); await p.click('#setBody [data-page="wissen"]'); await p.waitForTimeout(150);
 await p.click('#setBody [data-wipe="patience"]').catch(e => console.log('no wipe button', e.message.slice(0, 60)));
 await p.waitForTimeout(300); console.log('ask dialog shown:', await vis('askModal'), await p.textContent('#askTitle'));
 await p.click('#askYes'); await p.waitForTimeout(2500);

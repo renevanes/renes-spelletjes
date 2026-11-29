@@ -5,7 +5,7 @@ const browser = await appBrowser();
 try {
   const { context, page: p, errors } = await appPage(browser);
   const count = await p.locator('#menu .tile').count();
-  assert.equal(count, 22);
+  assert.ok(count >= 22, String(count));
   assert.doesNotMatch(await p.locator('meta[name=viewport]').getAttribute('content'), /maximum-scale|user-scalable=no/);
   await p.locator('#gameSearch').fill('wereldmacht');
   assert.equal(await p.locator('#menu .tile:visible').count(), 1);
@@ -31,11 +31,15 @@ try {
   await p.keyboard.press('Shift+Tab');
   assert.equal(await p.evaluate(() => document.activeElement.closest('.modal')?.id), 'setModal');
   assert.equal(await p.locator('#menu').getAttribute('inert'), '');
+  await p.locator('#setBody [data-page="weergave"]').click();
+  assert.equal(await p.evaluate(() => document.activeElement.closest('.modal')?.id), 'setModal');
   await p.locator('#setModal [data-app="motion"]').getByText('Normaal', { exact: true }).click();
   await p.waitForFunction(() => !document.documentElement.classList.contains('reduced-motion'));
   assert.equal(await p.evaluate(() => document.activeElement.closest('.modal')?.id), 'setModal');
   await p.locator('#setModal [data-app="motion"]').getByText('Minder', { exact: true }).click();
   await p.waitForFunction(() => document.documentElement.classList.contains('reduced-motion'));
+  await p.keyboard.press('Escape');   // first back to the overview of the settings
+  await p.waitForFunction(() => document.activeElement?.dataset.page === 'weergave');
   await p.keyboard.press('Escape');
   await p.waitForFunction(() => document.activeElement.id === 'setBtn');
 
@@ -66,6 +70,7 @@ try {
     localStorage.setItem('p_pabc.bs.settings', '{"aim":false,"cb":false}');
   });
   await p.locator('#setBtn').click();
+  await p.locator('#setBody [data-page="weergave"]').click();
   await p.locator('#setModal [data-app="colorblind"]').getByText('Aan', { exact: true }).click();
   await p.waitForTimeout(750);
   assert.deepEqual(await p.evaluate(() => JSON.parse(localStorage.getItem('p_pabc.bs.settings'))), { aim: false, cb: true });

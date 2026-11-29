@@ -27,6 +27,10 @@ ok('na spelen: dat spel staat vooraan', (await recent())[0] === 'wz', JSON.strin
 
 // settings
 await ev(() => document.getElementById('setBtn').click()); await wait(400);
+ok('instellingen: overzicht met onderwerpen, geen lange lijst', (await ev(() => document.querySelectorAll('#setBody .set-row').length)) === 8 && !(await ev(() => !!document.querySelector('#setBody [data-app]'))));
+ok('elke rij laat kort de stand zien', await ev(() => [...document.querySelectorAll('#setBody .set-row small')].every(e => e.textContent.trim().length > 3)) && (await ev(() => document.querySelector('#setBody [data-page="hoofd"] small').textContent)).includes('Laatst gespeeld: 4'));
+await ev(() => document.querySelector('#setBody [data-page="hoofd"]').click()); await wait(200);
+ok('Hoofdscherm opent een eigen pagina met terugknop', (await ev(() => document.querySelector('#setModal h3').textContent)).includes('Hoofdscherm') && await ev(() => !!document.querySelector('#setModal .set-back') && document.activeElement === document.querySelector('#setModal .set-back')));
 ok('instellingen: blok Hoofdscherm met schakelaars', (await ev(() => document.querySelectorAll('#setHome .hm-row').length)) === 10);
 const tapHome = async (k, v) => { await ev(([k, v]) => document.querySelector(`#setHome [data-home="${k}"]${v != null ? `[data-val="${v}"]` : ''}`).click(), [k, v]); await wait(120); };
 await tapHome('recentN', 2); ok('aantal 2: twee spellen', (await recent()).length === 2);
@@ -45,7 +49,16 @@ await ev(() => document.querySelector('#setModal [data-s="homeAll"]').click()); 
 ok('Alles weer tonen', (await shown('.games')) && (await shown('#continueBtn')) && (await recent()).length === 4 && (await shown('.game-search')));
 // a hidden game is not in Laatst gespeeld
 await ev(() => { const c = JSON.parse(localStorage.getItem('app.cfg')); });
+// back (Android back button) goes to the overview, not out of the settings
+await ev(() => window.appBack()); await wait(200);
+ok('terug: naar het overzicht, instellingen blijven open', await ev(() => document.getElementById('setModal').classList.contains('show') && document.querySelectorAll('#setBody .set-row').length === 8 && document.activeElement?.dataset.page === 'hoofd'));
+ok('overzicht toont de nieuwe stand', (await ev(() => document.querySelector('#setBody [data-page="hoofd"] small').textContent)).includes('alles zichtbaar'));
+await ev(() => document.querySelector('#setBody [data-page="spellen"]').click()); await wait(200);
 await ev(() => document.querySelector('#setOrder [data-g="wz"] [data-o="hide"]').click()); await wait(200);
+await ev(() => document.querySelector('#setModal .set-back').click()); await wait(150);
+ok('Spellen: stand in het overzicht', (await ev(() => document.querySelector('#setBody [data-page="spellen"] small').textContent)).includes('1 verborgen'));
+await ev(() => window.appBack()); await wait(200);
+ok('terug in het overzicht sluit de instellingen', !(await ev(() => document.getElementById('setModal').classList.contains('show'))));
 ok('verborgen spel staat niet bij Laatst gespeeld', !(await recent()).includes('wz') && (await recent()).length === 4, JSON.stringify(await recent()));
 await p.screenshot({ path: new URL('../build/gfx/home.png', import.meta.url).pathname });
 console.log(errs.length ? 'console/page errors: ' + errs.join(' | ') : 'console/page errors: geen');

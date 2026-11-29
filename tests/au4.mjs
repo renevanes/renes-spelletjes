@@ -52,7 +52,7 @@ check('no "Geluid en muziek" left', !html.includes('Geluid en muziek'));
 // settings page has Uit for effects
 await p.evaluate(() => document.querySelectorAll('.modal.show').forEach(m => m.classList.remove('show')));
 await p.evaluate(() => { if (window.appBack) window.appBack(); }); await p.waitForTimeout(300);
-await p.tap('#setBtn'); await p.waitForTimeout(400);
+await p.tap('#setBtn'); await p.waitForTimeout(400); await p.tap('#setBody [data-page="geluid"]'); await p.waitForTimeout(200);
 check('settings effects Uit', await p.isVisible('#setBody button[data-app="sfxVol"][data-val=\'"uit"\']'));
 check('no console errors', !errs.length, JSON.stringify(errs));
 console.log(ok ? 'ALL PASS' : 'SOME FAILED'); await b.close();
