@@ -46,10 +46,10 @@ const Logigram = (() => {
     { id: 'sport', g: 'ca', label: 'Sport', pl: 'sporten', v: 'speelt', o: '{n}', no: 'geen {n}', ref: 'degene die {n} speelt',
       items: [['voetbal', '', '⚽'], ['hockey', '', '🏑'], ['tennis', '', '🎾'], ['volleybal', '', '🏐'], ['basketbal', '', '🏀'], ['handbal', '', '🤾'], ['badminton', '', '🏸'], ['honkbal', '', '⚾']] },
     { id: 'trui', g: 'c', label: 'Trui', pl: 'kleuren', v: 'draagt', o: 'een {adj} trui', no: 'geen {adj} trui', ref: 'degene met de {adj} trui', color: true,
-      or: (a, b) => `een ${a.adj} of een ${b.adj} trui`, nor: (a, b) => `noch een ${a.adj}, noch een ${b.adj} trui`,
+      or: (a, b) => `een ${a.adj} of een ${b.adj} trui`, nor: (a, b) => `geen ${a.adj} en ook geen ${b.adj} trui`,
       items: [['rood', 'rode', '#e2433b'], ['blauw', 'blauwe', '#2f6fdc'], ['groen', 'groene', '#2fa84f'], ['geel', 'gele', '#f2c51f'], ['paars', 'paarse', '#8b4fd1'], ['oranje', 'oranje', '#f28a1f'], ['roze', 'roze', '#f27fb4'], ['wit', 'witte', '#ffffff'], ['zwart', 'zwarte', '#2b2b2b'], ['bruin', 'bruine', '#8a5a33']] },
     { id: 'auto', g: 'a', label: 'Auto', pl: 'kleuren', v: 'rijdt', o: 'in een {adj} auto', no: 'niet in een {adj} auto', ref: 'degene met de {adj} auto', color: true, ex: ['reis'],
-      or: (a, b) => `in een ${a.adj} of een ${b.adj} auto`, nor: (a, b) => `noch in een ${a.adj}, noch in een ${b.adj} auto`,
+      or: (a, b) => `in een ${a.adj} of een ${b.adj} auto`, nor: (a, b) => `niet in een ${a.adj} en ook niet in een ${b.adj} auto`,
       items: [['rood', 'rode', '#e2433b'], ['blauw', 'blauwe', '#2f6fdc'], ['groen', 'groene', '#2fa84f'], ['geel', 'gele', '#f2c51f'], ['grijs', 'grijze', '#8d949c'], ['wit', 'witte', '#ffffff'], ['zwart', 'zwarte', '#2b2b2b'], ['oranje', 'oranje', '#f28a1f']] },
     { id: 'fruit', g: 'c', label: 'Fruit', pl: 'fruitsoorten', v: 'neemt', o: '{ind}', no: 'geen {n}', p: 'mee', ref: 'degene met {def}',
       items: [['appel', 'de', '🍎'], ['peer', 'de', '🍐'], ['banaan', 'de', '🍌'], ['sinaasappel', 'de', '🍊'], ['kiwi', 'de', '🥝'], ['druiven', 'pl', '🍇'], ['aardbeien', 'pl', '🍓'], ['ananas', 'de', '🍍'], ['mango', 'de', '🥭'], ['kersen', 'pl', '🍒']] },
@@ -80,10 +80,10 @@ const Logigram = (() => {
         lt: ['gaat eerder naar bed dan'], gt: ['gaat later naar bed dan'], dlt: d => [`gaat precies ${dur(d)} eerder naar bed dan`], dgt: d => [`gaat precies ${dur(d)} later naar bed dan`], min: 'gaat het vroegst naar bed', max: 'gaat het laatst naar bed' } },
     { id: 'dag', g: 'c', label: 'Speeldag', pl: 'dagen', v: 'komt', o: 'op {n}', no: 'niet op {n}', p: 'spelen', ref: 'degene die op {n} komt spelen', noEm: true,
       ord: { vals: { c: consec }, n: v => DAYS[v], lab: v => DAYS[v], sh: v => DAYS_SH[v],
-        lt: ['komt eerder in de week spelen dan'], gt: ['komt later in de week spelen dan'], dlt: d => [`komt ${dagen(d)} vóór`, 'spelen'], dgt: d => [`komt ${dagen(d)} na`, 'spelen'], min: 'komt het vroegst in de week spelen', max: 'komt het laatst in de week spelen' } },
+        lt: ['komt eerder in de week spelen dan'], gt: ['komt later in de week spelen dan'], dlt: d => [`komt precies ${dagen(d)} eerder spelen dan`], dgt: d => [`komt precies ${dagen(d)} later spelen dan`], min: 'komt het vroegst in de week spelen', max: 'komt het laatst in de week spelen' } },
     { id: 'vrij', g: 'a', label: 'Vrije dag', pl: 'dagen', v: 'is', o: 'op {n}', no: 'niet op {n}', p: 'vrij', ref: 'degene die op {n} vrij is', noEm: true,
       ord: { vals: { a: consec }, n: v => DAYS[v], lab: v => DAYS[v], sh: v => DAYS_SH[v],
-        lt: ['is eerder in de week vrij dan'], gt: ['is later in de week vrij dan'], dlt: d => [`is ${dagen(d)} vóór`, 'vrij'], dgt: d => [`is ${dagen(d)} na`, 'vrij'], min: 'is het vroegst in de week vrij', max: 'is het laatst in de week vrij' } },
+        lt: ['is eerder in de week vrij dan'], gt: ['is later in de week vrij dan'], dlt: d => [`is precies ${dagen(d)} eerder vrij dan`], dgt: d => [`is precies ${dagen(d)} later vrij dan`], min: 'is het vroegst in de week vrij', max: 'is het laatst in de week vrij' } },
     // rank 1 is the best: "eerder" in the race is a lower number
     { id: 'race', g: 'ca', label: 'Finish', pl: 'plaatsen', v: 'werd', o: '{n}', no: 'niet {n}', ref: 'degene die {n} werd', noEm: true,
       ord: { vals: { c: (R, n) => range(1, n), a: (R, n) => range(1, n) }, n: v => RANK[v - 1], lab: v => `${v}e plaats`, sh: v => `${v}e`, refFirst: 'de winnaar van de race',
@@ -205,12 +205,12 @@ const Logigram = (() => {
     const s = ref(P, x) + ' ' + sent(pred(P, y, yes));
     return capital ? cap(s) : s;
   }
-  // "heeft een kat of een hond", "woont noch in Delft, noch in Gouda"
+  // "heeft een kat of een hond", "woont niet in Delft en ook niet in Gouda"
   function twoOf(P, b1, b2, kind) {
     const c = P.cats[catOf(P, b1)], C = CAT[c.id], i1 = itemOf(P, b1), i2 = itemOf(P, b2);
     if (C[kind]) return sent([C.v, C[kind](i1, i2), C.p]);
-    const o1 = fill(C.o, i1), o2 = fill(C.o, i2);
-    return sent([C.v, kind === 'or' ? `${o1} of ${o2}` : `noch ${o1}, noch ${o2}`, C.p]);
+    if (kind === 'nor') return sent([C.v, `${fill(C.no, i1)} en ook ${fill(C.no, i2)}`, C.p]);
+    return sent([C.v, `${fill(C.o, i1)} of ${fill(C.o, i2)}`, C.p]);
   }
   function clueText(P, k) {
     const t = k.t, R = ref.bind(null, P);
@@ -219,7 +219,7 @@ const Logigram = (() => {
       case 'not': return stmt(P, k.a, k.b, false) + '.';
       case 'nor': {
         const [b1, b2] = k.bs.slice().sort((x, y) => x - y);
-        if (catOf(P, b1) === 0) return `Noch ${R(b1)}, noch ${R(b2)} ${sent(pred(P, k.a))}.`;
+        if (catOf(P, b1) === 0) return `${cap(R(b1))} ${sent(pred(P, k.a, false))}, en ${R(b2)} ook niet.`;
         return cap(R(k.a)) + ' ' + twoOf(P, b1, b2, 'nor') + '.';
       }
       case 'or': {
@@ -247,7 +247,7 @@ const Logigram = (() => {
       case 'pair': {
         const [x1, x2] = k.xs, [y1, y2] = k.ys, C = CAT[P.cats[catOf(P, y1)].id];
         const o1 = fill(C.o, itemOf(P, y1)), o2 = fill(C.o, itemOf(P, y2));
-        return `Van ${R(x1)} en ${R(x2)} ${C.v} de een ${sent([o1, C.p])} en de ander ${C.pRep ? sent([o2, C.p]) : o2}.`;
+        return `${cap(R(x1))} en ${R(x2)}: de een ${C.v} ${sent([o1, C.p])} en de ander ${C.pRep ? sent([o2, C.p]) : o2}.`;
       }
     }
     return '';
@@ -272,7 +272,7 @@ const Logigram = (() => {
   /* ---------- the logical solver ----------
      State M (T x T, T = K·N, symmetric): 0 unknown, NO, YES for "item a and item b belong to the same person".
      Techniques, always the simplest one that makes progress first (level = difficulty):
-       1  direct clues (is / is niet / noch / de eerste-laatste), elimination inside a block, transfer through a ✓ to other blocks
+       1  direct clues (is / is niet / niet A en ook niet B / de eerste-laatste), elimination inside a block, transfer through a ✓ to other blocks
        2  of-clues, ouder/jonger, lists (all different), "no common option" across a third category
        3  exact differences (precies N, direct voor/na), pairs (de een … de ander), lists that name everybody
      No guessing: every deduction follows from one clue or from the grid. Options:
@@ -579,17 +579,17 @@ const Logigram = (() => {
         const why = k.t === 'or' && catOf(P, k.bs[0]) === catOf(P, k.bs[1]) ? ` De aanwijzing laat voor ${ref(P, k.a)} maar twee ${plOf(catOf(P, k.bs[0]))} over, dus alle andere vallen af.`
           : k.t === 'or' ? ` Precies één van de twee is waar, dus het gaat om twee verschillende personen.`
           : k.t === 'cmp' || k.t === 'dif' ? ` Een vergelijking gaat altijd over twee verschillende personen.`
-          : k.t === 'list' ? ` De genoemden zijn allemaal verschillende personen.`
+          : k.t === 'list' ? ` De personen in deze aanwijzing zijn allemaal verschillend.`
           : k.t === 'pair' ? ` ${cap(joinEn(k.xs.map(x => ref(P, x))))} hebben samen ${joinEn(k.ys.map(y => nm(P, y)))}. Zij hebben dus geen andere ${plOf(catOf(P, k.ys[0]))}, en niemand anders heeft ${joinOr(k.ys.map(y => nm(P, y)))}.` : '';
         const tip = k.t === 'cmp' || k.t === 'dif' || k.t === 'list' || (k.t === 'or' && catOf(P, k.bs[0]) !== catOf(P, k.bs[1])) ? `Lees ${A(w[1])}: welke twee kunnen daardoor niet dezelfde persoon zijn?`
           : k.t === 'pair' ? `Lees ${A(w[1])}: wat betekent dat voor de anderen, en voor wat die twee verder hebben?`
           : k.t === 'or' ? `Lees ${A(w[1])}: welke ${plOf(catOf(P, k.bs[0]))} vallen daardoor af?`
           : `Lees ${A(w[1])} nog eens goed: daar staat iets in dat je direct in het rooster kunt zetten.`;
         return { name: 'Rechtstreeks uit een aanwijzing', tip,
-          text: `${cap(A(w[1]))}: ${q(w[1])}.${why} Daaruit volgt: ${conclusion}. Tip: zet zulke aanwijzingen meteen in het rooster en streep ze dan door.`, refs: [], clue: w[1] };
+          text: `${cap(A(w[1]))}: ${q(w[1])}.${why} Dus: ${conclusion}. Tip: zet zulke aanwijzingen meteen in het rooster en streep ze dan door.`, refs: [], clue: w[1] };
       }
       case 'cw': return { name: 'Aanwijzing + wat je al weet', tip: `Combineer ${A(w[1])} met wat je al weet over ${ref(P, w[2])}.`,
-        text: `${st(w[2], w[3], w[4])} (${inRoster(w[2], w[3])}). ${cap(A(w[1]))} zegt ${q(w[1])}. Samen volgt daaruit: ${conclusion}. Tip: kijk bij een "of"-aanwijzing steeds of je één van de twee kanten al weet.`, refs: [[w[2], w[3]]], clue: w[1] };
+        text: `${st(w[2], w[3], w[4])} (${inRoster(w[2], w[3])}). ${cap(A(w[1]))} zegt ${q(w[1])}. Samen betekent dat: ${conclusion}. Tip: kijk bij een "of"-aanwijzing steeds of je één van de twee kanten al weet.`, refs: [[w[2], w[3]]], clue: w[1] };
       case 'co': {
         const k = P.clues[w[1]], other = w[2], oc = k.o, l = []; for (let j = 0; j < N; j++) if (M[other * T + oc * N + j] !== NO) l.push(oc * N + j);
         const tip = `${cap(A(w[1]))} vergelijkt ${ref(P, k.a)} en ${ref(P, k.b)}. Kijk welke ${P.cats[oc].pl} voor elk van de twee nog kunnen, en welke daardoor onmogelijk worden.`;
@@ -605,8 +605,8 @@ const Logigram = (() => {
           return `${ref(P, L)} (${mk && mk[z * T + L] ? '✗ in je rooster' : 'dat volgt al uit de aanwijzingen'})`;
         };
         const others = k.xs.filter(L => L !== y), refs = others.filter(L => catOf(P, L) !== zc).map(L => [z, L]);
-        return { name: 'Lijst met iedereen', tip: `${cap(A(w[1]))} noemt alle ${NUMW[k.xs.length]} ${G.pl}. Ieder van hen is dus één van de genoemden. Ga de ${plOf(zc)} langs die er niet in staan: bij welke kan nog maar één van de genoemden?`,
-          text: `${cap(A(w[1]))} noemt alle ${NUMW[k.xs.length]} ${G.pl}: ${joinEn(k.xs.map(L => ref(P, L)))}. ${P.grp === 'c' ? 'Elk kind' : 'Elke vriend'} is dus precies één van deze ${NUMW[k.xs.length]}, ook ${ref(P, z)}. Maar ${ref(P, z)} is ${joinEn(others.map(L => 'niet ' + why(L)))}. Dan blijft er maar één over: ${ref(P, y)}. Daarom geldt: ${conclusion}. Tip: zie zo'n lijst als alle ${G.pl} op een rij. Tel bij elk ding dat er niet in staat, hoeveel genoemden nog kunnen; blijft er één over, dan heb je een ✓.`, refs, clue: w[1] };
+        return { name: 'Lijst met iedereen', tip: `${cap(A(w[1]))} noemt alle ${NUMW[k.xs.length]} ${G.pl}. Iedereen is dus één van deze ${NUMW[k.xs.length]}. Ga de ${plOf(zc)} langs die er niet in staan: bij welke past nog maar één persoon uit de lijst?`,
+          text: `${cap(A(w[1]))} noemt alle ${NUMW[k.xs.length]} ${G.pl}: ${joinEn(k.xs.map(L => ref(P, L)))}. ${P.grp === 'c' ? 'Elk kind' : 'Elke vriend'} is dus precies één van deze ${NUMW[k.xs.length]}, ook ${ref(P, z)}. Maar ${ref(P, z)} is ${joinEn(others.map(L => 'niet ' + why(L)))}. Dan blijft er maar één over: ${ref(P, y)}. Dus: ${conclusion}. Tip: zie zo'n lijst als alle ${G.pl} op een rij. Tel bij elk ding dat er niet in staat, hoeveel personen uit de lijst nog kunnen; blijft er één over, dan heb je een ✓.`, refs, clue: w[1] };
       }
       case 'ey': {
         const c = P.cats[catOf(P, w[2])];
@@ -618,12 +618,12 @@ const Logigram = (() => {
         return { name: 'Laatste vakje', tip: `Kijk bij ${ref(P, x)} naar de ${c.pl}: hoeveel zijn er nog over?`,
           text: `Bij ${ref(P, x)} zijn alle ${c.pl} behalve ${nm(P, y)} al weggestreept. In elke rij van een blokje hoort precies één ✓, dus die moet hier: ${conclusion}.`, refs: [], clue: -1 };
       }
-      case 'tr': return { name: '✓ overnemen', tip: `${cap(ref(P, w[1]))} en ${ref(P, w[2])} zijn dezelfde persoon (✓). Wat weet je al over de één dat ook voor de ander geldt?`,
-        text: `${st(w[1], w[2], YES)} en ${st(w[2], w[3], M[w[2] * T + w[3]], false)}. Een ✓ betekent: dezelfde persoon. Alles wat je van de één weet, geldt dus ook voor de ander: ${conclusion}. Tip: kijk na elke ✓ in de andere blokjes wat je kunt overnemen.`, refs: [[w[1], w[2]], [w[2], w[3]]], clue: -1 };
+      case 'tr': return { name: '✓ overnemen', tip: `${cap(ref(P, w[1]))} en ${ref(P, w[2])} zijn dezelfde persoon (✓). Wat weet je al over de een dat ook voor de ander geldt?`,
+        text: `${st(w[1], w[2], YES)} en ${st(w[2], w[3], M[w[2] * T + w[3]], false)}. Een ✓ betekent: dezelfde persoon. Alles wat je van de een weet, geldt dus ook voor de ander: ${conclusion}. Tip: kijk na elke ✓ in de andere blokjes wat je kunt overnemen.`, refs: [[w[1], w[2]], [w[2], w[3]]], clue: -1 };
       case 'cr': {
         const [x, y, cz] = w.slice(1), ox = okOpts(x, cz), oy = okOpts(y, cz);
         return { name: 'Niets gemeenschappelijk', tip: `Vergelijk wat bij de ${P.cats[cz].pl} nog mogelijk is voor ${ref(P, x)} en voor ${ref(P, y)}.`,
-          text: `Bij de ${P.cats[cz].pl} kan voor ${ref(P, x)} alleen nog ${joinOr(ox.map(g => nm(P, g)))}, en voor ${ref(P, y)} alleen nog ${joinOr(oy.map(g => nm(P, g)))}. Daar zit niets hetzelfde tussen, dus het kunnen geen dezelfde persoon zijn: ${conclusion}.`, refs: [...ox.map(g => [x, g]), ...oy.map(g => [y, g])], clue: -1 };
+          text: `Bij de ${P.cats[cz].pl} kan voor ${ref(P, x)} alleen nog ${joinOr(ox.map(g => nm(P, g)))}, en voor ${ref(P, y)} alleen nog ${joinOr(oy.map(g => nm(P, g)))}. Daar zit niets hetzelfde tussen, dus het kan niet dezelfde persoon zijn: ${conclusion}.`, refs: [...ox.map(g => [x, g]), ...oy.map(g => [y, g])], clue: -1 };
       }
     }
     return { name: 'Volgende stap', tip: 'Kijk nog eens naar de aanwijzingen en je rooster.', text: conclusion + '.', refs: [], clue: -1 };

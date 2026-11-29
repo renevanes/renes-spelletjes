@@ -1,0 +1,1 @@
+Logigram: de aanwijzingen en hints zijn in gewoner Nederlands geschreven. Zo staat er nu "Anna heeft geen kat en ook geen hond" in plaats van "noch … noch …", en "Anna en Bram: de een … en de ander …" in plaats van "Van Anna en Bram …".

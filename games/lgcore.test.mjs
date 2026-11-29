@@ -55,9 +55,9 @@ function badSentence(s) { if (!/^[A-ZÀ-Ý]/.test(s)) return 'geen hoofdletter';
     [{ t: 'is', a: druif, b: kat }, 'Degene met de druiven heeft een kat.'],
     [{ t: 'is', a: C, b: j10 }, 'Cas is 10 jaar.'],
     [{ t: 'is', a: j8, b: appel }, 'De 8-jarige neemt een appel mee.'],
-    [{ t: 'nor', a: A, bs: [vis, konijn] }, 'Anna heeft noch een konijn, noch een goudvis.'],
-    [{ t: 'nor', a: druif, bs: [B, A] }, 'Noch Anna, noch Bram neemt druiven mee.'],
-    [{ t: 'nor', a: D, bs: [j8, j7] }, 'Daan is noch 7, noch 8 jaar.'],
+    [{ t: 'nor', a: A, bs: [vis, konijn] }, 'Anna heeft geen konijn en ook geen goudvis.'],
+    [{ t: 'nor', a: druif, bs: [B, A] }, 'Anna neemt geen druiven mee, en Bram ook niet.'],
+    [{ t: 'nor', a: D, bs: [j8, j7] }, 'Daan is niet 7 en ook niet 8 jaar.'],
     [{ t: 'or', a: B, bs: [kat, hond] }, 'Bram heeft een kat of een hond.'],
     [{ t: 'or', a: peer, bs: [C, D] }, 'Degene met de peer is Cas of Daan.'],
     [{ t: 'or', a: A, bs: [hond, peer] }, 'Anna heeft een hond of neemt een peer mee, maar niet allebei.'],
@@ -70,9 +70,9 @@ function badSentence(s) { if (!/^[A-ZÀ-Ý]/.test(s)) return 'geen hoofdletter';
     [{ t: 'dif', a: A, b: C, o: 3, d: 2, f: 1 }, 'Cas is precies 2 jaar jonger dan Anna.'],
     [{ t: 'list', xs: [A, hond, druif, j10] }, 'De vier kinderen zijn Anna, het baasje van de hond, degene met de druiven en de 10-jarige.'],
     [{ t: 'list', xs: [B, kat, j7] }, 'Bram, het baasje van de kat en de 7-jarige zijn drie verschillende kinderen.'],
-    [{ t: 'pair', xs: [A, B], ys: [kat, hond] }, 'Van Anna en Bram heeft de een een kat en de ander een hond.'],
-    [{ t: 'pair', xs: [A, B], ys: [appel, druif] }, 'Van Anna en Bram neemt de een een appel mee en de ander druiven.'],
-    [{ t: 'pair', xs: [C, D], ys: [j8, j12] }, 'Van Cas en Daan is de een 8 jaar en de ander 12 jaar.'],
+    [{ t: 'pair', xs: [A, B], ys: [kat, hond] }, 'Anna en Bram: de een heeft een kat en de ander een hond.'],
+    [{ t: 'pair', xs: [A, B], ys: [appel, druif] }, 'Anna en Bram: de een neemt een appel mee en de ander druiven.'],
+    [{ t: 'pair', xs: [C, D], ys: [j8, j12] }, 'Cas en Daan: de een is 8 jaar en de ander 12 jaar.'],
   ];
   for (const [k, want] of T) { const got = Core.clueText(P, k); ok(`zin: ${want}`, got === want, `kreeg: "${got}"`); }
   ok('zin: stelling met naam als onderwerp', Core.stmt(P, kat, B, false) === 'Bram heeft geen kat');
@@ -107,7 +107,7 @@ function badSentence(s) { if (!/^[A-ZÀ-Ý]/.test(s)) return 'geen hoofdletter';
   one('jaar', 45, 'a', 'de 45-jarige', 'ref');
   ok('duur in woorden', [[15, 'een kwartier'], [30, 'een half uur'], [45, 'drie kwartier'], [60, 'een uur'], [75, 'een uur en een kwartier'], [90, 'anderhalf uur'], [120, 'twee uur'], [150, 'tweeënhalf uur'], [165, 'twee uur en drie kwartier'], [180, 'drie uur']].every(([m, w]) => dur(m) === w), [15, 30, 45, 60, 75, 90, 120, 150, 165, 180].map(dur).join(' | '));
   const dd = CAT.dag.ord, rc = CAT.race.ord, bd = CAT.bed.ord;
-  ok('vergelijkingen', dd.dgt(1).join(' ') === 'komt een dag na spelen' && dd.dlt(2)[0] === 'komt twee dagen vóór' && rc.dgt(1)[0] === 'finishte direct na' && rc.dlt(2)[0] === 'finishte twee plaatsen vóór' && bd.dgt(30)[0] === 'gaat precies een half uur later naar bed dan');
+  ok('vergelijkingen', dd.dgt(1).join(' ') === 'komt precies een dag later spelen dan' && dd.dlt(2)[0] === 'komt precies twee dagen eerder spelen dan' && rc.dgt(1)[0] === 'finishte direct na' && rc.dlt(2)[0] === 'finishte twee plaatsen vóór' && bd.dgt(30)[0] === 'gaat precies een half uur later naar bed dan');
   // solver on this fixed puzzle: sound steps
   P.clues = [{ t: 'pair', xs: [A, B], ys: [kat, hond] }, { t: 'cmp', a: C, b: A, o: 3 }];
   const r = Core.solve(P, { max: 3, trace: true });
