@@ -1,11 +1,11 @@
 {
-  "versionCode": 96,
-  "versionName": "1.95",
+  "versionCode": 97,
+  "versionName": "1.96",
   "nativeLevel": 12,
-  "notes": "De instellingen zijn overzichtelijker: je ziet eerst een kort overzicht met onderwerpen (Geluid en trillen, Weergave, Hoofdscherm, Spellen in het menu, Gezin en spelers, Updates en back-up, Voortgang wissen, Over en feedback), elk met de huidige stand eronder. Tik op een onderwerp voor de instellingen; terug brengt je weer naar het overzicht.",
+  "notes": "Het begin van het startscherm is rustiger: een kleinere kop en \u00e9\u00e9n rij met de tabbladen Recent, Favorieten en Vandaag, waarvan je er steeds \u00e9\u00e9n ziet (je keuze wordt onthouden). \"Verder waar je was\", het aantal spellen en de tekst onder de titel staan standaard uit; je zet ze weer aan bij Instellingen \u2192 Hoofdscherm.",
   "web": "web/index.html",
-  "webSha256": "dc7bcde6c0e7a03d76c39b841dcba88362add15db9cfaa28ad0e9b77ef3534db",
-  "webSig": "MEUCIDYRvXMEopqG1P6nlHGP2Dfo/TM5F7iBgySLg/noE9ElAiEA62xddOzRQE+2+zHBd0CEbqfVAVKt8I1GfbtctSdH81U=",
+  "webSha256": "017dd39a3f201385a328d2d7d9d7be41c88b392289b59877bee2a24d12b45195",
+  "webSig": "MEYCIQDQZu7+83w10EN7tx2klsZsEsD6Uxn2IwIcFvLQOEwRGAIhAO6JwFR0gYpnbBYsALr8dcPtCK0+TBIUTGS6+ZBukkJH",
   "apk": "apk/Renes-spelletjes.apk",
   "feedbackUrl": "",
   "nativeHash": "157e7255acef0f79f0480b8faf45ec752ee5481ed6800a979dae8c05fceca91c"

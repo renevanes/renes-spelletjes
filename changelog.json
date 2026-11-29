@@ -478,5 +478,10 @@
   "v": "1.95",
   "date": "2026-11-29",
   "notes": "De instellingen zijn overzichtelijker: je ziet eerst een kort overzicht met onderwerpen (Geluid en trillen, Weergave, Hoofdscherm, Spellen in het menu, Gezin en spelers, Updates en back-up, Voortgang wissen, Over en feedback), elk met de huidige stand eronder. Tik op een onderwerp voor de instellingen; terug brengt je weer naar het overzicht."
+ },
+ {
+  "v": "1.96",
+  "date": "2026-11-29",
+  "notes": "Het begin van het startscherm is rustiger: een kleinere kop en één rij met de tabbladen Recent, Favorieten en Vandaag, waarvan je er steeds één ziet (je keuze wordt onthouden). \"Verder waar je was\", het aantal spellen en de tekst onder de titel staan standaard uit; je zet ze weer aan bij Instellingen → Hoofdscherm."
  }
 ]

@@ -1,1 +1,0 @@
-Het begin van het startscherm is rustiger: een kleinere kop en één rij met de tabbladen Recent, Favorieten en Vandaag, waarvan je er steeds één ziet (je keuze wordt onthouden). "Verder waar je was", het aantal spellen en de tekst onder de titel staan standaard uit; je zet ze weer aan bij Instellingen → Hoofdscherm.
