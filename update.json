@@ -1,11 +1,11 @@
 {
-  "versionCode": 95,
-  "versionName": "1.94",
+  "versionCode": 96,
+  "versionName": "1.95",
   "nativeLevel": 12,
-  "notes": "Op het hoofdscherm staat nu \"Laatst gespeeld\" met de spellen die je het laatst speelde (standaard 4). Bij Instellingen \u2192 Hoofdscherm kies je hoeveel dat er zijn, en zet je alles op het hoofdscherm los aan of uit: Verder waar je was, Favorieten, Vandaag, Zoeken, Soorten spellen, Alle spellen, de knoppen onderaan en meer.",
+  "notes": "De instellingen zijn overzichtelijker: je ziet eerst een kort overzicht met onderwerpen (Geluid en trillen, Weergave, Hoofdscherm, Spellen in het menu, Gezin en spelers, Updates en back-up, Voortgang wissen, Over en feedback), elk met de huidige stand eronder. Tik op een onderwerp voor de instellingen; terug brengt je weer naar het overzicht.",
   "web": "web/index.html",
-  "webSha256": "2dcf2e43f03528f445a232fb587f9f493a5f0e88ed8afdbe0e60ed19c3db83d0",
-  "webSig": "MEYCIQCHeln0gAdMNmzkwTGd/Uf/gj7IVlYoW9k6rbbPrEV53gIhAPB4RLtHHPoBoSjm49jLZx2yMbih/03CJqeJiljd4qhx",
+  "webSha256": "dc7bcde6c0e7a03d76c39b841dcba88362add15db9cfaa28ad0e9b77ef3534db",
+  "webSig": "MEUCIDYRvXMEopqG1P6nlHGP2Dfo/TM5F7iBgySLg/noE9ElAiEA62xddOzRQE+2+zHBd0CEbqfVAVKt8I1GfbtctSdH81U=",
   "apk": "apk/Renes-spelletjes.apk",
   "feedbackUrl": "",
   "nativeHash": "157e7255acef0f79f0480b8faf45ec752ee5481ed6800a979dae8c05fceca91c"
