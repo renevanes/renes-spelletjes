@@ -23,9 +23,9 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 
 /* ---------- Menu ---------- */
 #menu{background:radial-gradient(120% 70% at 50% 35%,#23704b 0%,#123f2c 60%,#0a2619 100%);overflow-y:auto}
-#menu header{padding:40px 24px 12px}
+#menu header{padding:14px 18px 6px}
 #menu h1{margin:0;font-size:34px;letter-spacing:-.5px}
-#menu h1{display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:min(34px,7.2vw)}
+#menu h1{display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:min(27px,6.6vw)}
 .app-logo{width:1.25em;height:1.25em;flex:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.3))}
 #menu header p{margin:6px 0 0;color:var(--muted);font-size:16px}
 .games{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;padding:16px 16px 32px}
@@ -116,7 +116,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .modal.center .sheet{border-radius:22px;margin:20px;text-align:center}
 .sheet h3{margin:0 0 14px;font-size:20px}
 .sheet p{color:var(--muted);margin:0 0 16px;line-height:1.4}
-.menu-top{display:flex;align-items:center;gap:6px;margin:-24px -8px 14px}
+.menu-top{display:flex;align-items:center;gap:6px;margin:0 -6px 8px}
 .prof-chip{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:99px;background:rgba(255,255,255,.1);font-weight:700;font-size:14px;max-width:60%;overflow:hidden;white-space:nowrap}
 .prof-chip span{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:18px;flex:none}
 .continue{margin:4px 16px 0;display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:18px;background:linear-gradient(135deg,rgba(242,193,78,.28),rgba(242,193,78,.12));border:1px solid rgba(242,193,78,.55);text-align:left}
@@ -127,7 +127,19 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .tile[hidden]{display:none}
 .tile.pinned::after{content:'📌';position:absolute;top:6px;right:8px;font-size:12px}
 .menu-links{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:0 16px}
-#menu.hm-no-sub header>p,#menu.hm-no-cont #continueBtn,#menu.hm-no-recent #recentSection,#menu.hm-no-fav #favoritesSection,#menu.hm-no-daily #dailySection,#menu.hm-no-search .game-search,#menu.hm-no-cats .category-filters,#menu.hm-no-count .game-results,#menu.hm-no-games .games,#menu.hm-no-games #noGames,#menu.hm-no-games .game-search,#menu.hm-no-games .category-filters,#menu.hm-no-games .game-results,#menu.hm-no-links .menu-links,#menu.hm-no-version .version{display:none!important}
+#menu.hm-no-sub header>p,#menu.hm-no-cont #continueBtn,#menu.hm-no-recent #recentSection,#menu.hm-no-fav #favoritesSection,#menu.hm-no-daily #dailySection,#menu.hm-no-search .game-search,#menu.hm-no-cats .category-filters,#menu.hm-no-count #gameCount,#menu.hm-no-games .games,#menu.hm-no-games #noGames,#menu.hm-no-games .game-search,#menu.hm-no-games .category-filters,#menu.hm-no-games .game-results,#menu.hm-no-links .menu-links,#menu.hm-no-version .version{display:none!important}
+.hm-tabs{display:flex;gap:4px;margin:4px 0 8px;padding:4px;border-radius:14px;background:rgba(0,0,0,.18)}
+html.light .hm-tabs{background:rgba(0,0,0,.06)}
+.hm-tabs[hidden],.hm-tabs button[hidden]{display:none}
+.hm-tabs button{flex:1;min-height:38px;padding:6px 4px;border-radius:10px;font-size:14px;font-weight:700;color:var(--muted);white-space:nowrap}
+.hm-tabs button.on{background:var(--accent);color:#2b2100}
+.discovery .hm-off{display:none!important}
+.hm-tabbed #recentSection .discovery-head,.hm-tabbed #dailySection h2,.hm-tabbed #favoritesHeading{display:none}
+.hm-tabbed #favoritesSection{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hm-tabbed #favoritesSection .discovery-head{order:2;margin:0}
+.hm-tabbed #favoritesRow{flex:1;min-width:0}
+.hm-tabbed #favoritesRow:empty{display:none}
+.hm-tabbed #favoritesEmpty{flex:1;min-width:150px;margin:0}
 .recent-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:3px 2px 8px}
 #menu .recent-card{position:relative;flex-direction:column;justify-content:center;gap:5px;max-width:none;min-height:0;padding:10px 2px 8px;text-align:center}
 #menu .recent-card img{width:44px;height:44px;border-radius:11px}
@@ -5654,7 +5666,10 @@ html.big-text #wzToast{font-size:16.5px}
       category = "all";
     const block = document.createElement("div");
     block.className = "discovery";
-    block.innerHTML = `<section id="recentSection" aria-labelledby="recentHeading"><div class="discovery-head"><h2 id="recentHeading">🕘 Laatst gespeeld</h2></div><div id="recentRow" class="recent-row"></div></section>
+    block.innerHTML = `<div class="hm-tabs" role="tablist" aria-label="Snel naar een spel"><button role="tab" data-tab="recent">🕘 Recent</button><button role="tab" data-tab="fav">⭐ Favorieten</button><button role="tab" data-tab="daily">📅 Vandaag</button></div>
+      <section id="recentSection" aria-labelledby="recentHeading"><div class="discovery-head"><h2 id="recentHeading">🕘 Laatst gespeeld</h2></div><div id="recentRow" class="recent-row"></div></section>
+      <section id="favoritesSection" aria-labelledby="favoritesHeading"><div class="discovery-head"><h2 id="favoritesHeading">⭐ Favorieten</h2><button id="chooseFavorites">Kiezen</button></div><div id="favoritesRow" class="discovery-row"></div><p id="favoritesEmpty" class="favorites-empty">Zet je favoriete spellen hier vast met ‘Kiezen’.</p></section>
+      <section id="dailySection" aria-labelledby="dailyHeading"><h2 id="dailyHeading">📅 Vandaag</h2><div id="dailyRow" class="discovery-row"></div></section>
       <div class="game-search"><span aria-hidden="true">⌕</span><label class="visually-hidden" for="gameSearch">Zoek een spel</label><input id="gameSearch" type="search" placeholder="Zoek een spel…" autocomplete="off"><button id="clearGameSearch" aria-label="Zoekopdracht wissen" hidden>×</button></div>
       <nav class="category-filters" aria-label="Soort spel">${[
         ["all", "Alle spellen"],
@@ -5669,8 +5684,7 @@ html.big-text #wzToast{font-size:16.5px}
             `<button data-category="${id}" aria-pressed="${id === "all"}">${label}</button>`,
         )
         .join("")}</nav>
-      <section id="favoritesSection" aria-labelledby="favoritesHeading"><div class="discovery-head"><h2 id="favoritesHeading">⭐ Favorieten</h2><button id="chooseFavorites">Kiezen</button></div><div id="favoritesRow" class="discovery-row"></div><p id="favoritesEmpty" class="favorites-empty">Zet je favoriete spellen hier vast met ‘Kiezen’.</p></section>
-      <section id="dailySection" aria-labelledby="dailyHeading"><h2 id="dailyHeading">📅 Vandaag</h2><div id="dailyRow" class="discovery-row"></div></section>`;
+`;
     $("#menu .games").before(block);
     const count = document.createElement("div");
     count.className = "game-results";
@@ -5728,6 +5742,7 @@ html.big-text #wzToast{font-size:16.5px}
         })
         .join("");
       $("#recentSection").hidden = !$("#recentRow").children.length;
+      tabs();
       const today = new Date();
       const date = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
       $("#dailyRow").innerHTML = ["mj", "bh", "ls", "wq"]
@@ -5752,6 +5767,7 @@ html.big-text #wzToast{font-size:16.5px}
         })
         .join("");
       $("#dailySection").hidden = !$("#dailyRow").children.length;
+      tabs();
       block
         .querySelectorAll("[data-category]")
         .forEach((el) =>
@@ -5761,6 +5777,30 @@ html.big-text #wzToast{font-size:16.5px}
           ),
         );
     }
+    // Recent, Favorieten and Vandaag share one place: a row of tabs, one of them shown (the choice is remembered)
+    const PANELS = { recent: "#recentSection", fav: "#favoritesSection", daily: "#dailySection" };
+    function tabs() {
+      const on = (k) => (api.homeOn ? api.homeOn(k) : true);
+      const avail = Object.keys(PANELS).filter((k) => on(k) && !(k !== "fav" && $(PANELS[k]).hidden));
+      const home = config.home || {};
+      const tab = avail.includes(home.tab) ? home.tab : avail[0];
+      block.classList.toggle("hm-tabbed", avail.length > 1);
+      block.querySelector(".hm-tabs").hidden = avail.length < 2;
+      for (const [k, sel] of Object.entries(PANELS)) $(sel).classList.toggle("hm-off", k !== tab);
+      block.querySelectorAll("[data-tab]").forEach((b) => {
+        b.hidden = !avail.includes(b.dataset.tab);
+        b.setAttribute("aria-selected", String(b.dataset.tab === tab));
+        b.classList.toggle("on", b.dataset.tab === tab);
+      });
+    }
+    block.querySelector(".hm-tabs").addEventListener("click", (event) => {
+      const b = event.target.closest("[data-tab]");
+      if (!b) return;
+      if (!config.home || typeof config.home !== "object") config.home = {};
+      config.home.tab = b.dataset.tab;
+      api.saveConfig();
+      tabs();
+    });
     $("#gameSearch").addEventListener("input", (event) => {
       query = event.target.value;
       render();
@@ -41885,13 +41925,15 @@ const Shell = (() => {
   }
   $('#continueBtn').addEventListener('click', () => openGame($('#continueBtn').dataset.game));
   /* ---------- the main screen: which parts are shown (Instellingen → Hoofdscherm) ---------- */
-  const HOME_PARTS = [['cont', 'Verder waar je was', 'Grote knop naar het spel dat je het laatst speelde'], ['recent', 'Laatst gespeeld', ''], ['fav', 'Favorieten', 'Spellen die je met ⭐ of 📌 vastzet'], ['daily', 'Vandaag', 'Puzzels en ritten van de dag'],
+  const HOME_PARTS = [['cont', 'Verder waar je was', 'Grote knop naar het spel dat je het laatst speelde'], ['recent', 'Laatst gespeeld', ''], ['fav', 'Favorieten', 'Tabblad met de spellen die je met ⭐ of 📌 vastzet'], ['daily', 'Vandaag', 'Tabblad met de puzzels en ritten van de dag'],
     ['search', 'Zoeken', 'Zoekveld boven de spellen'], ['cats', 'Soorten spellen', 'Knoppen Puzzels, Actie, Strategie …'], ['count', 'Aantal spellen', 'Regel met het aantal spellen'], ['games', 'Alle spellen', 'De tegels met alle spellen'],
     ['links', 'Knoppen onderaan', 'Statistieken, Trofeeën, Snelkoppelingen en Feedback'], ['version', 'Versie en updates', 'Regel met de versie onderaan'], ['sub', 'Tekst onder de titel', '„Kies een spel om te spelen”']];
   const RECENT_N = [0, 2, 3, 4, 6, 8];
   const homeCfg = () => { if (!appCfg.home || typeof appCfg.home !== 'object' || Array.isArray(appCfg.home)) appCfg.home = {}; return appCfg.home; };
   const recentN = () => { const n = homeCfg().recentN; return RECENT_N.includes(n) ? n : 4; };
-  const homeOn = k => k === 'recent' ? recentN() > 0 : homeCfg()[k] !== false;
+  const HOME_DEF = { cont: false, count: false, sub: false };
+  const homeOn = k => k === 'recent' ? recentN() > 0 : (homeCfg()[k] ?? HOME_DEF[k] ?? true) !== false;
+  window.__homeOn = homeOn;
   function applyHome() { const m = $('#menu'); for (const [k] of HOME_PARTS) m.classList.toggle('hm-no-' + k, !homeOn(k)); }
   window.__homeRender = () => { if (current === 'menu') discovery?.render(); };
 
@@ -42194,7 +42236,7 @@ const Shell = (() => {
       case 'hoofd': return `
       <p class="set-intro">Wat je ziet als de app opent.</p>
       <div id="setHome">${HOME_PARTS.map(([k, l, d]) => k === 'recent'
-        ? `<div class="opt"><div class="opt-label">${l}</div><div class="seg">${RECENT_N.map(n => `<button data-home="recentN" data-val="${n}" class="${recentN() === n ? 'on' : ''}">${n ? n : 'Uit'}</button>`).join('')}</div><div class="hint">Zoveel spellen die je het laatst speelde, nieuwste eerst.</div></div>`
+        ? `<div class="opt"><div class="opt-label">${l}</div><div class="seg">${RECENT_N.map(n => `<button data-home="recentN" data-val="${n}" class="${recentN() === n ? 'on' : ''}">${n ? n : 'Uit'}</button>`).join('')}</div><div class="hint">Tabblad Recent: zoveel spellen die je het laatst speelde, nieuwste eerst.</div></div>`
         : `<button class="hm-row${homeOn(k) ? ' on' : ''}" role="switch" aria-checked="${homeOn(k)}" data-home="${k}" data-val="${!homeOn(k)}"><span><b>${l}</b>${d ? `<small>${d}${k === 'games' ? ' (zonder tegels ook geen zoeken en soorten)' : ''}</small>` : ''}</span><i></i></button>`).join('')}
       <div class="row"><button class="btn small" data-s="homeAll">Alles weer tonen</button></div></div>`;
       case 'spellen': {
@@ -42263,7 +42305,7 @@ const Shell = (() => {
     if (a === 'back') { setGo(null); return; }
     if (a === 'players') { closeModals(); $('#profBtn').click(); return; }
     if (a === 'pin') { closeModals(); const ok = await setNewPin(); renderSettings(); openModal('setModal'); if (ok) menuToast('🔒 Pincode ingesteld', 1500); }
-    else if (a === 'homeAll') { appCfg.home = {}; saveApp(); applyMenu(); renderSettings(); menuToast('Alles op het hoofdscherm staat weer aan', 1500); }
+    else if (a === 'homeAll') { const tab = homeCfg().tab; appCfg.home = { tab }; for (const [k] of HOME_PARTS) if (k !== 'recent') appCfg.home[k] = true; saveApp(); applyMenu(); renderSettings(); menuToast('Alles op het hoofdscherm staat weer aan', 1500); }
     else if (a === 'nopin') { appCfg.pin = null; saveApp(); renderSettings(); menuToast('Pincode uitgezet', 1500); }
     else if (a === 'check') { closeModals(); $('#checkUpd').click(); }
     else if (a === 'backup') backup();
@@ -42408,7 +42450,7 @@ const Shell = (() => {
 
   function init() {
     native('setUpdateMode', appCfg.update);
-    discovery = ReneEnhancements.createDiscovery({games: GAMES, config: appCfg, storage: store, icon: gameIcon, open: window.openGame, modal: openModal, saveConfig: saveApp, refreshMenu: applyMenu});
+    discovery = ReneEnhancements.createDiscovery({games: GAMES, config: appCfg, storage: store, icon: gameIcon, open: window.openGame, modal: openModal, saveConfig: saveApp, refreshMenu: applyMenu, homeOn: k => window.__homeOn ? window.__homeOn(k) : true});
     ReneEnhancements.initAccessibility(GAMES);
     matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => ReneEnhancements.applyMotion(appCfg));
     applyLook(); checkTrophies();

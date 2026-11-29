@@ -19,6 +19,7 @@ try {
   await p.waitForFunction(() => document.activeElement.id === 'chooseFavorites');
   assert.match(await p.locator('#favoritesRow').innerText(), /Wereldmacht/);
   assert.equal(await p.locator('#dailyRow [data-daily]').count(), 4);
+  await p.locator('.hm-tabs [data-tab="daily"]').click();
   await p.locator('#dailyRow [data-daily="wq"]').click();
   assert.equal(await p.locator('.screen.active').getAttribute('id'), 'wq');
   await p.evaluate(() => window.appBack());
