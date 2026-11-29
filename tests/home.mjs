@@ -1,0 +1,54 @@
+// Main screen: "Laatst gespeeld" and the choice which parts are shown (Instellingen → Hoofdscherm).
+//   node tests/home.mjs        (default build/web/index.html, or APP_HTML)
+import { existsSync } from 'node:fs';
+import { chromium } from 'playwright';
+const target = 'file://' + (process.env.APP_HTML || new URL('../build/web/index.html', import.meta.url).pathname);
+const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
+const errs = [], res = [];
+const ok = (name, cond, extra = '') => { res.push(!!cond); console.log(`${cond ? 'PASS' : 'FAIL'} ${name}${extra !== '' ? ' ' + extra : ''}`); };
+const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true });
+const p = await ctx.newPage();
+p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+await p.addInitScript(() => { if (!sessionStorage.getItem('i')) { localStorage.clear(); localStorage.setItem('app.cfg', '{"seen":"9.99","mute":true}'); localStorage.setItem('recent', JSON.stringify(['lg', 'sd', 'wz', 'patience', 'klaverjas', 'td'])); sessionStorage.setItem('i', 1); } });
+await p.goto(target); await p.waitForTimeout(1000);
+const ev = (f, a) => p.evaluate(f, a), wait = ms => p.waitForTimeout(ms);
+const shown = sel => ev(s => { const e = document.querySelector(s); return !!e && e.getClientRects().length > 0 && getComputedStyle(e).display !== 'none'; }, sel);
+const recent = () => ev(() => [...document.querySelectorAll('#recentRow .recent-card')].filter(e => e.getClientRects().length).map(e => e.dataset.open));
+
+ok('Laatst gespeeld: de laatste 4, nieuwste eerst', JSON.stringify(await recent()) === '["lg","sd","wz","patience"]', JSON.stringify(await recent()));
+ok('Laatst gespeeld staat direct onder Verder waar je was', await ev(() => { const c = document.getElementById('continueBtn').getBoundingClientRect(), r = document.getElementById('recentSection').getBoundingClientRect(), s = document.querySelector('.game-search').getBoundingClientRect(); return r.top > c.bottom && r.bottom <= s.top; }));
+ok('vier op een rij, alles in beeld', await ev(() => { const c = [...document.querySelectorAll('#recentRow .recent-card')]; return c.length === 4 && new Set(c.map(e => Math.round(e.getBoundingClientRect().top))).size === 1 && c.every(e => e.getBoundingClientRect().right <= innerWidth); }));
+
+// tap a recent game: it opens; back in the menu it is first
+await ev(() => document.querySelector('#recentRow [data-open="wz"]').click()); await wait(700);
+ok('tik opent het spel', await ev(() => document.querySelector('.screen.active').id !== 'menu'));
+await ev(() => window.appBack()); await wait(300); await ev(() => { if (document.querySelector('.screen.active').id !== 'menu') window.appBack(); }); await wait(400);
+ok('na spelen: dat spel staat vooraan', (await recent())[0] === 'wz', JSON.stringify(await recent()));
+
+// settings
+await ev(() => document.getElementById('setBtn').click()); await wait(400);
+ok('instellingen: blok Hoofdscherm met schakelaars', (await ev(() => document.querySelectorAll('#setHome .hm-row').length)) === 10);
+const tapHome = async (k, v) => { await ev(([k, v]) => document.querySelector(`#setHome [data-home="${k}"]${v != null ? `[data-val="${v}"]` : ''}`).click(), [k, v]); await wait(120); };
+await tapHome('recentN', 2); ok('aantal 2: twee spellen', (await recent()).length === 2);
+await tapHome('recentN', 8); ok('aantal 8: zes (meer is er nog niet gespeeld)', (await recent()).length === 6, JSON.stringify(await recent()));
+await tapHome('recentN', 0); ok('Uit: Laatst gespeeld weg', !(await shown('#recentSection')));
+const PARTS = { cont: '#continueBtn', fav: '#favoritesSection', daily: '#dailySection', search: '.game-search', cats: '.category-filters', count: '.game-results', games: '#menu .games', links: '.menu-links', version: '#menu .version', sub: '#menu header > p' };
+for (const [k, sel] of Object.entries(PARTS)) {
+  const before = await shown(sel);
+  await tapHome(k);
+  ok(`${k}: verbergen`, before && !(await shown(sel)) && (await ev(k => JSON.parse(localStorage.getItem('app.cfg')).home[k] === false, k)));
+}
+ok('schakelaars staan uit', (await ev(() => document.querySelectorAll('#setHome .hm-row.on').length)) === 0);
+// remembered: stored in app.cfg (a page reload is not used: headless Chromium sometimes drops localStorage writes over a reload)
+ok('bewaard in de instellingen', await ev(() => { const h = JSON.parse(localStorage.getItem('app.cfg')).home; return h.recentN === 0 && ['cont', 'fav', 'daily', 'search', 'cats', 'count', 'games', 'links', 'version', 'sub'].every(k => h[k] === false); }));
+await ev(() => document.querySelector('#setModal [data-s="homeAll"]').click()); await wait(200);
+ok('Alles weer tonen', (await shown('.games')) && (await shown('#continueBtn')) && (await recent()).length === 4 && (await shown('.game-search')));
+// a hidden game is not in Laatst gespeeld
+await ev(() => { const c = JSON.parse(localStorage.getItem('app.cfg')); });
+await ev(() => document.querySelector('#setOrder [data-g="wz"] [data-o="hide"]').click()); await wait(200);
+ok('verborgen spel staat niet bij Laatst gespeeld', !(await recent()).includes('wz') && (await recent()).length === 4, JSON.stringify(await recent()));
+await p.screenshot({ path: new URL('../build/gfx/home.png', import.meta.url).pathname });
+console.log(errs.length ? 'console/page errors: ' + errs.join(' | ') : 'console/page errors: geen');
+console.log(`${res.filter(Boolean).length} geslaagd, ${res.filter(x => !x).length} mislukt`);
+await b.close();
+process.exit(res.every(Boolean) && !errs.length ? 0 : 1);

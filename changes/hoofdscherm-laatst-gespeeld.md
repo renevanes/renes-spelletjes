@@ -1,0 +1,1 @@
+Op het hoofdscherm staat nu "Laatst gespeeld" met de spellen die je het laatst speelde (standaard 4). Bij Instellingen → Hoofdscherm kies je hoeveel dat er zijn, en zet je alles op het hoofdscherm los aan of uit: Verder waar je was, Favorieten, Vandaag, Zoeken, Soorten spellen, Alle spellen, de knoppen onderaan en meer.

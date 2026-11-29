@@ -127,6 +127,20 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .tile[hidden]{display:none}
 .tile.pinned::after{content:'📌';position:absolute;top:6px;right:8px;font-size:12px}
 .menu-links{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:0 16px}
+#menu.hm-no-sub header>p,#menu.hm-no-cont #continueBtn,#menu.hm-no-recent #recentSection,#menu.hm-no-fav #favoritesSection,#menu.hm-no-daily #dailySection,#menu.hm-no-search .game-search,#menu.hm-no-cats .category-filters,#menu.hm-no-count .game-results,#menu.hm-no-games .games,#menu.hm-no-games #noGames,#menu.hm-no-games .game-search,#menu.hm-no-games .category-filters,#menu.hm-no-games .game-results,#menu.hm-no-links .menu-links,#menu.hm-no-version .version{display:none!important}
+.recent-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:3px 2px 8px}
+#menu .recent-card{position:relative;flex-direction:column;justify-content:center;gap:5px;max-width:none;min-height:0;padding:10px 2px 8px;text-align:center}
+#menu .recent-card img{width:44px;height:44px;border-radius:11px}
+#menu .recent-card b{font-size:12px;letter-spacing:-.15px;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:anywhere}
+.recent-card em{position:absolute;top:-6px;right:-3px;font-style:normal;font-size:10px;font-weight:800;padding:1px 6px;border-radius:99px;background:var(--accent);color:#2b2100}
+@media (orientation:landscape){.recent-row{grid-template-columns:repeat(8,minmax(0,1fr))}}
+html.big-text #menu .recent-card b{font-size:14px}
+.hm-row{display:flex;align-items:center;gap:12px;width:100%;padding:9px 2px;text-align:left;border-bottom:1px solid rgba(255,255,255,.07)}
+.hm-row span{flex:1;display:flex;flex-direction:column;gap:2px}.hm-row b{font-size:15px;font-weight:600}.hm-row small{font-size:12px;color:var(--muted)}
+.hm-row i{flex:none;width:44px;height:26px;border-radius:13px;background:rgba(127,127,127,.35);position:relative;transition:background .15s}
+.hm-row i::after{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}
+.hm-row.on i{background:var(--accent)}.hm-row.on i::after{transform:translateX(18px)}
+html.light .hm-row{border-bottom-color:rgba(0,0,0,.08)}
 .menu-links button{background:rgba(255,255,255,.08);border-radius:99px;padding:8px 14px;font-size:13px;font-weight:600}
 html.compact .games{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 html.compact .tile{flex-direction:column;align-items:center;text-align:center;gap:10px;padding:16px 10px 14px;min-height:0}
@@ -5628,7 +5642,8 @@ html.big-text #wzToast{font-size:16.5px}
       category = "all";
     const block = document.createElement("div");
     block.className = "discovery";
-    block.innerHTML = `<div class="game-search"><span aria-hidden="true">⌕</span><label class="visually-hidden" for="gameSearch">Zoek een spel</label><input id="gameSearch" type="search" placeholder="Zoek een spel…" autocomplete="off"><button id="clearGameSearch" aria-label="Zoekopdracht wissen" hidden>×</button></div>
+    block.innerHTML = `<section id="recentSection" aria-labelledby="recentHeading"><div class="discovery-head"><h2 id="recentHeading">🕘 Laatst gespeeld</h2></div><div id="recentRow" class="recent-row"></div></section>
+      <div class="game-search"><span aria-hidden="true">⌕</span><label class="visually-hidden" for="gameSearch">Zoek een spel</label><input id="gameSearch" type="search" placeholder="Zoek een spel…" autocomplete="off"><button id="clearGameSearch" aria-label="Zoekopdracht wissen" hidden>×</button></div>
       <nav class="category-filters" aria-label="Soort spel">${[
         ["all", "Alle spellen"],
         ["cards", "Kaarten & woorden"],
@@ -5689,6 +5704,18 @@ html.big-text #wzToast{font-size:16.5px}
         .map((g) => card(g))
         .join("");
       $("#favoritesEmpty").hidden = !!$("#favoritesRow").children.length;
+      // the last games played (newest first), as many as chosen on the settings page
+      const home = config.home || {}, recentN = Number.isInteger(home.recentN) ? home.recentN : 4;
+      $("#recentRow").innerHTML = api.storage
+        .get("recent", [])
+        .filter((id, i, a) => a.indexOf(id) === i && games.some((g) => g.id === id) && !config.hidden.includes(id))
+        .slice(0, recentN)
+        .map((id) => {
+          const g = games.find((x) => x.id === id), save = $("#" + g.tile)?.classList.contains("has-save");
+          return `<button class="discovery-card recent-card" data-open="${g.id}"><img src="${api.icon(g)}" alt=""><span><b>${escape(g.label)}</b></span>${save ? "<em>Doorgaan</em>" : ""}</button>`;
+        })
+        .join("");
+      $("#recentSection").hidden = !$("#recentRow").children.length;
       const today = new Date();
       const date = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
       $("#dailyRow").innerHTML = ["mj", "bh", "ls", "wq"]
@@ -5811,7 +5838,7 @@ const store = (() => {
   catch (_) { storage = { getItem() { return null; }, setItem() { throw new Error('Opslag is niet beschikbaar'); }, removeItem() {} }; }
   return RenePersistence.createStore(storage, ReneEnhancements.saveFailure, ReneEnhancements.saveRecovery);
 })();
-const APP_DEFAULTS = { theme: 'auto', motion: 'auto', colorblind: false, text: 'normaal', layout: 'raster', mute: false, music: 'normaal', sfxVol: 'normaal', vibrate: true, awake: true, update: 'auto', limit: 0, pin: null, order: [], hidden: [], pinned: [], seen: null };
+const APP_DEFAULTS = { theme: 'auto', motion: 'auto', colorblind: false, text: 'normaal', layout: 'raster', mute: false, music: 'normaal', sfxVol: 'normaal', vibrate: true, awake: true, update: 'auto', limit: 0, pin: null, order: [], hidden: [], pinned: [], seen: null, home: {} };
 const appCfg = Object.assign({}, APP_DEFAULTS, store.get('app.cfg', {}));
 const saveApp = () => store.set('app.cfg', appCfg);
 const native = (fn, ...a) => { try { if (window.Android && Android[fn]) { Android[fn](...a); return true; } } catch (e) {} return false; };
@@ -41774,7 +41801,8 @@ const _show = show;
 show = function (id) {
   _show(id);
   const gid = SCREEN_GAME[id];
-  if (gid) { const r = store.get('recent', []).filter(x => x !== gid); r.unshift(gid); store.set('recent', r.slice(0, 7)); updateShortcuts(); }
+  if (gid) { const r = store.get('recent', []).filter(x => x !== gid); r.unshift(gid); store.set('recent', r.slice(0, 8)); updateShortcuts(); }
+  if (id === 'menu' && window.__homeRender) setTimeout(window.__homeRender, 0);
 };
 const canPin = () => { try { return !!(window.Android && Android.canPinShortcut && Android.canPinShortcut()); } catch (e) { return false; } };
 function pinGame(g, btn) {
@@ -41841,9 +41869,19 @@ const Shell = (() => {
     const last = store.get('recent', []).find(id => GAMES.some(g => g.id === id) && !appCfg.hidden.includes(id)), g = GAMES.find(x => x.id === last), cb = $('#continueBtn');
     if (g) { cb.hidden = false; cb.innerHTML = `<img src="${gameIcon(g)}" alt=""><span><small>Verder waar je was</small><b>${g.label}</b></span><i>▶</i>`; cb.dataset.game = g.id; } else cb.hidden = true;
     const p = currentProfile(); $('#profBtn').innerHTML = `<span>${esc(p.avatar)}</span>${esc(p.name)}`;
-    discovery?.render();
+    applyHome(); discovery?.render();
   }
   $('#continueBtn').addEventListener('click', () => openGame($('#continueBtn').dataset.game));
+  /* ---------- the main screen: which parts are shown (Instellingen → Hoofdscherm) ---------- */
+  const HOME_PARTS = [['cont', 'Verder waar je was', 'Grote knop naar het spel dat je het laatst speelde'], ['recent', 'Laatst gespeeld', ''], ['fav', 'Favorieten', 'Spellen die je met ⭐ of 📌 vastzet'], ['daily', 'Vandaag', 'Puzzels en ritten van de dag'],
+    ['search', 'Zoeken', 'Zoekveld boven de spellen'], ['cats', 'Soorten spellen', 'Knoppen Puzzels, Actie, Strategie …'], ['count', 'Aantal spellen', 'Regel met het aantal spellen'], ['games', 'Alle spellen', 'De tegels met alle spellen'],
+    ['links', 'Knoppen onderaan', 'Statistieken, Trofeeën, Snelkoppelingen en Feedback'], ['version', 'Versie en updates', 'Regel met de versie onderaan'], ['sub', 'Tekst onder de titel', '„Kies een spel om te spelen”']];
+  const RECENT_N = [0, 2, 3, 4, 6, 8];
+  const homeCfg = () => { if (!appCfg.home || typeof appCfg.home !== 'object' || Array.isArray(appCfg.home)) appCfg.home = {}; return appCfg.home; };
+  const recentN = () => { const n = homeCfg().recentN; return RECENT_N.includes(n) ? n : 4; };
+  const homeOn = k => k === 'recent' ? recentN() > 0 : homeCfg()[k] !== false;
+  function applyHome() { const m = $('#menu'); for (const [k] of HOME_PARTS) m.classList.toggle('hm-no-' + k, !homeOn(k)); }
+  window.__homeRender = () => { if (current === 'menu') discovery?.render(); };
 
   /* ---------- parental PIN ---------- */
   const hashPin = p => { let h = 5381; for (const ch of 'rene-spelletjes:' + p) h = ((h << 5) + h + ch.charCodeAt(0)) >>> 0; return h.toString(36); };
@@ -42124,6 +42162,11 @@ const Shell = (() => {
       <div class="opt"><div class="opt-label">Beweging</div>${seg('motion', [['auto', 'Volg toestel'], ['reduce', 'Minder'], ['full', 'Normaal']])}<div class="hint">Minder menu-, venster- en kaartanimaties.</div></div>
       <div class="opt"><div class="opt-label">Kleurenhulp in alle kleurpuzzels</div>${seg('colorblind', [[false, 'Uit'], [true, 'Aan']])}<div class="hint">Symbolen in Bushalte, Kleurbuisjes en Bellenschieter. Na wijzigen wordt het menu opnieuw geopend.</div></div>
       <div class="opt"><div class="opt-label">Menu</div>${seg('layout', [['raster', '▦ Raster'], ['lijst', '☰ Lijst']])}</div>
+      <div class="opt-section">Hoofdscherm <small>wat je ziet als de app opent</small></div>
+      <div id="setHome">${HOME_PARTS.map(([k, l, d]) => k === 'recent'
+        ? `<div class="opt"><div class="opt-label">${l}</div><div class="seg">${RECENT_N.map(n => `<button data-home="recentN" data-val="${n}" class="${recentN() === n ? 'on' : ''}">${n ? n : 'Uit'}</button>`).join('')}</div><div class="hint">Zoveel spellen die je het laatst speelde, nieuwste eerst.</div></div>`
+        : `<button class="hm-row${homeOn(k) ? ' on' : ''}" role="switch" aria-checked="${homeOn(k)}" data-home="${k}" data-val="${!homeOn(k)}"><span><b>${l}</b>${d ? `<small>${d}${k === 'games' ? ' (zonder tegels ook geen zoeken en soorten)' : ''}</small>` : ''}</span><i></i></button>`).join('')}
+      <div class="row"><button class="btn small" data-s="homeAll">Alles weer tonen</button></div></div>
       <div class="opt-section">Spellen in het menu <small>📌 vastzetten · 👁 tonen</small></div>
       <div id="setOrder">${ord.map((id, i) => { const g = GAMES.find(x => x.id === id), hid = appCfg.hidden.includes(id), pin = appCfg.pinned.includes(id); return `<div class="ord-row${hid ? ' off' : ''}" data-g="${id}"><img src="${gameIcon(g)}" alt=""><b>${g.label}</b><button data-o="pin" class="${pin ? 'on' : ''}" aria-label="Vastzetten">📌</button><button data-o="hide" aria-label="Verbergen">${hid ? '🚫' : '👁'}</button><button data-o="up" ${i === 0 ? 'disabled' : ''}>▲</button><button data-o="down" ${i === ord.length - 1 ? 'disabled' : ''}>▼</button></div>`; }).join('')}</div>
       <div class="opt-section">Gezin</div>
@@ -42140,7 +42183,8 @@ const Shell = (() => {
   }
   const WIPE = { patience: ['patience.stats', 'patience.save'], klaverjas: ['kj.stats', 'kj.save'], td: ['td.stats', 'td.save'], airhockey: ['air.stats'], pf: ['pf.progress'], rs: ['rs.data'], zs: ['zs.stats', 'zs.save'], wz: ['wz.stats', 'wz.save', 'wz.settings'], lg: ['lg.stats', 'lg.save', 'lg.settings'], zr: ['zr.stats', 'zr.save', 'zr.settings'], wk: ['wk.stats', 'wk.save', 'wk.settings'], dr: ['dr.stats', 'dr.run', 'dr.settings', 'dr.ghost'], rk: ['rk.save', 'rk.stats', 'rk.settings'], vd: ['vd.stats', 'vd.run', 'vd.settings'], wq: ['wq.stats', 'wq.save', 'wq.settings'], bs: ['bs.stats', 'bs.save', 'bs.settings', 'bs.tips'], ls: ['ls.stats', 'ls.save', 'ls.settings'], bh: ['bh.stats', 'bh.save', 'bh.settings'], mj: ['mj.stats', 'mj.save', 'mj.settings'], wb: ['wb.stats', 'wb.save', 'wb.settings'], kp: ['kp.progress', 'kp.settings'], sm: ['sm.progress', 'sm.save', 'sm.settings'], bv: ['bv.stats', 'bv.save'], sd: ['sd.stats', 'sd.save'], kb: ['kb.progress'], gg: ['gg.progress'], ms: ['ms.stats', 'ms.save'] };
   $('#setModal').addEventListener('click', async e => {
-    const segB = e.target.closest('button[data-app]'), o = e.target.closest('button[data-o]'), sb = e.target.closest('button[data-s]'), w = e.target.closest('button[data-wipe]');
+    const segB = e.target.closest('button[data-app]'), o = e.target.closest('button[data-o]'), sb = e.target.closest('button[data-s]'), w = e.target.closest('button[data-wipe]'), hb = e.target.closest('button[data-home]');
+    if (hb) { homeCfg()[hb.dataset.home] = JSON.parse(hb.dataset.val); saveApp(); applyMenu(); renderSettings(); return; }
     if (segB) {
       const k = segB.dataset.app; appCfg[k] = JSON.parse(segB.dataset.val); saveApp();
       if (k === 'colorblind') { store.setColorblind(appCfg.colorblind); reloadApp(350); }
@@ -42165,6 +42209,7 @@ const Shell = (() => {
     if (!sb) return;
     const a = sb.dataset.s;
     if (a === 'pin') { closeModals(); const ok = await setNewPin(); renderSettings(); openModal('setModal'); if (ok) menuToast('🔒 Pincode ingesteld', 1500); }
+    else if (a === 'homeAll') { appCfg.home = {}; saveApp(); applyMenu(); renderSettings(); menuToast('Alles op het hoofdscherm staat weer aan', 1500); }
     else if (a === 'nopin') { appCfg.pin = null; saveApp(); renderSettings(); menuToast('Pincode uitgezet', 1500); }
     else if (a === 'check') { closeModals(); $('#checkUpd').click(); }
     else if (a === 'backup') backup();
