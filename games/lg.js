@@ -1293,7 +1293,11 @@ const Logigram = (() => {
   function openEnd() {
     const L = LV[S.lvl], t = Math.floor(S.t), b = stats.best[S.lvl];
     $('#lgEndTitle').textContent = S.daily ? 'Puzzel van de dag opgelost!' : 'Logigram opgelost!';
-    $('#lgEndText').innerHTML = `${L.name} in <b>${fmt(t)}</b>${S.newBest ? ' · 🎉 nieuwe beste tijd!' : b != null ? ` · beste tijd ${fmt(b)}` : ''}<br><small>${S.hints || S.checks ? [S.hints ? `${S.hints} ${S.hints === 1 ? 'hint' : 'hints'}` : '', S.checks ? `${S.checks}× gecontroleerd` : ''].filter(Boolean).join(' en ') + ' gebruikt' : 'Helemaal zonder hulp!'} · ${stats.won} ${stats.won === 1 ? 'logigram' : 'logigrammen'} opgelost</small>`;
+    // always both numbers: how many hints and how many checks were used for this puzzle
+    const h = S.hints | 0, c = S.checks | 0;
+    $('#lgEndText').innerHTML = `${L.name} in <b>${fmt(t)}</b>${S.newBest ? ' · 🎉 nieuwe beste tijd!' : b != null ? ` · beste tijd ${fmt(b)}` : ''}`
+      + `<span class="lg-endst"><span><b>💡 ${h}</b><small>${h === 1 ? 'hint' : 'hints'} gebruikt</small></span><span><b>☑ ${c}</b><small>${c === 1 ? 'keer' : 'keer'} gecontroleerd</small></span></span>`
+      + `<small>${h || c ? '' : 'Helemaal zonder hulp! · '}${stats.won} ${stats.won === 1 ? 'logigram' : 'logigrammen'} opgelost</small>`;
     openModal('lgEndModal');
   }
   const newOrAsk = (fn) => {

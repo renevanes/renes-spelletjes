@@ -141,7 +141,7 @@ if (want('main')) {
   await solveByTaps(p); await wait(p, 300);
   ok('opgelost via echte tikken', await ev(p, () => __lg.S.done === true));
   await wait(p, 1500);
-  ok('opgelost-scherm met tijd en hints', await vis(p, 'lgEndModal') && /in \d+:\d\d/.test(await ev(p, () => document.getElementById('lgEndText').textContent)) && /1 hint/.test(await ev(p, () => document.getElementById('lgEndText').textContent)), await ev(p, () => document.getElementById('lgEndText').textContent));
+  ok('opgelost-scherm met tijd en hints', await vis(p, 'lgEndModal') && /in \d+:\d\d/.test(await ev(p, () => document.getElementById('lgEndText').textContent)) && (await ev(p, () => [...document.querySelectorAll('#lgEndText .lg-endst b')].map(e => e.textContent).join('|'))) === '💡 1|☑ 0' && /hint gebruikt/.test(await ev(p, () => document.getElementById('lgEndText').textContent)), await ev(p, () => document.getElementById('lgEndText').textContent));
   const st = await ev(p, () => __lg.stats());
   ok('statistiek: opgelost, beste tijd, hints', st.won === 1 && st.best.makkelijk != null && st.hints === 1 && st.noHint === 0, JSON.stringify(st));
   ok('geen opgeslagen spel meer na oplossen', !(await ev(p, () => !!localStorage.getItem('lg.save') && JSON.parse(localStorage.getItem('lg.save')) !== null)));
@@ -378,7 +378,8 @@ if (want('check')) {
     // solve: the end screen mentions the checks, and it does not count as "zonder hint"
     const nh = await ev(p, () => __lg.stats().noHint);
     await solveByTaps(p); await wait(p, 1800);
-    ok(`${nm}: opgelost, eindscherm noemt de controles`, (await vis(p, 'lgEndModal')) && (await ev(p, () => document.getElementById('lgEndText').textContent)).includes('gecontroleerd'));
+    ok(`${nm}: opgelost, eindscherm noemt de controles`, (await vis(p, 'lgEndModal')) && (await ev(p, () => document.getElementById('lgEndText').textContent)).includes('gecontroleerd') && /^💡 \d+$/.test(await ev(p, () => document.querySelector('#lgEndText .lg-endst b').textContent)) && (await ev(p, () => document.querySelectorAll('#lgEndText .lg-endst b')[1].textContent)) === '☑ ' + (await ev(p, () => __lg.S.checks)));
+    await p.screenshot({ path: path.join(GFX, `lg_end_${o === PORT ? 'p' : 'l'}.png`) });
     ok(`${nm}: telt niet als "zonder hint"`, (await ev(p, () => __lg.stats().noHint)) === nh);
     ok(`${nm}: knop Controleer uit na oplossen`, await ev(p, () => document.getElementById('lgCheck').disabled));
     await p.close();

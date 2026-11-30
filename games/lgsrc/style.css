@@ -116,3 +116,7 @@ html.big-text #lgTip p{font-size:16.5px}html.big-text #lgSum table{font-size:15p
 #lgTools button.pick{border-color:#ffb81f;background:rgba(255,184,31,.25)}
 html.big-text .lg-lpo button span,html.big-text .lg-pickb span{font-size:15px}html.big-text .lg-lpo button small,html.big-text .lg-pickb small{font-size:12.5px}html.big-text .lg-lpg button,html.big-text .lg-lpc button{font-size:14.5px}
 .lg-lpb button{scroll-margin-top:52px;scroll-margin-bottom:8px}
+.lg-endst{display:flex;gap:10px;justify-content:center;margin:12px 0 10px}
+.lg-endst>span{flex:1;max-width:150px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 6px;border-radius:12px;background:rgba(255,255,255,.08)}
+.lg-endst b{font-size:20px;font-variant-numeric:tabular-nums}.lg-endst small{font-size:12px;color:var(--muted)}
+#lgEndText>small{display:block}
