@@ -1,11 +1,11 @@
 {
-  "versionCode": 97,
-  "versionName": "1.96",
+  "versionCode": 98,
+  "versionName": "1.97",
   "nativeLevel": 12,
-  "notes": "Het begin van het startscherm is rustiger: een kleinere kop en \u00e9\u00e9n rij met de tabbladen Recent, Favorieten en Vandaag, waarvan je er steeds \u00e9\u00e9n ziet (je keuze wordt onthouden). \"Verder waar je was\", het aantal spellen en de tekst onder de titel staan standaard uit; je zet ze weer aan bij Instellingen \u2192 Hoofdscherm.",
+  "notes": "Logigram: als je een puzzel hebt opgelost, zie je nu altijd hoeveel hints je hebt gebruikt en hoe vaak je hebt gecontroleerd, ook als dat nul is.",
   "web": "web/index.html",
-  "webSha256": "017dd39a3f201385a328d2d7d9d7be41c88b392289b59877bee2a24d12b45195",
-  "webSig": "MEYCIQDQZu7+83w10EN7tx2klsZsEsD6Uxn2IwIcFvLQOEwRGAIhAO6JwFR0gYpnbBYsALr8dcPtCK0+TBIUTGS6+ZBukkJH",
+  "webSha256": "07765315ef0df55bf8099d013ff47ee28317d3ecbeeeebe4340af3c2e54e9b71",
+  "webSig": "MEQCIFcZ9zAGx4gu+Nj3gvaoQWM//VM5peRyWnl3YgTQN3hPAiBOjRigyXKJ3oaxVWckVme0usDLA9YZEge+wL6CE3Yt5Q==",
   "apk": "apk/Renes-spelletjes.apk",
   "feedbackUrl": "",
   "nativeHash": "157e7255acef0f79f0480b8faf45ec752ee5481ed6800a979dae8c05fceca91c"
