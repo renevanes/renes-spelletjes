@@ -127,7 +127,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .tile[hidden]{display:none}
 .tile.pinned::after{content:'📌';position:absolute;top:6px;right:8px;font-size:12px}
 .menu-links{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:0 16px}
-#menu.hm-no-sub header>p,#menu.hm-no-cont #continueBtn,#menu.hm-no-recent #recentSection,#menu.hm-no-fav #favoritesSection,#menu.hm-no-daily #dailySection,#menu.hm-no-search .game-search,#menu.hm-no-cats .category-filters,#menu.hm-no-count #gameCount,#menu.hm-no-games .games,#menu.hm-no-games #noGames,#menu.hm-no-games .game-search,#menu.hm-no-games .category-filters,#menu.hm-no-games .game-results,#menu.hm-no-links .menu-links,#menu.hm-no-version .version{display:none!important}
+#menu.hm-no-sub header>p,#menu.hm-no-cont #continueBtn,#menu.hm-no-recent #recentSection,#menu.hm-no-fav #favoritesSection,#menu.hm-no-daily #dailySection,#menu.hm-no-search .game-search,#menu.hm-no-cats .category-filters,#menu.hm-no-count #gameCount,#menu.hm-no-games .games,#menu.hm-no-games #noGames,#menu.hm-no-games .game-search,#menu.hm-no-games .category-filters,#menu.hm-no-games .game-results,#menu.hm-no-links .menu-links,#menu.hm-no-theme #themeBtn,#menu.hm-no-version .version{display:none!important}
 .hm-tabs{display:flex;gap:4px;margin:4px 0 8px;padding:4px;border-radius:14px;background:rgba(0,0,0,.18)}
 html.light .hm-tabs{background:rgba(0,0,0,.06)}
 .hm-tabs[hidden],.hm-tabs button[hidden]{display:none}
@@ -3059,8 +3059,8 @@ html:is(.st-luchtig,.st-speels,.st-kleur) #menu .tile h2{color:var(--m-ink);font
 html:is(.st-luchtig,.st-speels,.st-kleur) #menu .tile p{color:var(--m-muted)}
 html:is(.st-luchtig,.st-speels,.st-kleur) .tile .badge,html:is(.st-luchtig,.st-speels,.st-kleur) .recent-card em{background:var(--m-badge,var(--m-chip-on));color:var(--m-chip-on-ink)}
 html.st-speels .tile .badge,html.st-speels .recent-card em{color:#fff}
-html:is(.st-luchtig,.st-speels,.st-kleur) :is(#setModal,#profModal,#statModal,#trophyModal,#newsModal,#pinModal,#scModal,#aboutModal,#favoritesModal) :is(.sheet,.sticky-actions){background:var(--m-sheet)!important;--ink:var(--m-ink);--muted:var(--m-muted);color:var(--m-ink)}
-html:is(.st-luchtig,.st-speels,.st-kleur) :is(#setModal,#profModal,#statModal,#trophyModal,#newsModal,#pinModal,#scModal,#aboutModal,#favoritesModal) :is(.seg,.set-row,.stat,.btn:not(.primary),.set-back){background:var(--m-row)!important;color:var(--m-ink)}
+html:is(.st-luchtig,.st-speels,.st-kleur) :is(#setModal,#profModal,#statModal,#trophyModal,#newsModal,#pinModal,#scModal,#aboutModal,#favoritesModal,#themeModal,#sndModal) :is(.sheet,.sticky-actions){background:var(--m-sheet)!important;--ink:var(--m-ink);--muted:var(--m-muted);color:var(--m-ink)}
+html:is(.st-luchtig,.st-speels,.st-kleur) :is(#setModal,#profModal,#statModal,#trophyModal,#newsModal,#pinModal,#scModal,#aboutModal,#favoritesModal,#themeModal,#sndModal) :is(.seg,.set-row,.stat,.btn:not(.primary),.set-back){background:var(--m-row)!important;color:var(--m-ink)}
 /* Luchtig: a soft colour block behind every icon */
 html.st-luchtig #menu .tile .art{background:hsl(var(--hue,40) var(--m-icon-s) var(--m-icon-l));border-radius:20px}
 html.st-luchtig.compact #menu .tile .art{flex:0 0 78px;width:78px;height:78px}
@@ -3082,6 +3082,9 @@ html.st-kleur .hm-tabs button{background:var(--m-row);border-radius:99px}
 html.st-kleur #menu .game-search{border-radius:99px}
 html.st-kleur #menu .continue{background:linear-gradient(135deg,#ff8a5b,#ff5f8f)!important;border:0;color:#fff;box-shadow:0 12px 28px rgba(255,95,143,.3)}
 html.st-kleur #menu .continue small{color:rgba(255,255,255,.9)}html.st-kleur #menu .continue i{background:#fff;color:#ff5f8f}
+html.light:not(.st-luchtig):not(.st-speels):not(.st-kleur) :is(#themeModal,#sndModal) .sheet{background:#f7f5ef;--ink:#1b2b22;--muted:#5d6f63;color:var(--ink)}
+html.light:not(.st-luchtig):not(.st-speels):not(.st-kleur) :is(#themeModal,#sndModal) :is(.seg,.style-pick button){background:rgba(0,0,0,.07)}
+#themeModal .style-pick button{min-height:44px}
 /* the style picker on the settings page */
 .style-pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .style-pick button{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:8px;border-radius:14px;border:2px solid transparent;background:rgba(127,127,127,.12);text-align:left;color:inherit}
@@ -3108,7 +3111,7 @@ html.night body::after{content:'';position:fixed;inset:0;pointer-events:none;z-i
 <!-- ============ MENU ============ -->
 <section id="menu" class="screen active">
   <header>
-    <div class="menu-top"><button id="profBtn" class="prof-chip"></button><span style="flex:1"></span><button id="muteBtn" class="iconbtn" aria-label="Geluid: muziek en geluidseffecten">🔊</button><button id="setBtn" class="iconbtn" aria-label="Instellingen">⚙&#xFE0E;</button></div>
+    <div class="menu-top"><button id="profBtn" class="prof-chip"></button><span style="flex:1"></span><button id="themeBtn" class="iconbtn" aria-label="Thema: stijl en licht of donker">🎨</button><button id="muteBtn" class="iconbtn" aria-label="Geluid: muziek en geluidseffecten">🔊</button><button id="setBtn" class="iconbtn" aria-label="Instellingen">⚙&#xFE0E;</button></div>
     <h1><img id="appLogo" class="app-logo" alt="">Games</h1>
     <p>Kies een spel om te spelen</p>
   </header>
@@ -4883,6 +4886,7 @@ html.night body::after{content:'';position:fixed;inset:0;pointer-events:none;z-i
     <div class="row sticky-actions"><button class="btn" id="tdStartBack">Menu</button><button class="btn primary" id="tdStartGo">Start ▶</button></div>
   </div>
 </div>
+<div class="modal center" id="themeModal"><div class="sheet"><h3>🎨 Thema</h3><div id="themeBody"></div><div class="row"><button class="btn primary" data-close>Klaar</button></div></div></div>
 <div class="modal center" id="sndModal"><div class="sheet"><h3>🔊 Geluid</h3><div id="sndBody"></div><div class="row"><button class="btn primary" data-close>Klaar</button></div></div></div>
 <div class="modal" id="setModal"><div class="sheet"><h3>⚙ Instellingen</h3><div id="setBody"></div><div class="row sticky-actions"><button class="btn primary" data-close>Klaar</button></div></div></div>
 <div class="modal" id="profModal"><div class="sheet"><h3>👥 Spelers</h3><p style="margin-top:0">Iedere speler heeft een eigen voortgang, records en munten.</p><div id="profList"></div>
@@ -42043,7 +42047,7 @@ const Shell = (() => {
   /* ---------- the main screen: which parts are shown (Instellingen → Hoofdscherm) ---------- */
   const HOME_PARTS = [['cont', 'Verder waar je was', 'Grote knop naar het spel dat je het laatst speelde'], ['recent', 'Laatst gespeeld', ''], ['fav', 'Favorieten', 'Tabblad met de spellen die je met ⭐ of 📌 vastzet'], ['daily', 'Vandaag', 'Tabblad met de puzzels en ritten van de dag'],
     ['search', 'Zoeken', 'Zoekveld boven de spellen'], ['cats', 'Soorten spellen', 'Knoppen Puzzels, Actie, Strategie …'], ['count', 'Aantal spellen', 'Regel met het aantal spellen'], ['games', 'Alle spellen', 'De tegels met alle spellen'],
-    ['links', 'Knoppen onderaan', 'Statistieken, Trofeeën, Snelkoppelingen en Feedback'], ['version', 'Versie en updates', 'Regel met de versie onderaan'], ['sub', 'Tekst onder de titel', '„Kies een spel om te spelen”']];
+    ['theme', 'Themaknop', 'Knop 🎨 bovenaan om snel stijl en licht, donker of nacht te kiezen'], ['links', 'Knoppen onderaan', 'Statistieken, Trofeeën, Snelkoppelingen en Feedback'], ['version', 'Versie en updates', 'Regel met de versie onderaan'], ['sub', 'Tekst onder de titel', '„Kies een spel om te spelen”']];
   const RECENT_N = [0, 2, 3, 4, 6, 8];
   const homeCfg = () => { if (!appCfg.home || typeof appCfg.home !== 'object' || Array.isArray(appCfg.home)) appCfg.home = {}; return appCfg.home; };
   const recentN = () => { const n = homeCfg().recentN; return RECENT_N.includes(n) ? n : 4; };
@@ -42322,6 +42326,18 @@ const Shell = (() => {
     ['gezin', '👨‍👩‍👧', 'Gezin en spelers'], ['updates', '⬇️', 'Updates en back-up'], ['wissen', '🗑️', 'Voortgang wissen'], ['over', 'ℹ️', 'Over en feedback']];
   const STYLES = [['klassiek', 'Klassiek', 'Het bekende groen', ['#123f2c', '#f2c14e', '#23704b']], ['luchtig', 'Luchtig', 'Rustig, veel ruimte, zachte kleuren', ['#f6f7fb', '#ffffff', '#dbe7ff', '#141824']], ['speels', 'Speels', 'Donkerblauw met gekleurde gloed', ['#0b1020', '#7c5cff', '#e255d0', '#0e6b8a']], ['kleur', 'Kleurrijk', 'Elk spel in zijn eigen kleur', ['#fffaf2', '#c8f2e0', '#d9dcff', '#ffd8c2']]];
   const LBL = { nacht: 'nacht', uit: 'uit', zacht: 'zacht', normaal: 'normaal', hard: 'hard', auto: 'automatisch', donker: 'donker', licht: 'licht', raster: 'raster', lijst: 'lijst', wifi: 'alleen wifi', manual: 'zelf' };
+  // Stijl and Licht of donker: on the settings page and behind the 🎨 button on the main screen
+  function themeHtml() {
+    return `<div class="opt"><div class="opt-label">Stijl</div><div class="style-pick">${STYLES.map(([v, l, d, sw]) => `<button data-app="style" data-val='"${v}"' class="${appCfg.style === v ? 'on' : ''}" aria-pressed="${appCfg.style === v}"><i style="background:${sw[0]}">${sw.slice(1).map(c => `<u style="background:${c}"></u>`).join('')}</i><b>${l}</b><small>${d}</small></button>`).join('')}</div></div>
+      <div class="opt"><div class="opt-label">Licht of donker</div>${seg('theme', [['auto', 'Automatisch'], ['licht', 'Licht'], ['donker', 'Donker'], ['nacht', '🌙 Nacht']])}<div class="hint">Automatisch volgt je telefoon. Nacht is donker en maakt alles, ook de spellen, wat donkerder en warmer: prettig voor je ogen in bed.</div></div>`;
+  }
+  const renderTheme = () => { $('#themeBody').innerHTML = themeHtml(); };
+  $('#themeBtn').addEventListener('click', () => { renderTheme(); openModal('themeModal'); });
+  $('#themeModal').addEventListener('click', e => {
+    const b = e.target.closest('button[data-app]'); if (!b) return;
+    appCfg[b.dataset.app] = JSON.parse(b.dataset.val); saveApp(); applyLook(); renderTheme();
+    $(`#themeModal [data-app="${b.dataset.app}"].on`)?.focus({ preventScroll: true });
+  });
   function setSummary(id) {
     switch (id) {
       case 'geluid': return (appCfg.mute ? 'Alles uit' : `Muziek ${LBL[appCfg.music]} · effecten ${LBL[appCfg.sfxVol]}`) + ` · trillen ${appCfg.vibrate ? 'aan' : 'uit'}`;
@@ -42345,8 +42361,7 @@ const Shell = (() => {
       <div class="opt"><div class="opt-label">Trillen</div>${seg('vibrate', [[true, 'Aan'], [false, 'Uit']])}</div>
       <div class="opt"><div class="opt-label">Scherm aan houden tijdens spelen</div>${seg('awake', [[true, 'Aan'], [false, 'Uit']])}</div>`;
       case 'weergave': return `
-      <div class="opt"><div class="opt-label">Stijl</div><div class="style-pick">${STYLES.map(([v, l, d, sw]) => `<button data-app="style" data-val='"${v}"' class="${appCfg.style === v ? 'on' : ''}" aria-pressed="${appCfg.style === v}"><i style="background:${sw[0]}">${sw.slice(1).map(c => `<u style="background:${c}"></u>`).join('')}</i><b>${l}</b><small>${d}</small></button>`).join('')}</div></div>
-      <div class="opt"><div class="opt-label">Licht of donker</div>${seg('theme', [['auto', 'Automatisch'], ['licht', 'Licht'], ['donker', 'Donker'], ['nacht', '🌙 Nacht']])}<div class="hint">Automatisch volgt je telefoon. Nacht is donker en maakt alles, ook de spellen, wat donkerder en warmer: prettig voor je ogen in bed.</div></div>
+      ${themeHtml()}
       <div class="opt"><div class="opt-label">Tekst en knoppen</div>${seg('text', [['normaal', 'Normaal'], ['groot', 'Groot']])}</div>
       <div class="opt"><div class="opt-label">Beweging</div>${seg('motion', [['auto', 'Volg toestel'], ['reduce', 'Minder'], ['full', 'Normaal']])}<div class="hint">Minder menu-, venster- en kaartanimaties.</div></div>
       <div class="opt"><div class="opt-label">Kleurenhulp in alle kleurpuzzels</div>${seg('colorblind', [[false, 'Uit'], [true, 'Aan']])}<div class="hint">Symbolen in Bushalte, Kleurbuisjes en Bellenschieter. Na wijzigen wordt het menu opnieuw geopend.</div></div>

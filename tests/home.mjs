@@ -41,7 +41,7 @@ ok('instellingen: overzicht met onderwerpen, geen lange lijst', (await ev(() => 
 ok('elke rij laat kort de stand zien', await ev(() => [...document.querySelectorAll('#setBody .set-row small')].every(e => e.textContent.trim().length > 3)) && (await ev(() => document.querySelector('#setBody [data-page="hoofd"] small').textContent)).includes('Laatst gespeeld: 4'));
 await ev(() => document.querySelector('#setBody [data-page="hoofd"]').click()); await wait(200);
 ok('Hoofdscherm opent een eigen pagina met terugknop', (await ev(() => document.querySelector('#setModal h3').textContent)).includes('Hoofdscherm') && await ev(() => !!document.querySelector('#setModal .set-back') && document.activeElement === document.querySelector('#setModal .set-back')));
-ok('instellingen: blok Hoofdscherm met schakelaars', (await ev(() => document.querySelectorAll('#setHome .hm-row').length)) === 10);
+ok('instellingen: blok Hoofdscherm met schakelaars', (await ev(() => document.querySelectorAll('#setHome .hm-row').length)) === 11);
 const tapHome = async (k, v) => { await ev(([k, v]) => document.querySelector(`#setHome [data-home="${k}"]${v != null ? `[data-val="${v}"]` : ''}`).click(), [k, v]); await wait(120); };
 await tapHome('recentN', 2); ok('aantal 2: twee spellen', (await recent()).length === 2);
 await tapHome('recentN', 8); ok('aantal 8: zes (meer is er nog niet gespeeld)', (await recent()).length === 6, JSON.stringify(await recent()));
@@ -54,7 +54,7 @@ for (const [k, sel] of Object.entries({ cont: '#continueBtn', count: '#gameCount
 // a tab that is switched off disappears from the tabs
 await tapHome('fav'); ok('Favorieten uit (Recent al uit): alleen Vandaag, zonder tabbladen, met kop', !(await shown('.hm-tabs')) && (await shown('#dailySection')) && (await shown('#dailyHeading')) && !(await shown('#favoritesSection')));
 await tapHome('daily'); ok('Vandaag ook uit: niets meer van de drie', !(await shown('.hm-tabs')) && !(await shown('#dailySection')) && !(await shown('#favoritesSection')) && !(await shown('#recentSection')));
-const PARTS = { cont: '#continueBtn', search: '.game-search', cats: '.category-filters', count: '#gameCount', games: '#menu .games', links: '.menu-links', version: '#menu .version', sub: '#menu header > p' };
+const PARTS = { cont: '#continueBtn', search: '.game-search', cats: '.category-filters', count: '#gameCount', games: '#menu .games', links: '.menu-links', theme: '#themeBtn', version: '#menu .version', sub: '#menu header > p' };
 for (const [k, sel] of Object.entries(PARTS)) {
   const before = await shown(sel);
   await tapHome(k);
@@ -62,7 +62,7 @@ for (const [k, sel] of Object.entries(PARTS)) {
 }
 ok('schakelaars staan uit', (await ev(() => document.querySelectorAll('#setHome .hm-row.on').length)) === 0);
 // remembered: stored in app.cfg (a page reload is not used: headless Chromium sometimes drops localStorage writes over a reload)
-ok('bewaard in de instellingen', await ev(() => { const h = JSON.parse(localStorage.getItem('app.cfg')).home; return h.recentN === 0 && ['cont', 'fav', 'daily', 'search', 'cats', 'count', 'games', 'links', 'version', 'sub'].every(k => h[k] === false); }));
+ok('bewaard in de instellingen', await ev(() => { const h = JSON.parse(localStorage.getItem('app.cfg')).home; return h.recentN === 0 && ['cont', 'fav', 'daily', 'search', 'cats', 'count', 'games', 'links', 'theme', 'version', 'sub'].every(k => h[k] === false); }));
 await ev(() => document.querySelector('#setModal [data-s="homeAll"]').click()); await wait(200);
 ok('Alles weer tonen', (await shown('.games')) && (await shown('#continueBtn')) && (await recent()).length === 4 && (await shown('.game-search')) && (await shown('.hm-tabs')));
 // a hidden game is not in Laatst gespeeld

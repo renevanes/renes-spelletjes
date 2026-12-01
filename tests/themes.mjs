@@ -28,6 +28,20 @@ for (const theme of ['licht', 'donker']) {
     await p.close();
   }
 }
+// the 🎨 button on the main screen: no settings (and no PIN) needed
+{
+  const q = await open({ pin: 'x' });
+  ok('🎨 knop bovenaan het hoofdscherm', await q.evaluate(() => { const t = document.getElementById('themeBtn'), m = document.getElementById('muteBtn'); return t.getClientRects().length > 0 && t.getBoundingClientRect().right <= m.getBoundingClientRect().left + 1; }));
+  await q.evaluate(() => document.getElementById('themeBtn').click()); await q.waitForTimeout(250);
+  ok('opent Thema met stijlen en licht of donker, zonder pincode', await q.evaluate(() => document.getElementById('themeModal').classList.contains('show') && !document.getElementById('pinModal').classList.contains('show') && document.querySelectorAll('#themeBody .style-pick button').length === 4 && document.querySelectorAll('#themeBody [data-app="theme"]').length === 4));
+  await q.evaluate(() => document.querySelector('#themeBody [data-val=\'"speels"\']').click()); await q.waitForTimeout(150);
+  await q.evaluate(() => document.querySelector('#themeBody [data-app="theme"][data-val=\'"licht"\']').click()); await q.waitForTimeout(150);
+  ok('kiezen werkt meteen (achter het venster te zien) en wordt bewaard', await q.evaluate(() => { const c = document.documentElement.classList, a = JSON.parse(localStorage.getItem('app.cfg')); return c.contains('st-speels') && c.contains('light') && a.style === 'speels' && a.theme === 'licht' && document.querySelector('#themeBody .style-pick .on').dataset.val === '"speels"'; }));
+  await q.screenshot({ path: new URL('../build/gfx/theme_btn.png', import.meta.url).pathname });
+  await q.evaluate(() => window.appBack()); await q.waitForTimeout(200);
+  ok('terug sluit het venster', !(await q.evaluate(() => document.getElementById('themeModal').classList.contains('show'))));
+  await q.close();
+}
 // choose in the settings
 const p = await open({});
 await p.evaluate(() => document.getElementById('setBtn').click()); await p.waitForTimeout(300);
