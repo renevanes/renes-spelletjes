@@ -3032,6 +3032,65 @@ html.big-text #wzToast{font-size:16.5px}
 .wz-gold{display:inline-block;margin-top:4px;background:rgba(255,216,74,.18);border:1px solid rgba(255,216,74,.55);border-radius:99px;padding:2px 12px;font-weight:800;color:#ffe27a}
 @media (max-width:370px){.wz-pill{min-width:50px;padding:4px 7px;font-size:13px}.wz-head b{font-size:15px}}
 
+/* ================= styles (Instellingen → Weergave → Stijl) and the night mode =================
+   Klassiek is the original look. The other styles only change the menu and the app's own dialogs (not the games),
+   each in a light and a dark version (html.light or not). A per-game colour (--hue) comes from the game's icon. */
+html.st-luchtig{--m-bg:#0f1115;--m-ink:#eef0f5;--m-muted:#9aa1ad;--m-card:#1a1d24;--m-bd:rgba(255,255,255,.04);--m-shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.3);--m-field:#1a1d24;--m-chip:#1a1d24;--m-chip-on:#eef0f5;--m-chip-on-ink:#0f1115;--m-tabs:#1a1d24;--m-tab-on:#2b303b;--m-tab-on-ink:#fff;--m-sheet:#16191f;--m-row:#20242c;--m-icon-s:32%;--m-icon-l:24%}
+html.st-luchtig.light{--m-bg:#f6f7fb;--m-ink:#141824;--m-muted:#6b7280;--m-card:#fff;--m-bd:transparent;--m-shadow:0 1px 2px rgba(20,24,36,.06),0 8px 24px rgba(20,24,36,.07);--m-field:#fff;--m-chip:#fff;--m-chip-on:#141824;--m-chip-on-ink:#fff;--m-tabs:#eceef4;--m-tab-on:#fff;--m-tab-on-ink:#141824;--m-sheet:#fff;--m-row:#f3f4f8;--m-icon-s:85%;--m-icon-l:93%}
+html.st-speels{--m-bg:radial-gradient(90% 55% at 15% 0%,#3b2a8a 0%,transparent 60%),radial-gradient(80% 50% at 100% 20%,#0e6b8a 0%,transparent 55%),#0b1020;--m-ink:#eef1ff;--m-muted:#9aa3c7;--m-card:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03));--m-bd:rgba(255,255,255,.13);--m-shadow:none;--m-field:rgba(255,255,255,.07);--m-chip:rgba(255,255,255,.06);--m-chip-on:#fff;--m-chip-on-ink:#141824;--m-tabs:rgba(255,255,255,.06);--m-tab-on:linear-gradient(135deg,#7c5cff,#e255d0);--m-tab-on-ink:#fff;--m-sheet:#151a33;--m-row:rgba(255,255,255,.06);--m-glow-l:60%;--m-badge:linear-gradient(135deg,#7c5cff,#e255d0)}
+html.st-speels.light{--m-bg:radial-gradient(90% 55% at 15% 0%,#e3dbff 0%,transparent 60%),radial-gradient(80% 50% at 100% 20%,#d3f1ff 0%,transparent 55%),#f7f6ff;--m-ink:#1b1840;--m-muted:#6b6890;--m-card:rgba(255,255,255,.78);--m-bd:rgba(124,92,255,.16);--m-field:rgba(255,255,255,.85);--m-chip:rgba(255,255,255,.85);--m-chip-on:#1b1840;--m-chip-on-ink:#fff;--m-tabs:rgba(124,92,255,.09);--m-sheet:#fbfaff;--m-row:rgba(124,92,255,.07);--m-glow-l:72%}
+html.st-kleur{--m-bg:#17140f;--m-ink:#f6efe3;--m-muted:#b5ab99;--m-card:#231f18;--m-bd:transparent;--m-shadow:none;--m-field:#231f18;--m-chip:#231f18;--m-chip-on:#ffcf4a;--m-chip-on-ink:#1d1b16;--m-tabs:transparent;--m-tab-on:#ffcf4a;--m-tab-on-ink:#1d1b16;--m-sheet:#1d1913;--m-row:#2a251d;--m-tile-s:38%;--m-tile-l:21%;--m-ink-s:80%;--m-ink-l:86%}
+html.st-kleur.light{--m-bg:#fffaf2;--m-ink:#1d1b16;--m-muted:#6f675a;--m-card:#fff;--m-field:#f3ecdf;--m-chip:#fff;--m-chip-on:#ffcf4a;--m-chip-on-ink:#1d1b16;--m-tab-on:#1d1b16;--m-tab-on-ink:#fff;--m-sheet:#fffaf2;--m-row:#f6efe3;--m-tile-s:90%;--m-tile-l:90%;--m-ink-s:60%;--m-ink-l:25%}
+html:is(.st-luchtig,.st-speels,.st-kleur) #menu{background:var(--m-bg)!important;--ink:var(--m-ink);--muted:var(--m-muted);color:var(--m-ink);font-family:"Inter","SF Pro Display","Segoe UI",Roboto,system-ui,sans-serif}
+html:is(.st-luchtig,.st-speels,.st-kleur) #menu h1{font-weight:800;letter-spacing:-.6px}
+html:is(.st-luchtig,.st-speels,.st-kleur) #menu :is(.prof-chip,.menu-links button){background:var(--m-card)!important;border:1px solid var(--m-bd);box-shadow:var(--m-shadow);color:var(--m-ink)}
+html:is(.st-luchtig,.st-speels,.st-kleur) #menu :is(#muteBtn,#setBtn){color:var(--m-ink)}
+html:is(.st-luchtig,.st-speels,.st-kleur) #menu :is(.version,.version button){color:var(--m-muted)}
+html:is(.st-luchtig,.st-speels,.st-kleur) .hm-tabs{background:var(--m-tabs)!important;border-radius:16px}
+html:is(.st-luchtig,.st-speels,.st-kleur) .hm-tabs button{color:var(--m-muted)}
+html:is(.st-luchtig,.st-speels,.st-kleur) .hm-tabs button.on{background:var(--m-tab-on)!important;color:var(--m-tab-on-ink)!important;box-shadow:var(--m-shadow)}
+html:is(.st-luchtig,.st-speels,.st-kleur) #menu .discovery-card{background:var(--m-card)!important;border:1px solid var(--m-bd)!important;box-shadow:var(--m-shadow);border-radius:18px;color:var(--m-ink)}
+html:is(.st-luchtig,.st-speels,.st-kleur) #menu .game-search{background:var(--m-field)!important;border:1px solid var(--m-bd)!important;box-shadow:var(--m-shadow);border-radius:16px}
+html:is(.st-luchtig,.st-speels,.st-kleur) #menu .game-search input{color:var(--m-ink)}
+html:is(.st-luchtig,.st-speels,.st-kleur) #menu .category-filters button{background:var(--m-chip)!important;border:1px solid var(--m-bd)!important;color:var(--m-ink)!important;box-shadow:var(--m-shadow)}
+html:is(.st-luchtig,.st-speels,.st-kleur) #menu .category-filters button[aria-pressed="true"]{background:var(--m-chip-on)!important;color:var(--m-chip-on-ink)!important;border-color:transparent!important}
+html:is(.st-luchtig,.st-speels,.st-kleur) #menu .tile{background:var(--m-card)!important;border:1px solid var(--m-bd)!important;box-shadow:var(--m-shadow)!important;border-radius:24px}
+html:is(.st-luchtig,.st-speels,.st-kleur) #menu .tile h2{color:var(--m-ink);font-weight:700}
+html:is(.st-luchtig,.st-speels,.st-kleur) #menu .tile p{color:var(--m-muted)}
+html:is(.st-luchtig,.st-speels,.st-kleur) .tile .badge,html:is(.st-luchtig,.st-speels,.st-kleur) .recent-card em{background:var(--m-badge,var(--m-chip-on));color:var(--m-chip-on-ink)}
+html.st-speels .tile .badge,html.st-speels .recent-card em{color:#fff}
+html:is(.st-luchtig,.st-speels,.st-kleur) :is(#setModal,#profModal,#statModal,#trophyModal,#newsModal,#pinModal,#scModal,#aboutModal,#favoritesModal) :is(.sheet,.sticky-actions){background:var(--m-sheet)!important;--ink:var(--m-ink);--muted:var(--m-muted);color:var(--m-ink)}
+html:is(.st-luchtig,.st-speels,.st-kleur) :is(#setModal,#profModal,#statModal,#trophyModal,#newsModal,#pinModal,#scModal,#aboutModal,#favoritesModal) :is(.seg,.set-row,.stat,.btn:not(.primary),.set-back){background:var(--m-row)!important;color:var(--m-ink)}
+/* Luchtig: a soft colour block behind every icon */
+html.st-luchtig #menu .tile .art{background:hsl(var(--hue,40) var(--m-icon-s) var(--m-icon-l));border-radius:20px}
+html.st-luchtig.compact #menu .tile .art{flex:0 0 78px;width:78px;height:78px}
+html.st-luchtig #menu .tile .tile-img{inset:9px;width:calc(100% - 18px);height:calc(100% - 18px);border-radius:15px;box-shadow:0 6px 14px rgba(0,0,0,.18)}
+/* Speels: glass tiles with a coloured glow behind the icon */
+html.st-speels #menu .tile{background:var(--m-card),var(--m-bg-tile,transparent)!important;overflow:hidden;backdrop-filter:blur(10px)}
+html.st-speels #menu .tile::before{content:'';position:absolute;left:50%;top:14px;width:90px;height:90px;transform:translateX(-50%);background:hsl(var(--hue,260) 90% var(--m-glow-l));filter:blur(26px);opacity:.65;border-radius:50%;pointer-events:none}
+html.st-speels:not(.compact) #menu .tile::before{left:52px;top:50%;transform:translate(-50%,-50%)}
+html.st-speels #menu .tile>*{position:relative}
+html.st-speels #menu .tile .tile-img{border-radius:17px;box-shadow:0 10px 22px rgba(0,0,0,.4)}
+html.st-speels #menu h1{background:linear-gradient(90deg,var(--m-ink),#a98bff);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* Kleurrijk: every game in its own colour */
+html.st-kleur #menu .tile,html.st-kleur #menu .discovery-card:is([data-open],[data-daily]){background:hsl(var(--hue,40) var(--m-tile-s) var(--m-tile-l))!important;border-color:transparent!important}
+html.st-kleur #menu .tile h2,html.st-kleur #menu .discovery-card:is([data-open],[data-daily]) b{color:hsl(var(--hue,40) var(--m-ink-s) var(--m-ink-l))!important;font-weight:800}
+html.st-kleur #menu .tile p,html.st-kleur #menu .discovery-card:is([data-open],[data-daily]) small{color:hsl(var(--hue,40) var(--m-ink-s) var(--m-ink-l))!important;opacity:.75}
+html.st-kleur #menu .tile .tile-img{border-radius:19px;box-shadow:0 6px 0 rgba(0,0,0,.1)}
+html.st-kleur .hm-tabs{gap:8px!important;padding:0!important}
+html.st-kleur .hm-tabs button{background:var(--m-row);border-radius:99px}
+html.st-kleur #menu .game-search{border-radius:99px}
+html.st-kleur #menu .continue{background:linear-gradient(135deg,#ff8a5b,#ff5f8f)!important;border:0;color:#fff;box-shadow:0 12px 28px rgba(255,95,143,.3)}
+html.st-kleur #menu .continue small{color:rgba(255,255,255,.9)}html.st-kleur #menu .continue i{background:#fff;color:#ff5f8f}
+/* the style picker on the settings page */
+.style-pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.style-pick button{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:8px;border-radius:14px;border:2px solid transparent;background:rgba(127,127,127,.12);text-align:left;color:inherit}
+.style-pick button.on{border-color:var(--accent)}
+.style-pick b{font-size:14px}.style-pick small{font-size:11.5px;color:var(--muted);line-height:1.25}
+.style-pick i{display:flex;gap:4px;height:38px;padding:5px;border-radius:9px;font-style:normal}
+.style-pick i u{flex:1;border-radius:6px;text-decoration:none}
+/* Nacht: everything (also the games) a bit darker and warmer, for playing in bed */
+html.night body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:2147483647;background:rgba(48,22,0,.30)}
 </style>
 </head>
 <body>
@@ -5923,7 +5982,7 @@ const store = (() => {
   catch (_) { storage = { getItem() { return null; }, setItem() { throw new Error('Opslag is niet beschikbaar'); }, removeItem() {} }; }
   return RenePersistence.createStore(storage, ReneEnhancements.saveFailure, ReneEnhancements.saveRecovery);
 })();
-const APP_DEFAULTS = { theme: 'auto', motion: 'auto', colorblind: false, text: 'normaal', layout: 'raster', mute: false, music: 'normaal', sfxVol: 'normaal', vibrate: true, awake: true, update: 'auto', limit: 0, pin: null, order: [], hidden: [], pinned: [], seen: null, home: {} };
+const APP_DEFAULTS = { style: 'klassiek', theme: 'auto', motion: 'auto', colorblind: false, text: 'normaal', layout: 'raster', mute: false, music: 'normaal', sfxVol: 'normaal', vibrate: true, awake: true, update: 'auto', limit: 0, pin: null, order: [], hidden: [], pinned: [], seen: null, home: {} };
 const appCfg = Object.assign({}, APP_DEFAULTS, store.get('app.cfg', {}));
 const saveApp = () => store.set('app.cfg', appCfg);
 const native = (fn, ...a) => { try { if (window.Android && Android[fn]) { Android[fn](...a); return true; } } catch (e) {} return false; };
@@ -7440,7 +7499,7 @@ function show(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
   current = id;
   keepAwake(id !== 'menu' && appCfg.awake);
-  native('setBarColor', id === 'menu' ? '#123f2c' : id === 'airhockey' ? '#14202e' : id === 'klaverjas' ? (TABLES[settings.table] || TABLES.groen)[1] : id === 'td' ? '#1a3220' : id === 'pf' ? '#18202e' : id === 'rs' ? '#1a2230' : id === 'zs' ? '#0b2238' : id === 'wz' ? '#173048' : id === 'lg' ? '#142335' : id === 'zr' ? '#1a120a' : id === 'wk' ? '#3b2418' : id === 'dr' ? '#151a2e' : id === 'rk' ? '#233544' : id === 'vd' ? '#120c1e' : id === 'wq' ? '#0f3556' : id === 'bs' ? '#1f3f8a' : id === 'ls' ? '#231a4f' : id === 'bh' ? '#1d5a78' : id === 'mj' ? '#13261d' : id === 'wb' ? '#18222a' : id === 'kp' ? '#1f4f7a' : id === 'sm' ? '#3a1752' : id === 'bv' ? '#141133' : id === 'sd' ? '#1c2c3c' : id === 'kb' ? '#1d3324' : id === 'gg' ? '#22171c' : id === 'ms' ? '#173525' : (TABLES[settings.table] || TABLES.groen)[1]);
+  native('setBarColor', id === 'menu' ? (window.__menuBar ? window.__menuBar() : '#123f2c') : id === 'airhockey' ? '#14202e' : id === 'klaverjas' ? (TABLES[settings.table] || TABLES.groen)[1] : id === 'td' ? '#1a3220' : id === 'pf' ? '#18202e' : id === 'rs' ? '#1a2230' : id === 'zs' ? '#0b2238' : id === 'wz' ? '#173048' : id === 'lg' ? '#142335' : id === 'zr' ? '#1a120a' : id === 'wk' ? '#3b2418' : id === 'dr' ? '#151a2e' : id === 'rk' ? '#233544' : id === 'vd' ? '#120c1e' : id === 'wq' ? '#0f3556' : id === 'bs' ? '#1f3f8a' : id === 'ls' ? '#231a4f' : id === 'bh' ? '#1d5a78' : id === 'mj' ? '#13261d' : id === 'wb' ? '#18222a' : id === 'kp' ? '#1f4f7a' : id === 'sm' ? '#3a1752' : id === 'bv' ? '#141133' : id === 'sd' ? '#1c2c3c' : id === 'kb' ? '#1d3324' : id === 'gg' ? '#22171c' : id === 'ms' ? '#173525' : (TABLES[settings.table] || TABLES.groen)[1]);
 }
 // a game's own dialogs may only appear while that game is on screen (late timers can otherwise pop them up over the menu)
 const MODAL_GAME = { wz: 'wz', lg: 'lg', zr: 'zr', wk: 'wk', dr: 'dr', rk: 'rk', vd: 'vd', wq: 'wq', bs: 'bs', ls: 'ls', bh: 'bh', mj: 'mj', wb: 'wb', kp: 'kp', sm: 'sm', bv: 'bv', ah: 'airhockey', kj: 'klaverjas', td: 'td', pf: 'pf', rs: 'rs', zs: 'zs', sd: 'sd', kb: 'kb', gg: 'gg', ms: 'ms' };
@@ -41861,9 +41920,20 @@ function emojiIcon(g) {             // fallback while the vector icon is still b
   x.font = '84px "Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(g.emoji, 108, 114);
   return c.toDataURL('image/png');
 }
+// the main colour of a game's icon (hue of the colourful pixels), for the coloured styles
+const gameHue = {};
+function hueOf(c) {
+  const s = document.createElement('canvas'); s.width = s.height = 24; const g = s.getContext('2d'); g.drawImage(c, 0, 0, 24, 24);
+  const d = g.getImageData(0, 0, 24, 24).data; let r = 0, gg = 0, b = 0, n = 0;
+  for (let i = 0; i < d.length; i += 4) { const mx = Math.max(d[i], d[i + 1], d[i + 2]), mn = Math.min(d[i], d[i + 1], d[i + 2]); if (d[i + 3] > 200 && mx - mn > 40) { r += d[i]; gg += d[i + 1]; b += d[i + 2]; n++; } }
+  if (!n) return 40;
+  r /= n; gg /= n; b /= n; const mx = Math.max(r, gg, b), dd = mx - Math.min(r, gg, b); if (!dd) return 40;
+  const h = mx === r ? ((gg - b) / dd) % 6 : mx === gg ? (b - r) / dd + 2 : (r - gg) / dd + 4;
+  return Math.round(h * 60 + 360) % 360;
+}
 const iconsReady = Promise.all(GAMES.map(g => new Promise(res => {
   const im = new Image();
-  im.onload = () => { try { const c = document.createElement('canvas'); c.width = c.height = 216; c.getContext('2d').drawImage(im, 0, 0, 216, 216); iconCache[g.id] = c.toDataURL('image/png'); } catch (e) {} res(); };
+  im.onload = () => { try { const c = document.createElement('canvas'); c.width = c.height = 216; c.getContext('2d').drawImage(im, 0, 0, 216, 216); iconCache[g.id] = c.toDataURL('image/png'); gameHue[g.id] = hueOf(c); } catch (e) {} res(); };
   im.onerror = () => res(); im.src = GameIcons.url(g.id, 'full');
 })));
 function gameIcon(g) { return iconCache[g.id] || GameIcons.url(g.id, 'full'); }        // for <img>: PNG when ready, else the same picture as SVG
@@ -41923,6 +41993,11 @@ $('#scBtn').addEventListener('click', () => { renderShortcuts(); openModal('scMo
   games.addEventListener('contextmenu', e => e.preventDefault());
 })();
 iconsReady.then(updateShortcuts);
+iconsReady.then(() => {
+  const st = document.createElement('style'); st.id = 'gameHues';
+  st.textContent = GAMES.filter(g => gameHue[g.id] != null).map(g => `#${g.tile},#menu [data-open="${g.id}"],#menu [data-daily="${g.id}"]{--hue:${gameHue[g.id]}}`).join('\n');
+  document.head.appendChild(st);
+});
 
 /* ================================================================
    APP SHELL – settings, profiles, menu layout, stats, trophies,
@@ -41940,11 +42015,15 @@ const Shell = (() => {
   function applyLook() {
     const light = appCfg.theme === 'licht' || (appCfg.theme === 'auto' && mq && mq.matches);
     document.documentElement.classList.toggle('light', light);
+    document.documentElement.classList.toggle('night', appCfg.theme === 'nacht');
+    for (const st of ['luchtig', 'speels', 'kleur']) document.documentElement.classList.toggle('st-' + st, appCfg.style === st);
     document.documentElement.classList.toggle('big-text', appCfg.text === 'groot');
     ReneEnhancements.applyMotion(appCfg);
     document.documentElement.classList.toggle('compact', appCfg.layout === 'raster');
     $('#muteBtn').textContent = appCfg.mute || (appCfg.music === 'uit' && appCfg.sfxVol === 'uit') ? '🔇' : appCfg.music === 'uit' ? '🔔' : appCfg.sfxVol === 'uit' ? '🎵' : '🔊';
-    native('setBarColor', light && current === 'menu' ? '#e9efe9' : '#123f2c');
+    const BAR = { klassiek: ['#123f2c', '#e9efe9'], luchtig: ['#0f1115', '#f6f7fb'], speels: ['#0b1020', '#f7f6ff'], kleur: ['#17140f', '#fffaf2'] };
+    window.__menuBar = () => (BAR[appCfg.style] || BAR.klassiek)[document.documentElement.classList.contains('light') ? 1 : 0];
+    native('setBarColor', current === 'menu' ? window.__menuBar() : '#123f2c');
     applyMenu();
   }
   if (mq && mq.addEventListener) mq.addEventListener('change', () => { if (appCfg.theme === 'auto') applyLook(); });
@@ -42241,11 +42320,12 @@ const Shell = (() => {
   const SET_PAGES = [
     ['geluid', '🔊', 'Geluid en trillen'], ['weergave', '🎨', 'Weergave'], ['hoofd', '🏠', 'Hoofdscherm'], ['spellen', '🎮', 'Spellen in het menu'],
     ['gezin', '👨‍👩‍👧', 'Gezin en spelers'], ['updates', '⬇️', 'Updates en back-up'], ['wissen', '🗑️', 'Voortgang wissen'], ['over', 'ℹ️', 'Over en feedback']];
-  const LBL = { uit: 'uit', zacht: 'zacht', normaal: 'normaal', hard: 'hard', auto: 'automatisch', donker: 'donker', licht: 'licht', raster: 'raster', lijst: 'lijst', wifi: 'alleen wifi', manual: 'zelf' };
+  const STYLES = [['klassiek', 'Klassiek', 'Het bekende groen', ['#123f2c', '#f2c14e', '#23704b']], ['luchtig', 'Luchtig', 'Rustig, veel ruimte, zachte kleuren', ['#f6f7fb', '#ffffff', '#dbe7ff', '#141824']], ['speels', 'Speels', 'Donkerblauw met gekleurde gloed', ['#0b1020', '#7c5cff', '#e255d0', '#0e6b8a']], ['kleur', 'Kleurrijk', 'Elk spel in zijn eigen kleur', ['#fffaf2', '#c8f2e0', '#d9dcff', '#ffd8c2']]];
+  const LBL = { nacht: 'nacht', uit: 'uit', zacht: 'zacht', normaal: 'normaal', hard: 'hard', auto: 'automatisch', donker: 'donker', licht: 'licht', raster: 'raster', lijst: 'lijst', wifi: 'alleen wifi', manual: 'zelf' };
   function setSummary(id) {
     switch (id) {
       case 'geluid': return (appCfg.mute ? 'Alles uit' : `Muziek ${LBL[appCfg.music]} · effecten ${LBL[appCfg.sfxVol]}`) + ` · trillen ${appCfg.vibrate ? 'aan' : 'uit'}`;
-      case 'weergave': return `Thema ${LBL[appCfg.theme]} · tekst ${appCfg.text} · menu als ${LBL[appCfg.layout]}`;
+      case 'weergave': return `Stijl ${(STYLES.find(s => s[0] === appCfg.style) || STYLES[0])[1].toLowerCase()} · ${LBL[appCfg.theme]} · tekst ${appCfg.text}`;
       case 'hoofd': { const off = HOME_PARTS.filter(([k]) => k !== 'recent' && !homeOn(k)).length; return `Laatst gespeeld: ${recentN() || 'uit'}` + (off ? ` · ${off} ${off === 1 ? 'onderdeel' : 'onderdelen'} verborgen` : ' · alles zichtbaar'); }
       case 'spellen': { const h = appCfg.hidden.filter(id => GAMES.some(g => g.id === id)).length, p = appCfg.pinned.filter(id => GAMES.some(g => g.id === id)).length; return `${GAMES.length} spellen` + (h ? ` · ${h} verborgen` : '') + (p ? ` · ${p} vastgezet` : ''); }
       case 'gezin': { const n = profiles().length; return `${appCfg.limit ? 'Speeltijd ' + (appCfg.limit < 60 ? appCfg.limit + ' min' : String(appCfg.limit / 60).replace('.', ',') + ' uur') : 'Geen speeltijdlimiet'} · pincode ${appCfg.pin ? 'aan' : 'uit'} · ${n} ${n === 1 ? 'speler' : 'spelers'}`; }
@@ -42265,7 +42345,8 @@ const Shell = (() => {
       <div class="opt"><div class="opt-label">Trillen</div>${seg('vibrate', [[true, 'Aan'], [false, 'Uit']])}</div>
       <div class="opt"><div class="opt-label">Scherm aan houden tijdens spelen</div>${seg('awake', [[true, 'Aan'], [false, 'Uit']])}</div>`;
       case 'weergave': return `
-      <div class="opt"><div class="opt-label">Thema</div>${seg('theme', [['auto', 'Automatisch'], ['donker', 'Donker'], ['licht', 'Licht']])}</div>
+      <div class="opt"><div class="opt-label">Stijl</div><div class="style-pick">${STYLES.map(([v, l, d, sw]) => `<button data-app="style" data-val='"${v}"' class="${appCfg.style === v ? 'on' : ''}" aria-pressed="${appCfg.style === v}"><i style="background:${sw[0]}">${sw.slice(1).map(c => `<u style="background:${c}"></u>`).join('')}</i><b>${l}</b><small>${d}</small></button>`).join('')}</div></div>
+      <div class="opt"><div class="opt-label">Licht of donker</div>${seg('theme', [['auto', 'Automatisch'], ['licht', 'Licht'], ['donker', 'Donker'], ['nacht', '🌙 Nacht']])}<div class="hint">Automatisch volgt je telefoon. Nacht is donker en maakt alles, ook de spellen, wat donkerder en warmer: prettig voor je ogen in bed.</div></div>
       <div class="opt"><div class="opt-label">Tekst en knoppen</div>${seg('text', [['normaal', 'Normaal'], ['groot', 'Groot']])}</div>
       <div class="opt"><div class="opt-label">Beweging</div>${seg('motion', [['auto', 'Volg toestel'], ['reduce', 'Minder'], ['full', 'Normaal']])}<div class="hint">Minder menu-, venster- en kaartanimaties.</div></div>
       <div class="opt"><div class="opt-label">Kleurenhulp in alle kleurpuzzels</div>${seg('colorblind', [[false, 'Uit'], [true, 'Aan']])}<div class="hint">Symbolen in Bushalte, Kleurbuisjes en Bellenschieter. Na wijzigen wordt het menu opnieuw geopend.</div></div>
