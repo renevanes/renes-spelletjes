@@ -1,11 +1,11 @@
 {
-  "versionCode": 100,
-  "versionName": "1.99",
+  "versionCode": 101,
+  "versionName": "1.100",
   "nativeLevel": 12,
-  "notes": "Nieuw: kies zelf een stijl voor de app bij Instellingen \u2192 Weergave: Klassiek, Luchtig, Speels of Kleurrijk (elk spel in zijn eigen kleur), allemaal in licht en donker. Ook nieuw is de Nacht-stand: donker, en alles (ook de spellen) een beetje donkerder en warmer, prettig voor je ogen in bed.",
+  "notes": "Op het hoofdscherm staat nu een knop \ud83c\udfa8 naast het geluid. Daarmee kies je snel een stijl (Klassiek, Luchtig, Speels of Kleurrijk) en licht, donker of nacht, zonder naar de instellingen te gaan. De knop kun je verbergen bij Instellingen \u2192 Hoofdscherm.",
   "web": "web/index.html",
-  "webSha256": "5496acb042425e9b66dcca8eb690063d61675f914ec841c00aeb706f0aecfee7",
-  "webSig": "MEYCIQCBfaK2gv7T8aGVgCJe3iQ39wH3V6CsOVMi5OTtdAYzBwIhAMIb0kliHboc2+0kdWI97OLJQ1Jo/+rZHaVoUkPZ2E5A",
+  "webSha256": "cd4c84bdd2e9bee415911928343d84372ab7b36266ce4e24e949e1c791c783dd",
+  "webSig": "MEQCIE5P7J7BhfoNy1MHYP+QAQrQBBLGdNLyOS4QAuAUqyJyAiAZ/s+IKxfjPCUJxCdxFTocM6r/ptXP/2nsjj4T7mSaBQ==",
   "apk": "apk/Renes-spelletjes.apk",
   "feedbackUrl": "",
   "nativeHash": "157e7255acef0f79f0480b8faf45ec752ee5481ed6800a979dae8c05fceca91c"

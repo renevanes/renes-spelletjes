@@ -498,5 +498,10 @@
   "v": "1.99",
   "date": "2026-12-01",
   "notes": "Nieuw: kies zelf een stijl voor de app bij Instellingen → Weergave: Klassiek, Luchtig, Speels of Kleurrijk (elk spel in zijn eigen kleur), allemaal in licht en donker. Ook nieuw is de Nacht-stand: donker, en alles (ook de spellen) een beetje donkerder en warmer, prettig voor je ogen in bed."
+ },
+ {
+  "v": "1.100",
+  "date": "2026-12-01",
+  "notes": "Op het hoofdscherm staat nu een knop 🎨 naast het geluid. Daarmee kies je snel een stijl (Klassiek, Luchtig, Speels of Kleurrijk) en licht, donker of nacht, zonder naar de instellingen te gaan. De knop kun je verbergen bij Instellingen → Hoofdscherm."
  }
 ]

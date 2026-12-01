@@ -1,1 +1,0 @@
-Op het hoofdscherm staat nu een knop 🎨 naast het geluid. Daarmee kies je snel een stijl (Klassiek, Luchtig, Speels of Kleurrijk) en licht, donker of nacht, zonder naar de instellingen te gaan. De knop kun je verbergen bij Instellingen → Hoofdscherm.
