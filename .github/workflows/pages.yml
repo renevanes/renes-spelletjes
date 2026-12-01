@@ -1,0 +1,41 @@
+# The web version of Games on GitHub Pages (https://renevanes.github.io/renes-spelletjes/).
+# After every Release the published web bundle (web/index.html, the same file the phones download) goes online.
+# Can also be started by hand (Actions → Webversie → Run workflow).
+# One-time setup by the owner: Settings → Pages → Build and deployment → Source: "GitHub Actions".
+name: Webversie
+on:
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with: { ref: main }
+      - name: Site samenstellen (alleen de gepubliceerde web-app)
+        run: |
+          test -s web/index.html || { echo "::error::web/index.html ontbreekt"; exit 1; }
+          mkdir -p site
+          cp web/index.html site/index.html
+          touch site/.nojekyll
+          echo "::notice::Webversie $(python3 -c 'import json;print(json.load(open("update.json"))["versionName"])')"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: site }
+      - id: deployment
+        uses: actions/deploy-pages@v5

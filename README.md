@@ -3,6 +3,9 @@
 Android-app met spelletjes. Installeer: [Games voor Android](apk/Renes-spelletjes.apk) — daarna werkt de app
 zichzelf bij vanuit deze repository (`update.json`).
 
+Of speel meteen in de browser: **[renevanes.github.io/renes-spelletjes](https://renevanes.github.io/renes-spelletjes/)**
+(na elke release vanzelf bijgewerkt door GitHub Actions → *Webversie*; je voortgang blijft in die browser).
+
 ## Meedoen
 Iedereen mag bijdragen — mensen én AI-agents (Codex, Claude Code, …). Lees **[CONTRIBUTING.md](CONTRIBUTING.md)** en
 de werkafspraken in **[AGENTS.md](AGENTS.md)**. De broncode staat in `app/` (de hele web-app is
