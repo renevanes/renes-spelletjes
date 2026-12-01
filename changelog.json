@@ -508,5 +508,10 @@
   "v": "1.101",
   "date": "2026-12-01",
   "notes": "Terug naar het hoofdscherm werkt nu in elk spel hetzelfde. Bovenaan elk startvenster staat \"‹ Hoofdscherm\", en de knop onderaan heet \"🏠 Hoofdscherm\" in plaats van \"Menu\". Knoppen die naar het menu van het spel zelf gaan, heten nu \"☰ Spelmenu\". De ‹ linksboven in een spel en de terugknop van je telefoon brengen je naar het hoofdscherm."
+ },
+ {
+  "v": "1.102",
+  "date": "2026-12-01",
+  "notes": "Het hoofdscherm is een eigen speelhub: links een menu, een grote speeltegel en een rooster met covers. Knoppen gebruiken eigen tekeningetjes in plaats van emoji."
  }
 ]

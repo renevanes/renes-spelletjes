@@ -1,11 +1,11 @@
 {
-  "versionCode": 102,
-  "versionName": "1.101",
+  "versionCode": 103,
+  "versionName": "1.102",
   "nativeLevel": 12,
-  "notes": "Terug naar het hoofdscherm werkt nu in elk spel hetzelfde. Bovenaan elk startvenster staat \"\u2039 Hoofdscherm\", en de knop onderaan heet \"\ud83c\udfe0 Hoofdscherm\" in plaats van \"Menu\". Knoppen die naar het menu van het spel zelf gaan, heten nu \"\u2630 Spelmenu\". De \u2039 linksboven in een spel en de terugknop van je telefoon brengen je naar het hoofdscherm.",
+  "notes": "Het hoofdscherm is een eigen speelhub: links een menu, een grote speeltegel en een rooster met covers. Knoppen gebruiken eigen tekeningetjes in plaats van emoji.",
   "web": "web/index.html",
-  "webSha256": "70b30fd3b5ab7f40c089a43432f19969f221a89bd835de1d03a4e1d59d351d85",
-  "webSig": "MEYCIQDS0uoSBHvKVssWgU8ajtFoUtkH+bznx64+/nLFlVYZvgIhALPDm1deixvU5Kx2JW6i9nKGnnZfY4V0YNjzajceDbMW",
+  "webSha256": "c9485dfddab9dce97d31de7b8c4f2dbb79522a3464b6cc1ce9748a489031f5cf",
+  "webSig": "MEYCIQC76iUGn7WXDUgGuNJMpr5kWhAILC+A0YBEw9CPIBaRoAIhAIZ0JEHHR3CJueMEEGFU2r7Tic6vnwc32W/OqiCPpoEj",
   "apk": "apk/Renes-spelletjes.apk",
   "feedbackUrl": "",
   "nativeHash": "157e7255acef0f79f0480b8faf45ec752ee5481ed6800a979dae8c05fceca91c"
