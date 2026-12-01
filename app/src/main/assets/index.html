@@ -161,6 +161,35 @@ html.compact .tile h2{font-size:16px;margin:0}
 html.compact .tile .art{flex:0 0 64px;width:64px}
 html.compact .tile.has-save{padding-bottom:30px}
 html.compact .tile .badge{left:50%;right:auto;transform:translateX(-50%)}
+/* larger displays (tablet, computer, landscape, the web version): the menu keeps a readable width, more games per row */
+#menu{padding-left:max(env(safe-area-inset-left),calc((100% - 1180px) / 2));padding-right:max(env(safe-area-inset-right),calc((100% - 1180px) / 2))}
+@media (min-width:700px){
+  html.compact .games{grid-template-columns:repeat(auto-fill,minmax(165px,1fr))}
+  .games{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
+  .recent-row{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))!important}
+  .hm-tabs{max-width:620px}
+  .game-search{max-width:620px}
+  .continue{max-width:620px}
+}
+/* wide or short (landscape) screens: quick picks on the left, search and kinds on the right */
+@media (min-width:1000px), (min-width:700px) and (max-height:520px){
+  .discovery{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;align-items:start}
+  .discovery>.hm-tabs{grid-column:1;grid-row:1;max-width:none}
+  .discovery>#recentSection,.discovery>#favoritesSection,.discovery>#dailySection{grid-column:1;grid-row:2}
+  .discovery>.game-search{grid-column:2;grid-row:1;max-width:none;margin-top:4px}
+  .discovery>.category-filters{grid-column:2;grid-row:2;flex-wrap:wrap;padding-top:8px}
+  .recent-row{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))!important}
+}
+@media (min-width:700px) and (max-height:520px){
+  #menu header{display:flex;align-items:center;gap:14px;padding-top:8px}
+  #menu header h1{order:-1;font-size:22px}
+  #menu header .menu-top{flex:1;margin:0}
+}
+@media (hover:hover) and (pointer:fine){
+  button:not(:disabled){cursor:pointer}
+  .tile:hover,.discovery-card:hover,.set-row:hover,.hm-tabs button:not(.on):hover,.category-filters button:hover{filter:brightness(1.07)}
+  .tile:hover{transform:translateY(-1px)}
+}
 html.big-text #menu,html.big-text .modal .sheet,html.big-text .topbar,html.big-text .bottombar{zoom:1.15}
 html.light #menu{background:radial-gradient(120% 70% at 50% 35%,#ffffff 0%,#eef3ee 60%,#dfe8e0 100%);--ink:#1b2b22;--muted:#5d6f63;color:var(--ink)}
 html.light #menu .tile{background:#fff;border-color:rgba(0,0,0,.08);box-shadow:0 2px 8px rgba(0,0,0,.06)}
