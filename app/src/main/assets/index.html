@@ -3085,6 +3085,10 @@ html.st-kleur #menu .continue small{color:rgba(255,255,255,.9)}html.st-kleur #me
 html.light:not(.st-luchtig):not(.st-speels):not(.st-kleur) :is(#themeModal,#sndModal) .sheet{background:#f7f5ef;--ink:#1b2b22;--muted:#5d6f63;color:var(--ink)}
 html.light:not(.st-luchtig):not(.st-speels):not(.st-kleur) :is(#themeModal,#sndModal) :is(.seg,.style-pick button){background:rgba(0,0,0,.07)}
 #themeModal .style-pick button{min-height:44px}
+.nav-top{display:inline-flex;align-items:center;gap:6px;margin:-8px 0 10px -6px;min-height:40px;padding:6px 14px 6px 10px;border-radius:99px;background:rgba(255,255,255,.1);color:inherit;font-size:14px;font-weight:700;line-height:1}
+.nav-top span{font-size:22px;line-height:.8;margin-top:-2px}
+.nav-top:active{background:rgba(255,255,255,.18)}
+html.light .nav-top{background:rgba(0,0,0,.07)}
 /* the style picker on the settings page */
 .style-pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .style-pick button{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:8px;border-radius:14px;border:2px solid transparent;background:rgba(127,127,127,.12);text-align:left;color:inherit}
@@ -42448,6 +42452,25 @@ const Shell = (() => {
     else if (a === 'feedback') { closeModals(); openFeedback(); }
   });
   $('#setBtn').addEventListener('click', openSettings);
+  /* ---------- navigation back to the main screen: the same look and words in every game ----------
+     - each game's start dialog gets a "‹ Hoofdscherm" button at the top (it presses the game's own *StartBack button)
+     - every button that goes to the main screen says "🏠 Hoofdscherm"; a button back to the game's own start dialog says "☰ Spelmenu"
+     - the ‹ in a game's top bar is called "Naar het hoofdscherm" (screen readers, tooltip with a mouse)
+     New games get this by naming their buttons <id>StartBack and <id>Back. */
+  (() => {
+    const HOME = ['zsEndMenu', 'winMenu', 'kjEndMenu', 'tdEndMenu', 'ahWinMenu', 'lgMQuit'], GMENU = ['wqEndMenu', 'lgEndMenu', 'wzEndMenu', 'bvPauseMenu'];
+    const starts = [...document.querySelectorAll('button[id$="StartBack"], #rkStartMenu')];
+    for (const b of [...starts, ...HOME.map(id => document.getElementById(id))]) if (b) { b.textContent = '🏠 Hoofdscherm'; b.setAttribute('aria-label', 'Naar het hoofdscherm'); }
+    for (const id of GMENU) { const b = document.getElementById(id); if (b) { b.textContent = '☰ Spelmenu'; b.setAttribute('aria-label', 'Terug naar het menu van dit spel'); } }
+    for (const back of starts) {
+      const sheet = back.closest('.modal')?.querySelector('.sheet'); if (!sheet || sheet.querySelector(':scope > .nav-top')) continue;
+      const t = document.createElement('button'); t.type = 'button'; t.className = 'nav-top'; t.dataset.for = back.id;
+      t.innerHTML = '<span aria-hidden="true">‹</span>Hoofdscherm'; t.setAttribute('aria-label', 'Naar het hoofdscherm');
+      t.addEventListener('click', () => back.click()); sheet.prepend(t);
+    }
+    const SUB = /(Sel|Lv|Map|Rot|Camp|Brief|Sk|Start)Back$/;
+    for (const b of document.querySelectorAll('.screen:not(#menu) button[id$="Back"]')) if (!SUB.test(b.id) && b.textContent.trim() === '‹') { b.setAttribute('aria-label', 'Naar het hoofdscherm'); b.title = 'Naar het hoofdscherm'; }
+  })();
   function renderSound() {
     const sg = (k, ch) => `<div class="seg">` + ch.map(([v, l]) => `<button data-app="${k}" data-val='${JSON.stringify(v)}' class="${appCfg[k] === v ? 'on' : ''}">${l}</button>`).join('') + `</div>`;
     $('#sndBody').innerHTML = (appCfg.mute ? `<div class="note">🔇 Alle geluid staat uit.</div><button class="btn primary" data-unmute style="width:100%;margin-bottom:12px">🔊 Geluid weer aanzetten</button>` : '')
