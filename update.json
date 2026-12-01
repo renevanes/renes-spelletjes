@@ -1,11 +1,11 @@
 {
-  "versionCode": 98,
-  "versionName": "1.97",
+  "versionCode": 99,
+  "versionName": "1.98",
   "nativeLevel": 12,
-  "notes": "Logigram: als je een puzzel hebt opgelost, zie je nu altijd hoeveel hints je hebt gebruikt en hoe vaak je hebt gecontroleerd, ook als dat nul is.",
+  "notes": "Het startscherm past zich nu aan grotere schermen aan, zoals een tablet, een computer of je telefoon in liggende stand. Je ziet meer spellen naast elkaar, de inhoud wordt niet te breed, en Recent, Favorieten en Vandaag staan naast het zoeken.",
   "web": "web/index.html",
-  "webSha256": "07765315ef0df55bf8099d013ff47ee28317d3ecbeeeebe4340af3c2e54e9b71",
-  "webSig": "MEQCIFcZ9zAGx4gu+Nj3gvaoQWM//VM5peRyWnl3YgTQN3hPAiBOjRigyXKJ3oaxVWckVme0usDLA9YZEge+wL6CE3Yt5Q==",
+  "webSha256": "40112c42de5685c53490cbbb63258f3e2a2e98d2f6fb1ec813bf2fd218334f4a",
+  "webSig": "MEUCIGpn5PsX8sRW+IZacceRGylGjZ7VZnz1GZl3UKdrJxviAiEAznD2w11oaLtw3zOrNN1A1WTr8oJQ66u52g7iIK6/krU=",
   "apk": "apk/Renes-spelletjes.apk",
   "feedbackUrl": "",
   "nativeHash": "157e7255acef0f79f0480b8faf45ec752ee5481ed6800a979dae8c05fceca91c"

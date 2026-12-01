@@ -488,5 +488,10 @@
   "v": "1.97",
   "date": "2026-11-30",
   "notes": "Logigram: als je een puzzel hebt opgelost, zie je nu altijd hoeveel hints je hebt gebruikt en hoe vaak je hebt gecontroleerd, ook als dat nul is."
+ },
+ {
+  "v": "1.98",
+  "date": "2026-12-01",
+  "notes": "Het startscherm past zich nu aan grotere schermen aan, zoals een tablet, een computer of je telefoon in liggende stand. Je ziet meer spellen naast elkaar, de inhoud wordt niet te breed, en Recent, Favorieten en Vandaag staan naast het zoeken."
  }
 ]

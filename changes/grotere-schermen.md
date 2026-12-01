@@ -1,1 +1,0 @@
-Het startscherm past zich nu aan grotere schermen aan, zoals een tablet, een computer of je telefoon in liggende stand. Je ziet meer spellen naast elkaar, de inhoud wordt niet te breed, en Recent, Favorieten en Vandaag staan naast het zoeken.
