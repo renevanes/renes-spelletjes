@@ -2357,6 +2357,146 @@ html.light .favorite-choices button {
     grid-template-columns: 1fr;
   }
 }
+
+/* Option-I style hub: left rail + hero cover + mixed cover grid (brand-neutral). */
+.glyph{width:1.15em;height:1.15em;display:block;flex:none}
+.iconbtn .glyph{width:22px;height:22px}
+.glyph-label{margin-left:.35em}
+.iconbtn.glyph-btn,.menu-links button.glyph-btn,.dash-nav button,.hm-tabs button.glyph-tab{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px
+}
+.menu-links button.glyph-btn .glyph{width:16px;height:16px}
+.nav-top .glyph,.bbtn .glyph{width:18px;height:18px;display:inline-block;vertical-align:-.15em}
+button.nav-home,button.nav-gmenu{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+
+#menu{--dash-accent:var(--accent,#f2c14e)}
+#menu.dash-ready{background:#12151c;--ink:#f3f1ea;--muted:#9aa3b2}
+html.light #menu.dash-ready{background:#eef0f4;--ink:#171a22;--muted:#5c6575}
+html.night #menu.dash-ready{background:#0c0e13}
+
+#menu .dash-shell{display:contents}
+#menu .dash-nav{
+  display:none;flex-direction:column;gap:6px;padding:12px 8px;
+  border-right:1px solid rgba(255,255,255,.08);min-height:0
+}
+html.light #menu .dash-nav{border-right-color:rgba(0,0,0,.08)}
+#menu .dash-nav button{
+  width:100%;min-height:58px;border-radius:14px;padding:8px 4px;
+  flex-direction:column;gap:4px;font-size:11px;font-weight:700;color:var(--muted)
+}
+#menu .dash-nav button .glyph{width:22px;height:22px}
+#menu .dash-nav button.on,#menu .dash-nav button:focus-visible{
+  background:rgba(242,193,78,.16);color:var(--dash-accent);outline:none
+}
+#menu .dash-main{min-width:0}
+
+/* Cover-style tiles */
+#menu.dash-ready .games{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px 16px 28px
+}
+#menu.dash-ready .tile{
+  flex-direction:column;align-items:stretch;text-align:left;gap:0;padding:0;
+  min-height:0;border-radius:16px;overflow:hidden;background:#1a1f2a;
+  border:1px solid rgba(255,255,255,.08);box-shadow:0 8px 24px rgba(0,0,0,.28)
+}
+html.light #menu.dash-ready .tile{background:#fff;border-color:rgba(0,0,0,.08);box-shadow:0 6px 18px rgba(0,0,0,.08)}
+#menu.dash-ready .tile .art{
+  flex:none;width:100%;height:auto;aspect-ratio:1/1;background:#0d1118
+}
+#menu.dash-ready .tile .art .tile-img,
+#menu.dash-ready .tile .art .tile-img.gi{
+  inset:0;width:100%;height:100%;border-radius:0;box-shadow:none;filter:none;object-fit:cover
+}
+#menu.dash-ready .tile > div:not(.art){padding:10px 12px 12px}
+#menu.dash-ready .tile h2{font-size:15px;margin:0 0 2px;line-height:1.2}
+#menu.dash-ready .tile p{font-size:12px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#menu.dash-ready .tile .badge{
+  left:10px;right:auto;bottom:10px;border-radius:8px;transform:none
+}
+#menu.dash-ready .tile.has-save{padding-bottom:0}
+#menu.dash-ready .tile.has-save > div:not(.art){padding-bottom:28px}
+#menu.dash-ready .tile.pinned::after{
+  content:'';position:absolute;top:8px;right:8px;width:18px;height:18px;
+  background:center/contain no-repeat url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f2c14e' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M9.2 13.8 5.8 18.5M10 4.8l6.5 3.4-2.2 4.2-4.3-2.3zM14.2 12.5l2.8 5.2'/></svg>");
+  font-size:0
+}
+#menu.dash-ready .tile.hero{
+  grid-column:1 / -1;display:grid;grid-template-columns:1.15fr .85fr;align-items:stretch
+}
+#menu.dash-ready .tile.hero .art{aspect-ratio:16/10;min-height:160px}
+#menu.dash-ready .tile.hero > div:not(.art){
+  display:flex;flex-direction:column;justify-content:center;padding:18px;gap:8px
+}
+#menu.dash-ready .tile.hero h2{font-size:26px;letter-spacing:-.3px}
+#menu.dash-ready .tile.hero p{font-size:14px;-webkit-line-clamp:3}
+#menu.dash-ready .tile.hero .hero-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+#menu.dash-ready .tile.hero .hero-actions .btn{
+  min-height:44px;padding:10px 16px;border-radius:12px;font-weight:800;display:inline-flex;align-items:center;gap:8px
+}
+#menu.dash-ready .tile.hero .hero-actions .btn.primary{background:var(--dash-accent);color:#2b2100}
+#menu.dash-ready .tile.hero .hero-actions .btn.ghost{background:rgba(255,255,255,.08)}
+html.light #menu.dash-ready .tile.hero .hero-actions .btn.ghost{background:rgba(0,0,0,.06)}
+#menu.dash-ready .tile:focus-visible{
+  outline:3px solid var(--dash-accent);outline-offset:3px
+}
+
+#menu.dash-ready .continue{
+  margin:8px 16px 0;border-radius:16px;background:rgba(242,193,78,.12);border-color:rgba(242,193,78,.45)
+}
+#menu.dash-ready .continue i{
+  background:var(--dash-accent);border-radius:12px;width:42px;height:42px
+}
+#menu.dash-ready .hm-tabs button.on{background:var(--dash-accent);color:#2b2100}
+#menu.dash-ready .discovery-card img{border-radius:10px}
+#menu.dash-ready .menu-links{padding-bottom:8px}
+#menu.dash-ready .menu-links button{border-radius:12px}
+
+@media (min-width:900px){
+  #menu.dash-ready{
+    display:grid;grid-template-columns:92px minmax(0,1fr);
+    grid-template-rows:auto 1fr;align-content:start;
+    padding-left:max(env(safe-area-inset-left),0px);
+    padding-right:max(env(safe-area-inset-right),calc((100% - 1240px) / 2));
+  }
+  #menu.dash-ready > .dash-nav{
+    display:flex;grid-column:1;grid-row:1 / span 2;position:sticky;top:0;align-self:start;
+    height:100vh;max-height:100%;padding-top:calc(12px + env(safe-area-inset-top))
+  }
+  #menu.dash-ready > header,
+  #menu.dash-ready > #continueBtn,
+  #menu.dash-ready > #updBanner,
+  #menu.dash-ready > .discovery,
+  #menu.dash-ready > .game-results,
+  #menu.dash-ready > .games,
+  #menu.dash-ready > #noGames,
+  #menu.dash-ready > .menu-links,
+  #menu.dash-ready > .version{grid-column:2}
+  #menu.dash-ready .games{
+    grid-template-columns:minmax(280px,1.4fr) repeat(2,minmax(0,1fr));
+    grid-auto-rows:minmax(140px,auto);gap:14px
+  }
+  #menu.dash-ready .tile.hero{grid-column:1;grid-row:1 / span 2}
+  #menu.dash-ready .tile.hero{display:flex;flex-direction:column}
+  #menu.dash-ready .tile.hero .art{aspect-ratio:16/11;flex:1}
+  #menu.dash-ready .tile:not(.hero) .art{aspect-ratio:1/1}
+}
+@media (max-width:899px){
+  #menu.dash-ready .dash-nav-mobile{
+    display:flex;gap:4px;padding:8px 12px calc(10px + env(safe-area-inset-bottom));
+    position:sticky;bottom:0;z-index:20;background:linear-gradient(180deg,transparent,#12151c 28%);
+    border-top:1px solid rgba(255,255,255,.06)
+  }
+  html.light #menu.dash-ready .dash-nav-mobile{background:linear-gradient(180deg,transparent,#eef0f4 28%);border-top-color:rgba(0,0,0,.08)}
+  #menu.dash-ready .dash-nav-mobile button{
+    flex:1;min-height:52px;border-radius:12px;flex-direction:column;gap:2px;
+    font-size:11px;font-weight:700;color:var(--muted)
+  }
+  #menu.dash-ready .dash-nav-mobile button.on{color:var(--dash-accent);background:rgba(242,193,78,.14)}
+}
+@media (min-width:900px){
+  #menu.dash-ready .dash-nav-mobile{display:none}
+}
+
 /* APP_SUPPORT_CSS_END */
 #dr{background:#151a2e;padding:0}
 #drStage{position:absolute;inset:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -3115,7 +3255,7 @@ html.night body::after{content:'';position:fixed;inset:0;pointer-events:none;z-i
 <!-- ============ MENU ============ -->
 <section id="menu" class="screen active">
   <header>
-    <div class="menu-top"><button id="profBtn" class="prof-chip"></button><span style="flex:1"></span><button id="themeBtn" class="iconbtn" aria-label="Thema: stijl en licht of donker">🎨</button><button id="muteBtn" class="iconbtn" aria-label="Geluid: muziek en geluidseffecten">🔊</button><button id="setBtn" class="iconbtn" aria-label="Instellingen">⚙&#xFE0E;</button></div>
+    <div class="menu-top"><button id="profBtn" class="prof-chip"></button><span style="flex:1"></span><button id="themeBtn" class="iconbtn glyph-btn" aria-label="Thema: stijl en licht of donker"></button><button id="muteBtn" class="iconbtn glyph-btn" aria-label="Geluid: muziek en geluidseffecten"></button><button id="setBtn" class="iconbtn glyph-btn" aria-label="Instellingen"></button></div>
     <h1><img id="appLogo" class="app-logo" alt="">Games</h1>
     <p>Kies een spel om te spelen</p>
   </header>
@@ -3338,7 +3478,7 @@ html.night body::after{content:'';position:fixed;inset:0;pointer-events:none;z-i
       <span class="badge">Doorgaan</span>
     </button>
   </div>
-  <div class="menu-links"><button id="statBtn">📊 Statistieken</button><button id="trophyBtn">🏆 Trofeeën</button><button id="scBtn">📌 Snelkoppelingen</button><button id="fbBtn">💬 Feedback</button></div>
+  <div class="menu-links"><button id="statBtn" class="glyph-btn">Statistieken</button><button id="trophyBtn" class="glyph-btn">Trofeeën</button><button id="scBtn" class="glyph-btn">Snelkoppelingen</button><button id="fbBtn" class="glyph-btn">Feedback</button></div>
   <div class="version">Versie __VERSION__ · <button id="aboutBtn">Over deze app</button> · <button id="checkUpd">Controleren op updates</button></div>
   <div id="menuToast"></div>
 </section>
@@ -4890,7 +5030,7 @@ html.night body::after{content:'';position:fixed;inset:0;pointer-events:none;z-i
     <div class="row sticky-actions"><button class="btn" id="tdStartBack">Menu</button><button class="btn primary" id="tdStartGo">Start ▶</button></div>
   </div>
 </div>
-<div class="modal center" id="themeModal"><div class="sheet"><h3>🎨 Thema</h3><div id="themeBody"></div><div class="row"><button class="btn primary" data-close>Klaar</button></div></div></div>
+<div class="modal center" id="themeModal"><div class="sheet"><h3>Thema</h3><div id="themeBody"></div><div class="row"><button class="btn primary" data-close>Klaar</button></div></div></div>
 <div class="modal center" id="sndModal"><div class="sheet"><h3>🔊 Geluid</h3><div id="sndBody"></div><div class="row"><button class="btn primary" data-close>Klaar</button></div></div></div>
 <div class="modal" id="setModal"><div class="sheet"><h3>⚙ Instellingen</h3><div id="setBody"></div><div class="row sticky-actions"><button class="btn primary" data-close>Klaar</button></div></div></div>
 <div class="modal" id="profModal"><div class="sheet"><h3>👥 Spelers</h3><p style="margin-top:0">Iedere speler heeft een eigen voortgang, records en munten.</p><div id="profList"></div>
@@ -4906,7 +5046,7 @@ html.night body::after{content:'';position:fixed;inset:0;pointer-events:none;z-i
 <div class="overlay" id="errOverlay"><div><div class="big-emoji">🛠️</div><h3>Oeps, er ging iets mis</h3><p>Je voortgang is bewaard. Je kunt terug naar het menu of gewoon doorspelen.</p><div class="col"><button class="btn primary" id="errMenu">Terug naar het menu</button><button class="btn" id="errGo">Doorspelen</button><button class="btn" id="errReport">📤 Probleem melden</button></div></div></div>
 <div class="modal" id="fbModal">
   <div class="sheet">
-    <h3>💬 Feedback geven</h3>
+    <h3>Feedback geven</h3>
     <p class="note" style="color:var(--muted);margin-top:0">Wat vind je van de app? Ideeën, problemen of complimenten: alles is welkom en wordt gelezen.</p>
     <div class="opt"><div class="opt-label">Soort</div><div class="seg" id="fbType"><button data-v="idee" class="on">💡 Idee</button><button data-v="probleem">🐞 Probleem</button><button data-v="compliment">❤️ Compliment</button></div></div>
     <div class="opt"><div class="opt-label">Over</div><select id="fbGame" class="fb-in"></select></div>
@@ -5005,7 +5145,7 @@ html.night body::after{content:'';position:fixed;inset:0;pointer-events:none;z-i
 ></div>
 <div id="favoritesModal" class="modal">
   <div class="sheet">
-    <h3 id="favoritesTitle">⭐ Kies je favorieten</h3>
+    <h3 id="favoritesTitle">Kies je favorieten</h3>
     <p>
       Tik op een spel om het vast te zetten. Favorieten staan bovenaan in je
       menu.
@@ -5766,11 +5906,11 @@ html.night body::after{content:'';position:fixed;inset:0;pointer-events:none;z-i
       category = "all";
     const block = document.createElement("div");
     block.className = "discovery";
-    block.innerHTML = `<div class="hm-tabs" role="tablist" aria-label="Snel naar een spel"><button role="tab" data-tab="recent">🕘 Recent</button><button role="tab" data-tab="fav">⭐ Favorieten</button><button role="tab" data-tab="daily">📅 Vandaag</button></div>
-      <section id="recentSection" aria-labelledby="recentHeading"><div class="discovery-head"><h2 id="recentHeading">🕘 Laatst gespeeld</h2></div><div id="recentRow" class="recent-row"></div></section>
-      <section id="favoritesSection" aria-labelledby="favoritesHeading"><div class="discovery-head"><h2 id="favoritesHeading">⭐ Favorieten</h2><button id="chooseFavorites">Kiezen</button></div><div id="favoritesRow" class="discovery-row"></div><p id="favoritesEmpty" class="favorites-empty">Zet je favoriete spellen hier vast met ‘Kiezen’.</p></section>
-      <section id="dailySection" aria-labelledby="dailyHeading"><h2 id="dailyHeading">📅 Vandaag</h2><div id="dailyRow" class="discovery-row"></div></section>
-      <div class="game-search"><span aria-hidden="true">⌕</span><label class="visually-hidden" for="gameSearch">Zoek een spel</label><input id="gameSearch" type="search" placeholder="Zoek een spel…" autocomplete="off"><button id="clearGameSearch" aria-label="Zoekopdracht wissen" hidden>×</button></div>
+    block.innerHTML = `<div class="hm-tabs" role="tablist" aria-label="Snel naar een spel"><button role="tab" data-tab="recent">Recent</button><button role="tab" data-tab="fav">Favorieten</button><button role="tab" data-tab="daily">Vandaag</button></div>
+      <section id="recentSection" aria-labelledby="recentHeading"><div class="discovery-head"><h2 id="recentHeading">Laatst gespeeld</h2></div><div id="recentRow" class="recent-row"></div></section>
+      <section id="favoritesSection" aria-labelledby="favoritesHeading"><div class="discovery-head"><h2 id="favoritesHeading">Favorieten</h2><button id="chooseFavorites">Kiezen</button></div><div id="favoritesRow" class="discovery-row"></div><p id="favoritesEmpty" class="favorites-empty">Zet je favoriete spellen hier vast met ‘Kiezen’.</p></section>
+      <section id="dailySection" aria-labelledby="dailyHeading"><h2 id="dailyHeading">Vandaag</h2><div id="dailyRow" class="discovery-row"></div></section>
+      <div class="game-search"><span aria-hidden="true" class="glyph-slot"></span><label class="visually-hidden" for="gameSearch">Zoek een spel</label><input id="gameSearch" type="search" placeholder="Zoek een spel…" autocomplete="off"><button id="clearGameSearch" aria-label="Zoekopdracht wissen" hidden>×</button></div>
       <nav class="category-filters" aria-label="Soort spel">${[
         ["all", "Alle spellen"],
         ["cards", "Kaarten & woorden"],
@@ -5876,6 +6016,7 @@ html.night body::after{content:'';position:fixed;inset:0;pointer-events:none;z-i
             String(el.dataset.category === category),
           ),
         );
+      if (window.ReneDashboard) ReneDashboard.markHero(document.getElementById("menu"));
     }
     // Recent, Favorieten and Vandaag share one place: a row of tabs, one of them shown (the choice is remembered)
     const PANELS = { recent: "#recentSection", fav: "#favoritesSection", daily: "#dailySection" };
@@ -5977,6 +6118,281 @@ html.night body::after{content:'';position:fixed;inset:0;pointer-events:none;z-i
     applyMotion,
   };
 })();
+
+/* Shell glyphs: original path icons for the Games hub (no emoji / stock icon fonts). */
+(function () {
+  "use strict";
+  const NS = "http://www.w3.org/2000/svg";
+  function svg(body, view = "0 0 24 24") {
+    return `<svg class="glyph" viewBox="${view}" aria-hidden="true" focusable="false">${body}</svg>`;
+  }
+  const stroke =
+    'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
+  const Glyphs = {
+    theme: svg(
+      `<circle cx="9" cy="10" r="5.2" fill="currentColor" opacity=".85"/><circle cx="15.5" cy="9" r="5.2" fill="currentColor" opacity=".55"/><circle cx="12.2" cy="15" r="5.2" fill="currentColor" opacity=".7"/>`,
+    ),
+    sound: svg(
+      `<path d="M4.5 9.2h3.2L12 5.8v12.4L7.7 14.8H4.5z" fill="currentColor"/><path d="M15.2 9.2c1.1 1.1 1.1 4.5 0 5.6M17.8 7c2.2 2.1 2.2 7.9 0 10" ${stroke}/>`,
+    ),
+    mute: svg(
+      `<path d="M4.5 9.2h3.2L12 5.8v12.4L7.7 14.8H4.5z" fill="currentColor"/><path d="M16 8.5l4 7M20 8.5l-4 7" ${stroke}/>`,
+    ),
+    music: svg(
+      `<path d="M9 18.5a2.4 2.4 0 1 1-2.3-2.4M17.5 16.2a2.3 2.3 0 1 1-2.2-2.3" ${stroke}/><path d="M9 16.2V6.2l8.5-1.7v9.4" ${stroke}/>`,
+    ),
+    bell: svg(
+      `<path d="M6.5 16.5h11M12 4.5v1.2M8 10.2a4 4 0 0 1 8 0c0 3.2 1.2 4.4 1.2 4.4H6.8S8 13.4 8 10.2z" ${stroke}/>`,
+    ),
+    settings: svg(
+      `<circle cx="12" cy="12" r="3.1" ${stroke}/><path d="M12 3.6v2.2M12 18.2v2.2M4.8 7.4l1.9 1.1M17.3 15.5l1.9 1.1M4.8 16.6l1.9-1.1M17.3 8.5l1.9-1.1M3.6 12h2.2M18.2 12h2.2" ${stroke}/>`,
+    ),
+    home: svg(
+      `<path d="M4.5 11.2 12 4.8l7.5 6.4M7 10.5V19h10v-8.5" ${stroke}/>`,
+    ),
+    menu: svg(
+      `<path d="M5 7.5h14M5 12h14M5 16.5h14" ${stroke}/>`,
+    ),
+    star: svg(
+      `<path d="M12 4.6l2.1 4.4 4.8.6-3.5 3.4.9 4.8L12 15.6l-4.3 2.2.9-4.8-3.5-3.4 4.8-.6z" ${stroke}/>`,
+    ),
+    starFill: svg(
+      `<path d="M12 4.6l2.1 4.4 4.8.6-3.5 3.4.9 4.8L12 15.6l-4.3 2.2.9-4.8-3.5-3.4 4.8-.6z" fill="currentColor"/>`,
+    ),
+    calendar: svg(
+      `<rect x="4.5" y="6" width="15" height="13.5" rx="2" ${stroke}/><path d="M8 4.5v3M16 4.5v3M4.5 10.5h15" ${stroke}/>`,
+    ),
+    recent: svg(
+      `<circle cx="12" cy="12" r="7.5" ${stroke}/><path d="M12 8.2v4.3l3 1.8" ${stroke}/>`,
+    ),
+    search: svg(
+      `<circle cx="10.5" cy="10.5" r="5.2" ${stroke}/><path d="M14.5 14.5 19 19" ${stroke}/>`,
+    ),
+    close: svg(`<path d="M7 7l10 10M17 7 7 17" ${stroke}/>`),
+    stats: svg(
+      `<path d="M5.5 18.5V11M12 18.5V6.5M18.5 18.5v-5" ${stroke}/>`,
+    ),
+    trophy: svg(
+      `<path d="M8.5 19.2h7M12 15.5v3.7M7.2 5.5h9.6v4.2a4.8 4.8 0 0 1-9.6 0z" ${stroke}/><path d="M7.2 7H5.4a2.4 2.4 0 0 0 2.3 3.4M16.8 7h1.8a2.4 2.4 0 0 1-2.3 3.4" ${stroke}/>`,
+    ),
+    pin: svg(
+      `<path d="M9.2 13.8 5.8 18.5M10 4.8l6.5 3.4-2.2 4.2-4.3-2.3zM14.2 12.5l2.8 5.2" ${stroke}/>`,
+    ),
+    feedback: svg(
+      `<path d="M5.5 6.5h13a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5H11l-3.8 3v-3H5.5A1.5 1.5 0 0 1 4 15V8a1.5 1.5 0 0 1 1.5-1.5z" ${stroke}/>`,
+    ),
+    play: svg(
+      `<path d="M8.5 6.5v11l9-5.5z" fill="currentColor"/>`,
+    ),
+    games: svg(
+      `<rect x="4.5" y="4.5" width="6.5" height="6.5" rx="1.4" ${stroke}/><rect x="13" y="4.5" width="6.5" height="6.5" rx="1.4" ${stroke}/><rect x="4.5" y="13" width="6.5" height="6.5" rx="1.4" ${stroke}/><rect x="13" y="13" width="6.5" height="6.5" rx="1.4" ${stroke}/>`,
+    ),
+    chevron: svg(`<path d="M14.5 6.5 9 12l5.5 5.5" ${stroke}/>`),
+  };
+  function icon(name) {
+    return Glyphs[name] || "";
+  }
+  function label(name, text) {
+    return `${icon(name)}<span class="glyph-label">${text}</span>`;
+  }
+  function button(name, text) {
+    return text ? label(name, text) : icon(name);
+  }
+  function soundFor(cfg) {
+    if (cfg.mute || (cfg.music === "uit" && cfg.sfxVol === "uit")) return "mute";
+    if (cfg.music === "uit") return "bell";
+    if (cfg.sfxVol === "uit") return "music";
+    return "sound";
+  }
+  window.ReneGlyphs = { icon, label, button, soundFor, all: Glyphs };
+})();
+
+
+/* Dashboard hub (option I layout): rail + hero cover + glyph chrome. */
+(function () {
+  "use strict";
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  function ensureNav(menu) {
+    if ($(".dash-nav", menu)) return;
+    const nav = document.createElement("nav");
+    nav.className = "dash-nav";
+    nav.setAttribute("aria-label", "Hoofdmenu");
+    nav.innerHTML = [
+      ["games", "games", "Spellen"],
+      ["star", "fav", "Favorieten"],
+      ["calendar", "daily", "Vandaag"],
+      ["settings", "settings", "Instellingen"],
+    ]
+      .map(
+        ([glyph, id, label]) =>
+          `<button type="button" data-dash="${id}">${window.ReneGlyphs.icon(glyph)}<span>${label}</span></button>`,
+      )
+      .join("");
+    menu.prepend(nav);
+
+    const mobile = document.createElement("nav");
+    mobile.className = "dash-nav-mobile";
+    mobile.setAttribute("aria-label", "Snelmenu");
+    mobile.innerHTML = nav.innerHTML;
+    menu.appendChild(mobile);
+
+    const go = (id) => {
+      $$(".dash-nav button, .dash-nav-mobile button", menu).forEach((b) =>
+        b.classList.toggle("on", b.dataset.dash === id),
+      );
+      if (id === "settings") {
+        $("#setBtn")?.click();
+        return;
+      }
+      if (id === "fav") $("#menu .hm-tabs [data-tab='fav']")?.click();
+      else if (id === "daily") $("#menu .hm-tabs [data-tab='daily']")?.click();
+      else $("#menu .hm-tabs [data-tab='recent']")?.click();
+      const target =
+        id === "fav"
+          ? $("#favoritesSection")
+          : id === "daily"
+            ? $("#dailySection")
+            : $(".games", menu);
+      target?.scrollIntoView({ behavior: "smooth", block: "start" });
+    };
+    menu.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-dash]");
+      if (!b || !menu.contains(b)) return;
+      go(b.dataset.dash);
+    });
+    go("games");
+  }
+
+  function paintChrome(cfg) {
+    const G = window.ReneGlyphs;
+    if (!G) return;
+    const theme = $("#themeBtn");
+    if (theme) {
+      theme.classList.add("glyph-btn");
+      theme.innerHTML = G.icon("theme");
+    }
+    const mute = $("#muteBtn");
+    if (mute) {
+      mute.classList.add("glyph-btn");
+      mute.innerHTML = G.icon(G.soundFor(cfg || window.appCfg || {}));
+    }
+    const set = $("#setBtn");
+    if (set) {
+      set.classList.add("glyph-btn");
+      set.innerHTML = G.icon("settings");
+    }
+    const map = [
+      ["#statBtn", "stats", "Statistieken"],
+      ["#trophyBtn", "trophy", "Trofeeën"],
+      ["#scBtn", "pin", "Snelkoppelingen"],
+      ["#fbBtn", "feedback", "Feedback"],
+    ];
+    for (const [sel, glyph, text] of map) {
+      const el = $(sel);
+      if (!el) continue;
+      el.classList.add("glyph-btn");
+      el.innerHTML = G.label(glyph, text);
+    }
+    const clear = $("#clearGameSearch");
+    if (clear) clear.innerHTML = G.icon("close");
+    const searchMark = $(".game-search > span[aria-hidden]");
+    if (searchMark) searchMark.innerHTML = G.icon("search");
+  }
+
+  function markHero(menu) {
+    const tiles = $$(
+      ".games .tile:not([hidden])",
+      menu,
+    );
+    tiles.forEach((t) => {
+      t.classList.remove("hero");
+      t.querySelector(".hero-actions")?.remove();
+    });
+    const hero = tiles[0];
+    if (!hero) return;
+    hero.classList.add("hero");
+    if (hero.querySelector(".hero-actions")) return;
+    const body = [...hero.children].find(
+      (el) => el.classList && !el.classList.contains("art") && el.tagName === "DIV",
+    );
+    if (!body) return;
+    const actions = document.createElement("div");
+    actions.className = "hero-actions";
+    actions.innerHTML = `${window.ReneGlyphs ? "" : ""}`;
+    const play = document.createElement("span");
+    play.className = "btn primary";
+    play.innerHTML = window.ReneGlyphs
+      ? `${window.ReneGlyphs.icon("play")}<span>Speel</span>`
+      : "Speel";
+    actions.appendChild(play);
+    body.appendChild(actions);
+  }
+
+  function relabelNav() {
+    const G = window.ReneGlyphs;
+    if (!G) return;
+    for (const b of document.querySelectorAll("button")) {
+      const t = (b.textContent || "").trim();
+      if (t === "🏠 Hoofdscherm" || t === "Hoofdscherm" && b.classList.contains("nav-home")) {
+        b.classList.add("nav-home");
+        b.innerHTML = `${G.icon("home")}<span>Hoofdscherm</span>`;
+        b.setAttribute("aria-label", "Naar het hoofdscherm");
+      } else if (t === "☰ Spelmenu") {
+        b.classList.add("nav-gmenu");
+        b.innerHTML = `${G.icon("menu")}<span>Spelmenu</span>`;
+        b.setAttribute("aria-label", "Terug naar het menu van dit spel");
+      }
+    }
+    for (const t of document.querySelectorAll(".nav-top")) {
+      t.innerHTML = `${G.icon("chevron")}<span>Hoofdscherm</span>`;
+    }
+  }
+
+  function decorateDiscovery() {
+    const G = window.ReneGlyphs;
+    if (!G) return;
+    const fav = $("#favoritesHeading");
+    if (fav) fav.innerHTML = `${G.icon("star")} Favorieten`;
+    const daily = $("#dailyHeading");
+    if (daily) daily.innerHTML = `${G.icon("calendar")} Vandaag`;
+    const recent = $("#recentHeading");
+    if (recent) recent.innerHTML = `${G.icon("recent")} Laatst gespeeld`;
+    for (const b of $$(".hm-tabs button")) {
+      const tab = b.dataset.tab;
+      b.classList.add("glyph-tab");
+      if (tab === "recent") b.innerHTML = `${G.icon("recent")}<span>Recent</span>`;
+      if (tab === "fav") b.innerHTML = `${G.icon("star")}<span>Favorieten</span>`;
+      if (tab === "daily") b.innerHTML = `${G.icon("calendar")}<span>Vandaag</span>`;
+    }
+    const ft = $("#favoritesTitle");
+    if (ft) ft.innerHTML = `${G.icon("star")} Kies je favorieten`;
+    const th = $("#themeModal h3");
+    if (th) th.innerHTML = `${G.icon("theme")} Thema`;
+    const fb = $("#fbModal h3, #feedbackModal h3");
+    // feedback modal title may vary
+    for (const h of $$(".modal h3")) {
+      if (/Feedback geven/.test(h.textContent)) h.innerHTML = `${G.icon("feedback")} Feedback geven`;
+    }
+  }
+
+  function refresh(cfg) {
+    const menu = $("#menu");
+    if (!menu) return;
+    menu.classList.add("dash-ready");
+    ensureNav(menu);
+    paintChrome(cfg);
+    decorateDiscovery();
+    markHero(menu);
+    relabelNav();
+    const cont = $("#continueBtn i");
+    if (cont && window.ReneGlyphs) cont.innerHTML = window.ReneGlyphs.icon("play");
+  }
+
+  window.ReneDashboard = { refresh, paintChrome, markHero, relabelNav };
+})();
+
 /* APP_SUPPORT_JS_END */
 (() => {
 'use strict';
@@ -42028,7 +42444,7 @@ const Shell = (() => {
     document.documentElement.classList.toggle('big-text', appCfg.text === 'groot');
     ReneEnhancements.applyMotion(appCfg);
     document.documentElement.classList.toggle('compact', appCfg.layout === 'raster');
-    $('#muteBtn').textContent = appCfg.mute || (appCfg.music === 'uit' && appCfg.sfxVol === 'uit') ? '🔇' : appCfg.music === 'uit' ? '🔔' : appCfg.sfxVol === 'uit' ? '🎵' : '🔊';
+    if (window.ReneDashboard) ReneDashboard.paintChrome(appCfg); else $('#muteBtn').textContent = appCfg.mute ? 'uit' : 'aan';
     const BAR = { klassiek: ['#123f2c', '#e9efe9'], luchtig: ['#0f1115', '#f6f7fb'], speels: ['#0b1020', '#f7f6ff'], kleur: ['#17140f', '#fffaf2'] };
     window.__menuBar = () => (BAR[appCfg.style] || BAR.klassiek)[document.documentElement.classList.contains('light') ? 1 : 0];
     native('setBarColor', current === 'menu' ? window.__menuBar() : '#123f2c');
@@ -42043,15 +42459,15 @@ const Shell = (() => {
     ids.sort((a, b) => (appCfg.pinned.includes(b) ? 1 : 0) - (appCfg.pinned.includes(a) ? 1 : 0));
     for (const id of ids) { const g = GAMES.find(x => x.id === id), el = $('#' + g.tile); el.hidden = appCfg.hidden.includes(id); el.classList.toggle('pinned', appCfg.pinned.includes(id)); box.appendChild(el); }
     const last = store.get('recent', []).find(id => GAMES.some(g => g.id === id) && !appCfg.hidden.includes(id)), g = GAMES.find(x => x.id === last), cb = $('#continueBtn');
-    if (g) { cb.hidden = false; cb.innerHTML = `<img src="${gameIcon(g)}" alt=""><span><small>Verder waar je was</small><b>${g.label}</b></span><i>▶</i>`; cb.dataset.game = g.id; } else cb.hidden = true;
+    if (g) { cb.hidden = false; cb.innerHTML = `<img src="${gameIcon(g)}" alt=""><span><small>Verder waar je was</small><b>${g.label}</b></span><i></i>`; cb.dataset.game = g.id; if (window.ReneGlyphs) cb.querySelector('i').innerHTML = ReneGlyphs.icon('play'); } else cb.hidden = true; if (window.ReneDashboard) ReneDashboard.markHero($('#menu'));
     const p = currentProfile(); $('#profBtn').innerHTML = `<span>${esc(p.avatar)}</span>${esc(p.name)}`;
     applyHome(); discovery?.render();
   }
   $('#continueBtn').addEventListener('click', () => openGame($('#continueBtn').dataset.game));
   /* ---------- the main screen: which parts are shown (Instellingen → Hoofdscherm) ---------- */
-  const HOME_PARTS = [['cont', 'Verder waar je was', 'Grote knop naar het spel dat je het laatst speelde'], ['recent', 'Laatst gespeeld', ''], ['fav', 'Favorieten', 'Tabblad met de spellen die je met ⭐ of 📌 vastzet'], ['daily', 'Vandaag', 'Tabblad met de puzzels en ritten van de dag'],
+  const HOME_PARTS = [['cont', 'Verder waar je was', 'Grote knop naar het spel dat je het laatst speelde'], ['recent', 'Laatst gespeeld', ''], ['fav', 'Favorieten', 'Tabblad met de spellen die je vastzet'], ['daily', 'Vandaag', 'Tabblad met de puzzels en ritten van de dag'],
     ['search', 'Zoeken', 'Zoekveld boven de spellen'], ['cats', 'Soorten spellen', 'Knoppen Puzzels, Actie, Strategie …'], ['count', 'Aantal spellen', 'Regel met het aantal spellen'], ['games', 'Alle spellen', 'De tegels met alle spellen'],
-    ['theme', 'Themaknop', 'Knop 🎨 bovenaan om snel stijl en licht, donker of nacht te kiezen'], ['links', 'Knoppen onderaan', 'Statistieken, Trofeeën, Snelkoppelingen en Feedback'], ['version', 'Versie en updates', 'Regel met de versie onderaan'], ['sub', 'Tekst onder de titel', '„Kies een spel om te spelen”']];
+    ['theme', 'Themaknop', 'Knop bovenaan om snel stijl en licht, donker of nacht te kiezen'], ['links', 'Knoppen onderaan', 'Statistieken, Trofeeën, Snelkoppelingen en Feedback'], ['version', 'Versie en updates', 'Regel met de versie onderaan'], ['sub', 'Tekst onder de titel', '„Kies een spel om te spelen”']];
   const RECENT_N = [0, 2, 3, 4, 6, 8];
   const homeCfg = () => { if (!appCfg.home || typeof appCfg.home !== 'object' || Array.isArray(appCfg.home)) appCfg.home = {}; return appCfg.home; };
   const recentN = () => { const n = homeCfg().recentN; return RECENT_N.includes(n) ? n : 4; };
@@ -42326,14 +42742,14 @@ const Shell = (() => {
   /* settings: an overview with one row per topic; each topic has its own page (back = to the overview) */
   let setPage = null;
   const SET_PAGES = [
-    ['geluid', '🔊', 'Geluid en trillen'], ['weergave', '🎨', 'Weergave'], ['hoofd', '🏠', 'Hoofdscherm'], ['spellen', '🎮', 'Spellen in het menu'],
-    ['gezin', '👨‍👩‍👧', 'Gezin en spelers'], ['updates', '⬇️', 'Updates en back-up'], ['wissen', '🗑️', 'Voortgang wissen'], ['over', 'ℹ️', 'Over en feedback']];
+    ['geluid', '♪', 'Geluid en trillen'], ['weergave', '◐', 'Weergave'], ['hoofd', '⌂', 'Hoofdscherm'], ['spellen', '▦', 'Spellen in het menu'],
+    ['gezin', '◉', 'Gezin en spelers'], ['updates', '⇩', 'Updates en back-up'], ['wissen', '×', 'Voortgang wissen'], ['over', 'i', 'Over en feedback']];
   const STYLES = [['klassiek', 'Klassiek', 'Het bekende groen', ['#123f2c', '#f2c14e', '#23704b']], ['luchtig', 'Luchtig', 'Rustig, veel ruimte, zachte kleuren', ['#f6f7fb', '#ffffff', '#dbe7ff', '#141824']], ['speels', 'Speels', 'Donkerblauw met gekleurde gloed', ['#0b1020', '#7c5cff', '#e255d0', '#0e6b8a']], ['kleur', 'Kleurrijk', 'Elk spel in zijn eigen kleur', ['#fffaf2', '#c8f2e0', '#d9dcff', '#ffd8c2']]];
   const LBL = { nacht: 'nacht', uit: 'uit', zacht: 'zacht', normaal: 'normaal', hard: 'hard', auto: 'automatisch', donker: 'donker', licht: 'licht', raster: 'raster', lijst: 'lijst', wifi: 'alleen wifi', manual: 'zelf' };
   // Stijl and Licht of donker: on the settings page and behind the 🎨 button on the main screen
   function themeHtml() {
     return `<div class="opt"><div class="opt-label">Stijl</div><div class="style-pick">${STYLES.map(([v, l, d, sw]) => `<button data-app="style" data-val='"${v}"' class="${appCfg.style === v ? 'on' : ''}" aria-pressed="${appCfg.style === v}"><i style="background:${sw[0]}">${sw.slice(1).map(c => `<u style="background:${c}"></u>`).join('')}</i><b>${l}</b><small>${d}</small></button>`).join('')}</div></div>
-      <div class="opt"><div class="opt-label">Licht of donker</div>${seg('theme', [['auto', 'Automatisch'], ['licht', 'Licht'], ['donker', 'Donker'], ['nacht', '🌙 Nacht']])}<div class="hint">Automatisch volgt je telefoon. Nacht is donker en maakt alles, ook de spellen, wat donkerder en warmer: prettig voor je ogen in bed.</div></div>`;
+      <div class="opt"><div class="opt-label">Licht of donker</div>${seg('theme', [['auto', 'Automatisch'], ['licht', 'Licht'], ['donker', 'Donker'], ['nacht', 'Nacht']])}<div class="hint">Automatisch volgt je telefoon. Nacht is donker en maakt alles, ook de spellen, wat donkerder en warmer: prettig voor je ogen in bed.</div></div>`;
   }
   const renderTheme = () => { $('#themeBody').innerHTML = themeHtml(); };
   $('#themeBtn').addEventListener('click', () => { renderTheme(); openModal('themeModal'); });
@@ -42460,8 +42876,9 @@ const Shell = (() => {
   (() => {
     const HOME = ['zsEndMenu', 'winMenu', 'kjEndMenu', 'tdEndMenu', 'ahWinMenu', 'lgMQuit'], GMENU = ['wqEndMenu', 'lgEndMenu', 'wzEndMenu', 'bvPauseMenu'];
     const starts = [...document.querySelectorAll('button[id$="StartBack"], #rkStartMenu')];
-    for (const b of [...starts, ...HOME.map(id => document.getElementById(id))]) if (b) { b.textContent = '🏠 Hoofdscherm'; b.setAttribute('aria-label', 'Naar het hoofdscherm'); }
-    for (const id of GMENU) { const b = document.getElementById(id); if (b) { b.textContent = '☰ Spelmenu'; b.setAttribute('aria-label', 'Terug naar het menu van dit spel'); } }
+    for (const b of [...starts, ...HOME.map(id => document.getElementById(id))]) if (b) { b.classList.add('nav-home'); b.textContent = 'Hoofdscherm'; b.setAttribute('aria-label', 'Naar het hoofdscherm'); }
+    for (const id of GMENU) { const b = document.getElementById(id); if (b) { b.classList.add('nav-gmenu'); b.textContent = 'Spelmenu'; b.setAttribute('aria-label', 'Terug naar het menu van dit spel'); } }
+    if (window.ReneDashboard) ReneDashboard.relabelNav();
     for (const back of starts) {
       const sheet = back.closest('.modal')?.querySelector('.sheet'); if (!sheet || sheet.querySelector(':scope > .nav-top')) continue;
       const t = document.createElement('button'); t.type = 'button'; t.className = 'nav-top'; t.dataset.for = back.id;
@@ -42608,6 +43025,7 @@ const Shell = (() => {
     native('setUpdateMode', appCfg.update);
     discovery = ReneEnhancements.createDiscovery({games: GAMES, config: appCfg, storage: store, icon: gameIcon, open: window.openGame, modal: openModal, saveConfig: saveApp, refreshMenu: applyMenu, homeOn: k => window.__homeOn ? window.__homeOn(k) : true});
     ReneEnhancements.initAccessibility(GAMES);
+    if (window.ReneDashboard) ReneDashboard.refresh(appCfg);
     matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => ReneEnhancements.applyMotion(appCfg));
     applyLook(); checkTrophies();
     setTimeout(() => showNews(false), 700);

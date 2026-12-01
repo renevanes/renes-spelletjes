@@ -32,9 +32,11 @@ def embed(name, content, anchor, before=True):
 
 
 lib = ROOT / 'tools/lib'
-embed('APP_SUPPORT_CSS', (lib / 'enhancements.css').read_text(), '</style>')
+css = (lib / 'enhancements.css').read_text() + '\n' + (lib / 'dashboard.css').read_text()
+embed('APP_SUPPORT_CSS', css, '</style>')
 embed('APP_SUPPORT_HTML', (lib / 'enhancements.html').read_text(), '<script>\n')
-embed('APP_SUPPORT_JS', (lib / 'persistence.js').read_text() + '\n' + (lib / 'enhancements.js').read_text(), '<script>\n', before=False)
+js = (lib / 'persistence.js').read_text() + '\n' + (lib / 'enhancements.js').read_text() + '\n' + (lib / 'glyphs.js').read_text() + '\n' + (lib / 'dashboard.js').read_text()
+embed('APP_SUPPORT_JS', js, '<script>\n', before=False)
 
 if "  const K = k => k.startsWith('app.')" in html:
     start = html.index('const store = (() => {')

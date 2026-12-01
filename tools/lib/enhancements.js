@@ -197,7 +197,11 @@
       category = "all";
     const block = document.createElement("div");
     block.className = "discovery";
-    block.innerHTML = `<div class="game-search"><span aria-hidden="true">⌕</span><label class="visually-hidden" for="gameSearch">Zoek een spel</label><input id="gameSearch" type="search" placeholder="Zoek een spel…" autocomplete="off"><button id="clearGameSearch" aria-label="Zoekopdracht wissen" hidden>×</button></div>
+    block.innerHTML = `<div class="hm-tabs" role="tablist" aria-label="Snel naar een spel"><button role="tab" data-tab="recent">Recent</button><button role="tab" data-tab="fav">Favorieten</button><button role="tab" data-tab="daily">Vandaag</button></div>
+      <section id="recentSection" aria-labelledby="recentHeading"><div class="discovery-head"><h2 id="recentHeading">Laatst gespeeld</h2></div><div id="recentRow" class="recent-row"></div></section>
+      <section id="favoritesSection" aria-labelledby="favoritesHeading"><div class="discovery-head"><h2 id="favoritesHeading">Favorieten</h2><button id="chooseFavorites">Kiezen</button></div><div id="favoritesRow" class="discovery-row"></div><p id="favoritesEmpty" class="favorites-empty">Zet je favoriete spellen hier vast met ‘Kiezen’.</p></section>
+      <section id="dailySection" aria-labelledby="dailyHeading"><h2 id="dailyHeading">Vandaag</h2><div id="dailyRow" class="discovery-row"></div></section>
+      <div class="game-search"><span aria-hidden="true" class="glyph-slot"></span><label class="visually-hidden" for="gameSearch">Zoek een spel</label><input id="gameSearch" type="search" placeholder="Zoek een spel…" autocomplete="off"><button id="clearGameSearch" aria-label="Zoekopdracht wissen" hidden>×</button></div>
       <nav class="category-filters" aria-label="Soort spel">${[
         ["all", "Alle spellen"],
         ["cards", "Kaarten & woorden"],
@@ -211,8 +215,7 @@
             `<button data-category="${id}" aria-pressed="${id === "all"}">${label}</button>`,
         )
         .join("")}</nav>
-      <section id="favoritesSection" aria-labelledby="favoritesHeading"><div class="discovery-head"><h2 id="favoritesHeading">⭐ Favorieten</h2><button id="chooseFavorites">Kiezen</button></div><div id="favoritesRow" class="discovery-row"></div><p id="favoritesEmpty" class="favorites-empty">Zet je favoriete spellen hier vast met ‘Kiezen’.</p></section>
-      <section id="dailySection" aria-labelledby="dailyHeading"><h2 id="dailyHeading">📅 Vandaag</h2><div id="dailyRow" class="discovery-row"></div></section>`;
+`;
     $("#menu .games").before(block);
     const count = document.createElement("div");
     count.className = "game-results";
@@ -258,6 +261,19 @@
         .map((g) => card(g))
         .join("");
       $("#favoritesEmpty").hidden = !!$("#favoritesRow").children.length;
+      // the last games played (newest first), as many as chosen on the settings page
+      const home = config.home || {}, recentN = Number.isInteger(home.recentN) ? home.recentN : 4;
+      $("#recentRow").innerHTML = api.storage
+        .get("recent", [])
+        .filter((id, i, a) => a.indexOf(id) === i && games.some((g) => g.id === id) && !config.hidden.includes(id))
+        .slice(0, recentN)
+        .map((id) => {
+          const g = games.find((x) => x.id === id), save = $("#" + g.tile)?.classList.contains("has-save");
+          return `<button class="discovery-card recent-card" data-open="${g.id}"><img src="${api.icon(g)}" alt=""><span><b>${escape(g.label)}</b></span>${save ? "<em>Doorgaan</em>" : ""}</button>`;
+        })
+        .join("");
+      $("#recentSection").hidden = !$("#recentRow").children.length;
+      tabs();
       const today = new Date();
       const date = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
       $("#dailyRow").innerHTML = ["mj", "bh", "ls", "wq"]
@@ -282,6 +298,7 @@
         })
         .join("");
       $("#dailySection").hidden = !$("#dailyRow").children.length;
+      tabs();
       block
         .querySelectorAll("[data-category]")
         .forEach((el) =>
@@ -290,7 +307,32 @@
             String(el.dataset.category === category),
           ),
         );
+      if (window.ReneDashboard) ReneDashboard.markHero(document.getElementById("menu"));
     }
+    // Recent, Favorieten and Vandaag share one place: a row of tabs, one of them shown (the choice is remembered)
+    const PANELS = { recent: "#recentSection", fav: "#favoritesSection", daily: "#dailySection" };
+    function tabs() {
+      const on = (k) => (api.homeOn ? api.homeOn(k) : true);
+      const avail = Object.keys(PANELS).filter((k) => on(k) && !(k !== "fav" && $(PANELS[k]).hidden));
+      const home = config.home || {};
+      const tab = avail.includes(home.tab) ? home.tab : avail[0];
+      block.classList.toggle("hm-tabbed", avail.length > 1);
+      block.querySelector(".hm-tabs").hidden = avail.length < 2;
+      for (const [k, sel] of Object.entries(PANELS)) $(sel).classList.toggle("hm-off", k !== tab);
+      block.querySelectorAll("[data-tab]").forEach((b) => {
+        b.hidden = !avail.includes(b.dataset.tab);
+        b.setAttribute("aria-selected", String(b.dataset.tab === tab));
+        b.classList.toggle("on", b.dataset.tab === tab);
+      });
+    }
+    block.querySelector(".hm-tabs").addEventListener("click", (event) => {
+      const b = event.target.closest("[data-tab]");
+      if (!b) return;
+      if (!config.home || typeof config.home !== "object") config.home = {};
+      config.home.tab = b.dataset.tab;
+      api.saveConfig();
+      tabs();
+    });
     $("#gameSearch").addEventListener("input", (event) => {
       query = event.target.value;
       render();
