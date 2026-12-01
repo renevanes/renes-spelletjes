@@ -493,5 +493,10 @@
   "v": "1.98",
   "date": "2026-12-01",
   "notes": "Het startscherm past zich nu aan grotere schermen aan, zoals een tablet, een computer of je telefoon in liggende stand. Je ziet meer spellen naast elkaar, de inhoud wordt niet te breed, en Recent, Favorieten en Vandaag staan naast het zoeken."
+ },
+ {
+  "v": "1.99",
+  "date": "2026-12-01",
+  "notes": "Nieuw: kies zelf een stijl voor de app bij Instellingen → Weergave: Klassiek, Luchtig, Speels of Kleurrijk (elk spel in zijn eigen kleur), allemaal in licht en donker. Ook nieuw is de Nacht-stand: donker, en alles (ook de spellen) een beetje donkerder en warmer, prettig voor je ogen in bed."
  }
 ]
