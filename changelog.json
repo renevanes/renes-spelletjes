@@ -503,5 +503,10 @@
   "v": "1.100",
   "date": "2026-12-01",
   "notes": "Op het hoofdscherm staat nu een knop 🎨 naast het geluid. Daarmee kies je snel een stijl (Klassiek, Luchtig, Speels of Kleurrijk) en licht, donker of nacht, zonder naar de instellingen te gaan. De knop kun je verbergen bij Instellingen → Hoofdscherm."
+ },
+ {
+  "v": "1.101",
+  "date": "2026-12-01",
+  "notes": "Terug naar het hoofdscherm werkt nu in elk spel hetzelfde. Bovenaan elk startvenster staat \"‹ Hoofdscherm\", en de knop onderaan heet \"🏠 Hoofdscherm\" in plaats van \"Menu\". Knoppen die naar het menu van het spel zelf gaan, heten nu \"☰ Spelmenu\". De ‹ linksboven in een spel en de terugknop van je telefoon brengen je naar het hoofdscherm."
  }
 ]

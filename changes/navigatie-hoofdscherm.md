@@ -1,1 +1,0 @@
-Terug naar het hoofdscherm werkt nu in elk spel hetzelfde. Bovenaan elk startvenster staat "‹ Hoofdscherm", en de knop onderaan heet "🏠 Hoofdscherm" in plaats van "Menu". Knoppen die naar het menu van het spel zelf gaan, heten nu "☰ Spelmenu". De ‹ linksboven in een spel en de terugknop van je telefoon brengen je naar het hoofdscherm.

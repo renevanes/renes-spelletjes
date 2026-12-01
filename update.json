@@ -1,11 +1,11 @@
 {
-  "versionCode": 101,
-  "versionName": "1.100",
+  "versionCode": 102,
+  "versionName": "1.101",
   "nativeLevel": 12,
-  "notes": "Op het hoofdscherm staat nu een knop \ud83c\udfa8 naast het geluid. Daarmee kies je snel een stijl (Klassiek, Luchtig, Speels of Kleurrijk) en licht, donker of nacht, zonder naar de instellingen te gaan. De knop kun je verbergen bij Instellingen \u2192 Hoofdscherm.",
+  "notes": "Terug naar het hoofdscherm werkt nu in elk spel hetzelfde. Bovenaan elk startvenster staat \"\u2039 Hoofdscherm\", en de knop onderaan heet \"\ud83c\udfe0 Hoofdscherm\" in plaats van \"Menu\". Knoppen die naar het menu van het spel zelf gaan, heten nu \"\u2630 Spelmenu\". De \u2039 linksboven in een spel en de terugknop van je telefoon brengen je naar het hoofdscherm.",
   "web": "web/index.html",
-  "webSha256": "cd4c84bdd2e9bee415911928343d84372ab7b36266ce4e24e949e1c791c783dd",
-  "webSig": "MEQCIE5P7J7BhfoNy1MHYP+QAQrQBBLGdNLyOS4QAuAUqyJyAiAZ/s+IKxfjPCUJxCdxFTocM6r/ptXP/2nsjj4T7mSaBQ==",
+  "webSha256": "70b30fd3b5ab7f40c089a43432f19969f221a89bd835de1d03a4e1d59d351d85",
+  "webSig": "MEYCIQDS0uoSBHvKVssWgU8ajtFoUtkH+bznx64+/nLFlVYZvgIhALPDm1deixvU5Kx2JW6i9nKGnnZfY4V0YNjzajceDbMW",
   "apk": "apk/Renes-spelletjes.apk",
   "feedbackUrl": "",
   "nativeHash": "157e7255acef0f79f0480b8faf45ec752ee5481ed6800a979dae8c05fceca91c"
