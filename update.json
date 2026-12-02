@@ -1,11 +1,11 @@
 {
-  "versionCode": 103,
-  "versionName": "1.102",
+  "versionCode": 104,
+  "versionName": "1.103",
   "nativeLevel": 12,
-  "notes": "Het hoofdscherm is een eigen speelhub: links een menu, een grote speeltegel en een rooster met covers. Knoppen gebruiken eigen tekeningetjes in plaats van emoji.",
+  "notes": "Logigram: twee nieuwe moeilijkheden, Beginner (3 \u00d7 3, voor wie net begint) en Meester (5 soorten \u00d7 6). Kies nu ook \"Met een straat\": de personen wonen in een rij huizen, met aanwijzingen als links, rechts en naast. Nieuwe aanwijzingen zijn \"naast\" en \"als \u2026 dan \u2026\", en er zijn nieuwe onderwerpen: vakantie, verkleedfeest, ijsjes, cadeaus, de dierentuin, boeken en taarten. Ook zijn er twee nieuwe trofee\u00ebn.",
   "web": "web/index.html",
-  "webSha256": "c9485dfddab9dce97d31de7b8c4f2dbb79522a3464b6cc1ce9748a489031f5cf",
-  "webSig": "MEYCIQC76iUGn7WXDUgGuNJMpr5kWhAILC+A0YBEw9CPIBaRoAIhAIZ0JEHHR3CJueMEEGFU2r7Tic6vnwc32W/OqiCPpoEj",
+  "webSha256": "7203a76c77d3f2acc03efcc619d563d20e9693612ee50f369a7cb5c9f97981a2",
+  "webSig": "MEYCIQDP1QB8F+THCrNWRO9+CswsGDNdVqjZQXImSZcdVWrLDwIhAKIwDVBrbTICLxbf6m6C32KQJbCiQTx7x28AXIBMB8xd",
   "apk": "apk/Renes-spelletjes.apk",
   "feedbackUrl": "",
   "nativeHash": "157e7255acef0f79f0480b8faf45ec752ee5481ed6800a979dae8c05fceca91c"
