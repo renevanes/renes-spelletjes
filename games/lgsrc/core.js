@@ -1,15 +1,17 @@
   /* ================= core.js: puzzle model, logical solver, generator, Dutch clue text, hints, marks (no DOM) ================= */
   const NO = 1, YES = 2, AUTO = 3;          // marks: 0 empty, 1 ✗, 2 ✓, 3 ✗ set automatically
   const LEVELS = {
+    beginner: { name: 'Beginner', K: 3, N: 3, max: 1, ord: [0, 0], w: { is: 2, not: 5, nor: 2.5 } },
     makkelijk: { name: 'Makkelijk', K: 3, N: 4, max: 1, ord: [0, 1], w: { is: 3, not: 5, nor: 2, ext: 1.2 } },
     normaal: { name: 'Normaal', K: 4, N: 4, max: 2, ord: [1, 1], w: { is: 1.5, not: 3, nor: 2, or: 3, cmp: 3, ext: .8, list: 1 }, need: [2, 0] },
-    moeilijk: { name: 'Moeilijk', K: 4, N: 5, max: 3, ord: [1, 2], w: { is: .8, not: 2, nor: 2, or: 3, cmp: 3, dif: 2.2, list: 1.2, pair: 1.6, ext: .5 }, need: [2, 1] },
-    expert: { name: 'Expert', K: 5, N: 5, max: 3, ord: [2, 2], w: { is: .3, not: 1.4, nor: 2, or: 3, cmp: 3, dif: 3, list: 1.6, pair: 2, ext: .4 }, need: [3, 3], maxIs: 1 },
+    moeilijk: { name: 'Moeilijk', K: 4, N: 5, max: 3, ord: [1, 2], w: { is: .8, not: 2, nor: 2, or: 3, cmp: 3, dif: 2.2, nb: 1.4, list: 1.2, pair: 1.6, ext: .5 }, need: [2, 1] },
+    expert: { name: 'Expert', K: 5, N: 5, max: 3, ord: [2, 2], w: { is: .3, not: 1.4, nor: 2, or: 3, cmp: 3, dif: 3, nb: 1.8, ift: 1.4, list: 1.6, pair: 2, ext: .4 }, need: [3, 3], maxIs: 1 },
+    meester: { name: 'Meester', K: 5, N: 6, max: 3, ord: [2, 3], w: { not: 1.2, nor: 1.6, or: 3, cmp: 2.6, dif: 2.6, nb: 2.4, ift: 2.4, list: 1.6, pair: 2.2, ext: .3 }, need: [5, 5], maxIs: 0 },
   };
   const LVL_KEYS = Object.keys(LEVELS);
-  const CLUE_LVL = { is: 1, not: 1, nor: 1, ext: 1, or: 2, cmp: 2, list: 2, dif: 3, pair: 3 };
+  const CLUE_LVL = { is: 1, not: 1, nor: 1, ext: 1, or: 2, cmp: 2, list: 2, dif: 3, pair: 3, nb: 3, ift: 3 };
   // removal order when minimising: simple clues go first, so the harder ones stay
-  const SIMPLE = { is: 0, ext: 1, not: 2, nor: 3, list: 4, or: 5, cmp: 6, pair: 7, dif: 8 };
+  const SIMPLE = { is: 0, ext: 1, not: 2, nor: 3, list: 4, or: 5, cmp: 6, pair: 7, dif: 8, nb: 9, ift: 10 };
 
   function rng(seed) { let s = seed >>> 0; return () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
   const hashStr = s => { let h = 2166136261 >>> 0; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h >>> 0; };
@@ -29,12 +31,14 @@
     const [n, g, em, sh] = raw, it = { n, g: g || '', em: em || '', lab: sh || n, sh: sh || n };
     return it;
   }
-  function pickCats(R, grp, L) {
+  function pickCats(R, grp, L, opts = {}) {
     const pool = CATS.filter(c => c.g.includes(grp));
     for (let t = 0; t < 50; t++) {
-      const nOrd = L.ord[0] + Math.floor(R() * (L.ord[1] - L.ord[0] + 1));
+      let nOrd = L.ord[0] + Math.floor(R() * (L.ord[1] - L.ord[0] + 1));
       const ord = shuffle(R, pool.filter(c => c.ord)), plain = shuffle(R, pool.filter(c => !c.ord));
       const out = [];
+      // a puzzle with a street: the houses in a row are always one of the kinds
+      if (opts.rij) { out.push(CAT.rij); nOrd = Math.max(nOrd, 1); }
       const ok = c => !out.some(o => (o.ex || []).includes(c.id) || (c.ex || []).includes(o.id));
       for (const c of ord) if (out.length < nOrd && ok(c)) out.push(c);
       for (const c of plain) if (out.length < L.K - 1 && ok(c)) out.push(c);
@@ -42,11 +46,11 @@
     }
     throw new Error('geen categorieën');
   }
-  function buildBase(R, lvl) {
+  function buildBase(R, lvl, opts = {}) {
     const L = LEVELS[lvl], K = L.K, N = L.N, grp = R() < .62 ? 'c' : 'a';
     const names = shuffle(R, NAMES[grp].slice()).slice(0, N).sort((a, b) => a.localeCompare(b, 'nl'));
     const cats = [{ id: 'naam', anchor: true, label: GROUP[grp].label, pl: GROUP[grp].pl, items: names.map(n => ({ n, lab: n, sh: n })) }];
-    for (const C of pickCats(R, grp, L)) {
+    for (const C of pickCats(R, grp, L, opts)) {
       let items;
       if (C.ord) {
         const vals = C.ord.vals[grp](R, N);
@@ -61,12 +65,14 @@
     // the hidden solution: ent[g] = the person (index in category 0) that item g belongs to
     const ent = [];
     for (let c = 0; c < K; c++) { const p = c ? shuffle(R, [...Array(N).keys()]) : [...Array(N).keys()]; for (let i = 0; i < N; i++) ent.push(p[i]); }
-    return { v: 1, lvl, K, N, grp, cats, ent, clues: [] };
+    return { v: 1, lvl, K, N, grp, cats, ent, clues: [], rij: !!opts.rij };
   }
   const catOf = (P, g) => Math.floor(g / P.N);
   const itemOf = (P, g) => P.cats[catOf(P, g)].items[g % P.N];
   const inv = P => { const r = []; for (let c = 0; c < P.K; c++) { r.push([]); for (let i = 0; i < P.N; i++) r[c][P.ent[c * P.N + i]] = c * P.N + i; } return r; };
   const ordCats = P => P.cats.map((c, i) => c.ord ? i : -1).filter(i => i >= 0);
+  // ordered kinds where "naast" means something (positions without gaps: houses in a row, days, finish places)
+  const nbCats = P => ordCats(P).filter(o => CAT[P.cats[o].id].ord.nb);
 
   /* ---------- Dutch phrases ---------- */
   function fill(t, it) {
@@ -110,6 +116,20 @@
     if (kind === 'nor') return sent([C.v, `${fill(C.no, i1)} en ook ${fill(C.no, i2)}`, C.p]);
     return sent([C.v, `${fill(C.o, i1)} of ${fill(C.o, i2)}`, C.p]);
   }
+  // "als"-clause (verb last) and the "dan"-clause (verb first): "als Anna een appel meeneemt, dan woont Bram in Delft"
+  const SEP = ['mee', 'op', 'uit'];
+  function subClause(P, x, y) {
+    if (catOf(P, y) === 0 && catOf(P, x) !== 0) [x, y] = [y, x];
+    const [v, o, p] = pred(P, y), subj = ref(P, x);
+    if (SEP.includes(p)) return sent([subj, o, p + v]);
+    if (p === 'spelen') return sent([subj, o, v, p]);
+    return sent([subj, o, p, v]);
+  }
+  function invClause(P, x, y) {
+    if (catOf(P, y) === 0 && catOf(P, x) !== 0) [x, y] = [y, x];
+    const [v, o, p] = pred(P, y);
+    return sent([v, ref(P, x), o, p]);
+  }
   function clueText(P, k) {
     const t = k.t, R = ref.bind(null, P);
     switch (t) {
@@ -137,6 +157,8 @@
         const O = CAT[P.cats[k.o].id].ord, [x, y, ph] = k.f ? [k.b, k.a, O.dlt(k.d)] : [k.a, k.b, O.dgt(k.d)];
         return `${cap(R(x))} ${ph[0]} ${R(y)}${ph[1] ? ' ' + ph[1] : ''}.`;
       }
+      case 'nb': { const O = CAT[P.cats[k.o].id].ord; return `${cap(R(k.a))} ${O.nb} ${R(k.b)}.`; }
+      case 'ift': return `Als ${subClause(P, k.a, k.b)}, dan ${invClause(P, k.c, k.e)}.`;
       case 'list': {
         const G = GROUP[P.grp], refs = k.xs.map(R), n = k.xs.length;
         if (n === P.N) return `De ${NUMW[n]} ${G.pl} zijn ${joinEn(refs)}.`;
@@ -154,6 +176,7 @@
   /* ---------- the truth of a clue for a complete assignment (ent: item -> person) ---------- */
   function holds(P, k, ent) {
     const N = P.N, valOf = (g, o) => { const e = ent[g]; for (let i = 0; i < N; i++) if (ent[o * N + i] === e) return P.cats[o].items[i].val; return NaN; };
+    const posOf = (g, o) => { const e = ent[g]; for (let i = 0; i < N; i++) if (ent[o * N + i] === e) return i; return NaN; };
     switch (k.t) {
       case 'is': case 'ext': return ent[k.a] === ent[k.b];
       case 'not': return ent[k.a] !== ent[k.b];
@@ -161,6 +184,8 @@
       case 'or': return catOf(P, k.bs[0]) === catOf(P, k.bs[1]) ? (ent[k.a] === ent[k.bs[0]] || ent[k.a] === ent[k.bs[1]]) : ((ent[k.a] === ent[k.bs[0]]) !== (ent[k.a] === ent[k.bs[1]]));
       case 'cmp': return valOf(k.a, k.o) < valOf(k.b, k.o);
       case 'dif': return valOf(k.a, k.o) - valOf(k.b, k.o) === k.d;
+      case 'nb': return ent[k.a] !== ent[k.b] && Math.abs(posOf(k.a, k.o) - posOf(k.b, k.o)) === 1;
+      case 'ift': return ent[k.a] !== ent[k.b] || ent[k.c] === ent[k.e];
       case 'list': return new Set(k.xs.map(g => ent[g])).size === k.xs.length;
       case 'pair': { const e1 = ent[k.xs[0]], e2 = ent[k.xs[1]], f1 = ent[k.ys[0]], f2 = ent[k.ys[1]]; return e1 !== e2 && ((e1 === f1 && e2 === f2) || (e1 === f2 && e2 === f1)); }
     }
@@ -261,12 +286,12 @@
           }
           break;
         }
-        case 'cmp': case 'dif': {
+        case 'cmp': case 'dif': case 'nb': {
           if (lv !== CLUE_LVL[k.t]) break;
           if (C(k.a) !== C(k.b)) d(k.a, k.b, NO);
           const oc = k.o, V = P.cats[oc].items.map(it => it.val);
-          const okA = (ka, pb) => k.t === 'cmp' ? pb.some(m => ka < m) : pb.some(m => V[ka] - V[m] === k.d);
-          const okB = (kb, pa) => k.t === 'cmp' ? pa.some(m => m < kb) : pa.some(m => V[m] - V[kb] === k.d);
+          const okA = (ka, pb) => k.t === 'cmp' ? pb.some(m => ka < m) : k.t === 'nb' ? pb.some(m => Math.abs(ka - m) === 1) : pb.some(m => V[ka] - V[m] === k.d);
+          const okB = (kb, pa) => k.t === 'cmp' ? pa.some(m => m < kb) : k.t === 'nb' ? pa.some(m => Math.abs(m - kb) === 1) : pa.some(m => V[m] - V[kb] === k.d);
           const pa = opts(k.a, oc), pb = opts(k.b, oc);
           if (!pa.length || !pb.length) return bad();
           for (const ka of pa) if (!okA(ka, pb)) d(k.a, oc * N + ka, NO, ['co', ci, k.b]);
@@ -286,6 +311,13 @@
               if (stop) break;
             }
           }
+          break;
+        }
+        case 'ift': {
+          // als a hoort bij b, dan hoort c bij e: forwards when the first part is known, backwards when the second part is ruled out
+          if (lv !== 3) break;
+          if (M[k.a * T + k.b] === YES) d(k.c, k.e, YES, ['iw', ci, k.a, k.b, YES]);
+          if (M[k.c * T + k.e] === NO) d(k.a, k.b, NO, ['iw', ci, k.c, k.e, NO]);
           break;
         }
         case 'pair': {
@@ -343,6 +375,22 @@
         let d = va - vb; if (d < 0) { [a, b] = [b, a]; d = -d; }
         return t === 'cmp' ? { t, a: b, b: a, o, f: R() < .5 ? 1 : 0 } : { t, a, b, o, d, f: R() < .5 ? 1 : 0 };
       }
+      case 'nb': {
+        const nbs = nbCats(P); if (!nbs.length) return null;
+        const o = pick(R, nbs), i = Math.floor(R() * (N - 1)), [p1, p2] = shuffle(R, [ent[o * N + i], ent[o * N + i + 1]]);
+        const ca = R() < .55 ? 0 : rc([o]), cb = R() < .5 ? ca : rc([o]);
+        return { t, a: it(ca, p1), b: it(cb, p2), o };
+      }
+      case 'ift': {
+        // a true "als ... dan ...": either both parts true, or both false (then it works backwards)
+        const ca = anchorFirst(), cb = rc([ca]), cc = R() < .5 ? 0 : rc(), cd = rc([cc]);
+        if (cd < 0 || cb < 0) return null;
+        let a, b, c, e;
+        if (R() < .5) { const p1 = re(), p2 = re(); a = it(ca, p1); b = it(cb, p1); c = it(cc, p2); e = it(cd, p2); }
+        else { const p1 = re(), q1 = re([p1]), p2 = re(), q2 = re([p2]); a = it(ca, p1); b = it(cb, q1); c = it(cc, p2); e = it(cd, q2); }
+        if ((a === c && b === e) || (a === e && b === c)) return null;
+        return { t, a, b, c, e };
+      }
       case 'list': {
         const n = LEVELS[P.lvl].max >= 3 && R() < .65 ? N : Math.max(3, N - 1);
         const es = shuffle(R, [...Array(N).keys()]).slice(0, n), used = {};
@@ -357,18 +405,20 @@
     }
     return null;
   }
-  const clueKey = k => k.t + ':' + [k.a, k.b, ...(k.bs || []).slice().sort(), ...(k.xs || []).slice().sort(), ...(k.ys || []).slice().sort(), k.d].join(',');
+  const clueKey = k => k.t + ':' + [k.a, k.b, ...(k.bs || []).slice().sort(), ...(k.xs || []).slice().sort(), ...(k.ys || []).slice().sort(), k.d, k.c, k.e].join(',');
 
   /* ---------- the generator: add clues until the logic solver finishes, then drop every clue that is not needed ----------
      A generator function, so the app can run it in small slices (the screen never freezes) and Node can run it at once. */
-  function* genIter(lvl, seed) {
+  function* genIter(lvl, seed, opts = {}) {
     const L = LEVELS[lvl];
     let best = null;
     for (let attempt = 0; attempt < 14; attempt++) {
       const R = rng((seed + attempt * 0x9E3779B1) >>> 0);
-      const P = buildBase(R, lvl), I = inv(P), T = P.K * P.N;
-      const types = Object.keys(L.w).filter(t => ordCats(P).length || !['ext', 'cmp', 'dif'].includes(t)), wsum = types.reduce((s, t) => s + L.w[t], 0);
-      const wpick = () => { let r = R() * wsum; for (const t of types) { r -= L.w[t]; if (r <= 0) return t; } return types[types.length - 1]; };
+      const P = buildBase(R, lvl, opts), I = inv(P), T = P.K * P.N;
+      // a street puzzle leans on "naast", left and right
+      const W = Object.assign({}, L.w); if (P.rij) { if (W.nb) W.nb *= 2.5; if (W.cmp) W.cmp *= 1.3; }
+      const types = Object.keys(W).filter(t => (ordCats(P).length || !['ext', 'cmp', 'dif'].includes(t)) && (t !== 'nb' || nbCats(P).length)), wsum = types.reduce((s, t) => s + W[t], 0);
+      const wpick = () => { let r = R() * wsum; for (const t of types) { r -= W[t]; if (r <= 0) return t; } return types[types.length - 1]; };
       let M = new Int8Array(T * T), chosen = [], keys = new Set(), fails = 0, solved = false;
       while (chosen.length < 70) {
         const k = randClue(P, R, wpick(), I); if (!k) continue;
@@ -407,7 +457,7 @@
     for (const k of P.clues) k.txt = clueText(P, k);
     return P;
   }
-  function generate(lvl, seed) { const it = genIter(lvl, seed); let r; while (!(r = it.next()).done); return r.value; }
+  function generate(lvl, seed, opts) { const it = genIter(lvl, seed, opts); let r; while (!(r = it.next()).done); return r.value; }
 
   /* ---------- marks (the player's grid) ---------- */
   const T_ = P => P.K * P.N;
@@ -476,10 +526,10 @@
         const k = P.clues[w[1]];
         const why = k.t === 'or' && catOf(P, k.bs[0]) === catOf(P, k.bs[1]) ? ` De aanwijzing laat voor ${ref(P, k.a)} maar twee ${plOf(catOf(P, k.bs[0]))} over, dus alle andere vallen af.`
           : k.t === 'or' ? ` Precies één van de twee is waar, dus het gaat om twee verschillende personen.`
-          : k.t === 'cmp' || k.t === 'dif' ? ` Een vergelijking gaat altijd over twee verschillende personen.`
+          : k.t === 'cmp' || k.t === 'dif' || k.t === 'nb' ? ` Een vergelijking gaat altijd over twee verschillende personen.`
           : k.t === 'list' ? ` De personen in deze aanwijzing zijn allemaal verschillend.`
           : k.t === 'pair' ? ` ${cap(joinEn(k.xs.map(x => ref(P, x))))} hebben samen ${joinEn(k.ys.map(y => nm(P, y)))}. Zij hebben dus geen andere ${plOf(catOf(P, k.ys[0]))}, en niemand anders heeft ${joinOr(k.ys.map(y => nm(P, y)))}.` : '';
-        const tip = k.t === 'cmp' || k.t === 'dif' || k.t === 'list' || (k.t === 'or' && catOf(P, k.bs[0]) !== catOf(P, k.bs[1])) ? `Lees ${A(w[1])}: welke twee kunnen daardoor niet dezelfde persoon zijn?`
+        const tip = k.t === 'cmp' || k.t === 'dif' || k.t === 'nb' || k.t === 'list' || (k.t === 'or' && catOf(P, k.bs[0]) !== catOf(P, k.bs[1])) ? `Lees ${A(w[1])}: welke twee kunnen daardoor niet dezelfde persoon zijn?`
           : k.t === 'pair' ? `Lees ${A(w[1])}: wat betekent dat voor de anderen, en voor wat die twee verder hebben?`
           : k.t === 'or' ? `Lees ${A(w[1])}: welke ${plOf(catOf(P, k.bs[0]))} vallen daardoor af?`
           : `Lees ${A(w[1])} nog eens goed: daar staat iets in dat je direct in het rooster kunt zetten.`;
@@ -491,9 +541,10 @@
       case 'co': {
         const k = P.clues[w[1]], other = w[2], oc = k.o, l = []; for (let j = 0; j < N; j++) if (M[other * T + oc * N + j] !== NO) l.push(oc * N + j);
         const tip = `${cap(A(w[1]))} vergelijkt ${ref(P, k.a)} en ${ref(P, k.b)}. Kijk welke ${P.cats[oc].pl} voor elk van de twee nog kunnen, en welke daardoor onmogelijk worden.`;
-        if (catOf(P, other) === oc || l.length === N) return { name: 'Vergelijken', tip, text: `${cap(A(w[1]))} zegt ${q(w[1])}. Daardoor kan dit niet: ${conclusion}. Tip: bij "ouder/jonger" of "meer/minder" vallen de uiterste waarden vaak als eerste af.`, refs: [], clue: w[1] };
-        return { name: 'Vergelijken', tip,
-          text: `Bij ${ref(P, other)} kan nog alleen ${joinOr(l.map(g => nm(P, g)))}. ${cap(A(w[1]))} zegt ${q(w[1])}. Dan past het niet meer: ${conclusion}. Tip: schrijf bij een vergelijking voor beide personen op wat nog kan en schuif ze tegen elkaar.`, refs: l.map(g => [other, g]), clue: w[1] };
+        const nbTip = k.t === 'nb' ? ` Tip: "naast" betekent één plek ernaast, links of rechts. Aan de rand heb je maar één buur.` : '';
+        if (catOf(P, other) === oc || l.length === N) return { name: k.t === 'nb' ? 'Naast elkaar' : 'Vergelijken', tip, text: `${cap(A(w[1]))} zegt ${q(w[1])}. Daardoor kan dit niet: ${conclusion}.${nbTip || ' Tip: bij "ouder/jonger" of "meer/minder" vallen de uiterste waarden vaak als eerste af.'}`, refs: [], clue: w[1] };
+        return { name: k.t === 'nb' ? 'Naast elkaar' : 'Vergelijken', tip,
+          text: `Bij ${ref(P, other)} kan nog alleen ${joinOr(l.map(g => nm(P, g)))}. ${cap(A(w[1]))} zegt ${q(w[1])}. Dan past het niet meer: ${conclusion}.${nbTip || ' Tip: schrijf bij een vergelijking voor beide personen op wat nog kan en schuif ze tegen elkaar.'}`, refs: l.map(g => [other, g]), clue: w[1] };
       }
       case 'lc': {
         // a list clue that names everybody: z must be one of the named; all but one are ruled out
@@ -505,6 +556,14 @@
         const others = k.xs.filter(L => L !== y), refs = others.filter(L => catOf(P, L) !== zc).map(L => [z, L]);
         return { name: 'Lijst met iedereen', tip: `${cap(A(w[1]))} noemt alle ${NUMW[k.xs.length]} ${G.pl}. Iedereen is dus één van deze ${NUMW[k.xs.length]}. Ga de ${plOf(zc)} langs die er niet in staan: bij welke past nog maar één persoon uit de lijst?`,
           text: `${cap(A(w[1]))} noemt alle ${NUMW[k.xs.length]} ${G.pl}: ${joinEn(k.xs.map(L => ref(P, L)))}. ${P.grp === 'c' ? 'Elk kind' : 'Elke vriend'} is dus precies één van deze ${NUMW[k.xs.length]}, ook ${ref(P, z)}. Maar ${ref(P, z)} is ${joinEn(others.map(L => 'niet ' + why(L)))}. Dan blijft er maar één over: ${ref(P, y)}. Dus: ${conclusion}. Tip: zie zo'n lijst als alle ${G.pl} op een rij. Tel bij elk ding dat er niet in staat, hoeveel personen uit de lijst nog kunnen; blijft er één over, dan heb je een ✓.`, refs, clue: w[1] };
+      }
+      case 'iw': {
+        // "als ... dan ...": forwards (the first part is known) or backwards (the second part cannot be)
+        const fwd = w[4] === YES;
+        return { name: 'Als … dan …', tip: fwd ? `${cap(A(w[1]))} begint met "als". Weet je al of dat eerste deel klopt?` : `${cap(A(w[1]))}: kan het deel na "dan" nog wel kloppen?`,
+          text: fwd ? `${cap(A(w[1]))} zegt ${q(w[1])}. Het eerste deel klopt: ${st(w[2], w[3], YES, false)} (${inRoster(w[2], w[3])}). Dan moet het tweede deel ook kloppen: ${conclusion}.`
+            : `${cap(A(w[1]))} zegt ${q(w[1])}. Maar het deel na "dan" klopt niet: ${st(w[2], w[3], NO, false)} (${inRoster(w[2], w[3])}). Zou het eerste deel kloppen, dan moest het tweede deel ook kloppen. Het eerste deel klopt dus niet: ${conclusion}. Tip: bij "als … dan …" mag je ook achteruit redeneren.`,
+          refs: [[w[2], w[3]]], clue: w[1] };
       }
       case 'ey': {
         const c = P.cats[catOf(P, w[2])];

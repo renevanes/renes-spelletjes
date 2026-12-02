@@ -16,7 +16,7 @@ const PERMS = {};
 function countSolutions(P, clues, limit = 2) {
   const K = P.K, N = P.N, ps = PERMS[N] || (PERMS[N] = perms(N)), ent = new Array(K * N).fill(-1);
   for (let i = 0; i < N; i++) ent[i] = i;
-  const cats = k => { const g = [k.a, k.b, ...(k.bs || []), ...(k.xs || []), ...(k.ys || [])].filter(x => x != null).map(x => Math.floor(x / N)); if (k.o != null) g.push(k.o); return Math.max(...g); };
+  const cats = k => { const g = [k.a, k.b, k.c, k.e, ...(k.bs || []), ...(k.xs || []), ...(k.ys || [])].filter(x => x != null).map(x => Math.floor(x / N)); if (k.o != null) g.push(k.o); return Math.max(...g); };
   const byDepth = [...Array(K)].map(() => []); for (const k of clues) byDepth[cats(k)].push(k);
   for (const k of byDepth[0]) if (!Core.holds(P, k, ent)) return 0;
   let n = 0;
@@ -74,6 +74,10 @@ function badSentence(s) { if (!/^[A-ZÀ-Ý]/.test(s)) return 'geen hoofdletter';
     [{ t: 'pair', xs: [A, B], ys: [appel, druif] }, 'Anna en Bram: de een neemt een appel mee en de ander druiven.'],
     [{ t: 'pair', xs: [C, D], ys: [j8, j12] }, 'Cas en Daan: de een is 8 jaar en de ander 12 jaar.'],
   ];
+  // "als ... dan ..." (verb last in the als-part, verb first after dan)
+  T.push([{ t: 'ift', a: A, b: kat, c: B, e: appel }, 'Als Anna een kat heeft, dan neemt Bram een appel mee.']);
+  T.push([{ t: 'ift', a: druif, b: C, c: hond, e: j8 }, 'Als Cas druiven meeneemt, dan is het baasje van de hond 8 jaar.']);
+  T.push([{ t: 'ift', a: j10, b: konijn, c: D, e: peer }, 'Als de 10-jarige een konijn heeft, dan neemt Daan een peer mee.']);
   for (const [k, want] of T) { const got = Core.clueText(P, k); ok(`zin: ${want}`, got === want, `kreeg: "${got}"`); }
   ok('zin: stelling met naam als onderwerp', Core.stmt(P, kat, B, false) === 'Bram heeft geen kat');
   ok('zin: stelling zonder hoofdletter', Core.stmt(P, druif, appel, false, false).startsWith('degene met de druiven'));
@@ -105,6 +109,23 @@ function badSentence(s) { if (!/^[A-ZÀ-Ý]/.test(s)) return 'geen hoofdletter';
   one('uit', 25, 'a', 'Anna gaf €25 uit'); one('uit', 25, 'a', 'degene die €25 uitgaf', 'ref');
   one('lang', 135, 'c', 'Anna is 135 cm lang'); one('lang', 135, 'c', 'degene van 135 cm', 'ref');
   one('jaar', 45, 'a', 'de 45-jarige', 'ref');
+  one('rij', 2, 'c', 'Anna woont in het tweede huis'); one('rij', 3, 'c', 'Anna woont niet in het derde huis', 'neg'); one('rij', 1, 'a', 'de bewoner van het eerste huis', 'ref'); one('rij', 2, 'c', 'het kind uit het tweede huis', 'ref');
+  one('land', ['Spanje'], 'c', 'Anna gaat naar Spanje op vakantie'); one('land', ['Spanje'], 'a', 'degene die naar Spanje gaat', 'ref');
+  one('pak', ['piraat'], 'c', 'Anna gaat als piraat naar het verkleedfeest'); one('pak', ['piraat'], 'c', 'Anna gaat niet als piraat naar het verkleedfeest', 'neg'); one('pak', ['piraat'], 'c', 'de piraat', 'ref');
+  one('ijs', ['vanille-ijsje', 'het'], 'c', 'Anna eet een vanille-ijsje'); one('ijs', ['vanille-ijsje', 'het'], 'c', 'degene met het vanille-ijsje', 'ref');
+  one('cadeau', ['puzzel', 'de'], 'c', 'Anna krijgt een puzzel cadeau'); one('cadeau', ['puzzel', 'de'], 'c', 'Anna krijgt geen puzzel cadeau', 'neg'); one('cadeau', ['boek', 'het'], 'c', 'degene die een boek krijgt', 'ref');
+  one('zoo', ['zebra', 'de'], 'c', 'Anna tekent een zebra in de dierentuin'); one('zoo', ['nijlpaard', 'het'], 'c', 'degene die een nijlpaard tekent', 'ref');
+  one('boek', ['kookboek', 'het'], 'a', 'Anna leest een kookboek'); one('taart', ['appeltaart', 'de'], 'a', 'Anna bakt geen appeltaart', 'neg'); one('taart', ['appeltaart', 'de'], 'a', 'degene met de appeltaart', 'ref');
+  // a street: left, right and next to
+  {
+    const C = CAT.rij, items = [1, 2, 3, 4].map(v => ({ n: C.ord.n(v), val: v, lab: C.ord.lab(v), sh: C.ord.sh(v) }));
+    const Q = { K: 2, N: 4, grp: 'c', clues: [], cats: [{ id: 'naam', anchor: true, items: ['Anna', 'Bram', 'Cas', 'Daan'].map(n => ({ n, lab: n })) }, { id: 'rij', ord: true, items }], ent: [0, 1, 2, 3, 2, 0, 3, 1] };
+    const W = [[{ t: 'nb', a: 0, b: 3, o: 1 }, 'Anna woont naast Daan.'], [{ t: 'cmp', a: 1, b: 0, o: 1, f: 0 }, 'Bram woont links van Anna.'], [{ t: 'cmp', a: 1, b: 0, o: 1, f: 1 }, 'Anna woont rechts van Bram.'],
+      [{ t: 'dif', a: 2, b: 1, o: 1, d: 1, f: 0 }, 'Cas woont direct rechts van Bram.'], [{ t: 'dif', a: 2, b: 0, o: 1, d: 3, f: 1 }, 'Anna woont drie huizen links van Cas.'], [{ t: 'ext', a: 0, b: 4, o: 1 }, 'Anna woont in het eerste huis, helemaal links.']];
+    for (const [k, want] of W) { const got = Core.clueText(Q, k); ok(`zin: ${want}`, got === want, `kreeg: "${got}"`); }
+    ok('naast: klopt alleen voor buren', Core.holds(Q, { t: 'nb', a: 1, b: 3, o: 1 }, Q.ent) && Core.holds(Q, { t: 'nb', a: 0, b: 2, o: 1 }, Q.ent) && !Core.holds(Q, { t: 'nb', a: 0, b: 1, o: 1 }, Q.ent), '');
+    ok('als-dan: waar als het eerste deel niet klopt of het tweede wel', Core.holds(Q, { t: 'ift', a: 0, b: 4, c: 1, e: 4 }, Q.ent) && Core.holds(Q, { t: 'ift', a: 0, b: 5, c: 1, e: 7 }, Q.ent) && !Core.holds(Q, { t: 'ift', a: 0, b: 5, c: 1, e: 4 }, Q.ent));
+  }
   ok('duur in woorden', [[15, 'een kwartier'], [30, 'een half uur'], [45, 'drie kwartier'], [60, 'een uur'], [75, 'een uur en een kwartier'], [90, 'anderhalf uur'], [120, 'twee uur'], [150, 'tweeënhalf uur'], [165, 'twee uur en drie kwartier'], [180, 'drie uur']].every(([m, w]) => dur(m) === w), [15, 30, 45, 60, 75, 90, 120, 150, 165, 180].map(dur).join(' | '));
   const dd = CAT.dag.ord, rc = CAT.race.ord, bd = CAT.bed.ord;
   ok('vergelijkingen', dd.dgt(1).join(' ') === 'komt precies een dag later spelen dan' && dd.dlt(2)[0] === 'komt precies twee dagen eerder spelen dan' && rc.dgt(1)[0] === 'finishte direct na' && rc.dlt(2)[0] === 'finishte twee plaatsen vóór' && bd.dgt(30)[0] === 'gaat precies een half uur later naar bed dan');
@@ -153,13 +174,22 @@ function badSentence(s) { if (!/^[A-ZÀ-Ý]/.test(s)) return 'geen hoofdletter';
   ok('dagpuzzel: niveau per weekdag', d1.lvl === 'makkelijk' && Core.dailyFor('2026-11-22').lvl === 'moeilijk' && Core.dailyFor('2026-11-21').lvl === 'expert', [d1.lvl, d3.lvl].join());
 }
 
+/* ---------- puzzles with a street: the houses in a row are always there ---------- */
+for (const lvl of Core.LVL_KEYS) {
+  let n = 0, bad = 0;
+  for (let s = 0; s < 12; s++) { const P = Core.generate(lvl, 777 + s, { rij: true }); n++; if (!P.cats.some(c => c.id === 'rij') || !Core.solve(P, { max: Core.LEVELS[lvl].max }).solved || P.clues.some(k => !Core.holds(P, k, P.ent))) bad++; }
+  ok(`${lvl}: puzzel met een straat`, !bad, `${bad}/${n}`);
+}
+
 /* ---------- many generated puzzles per level ---------- */
 const report = [];
 for (const lvl of Core.LVL_KEYS) {
   const L = Core.LEVELS[lvl], times = [], clueN = [], typeN = {}, grades = { l2: 0, l3: 0 };
   let truthBad = 0, notUnique = 0, notLogic = 0, redundant = 0, uniqRed = 0, uniqChecked = 0, sentBad = 0, hintBad = 0, hintSteps = 0, hintTexts = 0, solverWrong = 0, needMiss = 0;
   const sentEx = [];
-  for (let s = 0; s < COUNT; s++) {
+  // the exhaustive uniqueness check is slow with 6 per kind (720^4 orderings), so fewer Meester puzzles
+  const CNT = L.N >= 6 ? Math.max(10, Math.ceil(COUNT / 6)) : COUNT;
+  for (let s = 0; s < CNT; s++) {
     const seed = (s * 2654435761 + 12345 + lvl.length) >>> 0;
     const t0 = performance.now(); const P = Core.generate(lvl, seed); times.push(performance.now() - t0);
     clueN.push(P.clues.length); for (const k of P.clues) typeN[k.t] = (typeN[k.t] || 0) + 1;
@@ -177,7 +207,7 @@ for (const lvl of Core.LVL_KEYS) {
     }
     for (const k of P.clues) { const e = badSentence(k.txt); if (e) { sentBad++; if (sentEx.length < 5) sentEx.push(e + ': ' + k.txt); } }
     // hints from an empty grid: every hint is a correct deduction and together they solve the puzzle
-    if (s < Math.max(40, COUNT / 3)) {
+    if (s < Math.max(40, CNT / 3)) {
       const mk = Core.newMarks(P), T = P.K * P.N; let n = 0, bad = false;
       while (n < 2000) {
         const h = Core.hint(P, mk); if (!h) break; n++;
@@ -199,9 +229,9 @@ for (const lvl of Core.LVL_KEYS) {
   ok(`${lvl}: geen overbodige aanwijzing (voor de logica)`, redundant === 0, redundant);
   ok(`${lvl}: zinnen goed gevormd`, sentBad === 0, sentEx.join(' | '));
   ok(`${lvl}: hints lossen de puzzel stap voor stap op`, hintBad === 0, hintBad + ' ' + sentEx.join(' | '));
-  ok(`${lvl}: moeilijkheid gehaald (≥ 97%)`, needMiss <= COUNT * .03, needMiss);
+  ok(`${lvl}: moeilijkheid gehaald (≥ 97%)`, needMiss <= CNT * .03, needMiss);
   ok(`${lvl}: snel genoeg (gem. < 60 ms in Node)`, avg < 60, avg.toFixed(1));
-  report.push(`${lvl.padEnd(9)} ${COUNT} puzzels · ${L.K}×${L.N} · aanwijzingen gem. ${(clueN.reduce((a, b) => a + b, 0) / COUNT).toFixed(1)} (${Math.min(...clueN)}–${Math.max(...clueN)}) · tijd gem. ${avg.toFixed(1)} ms, mediaan ${med.toFixed(1)}, p95 ${p95.toFixed(1)}, max ${mx.toFixed(1)} · stappen niveau 2/3 gem. ${(grades.l2 / COUNT).toFixed(1)}/${(grades.l3 / COUNT).toFixed(1)} · voor uniekheid overbodig ${uniqRed}/${uniqChecked} · moeilijkheid gemist ${needMiss} · hints ${hintTexts}\n           soorten: ${Object.entries(typeN).map(([t, n]) => t + ' ' + n).join(', ')}`);
+  report.push(`${lvl.padEnd(9)} ${CNT} puzzels · ${L.K}×${L.N} · aanwijzingen gem. ${(clueN.reduce((a, b) => a + b, 0) / CNT).toFixed(1)} (${Math.min(...clueN)}–${Math.max(...clueN)}) · tijd gem. ${avg.toFixed(1)} ms, mediaan ${med.toFixed(1)}, p95 ${p95.toFixed(1)}, max ${mx.toFixed(1)} · stappen niveau 2/3 gem. ${(grades.l2 / CNT).toFixed(1)}/${(grades.l3 / CNT).toFixed(1)} · voor uniekheid overbodig ${uniqRed}/${uniqChecked} · moeilijkheid gemist ${needMiss} · hints ${hintTexts}\n           soorten: ${Object.entries(typeN).map(([t, n]) => t + ' ' + n).join(', ')}`);
 }
 console.log('\n' + report.join('\n'));
 console.log(`\n${pass} geslaagd, ${fail} mislukt`);

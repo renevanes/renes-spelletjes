@@ -102,7 +102,9 @@ g = {
               "    ['lg3', '🎓', 'Meesterbrein', 'Los een logigram op Expert op', S => (S.lg.expert || 0) >= 1],\n"
               "    ['lg4', '📅', 'Dagelijkse denker', 'Los 7 puzzels van de dag op in Logigram', S => (S.lg.dailyWon || 0) >= 7],\n"
               "    ['lg5', '⚡', 'Bliksemdenker', 'Los een normaal logigram op binnen 3 minuten', S => !!(S.lg.best && S.lg.best.normaal != null && S.lg.best.normaal <= 180)],\n"
-              "    ['lg6', '🏅', 'Logicus', 'Los 50 logigrammen op', S => (S.lg.won || 0) >= 50],"),
+              "    ['lg6', '🏅', 'Logicus', 'Los 50 logigrammen op', S => (S.lg.won || 0) >= 50],\n"
+              "    ['lg7', '👑', 'Grootmeester', 'Los een logigram op Meester op', S => (S.lg.meester || 0) >= 1],\n"
+              "    ['lg8', '🏠', 'Straatwijs', 'Los 5 logigrammen met een straat op', S => (S.lg.street || 0) >= 5],"),
  'track': track,
  'sfx': sfx,
  'icon': icon,

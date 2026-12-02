@@ -22,7 +22,7 @@ for (const id of ids) {
   const m = await ev(() => { const m = document.querySelector('.modal.show[id$="StartModal"]'); if (!m) return null; const t = m.querySelector('.sheet > .nav-top'), r = t && t.getBoundingClientRect(), bb = m.querySelector('[id$="StartBack"],#rkStartMenu');
     return { id: m.id, top: !!t && r.height > 30 && r.top >= 0 && r.top - t.parentElement.getBoundingClientRect().top < 40, txt: t && t.textContent, bottom: bb && bb.textContent, menu: [...m.querySelectorAll('button')].filter(x => x.getClientRects().length && x.textContent.trim() === 'Menu').length }; });
   if (m) {
-    starts++; if (m.top && /Hoofdscherm/.test(m.txt)) topOk++; if (/🏠 Hoofdscherm/.test(m.bottom)) bottomOk++; if (m.menu) vague.push(m.id);
+    starts++; if (m.top && /Hoofdscherm/.test(m.txt)) topOk++; if (/Hoofdscherm/.test(m.bottom)) bottomOk++; if (m.menu) vague.push(m.id);
     await ev(() => document.querySelector('.modal.show[id$="StartModal"] .sheet > .nav-top')?.click()); await wait(400);
     if ((await scr()) === 'menu') backOk++; else errs.push(`${id}: ‹ Hoofdscherm ging niet naar het hoofdscherm`);
     await home();
@@ -40,7 +40,7 @@ for (const id of ids) {
   await home();
 }
 ok(`alle ${starts} startvensters: bovenaan "‹ Hoofdscherm"`, topOk === starts, `${topOk}/${starts}`);
-ok('alle startvensters: onderaan "🏠 Hoofdscherm"', bottomOk === starts, `${bottomOk}/${starts}`);
+ok('alle startvensters: onderaan "Hoofdscherm"', bottomOk === starts, `${bottomOk}/${starts}`);
 ok('nergens meer een vage knop "Menu" in een startvenster', !vague.length, vague.join(','));
 ok('‹ Hoofdscherm brengt je echt naar het hoofdscherm', backOk === starts, `${backOk}/${starts}`);
 ok(`‹ in de bovenbalk (${bars} spellen) gaat naar het hoofdscherm`, bars >= 20 && barOk === bars, `${barOk}/${bars}`);

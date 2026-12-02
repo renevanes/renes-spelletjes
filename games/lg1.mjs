@@ -195,6 +195,30 @@ if (want('save')) {
   await p.close();
 }
 
+/* ================= levels: Beginner and Meester, and puzzles with a street ================= */
+if (want('levels')) {
+  const p = await page(PORT);
+  await openGame(p);
+  ok('zes moeilijkheden', (await ev(p, () => [...document.querySelectorAll('#lgLevels [data-l]')].map(b => b.dataset.l).join())) === 'beginner,makkelijk,normaal,moeilijk,expert,meester');
+  ok('keuze soort puzzel: gemengd of met een straat', (await ev(p, () => [...document.querySelectorAll('#lgKind [data-k]')].map(b => b.dataset.k + (b.classList.contains('on') ? '*' : '')).join())) === 'mix*,rij');
+  await newPuzzle(p, 'beginner');
+  ok('Beginner: 3 soorten × 3', await ev(p, () => __lg.S.lvl === 'beginner' && __lg.S.P.K === 3 && __lg.S.P.N === 3 && !__lg.S.P.rij));
+  await ev(p, () => __lg.openStart()); await wait(p, 200);
+  await tapEl(p, '#lgKind [data-k="rij"]'); await wait(p, 100);
+  await newPuzzle(p, 'moeilijk');
+  ok('Met een straat: rij huizen in de puzzel, titel zegt straat', await ev(p, () => __lg.S.P.rij && __lg.S.P.cats.some(c => c.id === 'rij') && /straat/.test(document.getElementById('lgTitle').textContent)));
+  ok('keuze straat bewaard', (await ev(p, () => JSON.parse(localStorage.getItem('lg.settings')).kind)) === 'rij');
+  await ev(p, () => __lg.openStart()); await wait(p, 200);
+  await tapEl(p, '#lgKind [data-k="mix"]'); await wait(p, 100);
+  await newPuzzle(p, 'meester');
+  ok('Meester: 5 soorten × 6, op tijd klaar', await ev(p, () => __lg.S.lvl === 'meester' && __lg.S.P.K === 5 && __lg.S.P.N === 6) && (await ev(p, () => window.__lgGenWall)) < 8000, String(await ev(p, () => window.__lgGenWall)));
+  // hints work on Meester too
+  await tapEl(p, '#lgHintB'); await wait(p, 300);
+  ok('Meester: hint werkt', (await ev(p, () => document.getElementById('lgTipText').textContent.length)) > 10);
+  await p.screenshot({ path: path.join(GFX, 'lg_meester_p.png') });
+  await p.close();
+}
+
 /* ================= landscape ================= */
 if (want('land')) {
   const p = await page(LAND);

@@ -1,7 +1,8 @@
   /* ================= ui.js: screens, the grid (canvas with pan and pinch-zoom), clues, hints, timer, save/resume ================= */
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const LV = LEVELS;
-  const opt = Object.assign({ sound: true, tap: 'xv', auto: true, err: false, lvl: 'makkelijk', pen: YES, lines: false }, store.get('lg.settings', {}));
+  const opt = Object.assign({ sound: true, tap: 'xv', auto: true, err: false, lvl: 'makkelijk', kind: 'mix', pen: YES, lines: false }, store.get('lg.settings', {}));
+  if (!LEVELS[opt.lvl]) opt.lvl = 'makkelijk';
   Sfx.gate('lg', () => opt.music !== false); if (opt.music === undefined) opt.music = opt.sound !== false;
   const saveOpt = () => store.set('lg.settings', opt);
   let stats = Object.assign({ played: 0, won: 0, wonBy: {}, best: {}, hints: 0, noHint: 0, hardNoHint: 0, expert: 0, dailyWon: 0, daily: {}, time: 0 }, store.get('lg.stats', {}));
@@ -15,7 +16,9 @@
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   const fmt = s => { s = Math.max(0, Math.floor(Number.isFinite(s) ? s : 0)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60, x = s % 60; return h ? `${h}:${String(m).padStart(2, '0')}:${String(x).padStart(2, '0')}` : `${m}:${String(x).padStart(2, '0')}`; };
   const big = () => document.documentElement.classList.contains('big-text');
-  const LDESC = { makkelijk: 'Is en is niet', normaal: 'Ouder, jonger en of', moeilijk: 'Precies, paren en lijsten', expert: 'Alles door elkaar' };
+  const LDESC = { beginner: 'Klein, voor wie net begint', makkelijk: 'Is en is niet', normaal: 'Ouder, jonger en of', moeilijk: 'Precies, naast, paren en lijsten', expert: 'Alles door elkaar, ook als … dan …', meester: 'Zes per soort, de slimste aanwijzingen' };
+  // what kind of puzzle: anything (a street can turn up), or always a street with houses in a row
+  const KINDS = [['mix', '🔀 Gemengd', 'Allerlei onderwerpen door elkaar'], ['rij', '🏠 Met een straat', 'Huizen op een rij: links, rechts en naast elkaar']];
   // paper and ink
   const C = { paper: '#fffaf0', paper2: '#f8efdc', line: '#dccfb3', block: '#4d4134', ink: '#2c2620', head: '#6b5a45', sel: 'rgba(255,205,70,.28)', selH: '#ffe7a3', hint: '#ffd75e', ref: 'rgba(80,190,150,.25)', yes: '#2a9d6f', no: '#55626e', auto: '#aab4bd', bad: '#e04848', badBg: '#fde1e1', chk: '#d63a3a' };
 
@@ -506,8 +509,10 @@
     const lvl = S.lvl, t = Math.floor(S.t), best = stats.best[lvl];
     S.newBest = best == null || t < best; if (S.newBest) stats.best[lvl] = t;
     stats.won++; stats.wonBy[lvl] = (stats.wonBy[lvl] || 0) + 1; stats.time += t;
-    if (!S.hints && !S.checks) { stats.noHint++; if (lvl === 'moeilijk' || lvl === 'expert') stats.hardNoHint++; }
+    if (!S.hints && !S.checks) { stats.noHint++; if (lvl === 'moeilijk' || lvl === 'expert' || lvl === 'meester') stats.hardNoHint++; }
     if (lvl === 'expert') stats.expert++;
+    if (lvl === 'meester') stats.meester = (stats.meester || 0) + 1;
+    if (S.P.rij) stats.street = (stats.street || 0) + 1;
     if (S.daily) { if (!stats.daily[S.daily]) stats.dailyWon++; stats.daily[S.daily] = Math.min(stats.daily[S.daily] || 1e9, t); const ks = Object.keys(stats.daily).sort(); while (ks.length > 60) delete stats.daily[ks.shift()]; }
     saveStats(); store.del('lg.save'); renderAll(); sfx('lgWin'); vibrate(30);
     clearTimeout(winT); winT = setTimeout(() => { if (current === 'lg' && S && S.done) openEnd(); }, 1400);
@@ -541,7 +546,7 @@
     $('#lgClues').hidden = t !== 'c'; $('#lgSum').hidden = t !== 's';
     renderSide(); setTimeout(() => { layout(true); need(); }, 30);
   }
-  function renderHud() { if (!S) return; $('#lgTitle').textContent = LV[S.lvl].name + (S.daily ? ' · dagpuzzel' : ''); $('#lgTime').textContent = fmt(S.t); }
+  function renderHud() { if (!S) return; $('#lgTitle').textContent = LV[S.lvl].name + (S.daily ? ' · dagpuzzel' : S.P.rij ? ' · straat' : ''); $('#lgTime').textContent = fmt(S.t); }
   function renderAll() { renderHud(); renderSide(); layout(true); need(); }
   $('#lgClues').addEventListener('click', e => { const li = e.target.closest('li[data-i]'); if (!li || !S) return; const i = +li.dataset.i; S.struck[i] = !S.struck[i]; sfx('lgStrike'); renderSide(); saveSoon(); });
   $('#lgTabs').addEventListener('click', e => { const b = e.target.closest('button[data-t]'); if (b) { sfx('lgTap'); setTab(b.dataset.t, true); } });
@@ -587,7 +592,7 @@
     closeModals(); hideHint(); clearTimeout(winT);
     busy = true; scr.classList.add('busy'); $('#lgBusy').classList.add('show');
     const d = daily ? Core.dailyFor(daily) : null, L = d ? d.lvl : lvl, seed = d ? d.seed : fixedSeed != null ? fixedSeed >>> 0 : (Math.random() * 4294967296) >>> 0;
-    const it = Core.genIter(L, seed), t0 = now(); let spent = 0;
+    const it = Core.genIter(L, seed, d ? {} : { rij: opt.kind === 'rij' }), t0 = now(); let spent = 0;
     const run = () => {
       if (!busy) return;
       let r; const end = now() + 10;
@@ -632,6 +637,8 @@
     <li>Elk blokje van het rooster koppelt twee soorten, bijvoorbeeld namen en huisdieren. <b>✓</b> = hoort bij elkaar, <b>✗</b> = hoort niet bij elkaar.</li>
     <li>Tik op een vakje om ✗, ✓ of leeg te zetten. <b>Lang drukken</b> zet meteen een ✓. Bij een ✓ worden de andere vakjes in die rij en kolom van het blokje vanzelf weggestreept.</li>
     <li>Lees de aanwijzingen goed en tik op een aanwijzing om hem door te strepen als je hem gebruikt hebt. Weet je iets via een ✓ in een ander blokje? Neem het over!</li>
+    <li><b>Soorten aanwijzingen</b>: „is” en „is niet”, „of”, ouder/jonger en meer/minder, „precies … meer”, „naast” (één plek ernaast: links of rechts, of een dag eerder of later), „de een … de ander …” en „als … dan …”. Bij „als … dan …” mag je ook achteruit redeneren: klopt het deel na „dan” niet, dan klopt het eerste deel ook niet.</li>
+    <li><b>Met een straat</b>: de personen wonen in een rij huizen. Het eerste huis is helemaal links, het laatste helemaal rechts. „Naast” is direct links of rechts ernaast.</li>
     <li>Elke puzzel heeft precies één oplossing. Je hoeft nooit te gokken: goed nadenken is genoeg.</li>
     <li><b>🔗 Lijnen</b> verbindt de ✓'s die bij elkaar horen: zijwaarts bij dezelfde naam, op en neer bij hetzelfde ding. Staat een ding zowel boven als links in het rooster, dan verbindt een gestippelde hoeklijn door het lege deel die twee plekken. Elke groep die al vastligt, krijgt een eigen kleur. In het lijnenpaneel kies je welke soorten lijnen je ziet, en zet je groepen, rijen en kolommen los aan of uit. Met <b>✋ Losse lijnen kiezen</b> tik je in het rooster op een lijn, een ✓ of een naam om die lijnen te verbergen of terug te zetten.</li>
     <li>Twijfel je of alles klopt? <b>☑ Controleer</b> vergelijkt wat je hebt ingevuld met de oplossing en arceert foute ✓ en ✗ in rood. Verbeter je het vakje, dan verdwijnt de arcering.</li>
@@ -646,6 +653,7 @@
     $('#lgDaily').className = dd != null ? 'done' : '';
     $('#lgDaily').innerHTML = `<span class="lg-dico">📅</span><span class="lg-dtx"><b>Puzzel van de dag</b><small>${dn} · ${LV[dl.lvl].name}</small></span><em>${dd != null ? '✓ ' + fmt(dd) : 'Spelen'}</em>`;
     $('#lgLevels').innerHTML = Core.LVL_KEYS.map(k => { const L = LV[k], b = stats.best[k]; return `<button data-l="${k}" class="${opt.lvl === k ? 'on' : ''}"><b>${L.name}</b><small>${L.K} soorten × ${L.N}</small><small>${LDESC[k]}</small><span>${b != null ? '⏱ ' + fmt(b) : '–'}</span></button>`; }).join('');
+    $('#lgKind').innerHTML = `<span class="lg-kindl">Soort puzzel</span><div class="lg-kindb">${KINDS.map(([k, l, d]) => `<button data-k="${k}" class="${opt.kind === k ? 'on' : ''}" aria-pressed="${opt.kind === k}"><b>${l}</b><small>${d}</small></button>`).join('')}</div>`;
     $('#lgOpts').innerHTML = optRows(); $('#lgHelpS').innerHTML = HELP;
     $('#lgStats').innerHTML = [['Opgelost', stats.won], ['Zonder hint', stats.noHint], ['Dagpuzzels', stats.dailyWon]].map(([l, v]) => `<div class="stat"><b>${v}</b><small>${l}</small></div>`).join('');
     openModal('lgStartModal');
@@ -670,6 +678,7 @@
     if (S && !S.done && S.undo.length) { askConfirm('Nieuwe puzzel?', 'Je puzzel van nu stopt dan en wordt niet bewaard.', 'Nieuwe puzzel').then(y => { if (y) fn(); else openStart(); }); }
     else fn();
   };
+  $('#lgKind').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (!b) return; opt.kind = b.dataset.k; saveOpt(); sfx('lgTap'); $('#lgKind').querySelectorAll('button').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', String(x === b)); }); });
   $('#lgLevels').addEventListener('click', e => { const b = e.target.closest('button[data-l]'); if (!b) return; opt.lvl = b.dataset.l; saveOpt(); sfx('lgTap'); $('#lgLevels').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); });
   $('#lgOpts').addEventListener('click', e => onOpt(e, openStart));
   $('#lgMOpts').addEventListener('click', e => onOpt(e, openMenu));
