@@ -6426,7 +6426,8 @@ html.light #modal .modal-btns button:not(#modal-ok),html.light #sheet .sheet-box
 'use strict';
 const $ = s => document.querySelector(s);
 // Keys starting with "app." belong to the device; everything else belongs to the active player profile.
-let FRESH_INSTALL = false; try { FRESH_INSTALL = localStorage.length === 0; } catch (e) {}
+// the kern's own keys (rt.…, e.g. rt.themeNow written by its theme script before this one runs) don't count
+let FRESH_INSTALL = false; try { FRESH_INSTALL = !Object.keys(localStorage).some(k => !k.startsWith('rt.')); } catch (e) {}
 const store = (() => {
   // Accessing localStorage itself can throw when storage is disabled.
   let storage;
