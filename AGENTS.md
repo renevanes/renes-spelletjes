@@ -18,7 +18,7 @@ for native changes, the APK (`apk/`).
 | `tests/` | app-wide Playwright tests (`tiles.mjs`, `smoke.mjs` run in CI; the others are regression tests) | agents |
 | `tools/` | `build_web.py` (web bundle), `build_apk.sh` (APK), `release.py` (release pipeline) | rarely |
 | `changes/` | release-note fragments, one file per change (see below) | agents |
-| `update.json`, `web/`, `apk/`, `changelog.json` | **published release** — written only by the release workflow | **nobody by hand** |
+| `update.json`, `web/`, `apk/`, `update/`, `changelog.json` | **published release** — written only by the release workflow | **nobody by hand** |
 | `secrets/`, `keys/` | signing material (encrypted / never committed) | **never** |
 | `feedback-worker/` | Cloudflare worker for in-app feedback | rarely |
 | `kern/` | **read-only copy** of the shared base framework ("de kern") from `renevanes/renes-tools`, with `KOPIE.json` | **nobody by hand** (see below) |
@@ -31,6 +31,13 @@ Spelletjes is moving onto the shared base framework of Rene's apps, the *kern*, 
   refresh the copy: `git clone --depth=1 https://github.com/renevanes/renes-tools /tmp/tools && python3 /tmp/tools/kern/hulp/kopie.py maak .`
 - How the app connects to it: `kern/OVERSTAPPEN.md` and `kern/LEESMIJ.md` (contract, stable within 2.x).
 - License: GPL-3.0-or-later (`LICENSE`), like Tools and the kern.
+- Java: `App` fills in the kern contract (`Updater.app`, merk `renes-spelletjes`); `Updates` drives the kern `Updater`
+  and keeps the page's update API (`onUpdate`, `onUpdateProgress`, `updateInfo`, `setUpdateMode`). `NATIVE_LEVEL` lives in
+  `Updates.java`. `kern/java` is compiled into the APK; Checks compiles app + kern and runs `kern/tests/jvm`.
+- Updates: apps with the kern read `update/update.json` (signed with the APK key by `kern/hulp/updatelijst.py`, merk
+  `renes-spelletjes-web2`) and download the APK from the GitHub release `app` (`tools/apk_bijlage.sh`). Until every
+  phone has an APK with the kern, the release also writes the old format (`update.json`, `web/`, `apk/`, EC key);
+  that goes away in a later step. The web bundle must contain `RENES-SPELLETJES-UI` (meta tag in `index.html`).
 
 ## How to work (parallel-safe)
 1. `git pull --rebase origin main` before you start and again right before you push.

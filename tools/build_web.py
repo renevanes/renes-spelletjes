@@ -51,6 +51,8 @@ def main():
 
     # sanity: the last <script> must be valid JavaScript
     out = open(a.out, encoding='utf-8').read()
+    if 'RENES-SPELLETJES-UI' not in out:  # the kern Updater only accepts a downloaded interface with this mark
+        sys.exit('build_web: merkteken RENES-SPELLETJES-UI ontbreekt')
     scripts = re.findall(r'<script>(.*?)</script>', out, re.S)
     if scripts and shutil.which('node'):
         chk = os.path.join(os.path.dirname(a.out), 'check.js')

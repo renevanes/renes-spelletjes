@@ -26,12 +26,14 @@ public class MainActivity extends Activity {
     private static final int FELT = Color.parseColor("#0f3d2a");
     private WebView web;
     private OnBackInvokedCallback backCallback;
-    Updater updater;
+    Updates updater;
+    /** Versie van de gedownloade interface die nu geladen is (0 = de meegeleverde). */
+    private int webCode = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        updater = new Updater(this);
+        updater = new Updates(this);
 
         // Root container paints behind the status/navigation bars (edge-to-edge on Android 15+)
         FrameLayout root = new FrameLayout(this);
@@ -86,6 +88,12 @@ public class MainActivity extends Activity {
     private boolean pageReady = false;
     void pageLoaded() {
         pageReady = true;
+        // Startbewaking (kern WebStart): startte de gedownloade interface echt? Anders na twee keer de vorige versie.
+        final int code = webCode;
+        if (code > 0) web.evaluateJavascript("(typeof Shell!=='undefined'&&typeof GAMES!=='undefined')?'ok':'nee'", v -> {
+            if (v != null && v.contains("ok")) updater.gestart(code);
+            else if (updater.nietGestart(code)) loadContent();
+        });
         if (pendingGame != null) { String g = pendingGame; pendingGame = null; openGame(g); }
     }
     private void handleGameIntent(Intent intent) {
@@ -138,9 +146,10 @@ public class MainActivity extends Activity {
 
     /** Loads the newest game content: a downloaded update if there is one, otherwise the built-in version. */
     void loadContent() {
-        String html = updater.loadHtml();
+        nl.rene.kern.Updater.Web w = updater.loadWeb();
         pageReady = false;
-        if (html != null) web.loadDataWithBaseURL("file:///android_asset/", html, "text/html", "utf-8", null);
+        webCode = w != null ? w.code : 0;
+        if (w != null) web.loadDataWithBaseURL("file:///android_asset/", w.html, "text/html", "utf-8", null);
         else web.loadUrl("file:///android_asset/index.html");
     }
 
@@ -159,10 +168,10 @@ public class MainActivity extends Activity {
 
     @SuppressWarnings("deprecation")
     private void handleInstallStatus(Intent intent) {
-        if (intent == null || !Updater.ACTION_INSTALL_STATUS.equals(intent.getAction())) return;
+        if (intent == null || !Updates.ACTION_INSTALL_STATUS.equals(intent.getAction())) return;
         int status = intent.getIntExtra(PackageInstaller.EXTRA_STATUS, -999);
         // this activity is exported: only trust status intents from our own install session
-        if (!updater.validInstallToken(intent.getStringExtra("token"))) return;
+        if (!updater.validInstallToken(intent.getStringExtra("tok"))) return;
         if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
             Intent confirm = intent.getParcelableExtra(Intent.EXTRA_INTENT);
             if (confirm != null && (confirm.getFlags() & (Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION)) == 0) startActivity(confirm);
@@ -179,9 +188,9 @@ public class MainActivity extends Activity {
         @Override public void onPageFinished(WebView v, String url) { act.pageLoaded(); }
         // the page's renderer crashed or was killed: start fresh instead of closing the app
         @Override public boolean onRenderProcessGone(WebView v, android.webkit.RenderProcessGoneDetail d) {
-            // two crashes in a minute: the downloaded web update is probably broken, fall back to the built-in version
+            // two crashes in a minute: the downloaded web update is probably broken (kern WebStart: twice = rejected)
             long now = System.currentTimeMillis();
-            if (now - lastCrash < 60_000) { try { act.updater.dropWeb(); } catch (Exception ignored) {} }
+            if (now - lastCrash < 60_000) { try { act.updater.afkeuren(act.webCode); } catch (Exception ignored) {} }
             lastCrash = now;
             act.recreate(); return true;
         }
@@ -327,7 +336,7 @@ public class MainActivity extends Activity {
 
         @JavascriptInterface
         public String updateInfo() {
-            return "{\"installed\":" + act.updater.installedCode() + ",\"web\":" + act.updater.webCode() + ",\"native\":" + Updater.NATIVE_LEVEL + "}";
+            return "{\"installed\":" + act.updater.installedCode() + ",\"web\":" + act.updater.webCode() + ",\"native\":" + Updates.NATIVE_LEVEL + "}";
         }
 
         @JavascriptInterface
