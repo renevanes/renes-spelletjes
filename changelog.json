@@ -523,5 +523,10 @@
   "v": "1.104",
   "date": "2026-12-20",
   "notes": "Games werkt zich voortaan bij via hetzelfde basisframework als de andere apps: veiliger controleren, en een nieuwe versie die niet goed start wordt vanzelf teruggedraaid. Hiervoor is één keer een nieuwe app nodig; tik op Installeren als dat gevraagd wordt.\nDe tabbladen Recent, Favorieten en Vandaag op het startscherm passen nu ook op heel smalle schermen, zonder dat het scherm opzij gaat schuiven."
+ },
+ {
+  "v": "1.105",
+  "date": "2026-12-20",
+  "notes": "Achter de schermen opgeruimd: bijwerken loopt nu alleen nog via het nieuwe updatekanaal. De app vraagt hiervoor nog één keer om een nieuwe versie te installeren.\nAchter de schermen gebruikt Games nu ook de gedeelde onderdelen van het basisframework voor vensters, meldingen en datums; het uiterlijk blijft hetzelfde.\nWereldquiz: als je de dagquiz opent en meteen teruggaat, start er niet meer stiekem een quiz op de achtergrond."
  }
 ]

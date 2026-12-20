@@ -1,13 +1,18 @@
 {
   "app": "Spelletjes",
-  "versionName": "1.104",
-  "versionCode": 105,
-  "nativeLevel": 13,
+  "versionName": "1.105",
+  "versionCode": 106,
+  "nativeLevel": 14,
   "web": "index.html",
-  "webSha256": "256eecd49c462aaea2321bc9b9146e5e0ccb193251383b642559489256952d33",
-  "apkSha256": "4473da2d785aab50a5c8c55aa7c4ab9aa5556d4453924db3ebbfda000046fe1e",
-  "apkBytes": 2271003,
+  "webSha256": "b9c34192b2e068532bd4d384c298f262ba034e8bfd741cec2ca41d3455c3b3b4",
+  "apkSha256": "324211d02ec033587d091bf32120682fadfbe8fad61920184b84dd7205bd137e",
+  "apkBytes": 2295579,
   "changelog": [
+    {
+      "v": "1.105",
+      "date": "2026-12-20",
+      "notes": "Achter de schermen opgeruimd: bijwerken loopt nu alleen nog via het nieuwe updatekanaal. De app vraagt hiervoor nog één keer om een nieuwe versie te installeren.\nAchter de schermen gebruikt Games nu ook de gedeelde onderdelen van het basisframework voor vensters, meldingen en datums; het uiterlijk blijft hetzelfde.\nWereldquiz: als je de dagquiz opent en meteen teruggaat, start er niet meer stiekem een quiz op de achtergrond."
+    },
     {
       "v": "1.104",
       "date": "2026-12-20",
@@ -102,13 +107,8 @@
       "v": "1.86",
       "date": "2026-11-21",
       "notes": "Sudoku: de zaklamp is nu een aparte stand. Zolang hij aan staat, kies je met een cijfer onder het veld of een cijfer in het veld alleen welk cijfer oplicht; er wordt niets ingevuld. Tik op Zaklamp (Stoppen) om weer in te vullen."
-    },
-    {
-      "v": "1.85",
-      "date": "2026-11-21",
-      "notes": "Sudoku: de zaklamp toont weer de rijen, kolommen en blokken, nu met duidelijke kleuren. Het gekozen cijfer is oranje, waar het al staat wordt het blauwgrijs, en de vakjes waar het nog kan zijn groen."
     }
   ],
-  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-105-4473da2d785a.apk",
-  "webSig2": "VHhO4+L/Rb/DC9qWMP/+uKmWLav1Bcd/tMgppQFo7zjl/z8fvajI5T3fDJ3UafWgyQ4ZOHcNmZoPExuRGw91Rn5CRINoWj/J99l3Y1hbaity1IVAj2GuKiSrA4JM8csh8sd24mQDKslsQdjs9A1pYExdLCFRePO6LAC4GeFaIz0MrEMd5SBeECGjgQKuPmzXnDXj1uRNxi6AmXhzpNtJGpa19/RK2+WoTv82D9LkB/IxN0Hz0iFzkCZiUWK++ccJapUQCQj+PwX8+EoGFcIWAz2chreTvfE35GuqGee1Lmf/NuRVZpDeKO5OEzFWVroQ9oghB4uFCCH4hQS1j6wEIg=="
+  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-106-324211d02ec0.apk",
+  "webSig2": "BDYb9rpCi38LVwrPyPKLQA9CA7zTRI90QmcZaBh63K3lThwmivtCwScJkYEfLAn6TakSVQEZ/SS8+N7d3Zz8J0pJoi4Be3pdZp8E3dssJCh8GA06yAETCt41D6PRQbRv53xVQB02V0w7iyhpa8Y4GDeVl36zjt2r9yMBy2XLrBI3dvXfDYGVZyHE5vTZSFpTRYciHwGYuhmJv81wob7plIfdiaAeNrDunPDD5+jJinRjg6oC/j4HcmfmR4Ikvr7uwVvFVP044V1FASg57KpSeL/jRBOsPZlJeTjxY93NXWLxQ2vYaF/+u3+iP0RBby6W9zciWosXNGxDHO/Xy4wtGw=="
 }
