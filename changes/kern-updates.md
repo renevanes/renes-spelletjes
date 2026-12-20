@@ -1,1 +1,0 @@
-Games werkt zich voortaan bij via hetzelfde basisframework als de andere apps: veiliger controleren, en een nieuwe versie die niet goed start wordt vanzelf teruggedraaid. Hiervoor is één keer een nieuwe app nodig; tik op Installeren als dat gevraagd wordt.

@@ -518,5 +518,10 @@
   "v": "1.103",
   "date": "2026-12-02",
   "notes": "Logigram: twee nieuwe moeilijkheden, Beginner (3 × 3, voor wie net begint) en Meester (5 soorten × 6). Kies nu ook \"Met een straat\": de personen wonen in een rij huizen, met aanwijzingen als links, rechts en naast. Nieuwe aanwijzingen zijn \"naast\" en \"als … dan …\", en er zijn nieuwe onderwerpen: vakantie, verkleedfeest, ijsjes, cadeaus, de dierentuin, boeken en taarten. Ook zijn er twee nieuwe trofeeën."
+ },
+ {
+  "v": "1.104",
+  "date": "2026-12-20",
+  "notes": "Games werkt zich voortaan bij via hetzelfde basisframework als de andere apps: veiliger controleren, en een nieuwe versie die niet goed start wordt vanzelf teruggedraaid. Hiervoor is één keer een nieuwe app nodig; tik op Installeren als dat gevraagd wordt.\nDe tabbladen Recent, Favorieten en Vandaag op het startscherm passen nu ook op heel smalle schermen, zonder dat het scherm opzij gaat schuiven."
  }
 ]

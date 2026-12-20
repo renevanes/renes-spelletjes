@@ -1,0 +1,114 @@
+{
+  "app": "Spelletjes",
+  "versionName": "1.104",
+  "versionCode": 105,
+  "nativeLevel": 13,
+  "web": "index.html",
+  "webSha256": "256eecd49c462aaea2321bc9b9146e5e0ccb193251383b642559489256952d33",
+  "apkSha256": "4473da2d785aab50a5c8c55aa7c4ab9aa5556d4453924db3ebbfda000046fe1e",
+  "apkBytes": 2271003,
+  "changelog": [
+    {
+      "v": "1.104",
+      "date": "2026-12-20",
+      "notes": "Games werkt zich voortaan bij via hetzelfde basisframework als de andere apps: veiliger controleren, en een nieuwe versie die niet goed start wordt vanzelf teruggedraaid. Hiervoor is één keer een nieuwe app nodig; tik op Installeren als dat gevraagd wordt.\nDe tabbladen Recent, Favorieten en Vandaag op het startscherm passen nu ook op heel smalle schermen, zonder dat het scherm opzij gaat schuiven."
+    },
+    {
+      "v": "1.103",
+      "date": "2026-12-02",
+      "notes": "Logigram: twee nieuwe moeilijkheden, Beginner (3 × 3, voor wie net begint) en Meester (5 soorten × 6). Kies nu ook \"Met een straat\": de personen wonen in een rij huizen, met aanwijzingen als links, rechts en naast. Nieuwe aanwijzingen zijn \"naast\" en \"als … dan …\", en er zijn nieuwe onderwerpen: vakantie, verkleedfeest, ijsjes, cadeaus, de dierentuin, boeken en taarten. Ook zijn er twee nieuwe trofeeën."
+    },
+    {
+      "v": "1.102",
+      "date": "2026-12-01",
+      "notes": "Het hoofdscherm is een eigen speelhub: links een menu, een grote speeltegel en een rooster met covers. Knoppen gebruiken eigen tekeningetjes in plaats van emoji."
+    },
+    {
+      "v": "1.101",
+      "date": "2026-12-01",
+      "notes": "Terug naar het hoofdscherm werkt nu in elk spel hetzelfde. Bovenaan elk startvenster staat \"‹ Hoofdscherm\", en de knop onderaan heet \"🏠 Hoofdscherm\" in plaats van \"Menu\". Knoppen die naar het menu van het spel zelf gaan, heten nu \"☰ Spelmenu\". De ‹ linksboven in een spel en de terugknop van je telefoon brengen je naar het hoofdscherm."
+    },
+    {
+      "v": "1.100",
+      "date": "2026-12-01",
+      "notes": "Op het hoofdscherm staat nu een knop 🎨 naast het geluid. Daarmee kies je snel een stijl (Klassiek, Luchtig, Speels of Kleurrijk) en licht, donker of nacht, zonder naar de instellingen te gaan. De knop kun je verbergen bij Instellingen → Hoofdscherm."
+    },
+    {
+      "v": "1.99",
+      "date": "2026-12-01",
+      "notes": "Nieuw: kies zelf een stijl voor de app bij Instellingen → Weergave: Klassiek, Luchtig, Speels of Kleurrijk (elk spel in zijn eigen kleur), allemaal in licht en donker. Ook nieuw is de Nacht-stand: donker, en alles (ook de spellen) een beetje donkerder en warmer, prettig voor je ogen in bed."
+    },
+    {
+      "v": "1.98",
+      "date": "2026-12-01",
+      "notes": "Het startscherm past zich nu aan grotere schermen aan, zoals een tablet, een computer of je telefoon in liggende stand. Je ziet meer spellen naast elkaar, de inhoud wordt niet te breed, en Recent, Favorieten en Vandaag staan naast het zoeken."
+    },
+    {
+      "v": "1.97",
+      "date": "2026-11-30",
+      "notes": "Logigram: als je een puzzel hebt opgelost, zie je nu altijd hoeveel hints je hebt gebruikt en hoe vaak je hebt gecontroleerd, ook als dat nul is."
+    },
+    {
+      "v": "1.96",
+      "date": "2026-11-29",
+      "notes": "Het begin van het startscherm is rustiger: een kleinere kop en één rij met de tabbladen Recent, Favorieten en Vandaag, waarvan je er steeds één ziet (je keuze wordt onthouden). \"Verder waar je was\", het aantal spellen en de tekst onder de titel staan standaard uit; je zet ze weer aan bij Instellingen → Hoofdscherm."
+    },
+    {
+      "v": "1.95",
+      "date": "2026-11-29",
+      "notes": "De instellingen zijn overzichtelijker: je ziet eerst een kort overzicht met onderwerpen (Geluid en trillen, Weergave, Hoofdscherm, Spellen in het menu, Gezin en spelers, Updates en back-up, Voortgang wissen, Over en feedback), elk met de huidige stand eronder. Tik op een onderwerp voor de instellingen; terug brengt je weer naar het overzicht."
+    },
+    {
+      "v": "1.94",
+      "date": "2026-11-29",
+      "notes": "Op het hoofdscherm staat nu \"Laatst gespeeld\" met de spellen die je het laatst speelde (standaard 4). Bij Instellingen → Hoofdscherm kies je hoeveel dat er zijn, en zet je alles op het hoofdscherm los aan of uit: Verder waar je was, Favorieten, Vandaag, Zoeken, Soorten spellen, Alle spellen, de knoppen onderaan en meer."
+    },
+    {
+      "v": "1.93",
+      "date": "2026-11-29",
+      "notes": "Logigram: de aanwijzingen en hints zijn in gewoner Nederlands geschreven. Zo staat er nu \"Anna heeft geen kat en ook geen hond\" in plaats van \"noch … noch …\", en \"Anna en Bram: de een … en de ander …\" in plaats van \"Van Anna en Bram …\"."
+    },
+    {
+      "v": "1.92",
+      "date": "2026-11-27",
+      "notes": "Logigram: in het lijnenpaneel zet je nu ook losse groepen, rijen en kolommen aan of uit. Met \"Losse lijnen kiezen\" tik je in het rooster op een lijn, een ✓ of een naam om die lijnen te verbergen of terug te zetten. Het paneel scrolt nu, zodat je alle opties kunt bereiken."
+    },
+    {
+      "v": "1.91",
+      "date": "2026-11-26",
+      "notes": "Logigram: de knop 🔗 Lijnen opent nu een keuzepaneel. Kies zelf welke lijnen je ziet: zijwaarts, op en neer, hoeklijnen, lijntjes naar de namen en titels van de rijen en kolommen, en gestippelde lijnen waar al een ✓ uit volgt. Ook kleur per groep en ringen zijn aan of uit te zetten."
+    },
+    {
+      "v": "1.90",
+      "date": "2026-11-25",
+      "notes": "Logigram: de knop Lijnen tekent nu ook hoeklijnen. Staat een ding zowel boven als links in het rooster, dan verbindt een gestippelde lijn met een hoek die twee plekken door het lege deel rechtsonder. Zo zie je een hele groep als één keten."
+    },
+    {
+      "v": "1.89",
+      "date": "2026-11-25",
+      "notes": "Logigram: hints zijn leerzamer. Eerst krijg je een tip waar je moet kijken, zonder het antwoord. Met \"Leg uit\" zie je daarna de hele redenering, met de naam van de techniek en een tip om het volgende keer zelf te zien."
+    },
+    {
+      "v": "1.88",
+      "date": "2026-11-25",
+      "notes": "Logigram: hints bij een aanwijzing als \"De vijf vrienden zijn …\" leggen nu stap voor stap uit waarom. Ze noemen alle vijf, zeggen bij elk waarom het niet kan (een ✗ in je rooster, of iemand anders) en welke er overblijft."
+    },
+    {
+      "v": "1.87",
+      "date": "2026-11-25",
+      "notes": "Logigram: nieuwe knop **Lijnen**. Die verbindt de ✓'s die bij elkaar horen: zijwaarts bij dezelfde naam, op en neer bij hetzelfde ding. Elke groep die al vastligt, krijgt een eigen kleur, zodat je direct ziet wat al aan elkaar vastzit."
+    },
+    {
+      "v": "1.86",
+      "date": "2026-11-21",
+      "notes": "Sudoku: de zaklamp is nu een aparte stand. Zolang hij aan staat, kies je met een cijfer onder het veld of een cijfer in het veld alleen welk cijfer oplicht; er wordt niets ingevuld. Tik op Zaklamp (Stoppen) om weer in te vullen."
+    },
+    {
+      "v": "1.85",
+      "date": "2026-11-21",
+      "notes": "Sudoku: de zaklamp toont weer de rijen, kolommen en blokken, nu met duidelijke kleuren. Het gekozen cijfer is oranje, waar het al staat wordt het blauwgrijs, en de vakjes waar het nog kan zijn groen."
+    }
+  ],
+  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-105-4473da2d785a.apk",
+  "webSig2": "VHhO4+L/Rb/DC9qWMP/+uKmWLav1Bcd/tMgppQFo7zjl/z8fvajI5T3fDJ3UafWgyQ4ZOHcNmZoPExuRGw91Rn5CRINoWj/J99l3Y1hbaity1IVAj2GuKiSrA4JM8csh8sd24mQDKslsQdjs9A1pYExdLCFRePO6LAC4GeFaIz0MrEMd5SBeECGjgQKuPmzXnDXj1uRNxi6AmXhzpNtJGpa19/RK2+WoTv82D9LkB/IxN0Hz0iFzkCZiUWK++ccJapUQCQj+PwX8+EoGFcIWAz2chreTvfE35GuqGee1Lmf/NuRVZpDeKO5OEzFWVroQ9oghB4uFCCH4hQS1j6wEIg=="
+}
