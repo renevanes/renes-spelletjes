@@ -24,6 +24,8 @@ jobs:
         with: { node-version: '22', cache: npm }
       - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: '17' }
+      - name: Kern-kopie ongewijzigd (kern/hulp/kopie.py)
+        run: python3 kern/hulp/kopie.py controleer kern
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - name: Build web bundle and test

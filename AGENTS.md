@@ -21,6 +21,16 @@ for native changes, the APK (`apk/`).
 | `update.json`, `web/`, `apk/`, `changelog.json` | **published release** — written only by the release workflow | **nobody by hand** |
 | `secrets/`, `keys/` | signing material (encrypted / never committed) | **never** |
 | `feedback-worker/` | Cloudflare worker for in-app feedback | rarely |
+| `kern/` | **read-only copy** of the shared base framework ("de kern") from `renevanes/renes-tools`, with `KOPIE.json` | **nobody by hand** (see below) |
+
+## The shared framework (`kern/`)
+Spelletjes is moving onto the shared base framework of Rene's apps, the *kern*, which lives in `kern/` of
+`renevanes/renes-tools` (Rene's choice, 20-12-2026: Tools stays the single source). `kern/` here is an exact copy made with
+`kern/hulp/kopie.py`; CI fails when it differs (`python3 kern/hulp/kopie.py controleer kern`).
+- Never edit `kern/` in this repository. A fix or wish for the kern goes to renes-tools (`kern/BIJDRAGEN.md`), then
+  refresh the copy: `git clone --depth=1 https://github.com/renevanes/renes-tools /tmp/tools && python3 /tmp/tools/kern/hulp/kopie.py maak .`
+- How the app connects to it: `kern/OVERSTAPPEN.md` and `kern/LEESMIJ.md` (contract, stable within 2.x).
+- License: GPL-3.0-or-later (`LICENSE`), like Tools and the kern.
 
 ## How to work (parallel-safe)
 1. `git pull --rebase origin main` before you start and again right before you push.
