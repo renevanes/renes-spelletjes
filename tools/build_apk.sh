@@ -34,11 +34,12 @@ echo "build_apk: $MODE toolchain, android.jar $(basename "$(dirname "$ANDROID_JA
 
 # assets: the source assets with the built (versioned, minified) web bundle
 cp -r app/src/main/assets/. "$B/assets/"; cp "$WEB_HTML" "$B/assets/index.html"
-# java: a build copy, so NATIVE_LEVEL can be set by the release without touching the source
+# java: a build copy, so NATIVE_LEVEL can be set by the release without touching the source; plus the kern (kern/java, read-only copy)
 cp -r app/src/main/java/. "$B/java/"
+cp -r kern/java/. "$B/java/"
 if [ -n "${NATIVE_LEVEL:-}" ]; then
-  sed -i -E "s/(static final int NATIVE_LEVEL = )[0-9]+;/\1${NATIVE_LEVEL};/" "$B/java/nl/rene/spelletjes/Updater.java"
-  grep -q "NATIVE_LEVEL = ${NATIVE_LEVEL};" "$B/java/nl/rene/spelletjes/Updater.java"
+  sed -i -E "s/(static final int NATIVE_LEVEL = )[0-9]+;/\1${NATIVE_LEVEL};/" "$B/java/nl/rene/spelletjes/Updates.java"
+  grep -q "NATIVE_LEVEL = ${NATIVE_LEVEL};" "$B/java/nl/rene/spelletjes/Updates.java"
 fi
 
 "$AAPT2" compile --dir app/src/main/res -o "$B/res/"

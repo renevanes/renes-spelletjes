@@ -4,7 +4,7 @@ name: Release
 on:
   push:
     branches: [main]
-    paths: ['app/**', 'games/**', 'tools/**', 'changes/**', 'tests/**', 'package.json', 'package-lock.json', '.github/workflows/release.yml']
+    paths: ['app/**', 'kern/**', 'games/**', 'tools/**', 'changes/**', 'tests/**', 'package.json', 'package-lock.json', '.github/workflows/release.yml']
   workflow_dispatch:
 concurrency:
   group: release
@@ -24,6 +24,8 @@ jobs:
         with: { node-version: '22', cache: npm }
       - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: '17' }
+      - name: Kern-kopie ongewijzigd (kern/hulp/kopie.py)
+        run: python3 kern/hulp/kopie.py controleer kern
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - name: Build web bundle and test
@@ -58,6 +60,14 @@ jobs:
         run: |
           python3 tools/release.py || { echo "::error::Bouwen/ondertekenen mislukt (zie log van deze stap)"; exit 1; }
           echo "::notice::Release gebouwd: v$(head -1 build/release.txt)"
+      - name: APK in the release "app" (kern Updater downloads it from there)
+        if: steps.keys.outputs.ok == 'true'
+        timeout-minutes: 5
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          L=build/kern-update/update.json
+          tools/apk_bijlage.sh "$L" "build/apk/$(python3 -c 'import json,sys,os; print(os.path.basename(json.load(open(sys.argv[1]))["apkUrl"]))' "$L")"
       - name: Publish
         if: steps.keys.outputs.ok == 'true'
         timeout-minutes: 5
@@ -65,7 +75,7 @@ jobs:
           V="$(head -1 build/release.txt)"
           git config user.name "renes-spelletjes-release"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A update.json web apk changelog.json changes
+          git add -A update.json update web apk changelog.json changes
           git commit -m "Versie $V [skip ci]" -m "$(tail -n +2 build/release.txt)"
           for i in 1 2 3 4 5; do
             git push origin HEAD:main && { echo "::notice::Gepubliceerd: v$V"; exit 0; }
