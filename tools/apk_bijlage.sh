@@ -18,7 +18,7 @@ rid=$(gh api "repos/$REPO/releases/tags/$TAG" --jq .id 2>/dev/null || true)
 if ! [[ $rid =~ ^[0-9]+$ ]]; then
   rid=$(gh api -X POST "repos/$REPO/releases" -f tag_name="$TAG" -f target_commitish=main -f name="App (APK)" \
     -f body="Downloadplek van de app. Telefoons controleren elke download met het controlegetal uit de ondertekende update/update.json." \
-    -F make_latest=false --jq .id)
+    -f make_latest=false --jq .id)
 fi
 bijlagen(){ gh api "repos/$REPO/releases/$rid/assets?per_page=100" --jq '.[] | [.id, .name, .state] | @tsv'; }
 # a half or different upload with the same name: away first
