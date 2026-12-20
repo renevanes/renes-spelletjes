@@ -2,17 +2,17 @@
 """Make a release: next version, notes from changes/, build + sign web bundle and APK, write the published files.
 
 Runs in GitHub Actions on every push to main (see .github/workflows/release.yml), one release at a time.
-Agents never run this by hand and never edit the published files (update.json, web/, apk/, changelog.json).
+Agents never run this by hand and never edit the published files (update/, changelog.json).
 
     python3 tools/release.py            # needs keys/ (decrypted from secrets/signing.tar.gz.enc)
     python3 tools/release.py --dry-run  # everything into build/, published files untouched (keys still needed for signing)
 
 Versioning: versionCode = previous + 1, versionName = "1.<versionCode-1>" (the app's existing scheme, e.g. 58 -> 1.57).
-Native updates: a hash of the Java code, resources and manifest (without version numbers) is kept in update.json.
+Native updates: a hash of the Java code, resources and manifest (without version numbers) is kept in update/bouw.json.
 When it changes, nativeLevel goes up by one and is compiled into the APK, so installed apps ask to install the new APK;
 web-only changes are picked up by the app itself without reinstalling.
 """
-import argparse, base64, datetime, glob, hashlib, json, os, re, shutil, subprocess, sys
+import argparse, datetime, glob, hashlib, json, os, re, shutil, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 J = lambda *p: os.path.join(ROOT, *p)
@@ -97,20 +97,34 @@ def kern_updatelijst(code, name, native, cl):
     return d
 
 
+def vorige():
+    """The previous release: the signed list update/update.json plus update/bouw.json (nativeHash, feedbackUrl).
+    Before the switch these were in the old root update.json (frozen since 1.104, only for phones without the kern)."""
+    if os.path.exists(J('update', 'update.json')):
+        p = json.load(open(J('update', 'update.json'), encoding='utf-8'))
+        b = json.load(open(J('update', 'bouw.json'), encoding='utf-8')) if os.path.exists(J('update', 'bouw.json')) else {}
+        if not b and os.path.exists(J('update.json')):
+            o = json.load(open(J('update.json'), encoding='utf-8'))
+            b = {'nativeHash': o.get('nativeHash', ''), 'feedbackUrl': o.get('feedbackUrl', '')}
+        return int(p['versionCode']), int(p.get('nativeLevel', 1)), b
+    o = json.load(open(J('update.json'), encoding='utf-8'))
+    return int(o['versionCode']), int(o.get('nativeLevel', 1)), {'nativeHash': o.get('nativeHash', ''), 'feedbackUrl': o.get('feedbackUrl', '')}
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--dry-run', action='store_true')
     a = ap.parse_args()
 
-    prev = json.load(open(J('update.json'), encoding='utf-8'))
-    code = int(prev['versionCode']) + 1
+    prev_code, prev_native, bouw = vorige()
+    code = prev_code + 1
     name = f"1.{code - 1}"
     nh = native_hash()
-    native = max(int(prev.get('nativeLevel', 1)), source_native_level())
-    if prev.get('nativeHash') and prev['nativeHash'] != nh:
+    native = max(prev_native, source_native_level())
+    if bouw.get('nativeHash') and bouw['nativeHash'] != nh:
         native += 1
     frags, notes = collect_notes()
-    print(f'release: v{name} (code {code}), nativeLevel {native}{" (raised)" if native > prev.get("nativeLevel", 1) else ""}\nnotes: {notes}')
+    print(f'release: v{name} (code {code}), nativeLevel {native}{" (raised)" if native > prev_native else ""}\nnotes: {notes}')
 
     # version history embedded in the app (oldest first)
     cl = json.load(open(J('changelog.json'), encoding='utf-8')) if os.path.exists(J('changelog.json')) else []
@@ -122,34 +136,19 @@ def main():
     env = dict(os.environ, KEYS_DIR=KEYS, VERSION_CODE=str(code), VERSION_NAME=name, NATIVE_LEVEL=str(native), WEB_HTML='build/web/index.html')
     run(['bash', 'tools/build_apk.sh'], env=env)
 
-    # sign the web bundle (ECDSA P-256; the app verifies it with the public key compiled into it)
-    web = J('build', 'web', 'index.html')
-    run(['openssl', 'dgst', '-sha256', '-sign', os.path.join(KEYS, 'update-ec.pem'), '-out', 'build/web.sig', web])
-    pub = subprocess.run(['openssl', 'ec', '-in', os.path.join(KEYS, 'update-ec.pem'), '-pubout'], capture_output=True, check=True, cwd=ROOT).stdout
-    open(J('build', 'update-ec.pub'), 'wb').write(pub)
-    run(['openssl', 'dgst', '-sha256', '-verify', 'build/update-ec.pub', '-signature', 'build/web.sig', web])
-
-    upd = {
-        'versionCode': code, 'versionName': name, 'nativeLevel': native, 'notes': notes,
-        'web': 'web/index.html', 'webSha256': hashlib.sha256(open(web, 'rb').read()).hexdigest(),
-        'webSig': base64.b64encode(open(J('build', 'web.sig'), 'rb').read()).decode(),
-        'apk': 'apk/Renes-spelletjes.apk', 'feedbackUrl': prev.get('feedbackUrl', ''), 'nativeHash': nh,
-    }
     nieuw = kern_updatelijst(code, name, native, cl)
+    bouw = {'nativeHash': nh, 'feedbackUrl': bouw.get('feedbackUrl', '')}
     if a.dry_run:
-        json.dump(upd, open(J('build', 'update.json'), 'w'), indent=2)
+        json.dump(bouw, open(os.path.join(nieuw, 'bouw.json'), 'w'), indent=2)
         print('release: dry run, results in build/ (published files untouched)')
         return
-    os.makedirs(J('web'), exist_ok=True); os.makedirs(J('apk'), exist_ok=True)
-    shutil.copy(web, J('web', 'index.html'))
-    shutil.copy(J('build', 'apk', 'Renes-spelletjes.apk'), J('apk', 'Renes-spelletjes.apk'))
-    shutil.copy(J('build', 'changelog.json'), J('changelog.json'))
-    json.dump(upd, open(J('update.json'), 'w'), indent=2)
-    # the new format (kern Updater, read by apps with the kern): update/update.json + update/index.html;
-    # the APK itself goes to the GitHub release "app" (tools/apk_bijlage.sh, before the push)
+    # update/update.json + update/index.html (read by the kern Updater) and update/bouw.json (for the next release and
+    # the feedback address); the APK itself goes to the GitHub release "app" (tools/apk_bijlage.sh, before the push)
     os.makedirs(J('update'), exist_ok=True)
     shutil.copy(os.path.join(nieuw, 'index.html'), J('update', 'index.html'))
     shutil.copy(os.path.join(nieuw, 'update.json'), J('update', 'update.json'))
+    json.dump(bouw, open(J('update', 'bouw.json'), 'w'), indent=2)
+    shutil.copy(J('build', 'changelog.json'), J('changelog.json'))
     for f in frags:
         os.remove(f)
     open(J('build', 'release.txt'), 'w', encoding='utf-8').write(f'{name}\n{notes}\n')

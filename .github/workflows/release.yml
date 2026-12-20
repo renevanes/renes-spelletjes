@@ -1,5 +1,5 @@
 # Every push to main that changes the app is tested, built, signed and published, one release at a time.
-# The app on phones picks up the new version from update.json. Agents just push to main (or merge a PR).
+# The app on phones picks up the new version from update/update.json (kern Updater). Agents just push to main (or merge a PR).
 name: Release
 on:
   push:
@@ -75,7 +75,7 @@ jobs:
           V="$(head -1 build/release.txt)"
           git config user.name "renes-spelletjes-release"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A update.json update web apk changelog.json changes
+          git add -A update changelog.json changes
           git commit -m "Versie $V [skip ci]" -m "$(tail -n +2 build/release.txt)"
           for i in 1 2 3 4 5; do
             git push origin HEAD:main && { echo "::notice::Gepubliceerd: v$V"; exit 0; }

@@ -6,7 +6,7 @@
 #   VERSION_CODE, VERSION_NAME   required
 #   NATIVE_LEVEL                 optional: overrides Updater.NATIVE_LEVEL in the build copy of the Java source
 #   WEB_HTML                     built bundle (default build/web/index.html)
-#   KEYS_DIR                     folder with release.p12, update-ec.pem and env (KEYSTORE_PASS=...); default keys/
+#   KEYS_DIR                     folder with release.p12 and env (KEYSTORE_PASS=...); default keys/
 #   LOCAL_TOOLS                  fallback toolchain dir without an Android SDK (aapt2 via aaptjs3, android.jar, d8 jar, uber-apk-signer)
 # Output: build/apk/Renes-spelletjes.apk
 set -euo pipefail

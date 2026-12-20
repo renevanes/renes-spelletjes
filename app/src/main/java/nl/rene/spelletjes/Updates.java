@@ -30,8 +30,8 @@ final class Updates {
     static final int NATIVE_LEVEL = 12;
     static final String UPDATE_BASE = "https://raw.githubusercontent.com/renevanes/renes-spelletjes/main/update/";
     static final String ACTION_INSTALL_STATUS = "nl.rene.spelletjes.INSTALL_STATUS";
-    /** Alleen voor het adres van melden (feedbackUrl), dat nog in de oude updatelijst staat. */
-    private static final String OUDE_LIJST = "https://raw.githubusercontent.com/renevanes/renes-spelletjes/main/update.json";
+    /** Gegevens van de release naast de updatelijst (zonder handtekening): alleen het adres van melden (feedbackUrl). */
+    private static final String BOUW = UPDATE_BASE + "bouw.json";
 
     private final MainActivity act;
     private final Context app;
@@ -140,12 +140,12 @@ final class Updates {
     /** Alleen statusberichten van onze eigen installatiesessie tellen (MainActivity is geëxporteerd). */
     boolean validInstallToken(String t) { return t != null && t.equals(App.token(app)); }
 
-    // ---------- adres van melden (feedbackUrl uit de oude updatelijst) ----------
+    // ---------- adres van melden (feedbackUrl uit update/bouw.json) ----------
     String feedbackUrl() { return prefs.getString("feedbackUrl", null); }
 
     void loadFeedbackUrl() {
         try {
-            HttpURLConnection c = (HttpURLConnection) new URL(OUDE_LIJST + "?t=" + System.currentTimeMillis()).openConnection();
+            HttpURLConnection c = (HttpURLConnection) new URL(BOUW + "?t=" + System.currentTimeMillis()).openConnection();
             c.setInstanceFollowRedirects(false); c.setConnectTimeout(15000); c.setReadTimeout(30000); c.setUseCaches(false);
             try {
                 if (c.getResponseCode() != 200) return;

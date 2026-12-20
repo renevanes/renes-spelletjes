@@ -1,5 +1,5 @@
 # The web version of Games on GitHub Pages (https://renevanes.github.io/renes-spelletjes/).
-# After every Release the published web bundle (web/index.html, the same file the phones download) goes online.
+# After every Release the published web bundle (update/index.html, the same file the phones download) goes online.
 # Can also be started by hand (Actions → Webversie → Run workflow).
 # One-time setup by the owner: Settings → Pages → Build and deployment → Source: "GitHub Actions".
 name: Webversie
@@ -29,11 +29,11 @@ jobs:
         with: { ref: main }
       - name: Site samenstellen (alleen de gepubliceerde web-app)
         run: |
-          test -s web/index.html || { echo "::error::web/index.html ontbreekt"; exit 1; }
+          test -s update/index.html || { echo "::error::update/index.html ontbreekt"; exit 1; }
           mkdir -p site
-          cp web/index.html site/index.html
+          cp update/index.html site/index.html
           touch site/.nojekyll
-          echo "::notice::Webversie $(python3 -c 'import json;print(json.load(open("update.json"))["versionName"])')"
+          echo "::notice::Webversie $(python3 -c 'import json;print(json.load(open("update/update.json"))["versionName"])')"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v5
         with: { path: site }
