@@ -6,8 +6,8 @@ repository **at the same time**; the rules below keep that safe. The owner is Re
 ## What this is
 An Android games app: a WebView (`app/src/main/assets/index.html`, one large single-file web app built from
 IIFE modules, ~25k lines) inside a small Java shell (`app/src/main/java/nl/rene/spelletjes/`). Installed apps update
-themselves from this repository: they read `update.json` on `main` and download the signed web bundle (`web/`) or,
-for native changes, the APK (`apk/`).
+themselves from this repository: they read `update/update.json` on `main` and download the signed web bundle
+(`update/index.html`) or, for native changes, the APK from the GitHub release `app`.
 
 ## Repository layout
 | Path | What | Who edits |
@@ -18,9 +18,11 @@ for native changes, the APK (`apk/`).
 | `tests/` | app-wide Playwright tests (`tiles.mjs`, `smoke.mjs` run in CI; the others are regression tests) | agents |
 | `tools/` | `build_web.py` (web bundle), `build_apk.sh` (APK), `release.py` (release pipeline) | rarely |
 | `changes/` | release-note fragments, one file per change (see below) | agents |
-| `update.json`, `web/`, `apk/`, `update/`, `changelog.json` | **published release** — written only by the release workflow | **nobody by hand** |
+| `update/`, `changelog.json` | **published release** — written only by the release workflow | **nobody by hand** |
+| `update.json`, `web/`, `apk/` | old update format, **frozen** at 1.104 so phones without the kern still find the kern APK; removed later | **nobody** |
 | `secrets/`, `keys/` | signing material (encrypted / never committed) | **never** |
 | `feedback-worker/` | Cloudflare worker for in-app feedback | rarely |
+| `app/src/main/web/kern-app.js` | the app's side of the kern interface contract (`kernApp`, back button, `thCss`) | agents, rarely |
 | `kern/` | **read-only copy** of the shared base framework ("de kern") from `renevanes/renes-tools`, with `KOPIE.json` | **nobody by hand** (see below) |
 
 ## The shared framework (`kern/`)
@@ -34,10 +36,18 @@ Spelletjes is moving onto the shared base framework of Rene's apps, the *kern*, 
 - Java: `App` fills in the kern contract (`Updater.app`, merk `renes-spelletjes`); `Updates` drives the kern `Updater`
   and keeps the page's update API (`onUpdate`, `onUpdateProgress`, `updateInfo`, `setUpdateMode`). `NATIVE_LEVEL` lives in
   `Updates.java`. `kern/java` is compiled into the APK; Checks compiles app + kern and runs `kern/tests/jvm`.
+- Interface (Rene, 20-12-2026: kern scripts, own look): `tools/build_web.py` puts the kern windows (`kern/hulp/vensters.html`)
+  and the kern scripts (`kern/web/volgorde.txt`, with `app/src/main/web/kern-app.js` as the contract) at the
+  `<!--KERN: …-->` marker in `index.html`, **without** the kern's CSS (`ontwerp.css`, `iconen.css`). Globals of the kern
+  are now available everywhere: `$`, `esc`, `store` (keys `rt.…`), `toast`, `askConfirm`, `openModal`, `openSheet`,
+  `undoToast`, `t`, `fmtDate`/`fmtNum`/…, `KERN_VERSIE`. Spelletjes' own `$`, `store`, `openModal`, `askConfirm` live
+  inside its IIFE and shadow them there; don't add top-level names that clash with the kern. Reserved element ids:
+  `#modal`, `#sheet`, `#undo`, `#toast`, `#vg`, `#lockscr` (styled in Spelletjes' look at the end of the main `<style>`).
+  Light/dark stays Spelletjes' own (`html.light`); the kern's `thCss` is a no-op in `kern-app.js`.
 - Updates: apps with the kern read `update/update.json` (signed with the APK key by `kern/hulp/updatelijst.py`, merk
-  `renes-spelletjes-web2`) and download the APK from the GitHub release `app` (`tools/apk_bijlage.sh`). Until every
-  phone has an APK with the kern, the release also writes the old format (`update.json`, `web/`, `apk/`, EC key);
-  that goes away in a later step. The web bundle must contain `RENES-SPELLETJES-UI` (meta tag in `index.html`).
+  `renes-spelletjes-web2`) and download the APK from the GitHub release `app` (`tools/apk_bijlage.sh`). `update/bouw.json`
+  keeps the native hash and the feedback address. The old format (`update.json`, `web/`, `apk/`, EC key) is no longer
+  written; its files stay frozen at 1.104 (nativeLevel 13) for phones that still run an APK without the kern. The web bundle must contain `RENES-SPELLETJES-UI` (meta tag in `index.html`).
 
 ## How to work (parallel-safe)
 1. `git pull --rebase origin main` before you start and again right before you push.
@@ -46,7 +56,7 @@ Spelletjes is moving onto the shared base framework of Rene's apps, the *kern*, 
 3. Add a release-note fragment for every user-visible change: `changes/<short-slug>.md` containing 1–3 sentences in
    **Dutch**, written for players (e.g. `changes/klaverjas-scorebord.md`). Use a unique file name; never edit other
    agents' fragments. No fragment needed for invisible refactors/tests.
-4. **Do not** change version numbers, `NATIVE_LEVEL`, `update.json`, `web/`, `apk/` or `changelog.json`.
+4. **Do not** change version numbers, `NATIVE_LEVEL`, `update/`, `update.json`, `web/`, `apk/` or `changelog.json`.
    The release pipeline sets the version (code +1, name `1.<code-1>`), raises the native level automatically when Java,
    resources or the manifest changed, and publishes.
 5. Build and test locally (needs Node 22 + Python 3; no Android SDK needed):
