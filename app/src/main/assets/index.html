@@ -132,7 +132,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .hm-tabs{display:flex;gap:4px;margin:4px 0 8px;padding:4px;border-radius:14px;background:rgba(0,0,0,.18)}
 html.light .hm-tabs{background:rgba(0,0,0,.06)}
 .hm-tabs[hidden],.hm-tabs button[hidden]{display:none}
-.hm-tabs button{flex:1;min-height:38px;padding:6px 4px;border-radius:10px;font-size:14px;font-weight:700;color:var(--muted);white-space:nowrap}
+.hm-tabs button{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;min-height:38px;padding:6px 4px;border-radius:10px;font-size:14px;font-weight:700;color:var(--muted);white-space:nowrap}
 .hm-tabs button.on{background:var(--accent);color:#2b2100}
 .discovery .hm-off{display:none!important}
 .hm-tabbed #recentSection .discovery-head,.hm-tabbed #dailySection h2,.hm-tabbed #favoritesHeading{display:none}
