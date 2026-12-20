@@ -30012,7 +30012,7 @@ const Wereldquiz = (() => {
     if (k.startsWith('dir.')) opt.dir[k.slice(4)] = v; else opt[k] = v;
     saveOpt(); renderStart(); Sfx.refresh && Sfx.refresh();
   });
-  $('#wqDaily').addEventListener('click', async () => { if (G && !G.over && !(await askConfirm('Dagquiz spelen?', 'Je stopt de quiz die nu loopt.', 'Dagquiz'))) { openStart(); return; } load().then(() => startQuiz({ mode: 'dag', day: dayStr(), cont: 'W', lvl: 2, len: '10', typing: false, extra: false, dir: { vlag: 'mix', hoofd: 'mix' } })); });
+  $('#wqDaily').addEventListener('click', async () => { if (G && !G.over && !(await askConfirm('Dagquiz spelen?', 'Je stopt de quiz die nu loopt.', 'Dagquiz'))) { openStart(); return; } load().then(() => current === 'wq' && startQuiz({ mode: 'dag', day: dayStr(), cont: 'W', lvl: 2, len: '10', typing: false, extra: false, dir: { vlag: 'mix', hoofd: 'mix' } })); });
   $('#wqGo').addEventListener('click', async () => {
     if (G && !G.over && !(await askConfirm('Nieuwe quiz?', 'Je stopt de quiz die nu loopt.', 'Nieuwe quiz'))) { openStart(); return; }
     await load(); startQuiz(cfgOf());
@@ -30036,6 +30036,7 @@ const Wereldquiz = (() => {
   }
   function openAtlas(id) {
     load().then(() => {
+      if (current !== 'wq') return; // left the quiz while the map was loading
       clearLater(); stopClock(); setView('atlas'); $('#wqConf').innerHTML = '';
       if (id && BY[id]) { atlasSel = id; if (!inCont(BY[id], atlasCont)) atlasCont = BY[id].ct[0]; }
       ensureAM($('#wqAtlasMap'));
@@ -30088,7 +30089,7 @@ const Wereldquiz = (() => {
   const SKN = ['vlaggen', 'hoofdsteden', 'landen op de kaart'];
   const MCOL = ['#d3dbe1', '#ff9a7a', '#c6e79c', '#86d37a', '#2fae62'];
   function lvlAll(id) { const c = BY[id]; const v = [0, 1, 2].filter(s => s !== 1 || hasCap(c)).map(s => lvlOf(id, s)); return v.some(x => x === 1) ? 1 : Math.min(...v); }
-  function openProg() { load().then(() => { clearLater(); stopClock(); setView('prog'); $('#wqConf').innerHTML = ''; ensureAM($('#wqProgMap')); renderProg(true); }); }
+  function openProg() { load().then(() => { if (current !== 'wq') return; clearLater(); stopClock(); setView('prog'); $('#wqConf').innerHTML = ''; ensureAM($('#wqProgMap')); renderProg(true); }); }
   function renderProg(newView) {
     const skill = progSkill;
     $('#wqProgSkill').innerHTML = [['all', 'Alles'], [0, 'Vlaggen'], [1, 'Hoofdsteden'], [2, 'Kaart']].map(([k, v]) => `<button data-s="${k}" class="${k === skill ? 'on' : ''}">${v}</button>`).join('');
