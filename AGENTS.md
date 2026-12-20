@@ -22,6 +22,7 @@ themselves from this repository: they read `update/update.json` on `main` and do
 | `update.json`, `web/`, `apk/` | old update format, **frozen** at 1.104 so phones without the kern still find the kern APK; removed later | **nobody** |
 | `secrets/`, `keys/` | signing material (encrypted / never committed) | **never** |
 | `feedback-worker/` | Cloudflare worker for in-app feedback | rarely |
+| `app/src/main/web/kern-app.js` | the app's side of the kern interface contract (`kernApp`, back button, `thCss`) | agents, rarely |
 | `kern/` | **read-only copy** of the shared base framework ("de kern") from `renevanes/renes-tools`, with `KOPIE.json` | **nobody by hand** (see below) |
 
 ## The shared framework (`kern/`)
@@ -35,6 +36,14 @@ Spelletjes is moving onto the shared base framework of Rene's apps, the *kern*, 
 - Java: `App` fills in the kern contract (`Updater.app`, merk `renes-spelletjes`); `Updates` drives the kern `Updater`
   and keeps the page's update API (`onUpdate`, `onUpdateProgress`, `updateInfo`, `setUpdateMode`). `NATIVE_LEVEL` lives in
   `Updates.java`. `kern/java` is compiled into the APK; Checks compiles app + kern and runs `kern/tests/jvm`.
+- Interface (Rene, 20-12-2026: kern scripts, own look): `tools/build_web.py` puts the kern windows (`kern/hulp/vensters.html`)
+  and the kern scripts (`kern/web/volgorde.txt`, with `app/src/main/web/kern-app.js` as the contract) at the
+  `<!--KERN: …-->` marker in `index.html`, **without** the kern's CSS (`ontwerp.css`, `iconen.css`). Globals of the kern
+  are now available everywhere: `$`, `esc`, `store` (keys `rt.…`), `toast`, `askConfirm`, `openModal`, `openSheet`,
+  `undoToast`, `t`, `fmtDate`/`fmtNum`/…, `KERN_VERSIE`. Spelletjes' own `$`, `store`, `openModal`, `askConfirm` live
+  inside its IIFE and shadow them there; don't add top-level names that clash with the kern. Reserved element ids:
+  `#modal`, `#sheet`, `#undo`, `#toast`, `#vg`, `#lockscr` (styled in Spelletjes' look at the end of the main `<style>`).
+  Light/dark stays Spelletjes' own (`html.light`); the kern's `thCss` is a no-op in `kern-app.js`.
 - Updates: apps with the kern read `update/update.json` (signed with the APK key by `kern/hulp/updatelijst.py`, merk
   `renes-spelletjes-web2`) and download the APK from the GitHub release `app` (`tools/apk_bijlage.sh`). `update/bouw.json`
   keeps the native hash and the feedback address. The old format (`update.json`, `web/`, `apk/`, EC key) is no longer

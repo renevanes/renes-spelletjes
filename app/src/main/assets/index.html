@@ -104,9 +104,9 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 #autoBtn{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:none;z-index:2000;
   background:var(--accent);color:#2b2100;font-weight:700;padding:12px 22px;border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.35);font-size:16px}
 #autoBtn.show{display:block}
-#toast{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);background:rgba(0,0,0,.78);padding:10px 18px;border-radius:12px;
+#pcToast{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);background:rgba(0,0,0,.78);padding:10px 18px;border-radius:12px;
   font-size:15px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:3000;text-align:center;max-width:80%}
-#toast.show{opacity:1}
+#pcToast.show{opacity:1}
 
 /* ---------- Modals ---------- */
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center;z-index:5000}
@@ -3245,6 +3245,25 @@ html.light .nav-top{background:rgba(0,0,0,.07)}
 .style-pick i u{flex:1;border-radius:6px;text-decoration:none}
 /* Nacht: everything (also the games) a bit darker and warmer, for playing in bed */
 html.night body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:2147483647;background:rgba(48,22,0,.30)}
+/* ---- vensters van de kern (kern/hulp/vensters.html) in de stijl van Spelletjes; de opmaak van de kern zelf gaat niet mee ---- */
+#modal.modal{align-items:center}#modal.modal.on{display:flex}
+#modal .modal-box{width:calc(100% - 40px);max-width:440px;background:#16322a;border-radius:22px;padding:22px 20px;box-shadow:0 6px 24px rgba(0,0,0,.4);text-align:center}
+#modal .modal-box h3{margin:0 0 10px;font-size:20px}#modal .modal-box p{color:var(--muted);margin:0 0 16px;line-height:1.4}
+#modal .modal-btns{display:flex;gap:10px}#modal .modal-btns button{flex:1;padding:14px;border-radius:14px;font-weight:700;font-size:16px;background:rgba(255,255,255,.1)}
+#modal .modal-btns #modal-ok{background:var(--accent);color:#2b2100}
+#modal-input{width:100%;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:11px;color:var(--ink);font-size:16px;margin-bottom:14px}
+#sheet.sheet{position:fixed;inset:0;z-index:5000;display:none;align-items:flex-end;justify-content:center;max-width:none;max-height:none;border-radius:0;padding:0;background:rgba(0,0,0,.55);box-shadow:none;overflow:visible}
+#sheet.sheet.on{display:flex}
+#sheet .sheet-box{width:100%;max-width:520px;background:#16322a;border-radius:22px 22px 0 0;padding:22px 20px calc(18px + env(safe-area-inset-bottom));max-height:88vh;overflow-y:auto}
+#sheet .sheet-box h3{margin:0 0 6px;font-size:20px}#sheet-sub{color:var(--muted);margin:0 0 12px}
+#sheet .sheet-box button{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:10px 12px;border-radius:12px;font-size:15px;text-align:left}
+#sheet .sheet-box button.cancel{justify-content:center;margin-top:6px;background:rgba(255,255,255,.08);font-weight:700}
+#toast.toast,#undo.undo{position:fixed;left:50%;bottom:calc(60px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:6000;background:rgba(0,0,0,.82);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;max-width:86%;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s}
+#toast.toast.on{opacity:1}#undo.undo{display:none;align-items:center;gap:12px;pointer-events:auto}#undo.undo.on{display:flex;opacity:1}
+#undo-b{color:var(--accent);font-weight:700}
+#vg.vgbar[hidden],#lockscr.lockscr{display:none}
+html.light #modal .modal-box,html.light #sheet .sheet-box{background:#f7f5ef;--ink:#1b2b22;--muted:#5d6f63;color:var(--ink)}
+html.light #modal .modal-btns button:not(#modal-ok),html.light #sheet .sheet-box button.cancel{background:rgba(0,0,0,.07)}
 </style>
 </head>
 <body>
@@ -3499,7 +3518,7 @@ html.night body::after{content:'';position:fixed;inset:0;pointer-events:none;z-i
   </div>
   <div id="board">
     <button id="autoBtn">Automatisch afmaken ✓</button>
-    <div id="toast"></div>
+    <div id="pcToast"></div>
   </div>
   <div class="bottombar">
     <button class="bbtn" id="btnNew"><span>＋</span>Nieuw</button>
@@ -5169,6 +5188,7 @@ html.night body::after{content:'';position:fixed;inset:0;pointer-events:none;z-i
   </div>
 </div>
 <!-- APP_SUPPORT_HTML_END -->
+<!--KERN: de vensters en scripts van de kern (tools/build_web.py)-->
 <script>
 
 /* APP_SUPPORT_JS_BEGIN */
@@ -5887,7 +5907,7 @@ html.night body::after{content:'';position:fixed;inset:0;pointer-events:none;z-i
         (focusables(current)[0] || current).focus({ preventScroll: true });
     });
     document
-      .querySelectorAll('[id$="Toast"],#toast,#menuToast')
+      .querySelectorAll('[id$="Toast"],#menuToast')
       .forEach((el) => {
         el.setAttribute("role", "status");
         el.setAttribute("aria-live", "polite");
@@ -8498,7 +8518,7 @@ const Patience = (() => {
 
   let toastT;
   function toast(html) {
-    const t = $('#toast'); t.innerHTML = html; t.classList.add('show');
+    const t = $("#pcToast"); t.innerHTML = html; t.classList.add('show');
     clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2000);
   }
 

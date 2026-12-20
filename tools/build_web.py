@@ -6,7 +6,7 @@ Needs no Android tools, so every agent can build and test locally:
     python3 tools/build_web.py --no-minify      # readable output for debugging
 The release pipeline (tools/release.py) calls this with the new version and the updated version history.
 """
-import argparse, datetime, json, os, re, shutil, subprocess, sys
+import argparse, datetime, importlib.util, json, os, re, shutil, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'app', 'src', 'main', 'assets', 'index.html')
@@ -16,6 +16,30 @@ MANIFEST = os.path.join(ROOT, 'app', 'src', 'main', 'AndroidManifest.xml')
 def manifest_version():
     m = re.search(r'android:versionName="([^"]+)"', open(MANIFEST, encoding='utf-8').read())
     return m.group(1) if m else '0.0'
+
+
+KERN_PLEK = '<!--KERN: de vensters en scripts van de kern (tools/build_web.py)-->'
+CONTRACT = os.path.join(ROOT, 'app', 'src', 'main', 'web', 'kern-app.js')
+
+
+def kern_blok():
+    """The kern interface for Spelletjes (kern/hulp/web.py): the fixed windows (#modal, #sheet, #undo, #toast, #vg,
+    #lockscr) and the kern scripts in kern/web/volgorde.txt with our contract script. Without the kern's own styling
+    (ontwerp.css, iconen.css): Spelletjes keeps its own look (Rene, 20-12-2026); index.html styles the kern windows."""
+    spec = importlib.util.spec_from_file_location('kernweb', os.path.join(ROOT, 'kern', 'hulp', 'web.py'))
+    web = importlib.util.module_from_spec(spec); spec.loader.exec_module(web)
+    versie = open(os.path.join(ROOT, 'kern', 'VERSION'), encoding='utf-8').read().strip()
+    js = []
+    for p in web.volgorde():
+        if p.endswith('.css'):
+            continue
+        f = CONTRACT if p == 'contract' else os.path.join(ROOT, 'kern', 'web', p)
+        t = open(f, encoding='utf-8').read().replace('__KERN_VERSIE__', versie)
+        if '</script' in t.lower():
+            sys.exit(f'build_web: </script in {p}')
+        js.append(t)
+    # one <script> per file: an error in one file does not stop the others (as kern/hulp/web.py does)
+    return web.vensters('Spelletjes') + ''.join('<script>\n' + t + '\n</script>\n' for t in js)
 
 
 def main():
@@ -34,6 +58,9 @@ def main():
     html = (html.replace('__VERSION__', version)
                 .replace('/*CL*/[]/*CL*/', json.dumps(cl[::-1], ensure_ascii=False))
                 .replace('__BUILD_DATE__', datetime.datetime.now().strftime('%d-%m-%Y %H:%M')))
+    if html.count(KERN_PLEK) != 1:
+        sys.exit('build_web: de plek voor de kern (' + KERN_PLEK + ') moet precies één keer in index.html staan')
+    html = html.replace(KERN_PLEK, kern_blok())
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
     tmp = a.out + '.tmp.html'
     open(tmp, 'w', encoding='utf-8').write(html)
