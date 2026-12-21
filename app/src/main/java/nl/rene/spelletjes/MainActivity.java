@@ -35,17 +35,14 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
         updater = new Updates(this);
 
-        // Root container paints behind the status/navigation bars (edge-to-edge on Android 15+)
+        // Root container paints behind the status/navigation bars (edge-to-edge on Android 15+).
+        // Start in the menu colour of the last start (the page passes it on), so the old green never flashes first.
+        int start = getSharedPreferences("uiterlijk", 0).getInt("startkleur", FELT);
         FrameLayout root = new FrameLayout(this);
-        root.setBackgroundColor(FELT);
-        getWindow().getDecorView().setBackgroundColor(FELT);
-        if (Build.VERSION.SDK_INT < 35) {
-            getWindow().setStatusBarColor(FELT);
-            getWindow().setNavigationBarColor(Color.parseColor("#0c2e20"));
-        }
+        applyBars(root, start);
 
         web = new WebView(this);
-        web.setBackgroundColor(FELT);
+        web.setBackgroundColor(start);
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
         web.setVerticalScrollBarEnabled(false);
         web.setHorizontalScrollBarEnabled(false);
@@ -258,6 +255,21 @@ public class MainActivity extends Activity {
         super.onDestroy();
     }
 
+    /** Paint the window, the root view and the system bars in one colour (dark icons on a light bar). */
+    void applyBars(View root, int c) {
+        root.setBackgroundColor(c);
+        getWindow().getDecorView().setBackgroundColor(c);
+        if (Build.VERSION.SDK_INT < 35) {
+            getWindow().setStatusBarColor(c);
+            getWindow().setNavigationBarColor(c);
+        }
+        if (Build.VERSION.SDK_INT >= 30 && getWindow().getInsetsController() != null) {
+            boolean light = (0.299 * Color.red(c) + 0.587 * Color.green(c) + 0.114 * Color.blue(c)) > 170;
+            int f = android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+            getWindow().getInsetsController().setSystemBarsAppearance(light ? f : 0, f);
+        }
+    }
+
     static final class Bridge {
         private final Context ctx;
         private final MainActivity act;
@@ -319,19 +331,15 @@ public class MainActivity extends Activity {
         public void setBarColor(String hex) {
             final int c;
             try { c = Color.parseColor(hex); } catch (IllegalArgumentException e) { return; }
-            act.runOnUiThread(() -> {
-                root.setBackgroundColor(c);
-                act.getWindow().getDecorView().setBackgroundColor(c);
-                if (Build.VERSION.SDK_INT < 35) {
-                    act.getWindow().setStatusBarColor(c);
-                    act.getWindow().setNavigationBarColor(c);
-                }
-                if (Build.VERSION.SDK_INT >= 30 && act.getWindow().getInsetsController() != null) {   // dark icons on a light bar
-                    boolean light = (0.299 * Color.red(c) + 0.587 * Color.green(c) + 0.114 * Color.blue(c)) > 170;
-                    int f = android.view.WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | android.view.WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
-                    act.getWindow().getInsetsController().setSystemBarsAppearance(light ? f : 0, f);
-                }
-            });
+            act.runOnUiThread(() -> act.applyBars(root, c));
+        }
+
+        /** The menu colour to open the app with next time (the page sends it when the look changes). */
+        @JavascriptInterface
+        public void setStartColor(String hex) {
+            final int c;
+            try { c = Color.parseColor(hex); } catch (IllegalArgumentException | NullPointerException e) { return; }
+            ctx.getSharedPreferences("uiterlijk", 0).edit().putInt("startkleur", c).apply();
         }
 
         @JavascriptInterface
