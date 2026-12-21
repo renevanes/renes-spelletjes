@@ -1,0 +1,120 @@
+# Kern bijwerken: haalt een nieuwere kern uit renevanes/renes-tools (kern/VERSION op main) en zet de kopie in kern/.
+# Elke dag vanzelf, met de hand (Actions → Kern bijwerken → Run workflow) of via repository_dispatch (type "kern").
+# - Zelfde hoofdversie en alle tests groen: commit op main en start de Release (keuze van Rene).
+# - Nieuwe hoofdversie (contract kan breken), een test faalt, of "alleen_pr": branch kern-<versie> met een PR.
+# Pushes met GITHUB_TOKEN starten geen andere workflows; daarom test deze workflow zelf alles wat Checks test
+# en start hij Release expliciet.
+name: Kern bijwerken
+on:
+  schedule:
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+    inputs:
+      alleen_pr:
+        description: 'Niet direct op main, altijd een PR'
+        type: boolean
+        default: false
+  repository_dispatch:
+    types: [kern]
+concurrency:
+  group: kern-bijwerken
+  cancel-in-progress: false
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+jobs:
+  bijwerken:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with: { ref: main, fetch-depth: 0 }
+      - name: Nieuwere kern in renes-tools?
+        id: v
+        run: |
+          git clone -q --depth=1 https://github.com/renevanes/renes-tools /tmp/tools
+          hier=$(python3 -c 'import json; print(json.load(open("kern/KOPIE.json"))["versie"])')
+          daar=$(tr -d '[:space:]' < /tmp/tools/kern/VERSION)
+          nieuwer=$(python3 -c 'import sys; t=lambda s: tuple(int(x) for x in s.split("."));print("ja" if t(sys.argv[2])>t(sys.argv[1]) else "nee")' "$hier" "$daar")
+          echo "hier=$hier" >> "$GITHUB_OUTPUT"; echo "daar=$daar" >> "$GITHUB_OUTPUT"; echo "nieuwer=$nieuwer" >> "$GITHUB_OUTPUT"
+          echo "hoofd=$([ "${hier%%.*}" = "${daar%%.*}" ] && echo zelfde || echo anders)" >> "$GITHUB_OUTPUT"
+          if [ "$nieuwer" = ja ]; then echo "::notice::Kern $hier → $daar"
+          else echo "::notice::Kern $hier is de nieuwste (Tools: $daar)"; fi
+      - name: Al een open branch voor deze versie?
+        id: al
+        if: steps.v.outputs.nieuwer == 'ja'
+        run: |
+          if git ls-remote --exit-code --heads origin "kern-${{ steps.v.outputs.daar }}" >/dev/null; then
+            echo "::notice::Branch kern-${{ steps.v.outputs.daar }} bestaat al (wacht op jou); niets te doen."
+            echo "ja=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Kopie maken
+        id: kopie
+        if: steps.v.outputs.nieuwer == 'ja' && steps.al.outputs.ja != 'true'
+        run: |
+          python3 /tmp/tools/kern/hulp/kopie.py maak .
+          python3 kern/hulp/kopie.py controleer kern --bron /tmp/tools/kern
+          echo "doen=true" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v5
+        if: steps.kopie.outputs.doen == 'true'
+        with: { node-version: '22', cache: npm }
+      - name: Testen (zoals Checks)
+        id: test
+        if: steps.kopie.outputs.doen == 'true'
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          {
+            bash tools/java_check.sh
+            npm ci
+            npx playwright install --with-deps chromium
+            python3 tools/build_web.py
+            npm test
+            npm run test:improvements
+          } 2>&1 | tee /tmp/test.log
+      - name: Op main of als PR
+        if: steps.kopie.outputs.doen == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HIER: ${{ steps.v.outputs.hier }}
+          DAAR: ${{ steps.v.outputs.daar }}
+          HOOFD: ${{ steps.v.outputs.hoofd }}
+          TEST: ${{ steps.test.outcome }}
+          ALLEEN_PR: ${{ inputs.alleen_pr }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898268+github-actions[bot]@users.noreply.github.com"
+          commit=$(python3 -c 'import json; print(json.load(open("kern/KOPIE.json"))["commit"][:7])')
+          git add -A kern
+          git commit -q -m "Kern $DAAR overgenomen uit renes-tools ($commit)" -m "Automatisch door de workflow Kern bijwerken (was $HIER)."
+          if [ "$TEST" = success ] && [ "$HOOFD" = zelfde ] && [ "$ALLEEN_PR" != true ]; then
+            for i in 1 2 3 4; do
+              git push origin HEAD:main && break
+              sleep $((i * 5)); git pull -q --rebase origin main
+              [ "$i" = 4 ] && { echo "::error::Push naar main mislukt"; exit 1; }
+            done
+            echo "::notice::Kern $DAAR staat op main; Release wordt gestart."
+            gh workflow run release.yml --ref main
+            exit 0
+          fi
+          br="kern-$DAAR"
+          git push -q origin "HEAD:refs/heads/$br"
+          if [ "$TEST" != success ]; then reden="Een of meer tests falen met de nieuwe kern; die moeten eerst opgelost (in Spelletjes of in de kern)."
+          elif [ "$HOOFD" != zelfde ]; then reden="Nieuwe hoofdversie ($HIER → $DAAR): het contract kan veranderd zijn, kijk kern/OVERSTAPPEN.md en kern/WIJZIGINGEN.md na."
+          else reden="Op verzoek als PR (alleen_pr)."; fi
+          {
+            echo "Nieuwe kern uit renes-tools: **$HIER → $DAAR** (Tools-commit \`$commit\`)."
+            echo; echo "$reden"
+            echo; echo "Tests: **$TEST**. Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            if [ "$TEST" != success ] && [ -f /tmp/test.log ]; then
+              echo; echo '<details><summary>Laatste regels van de tests</summary>'; echo; echo '```'
+              tail -n 60 /tmp/test.log; echo '```'; echo '</details>'
+            fi
+            echo; echo "Een push of merge naar main start Release. (Checks draait niet vanzelf op een PR van deze workflow: start hem met een eigen push of via Actions.)"
+          } > /tmp/body.md
+          if gh api "repos/$GITHUB_REPOSITORY/pulls" -f title="Kern $DAAR overnemen" -f head="$br" -f base=main -F body=@/tmp/body.md --jq .html_url; then
+            echo "::warning::Kern $DAAR wacht op jou als PR: $reden"
+          else
+            echo "::warning::Kern $DAAR staat op branch $br, maar een PR openen mocht niet (Settings → Actions → General → 'Allow GitHub Actions to create and approve pull requests'). Vergelijk: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$br"
+          fi
