@@ -2,11 +2,15 @@ package nl.rene.spelletjes;
 
 import android.app.Application;
 import android.content.Context;
+import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
+import android.net.Uri;
 import android.os.Build;
+import android.provider.Settings;
 import android.util.Log;
 
+import nl.rene.kern.Bijwerken;
 import nl.rene.kern.Kern;
 import nl.rene.kern.Updater;
 
@@ -22,6 +26,14 @@ public final class App extends Application {
         Kern.naam("Spelletjes"); // slotscherm en logcat-label SpelletjesStart (kern 2.4.0)
         Kern.logboek(App::log);
         Updater.app(gegevens(this));
+        // Bijwerken (kern 2.7.0): uitkomsten naar het venster dat in beeld is; zonder recht om te installeren de instellingen
+        Bijwerken.melder(json -> { MainActivity m = MainActivity.live.get(); if (m != null) m.updateStatus(json); });
+        Bijwerken.rechtVragen(() -> {
+            MainActivity m = MainActivity.live.get();
+            if (m == null || Build.VERSION.SDK_INT < 26) return;
+            try { m.startActivity(new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:" + getPackageName()))); }
+            catch (Exception ignored) { }
+        });
     }
 
     /** Alleen vaste woorden uit de code, nooit gegevens van de speler; alleen in logcat. */

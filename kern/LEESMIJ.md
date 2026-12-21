@@ -22,7 +22,10 @@ repository kan worden, of dat een andere app hem kan overnemen.
 
 ## Contract met de app (interface)
 - `kernApp` (in `basis.js`), door de app ingevuld: `scherm()` (het open scherm), `toon(naam)`, `ga(naam)` (met
-  terug naar waar je was), `terug()`, `ouder(naam)` (het scherm erboven) en `balken()` (systeembalken opnieuw kleuren).
+  terug naar waar je was), `terug()`, `ouder(naam)` (het scherm erboven) en `balken()` (systeembalken opnieuw kleuren);
+  voor bijwerken (`script/bijwerken.js`, sinds 2.7.0) `versie()`, `updBalk(tekst, procent, knop)`, `updControle(tekst)`
+  en `updInterface(handmatig)`, en een element `#upd-live` (aria-live) als de app dat heeft. Java: `Bijwerken.melder(…)`
+  stuurt de uitkomst naar `window.onUpdateStatus`.
 - `kernHaak(naam, fn)` / `kernMeld(naam, …)`: de kern meldt iets, de app haakt erop in. Nu: `venster` (een venster
   gaat open), `regio` (regio of taal veranderde).
 - `kernWsSkip(…sleutels)`: sleutels van `store` die niet mee gaan in de backup.
@@ -53,8 +56,21 @@ Keuze van Rene (21-12-2026): de techniek onder de weergave delen, maar elke app 
   zet de app in haar eigen opmaak **na** het blok van de kern, die wint dan. Tools doet dat in `web/src/ontwerp.css`.
 - `vooraf.html`: het thema vóór de eerste weergave (`thCss`: zet de regels voor donker vast op licht of donker, met de
   stand uit `rt.themeNow`). Moet vooraan in de `<body>`, ná alle opmaak (ook die van de app): `hulp/web.py --deel vooraf`.
+- Java, de WebView (sinds 2.5.0): `Weergave.eigenPagina(web)` (JavaScript en opslag aan, geen `file://` of
+  `content://`; alleen voor de eigen interface, niet voor websites van buiten), `Weergave.gestopt(a, v, d, soort)` in
+  `onRenderProcessGone` (logregel, WebView weg, venster opnieuw opbouwen), `WeergaveBewaking.zet(web, a)` (Android 10+:
+  vastgelopen weergave melden en na `HERSTART_MS` in beeld opnieuw starten) en `BeeldControle.kijk` (Android 8+: wat er
+  echt op het scherm staat, om een leeg scherm te herkennen; wat de app dan doet, beslist ze zelf).
 - Bewust niet in de kern: de navigatie (schermen, terug, Start), het startscherm, de speler en de indeling van schermen.
-  Die verschillen per app (Schakel heeft een eigen router); delen zou een app juist meer werk geven.
+  Die verschillen per app (Schakel heeft een eigen router); delen zou een app juist meer werk geven. Ook niet: wat Tools
+  doet bij een leeg scherm (afdeklaag, losse apps): dat hangt aan de vensters van Tools.
+- Java, het thema (sinds 2.6.0): `ThemaKeuze` is de kant van Java van `thema.js`: de app laat `Android.themeSet(json)`
+  `ThemaKeuze.save` aanroepen (en `themeLocation` `ThemaKeuze.lastLocation`, voor zonsondergang); daarna weet Java met
+  `ThemaKeuze.dark(c)`/`amoled(c)` of de app donker is, voor de achtergrond bij het opstarten en native vensters (de kleuren
+  zelf zijn de look van de app). `Nachtstand.pas(c, ontvanger, actie)` zet het opstartscherm van Android (12+) gelijk met
+  het thema en plant een wekker zonder wekken voor de volgende wissel naar de ontvanger van de app (niet geëxporteerd),
+  die dan opnieuw `pas` aanroept; ook na `themeSet`, het starten en een herstart. Elk scherm vangt dan `uiMode` zelf op
+  (configChanges), en het opstartthema heeft een achtergrond in `values` en `values-night`.
 
 ## Contract met de app (Java)
 - `Kern.logboek(l)`: de app geeft bij het starten haar logboek (Tools: `App.log` in `App.onCreate`); zonder logt de kern niets.
