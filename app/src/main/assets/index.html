@@ -7,7 +7,32 @@
 <meta name="app-merk" content="RENES-SPELLETJES-UI">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Games</title>
+<script>
+/* Start colours: put the chosen look (licht/donker/nacht, stijl) on the page before anything is drawn and keep the menu
+   hidden until it is built, in the menu colour of the last start. Otherwise the old green menu showed first. */
+(function () {
+  var d = document.documentElement, done = false;
+  try {
+    var c = JSON.parse(localStorage.getItem('app.cfg') || '{}') || {}, t = c.theme || 'auto';
+    var light = t === 'licht' || (t === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches);
+    if (light) d.classList.add('light');
+    if (t === 'nacht') d.classList.add('night');
+    if (c.style === 'luchtig' || c.style === 'speels' || c.style === 'kleur') d.classList.add('st-' + c.style);
+    if (c.text === 'groot') d.classList.add('big-text');
+    if ((c.layout || 'raster') === 'raster') d.classList.add('compact');
+    var b = JSON.parse(localStorage.getItem('app.boot') || 'null'), hex = /^#[0-9a-f]{6}$/i;
+    if (b && hex.test(b.bg)) d.style.setProperty('--boot', b.bg);
+    if (b && hex.test(b.bar) && window.Android && Android.setBarColor) Android.setBarColor(b.bar);
+  } catch (e) {}
+  d.classList.add('booting');
+  window.__booted = function () { if (done) return; done = true; d.classList.remove('booting'); d.style.removeProperty('--boot'); };
+  document.addEventListener('DOMContentLoaded', function () { window.__booted(); });   // safety net
+})();
+</script>
 <style>
+html.booting,html.booting body{background:var(--boot,#12151c)}
+html.booting.light,html.booting.light body{background:var(--boot,#eef0f4)}
+html.booting #menu{visibility:hidden}
 :root{
   --felt1:#1d6b45; --felt2:#0f3d2a; --ink:#f4f1e8; --muted:#b9cdbf;
   --card:#fffdf8; --red:#c8252c; --black:#1b1d22; --accent:#f2c14e;
@@ -42446,13 +42471,29 @@ function hueOf(c) {
   const h = mx === r ? ((gg - b) / dd) % 6 : mx === gg ? (b - r) / dd + 2 : (r - gg) / dd + 4;
   return Math.round(h * 60 + 360) % 360;
 }
+// Only the colour is measured at start (a 24 px drawing); the PNG of an icon is made the first time it is needed
+// (snelkoppelingen), because making all of them at every start cost about a third of the start-up time.
+// The colours are kept per app version, so the coloured styles are right from the first frame instead of changing later.
+const iconImg = {}, hueSaved = store.get('app.hues', null);
+if (hueSaved && hueSaved.v === APP_VERSION && hueSaved.h && GAMES.every(g => typeof hueSaved.h[g.id] === 'number')) Object.assign(gameHue, hueSaved.h);
+const huesKnown = Object.keys(gameHue).length > 0;
+function paintHues() {
+  let st = document.getElementById('gameHues');
+  if (!st) { st = document.createElement('style'); st.id = 'gameHues'; document.head.appendChild(st); }
+  st.textContent = GAMES.filter(g => gameHue[g.id] != null).map(g => `#${g.tile},#menu [data-open="${g.id}"],#menu [data-daily="${g.id}"]{--hue:${gameHue[g.id]}}`).join('\n');
+}
+if (huesKnown) paintHues();
 const iconsReady = Promise.all(GAMES.map(g => new Promise(res => {
   const im = new Image();
-  im.onload = () => { try { const c = document.createElement('canvas'); c.width = c.height = 216; c.getContext('2d').drawImage(im, 0, 0, 216, 216); iconCache[g.id] = c.toDataURL('image/png'); gameHue[g.id] = hueOf(c); } catch (e) {} res(); };
+  im.onload = () => { iconImg[g.id] = im; if (!huesKnown) try { gameHue[g.id] = hueOf(im); } catch (e) {} res(); };
   im.onerror = () => res(); im.src = GameIcons.url(g.id, 'full');
 })));
-function gameIcon(g) { return iconCache[g.id] || GameIcons.url(g.id, 'full'); }        // for <img>: PNG when ready, else the same picture as SVG
-function gameIconPng(g) { return iconCache[g.id] || emojiIcon(g); }                     // Android shortcuts need a bitmap
+function iconPng(g) {
+  if (!iconCache[g.id] && iconImg[g.id]) try { const c = document.createElement('canvas'); c.width = c.height = 216; c.getContext('2d').drawImage(iconImg[g.id], 0, 0, 216, 216); iconCache[g.id] = c.toDataURL('image/png'); } catch (e) {}
+  return iconCache[g.id];
+}
+function gameIcon(g) { return iconCache[g.id] || GameIcons.url(g.id, 'full'); }        // for <img>: the PNG if it was made, else the same picture as SVG
+function gameIconPng(g) { return iconPng(g) || emojiIcon(g); }                          // Android shortcuts need a bitmap
 window.openGame = id => {
   const g = GAMES.find(g => g.id === id); if (!g) return;
   if (window.__allowGame && !window.__allowGame()) return;
@@ -42509,9 +42550,9 @@ $('#scBtn').addEventListener('click', () => { renderShortcuts(); openModal('scMo
 })();
 iconsReady.then(updateShortcuts);
 iconsReady.then(() => {
-  const st = document.createElement('style'); st.id = 'gameHues';
-  st.textContent = GAMES.filter(g => gameHue[g.id] != null).map(g => `#${g.tile},#menu [data-open="${g.id}"],#menu [data-daily="${g.id}"]{--hue:${gameHue[g.id]}}`).join('\n');
-  document.head.appendChild(st);
+  if (huesKnown) return;
+  paintHues();
+  if (GAMES.every(g => gameHue[g.id] != null)) store.set('app.hues', { v: APP_VERSION, h: Object.fromEntries(GAMES.map(g => [g.id, gameHue[g.id]])) });
 });
 
 /* ================================================================
@@ -42540,6 +42581,17 @@ const Shell = (() => {
     window.__menuBar = () => (BAR[appCfg.style] || BAR.klassiek)[document.documentElement.classList.contains('light') ? 1 : 0];
     native('setBarColor', current === 'menu' ? window.__menuBar() : '#123f2c');
     applyMenu();
+    rememberStartColors();
+  }
+  // The start script in <head> paints the next start in these colours before anything else is drawn
+  // (otherwise the app first showed the old green menu); the app shell (Android) gets them for its own window.
+  function rememberStartColors() {
+    const menu = $('#menu'); if (!menu || !menu.classList.contains('dash-ready')) return;
+    const m = getComputedStyle(menu).backgroundColor.match(/[\d.]+/g); if (!m || m.length < 3 || (m.length > 3 && +m[3] === 0)) return;
+    const hex = '#' + m.slice(0, 3).map(v => (+v).toString(16).padStart(2, '0')).join('');
+    const boot = { bg: hex, bar: window.__menuBar() }, old = store.get('app.boot', null);
+    if (old && old.bg === boot.bg && old.bar === boot.bar) return;
+    store.set('app.boot', boot); native('setStartColor', boot.bg);
   }
   if (mq && mq.addEventListener) mq.addEventListener('change', () => { if (appCfg.theme === 'auto') applyLook(); });
 
@@ -43029,6 +43081,8 @@ const Shell = (() => {
 
   /* ---------- what's new ---------- */
   function showNews(force) {
+    const cmp = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); return (x[0] - y[0]) || (x[1] - y[1]); };
+    if (!force && appCfg.seen && cmp(appCfg.seen, APP_VERSION) > 0) return;   // already saw a newer version: nothing new, and no write
     const seen = appCfg.seen; appCfg.seen = APP_VERSION; saveApp();
     const veteran = !seen && !FRESH_INSTALL;
     if (!force && !veteran && (!seen || seen === APP_VERSION)) return;
@@ -43069,6 +43123,7 @@ const Shell = (() => {
     if (window.ReneDashboard) ReneDashboard.refresh(appCfg);
     matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => ReneEnhancements.applyMotion(appCfg));
     applyLook(); checkTrophies();
+    window.__booted && window.__booted();
     setTimeout(() => showNews(false), 700);
   }
   return { init, askPin, applyLook, checkTrophies, TROPHIES, unlockedTrophies, readStats };
