@@ -1,13 +1,18 @@
 {
   "app": "Spelletjes",
-  "versionName": "1.107",
-  "versionCode": 108,
+  "versionName": "1.108",
+  "versionCode": 109,
   "nativeLevel": 16,
   "web": "index.html",
-  "webSha256": "5491ba95064d5fd67cbdba783f9ea70bebb11c17dda2a37f69141d4484b87e4a",
-  "apkSha256": "4f9d1077817eeb3a83118a535c217759e298eec6f9b90c5e6d9df0ad9b58b07c",
+  "webSha256": "0c0fe71ec397b9356a094361233036de4e58770095fd1ace44d7366eda2d17e1",
+  "apkSha256": "dc744b408c51acdbdec2f2adba99cfc01b8cbc8323c0b7d0c54e44066a9c2887",
   "apkBytes": 2320155,
   "changelog": [
+    {
+      "v": "1.108",
+      "date": "2026-12-21",
+      "notes": "Kleine verbeteringen en reparaties."
+    },
     {
       "v": "1.107",
       "date": "2026-12-21",
@@ -102,13 +107,8 @@
       "v": "1.89",
       "date": "2026-11-25",
       "notes": "Logigram: hints zijn leerzamer. Eerst krijg je een tip waar je moet kijken, zonder het antwoord. Met \"Leg uit\" zie je daarna de hele redenering, met de naam van de techniek en een tip om het volgende keer zelf te zien."
-    },
-    {
-      "v": "1.88",
-      "date": "2026-11-25",
-      "notes": "Logigram: hints bij een aanwijzing als \"De vijf vrienden zijn …\" leggen nu stap voor stap uit waarom. Ze noemen alle vijf, zeggen bij elk waarom het niet kan (een ✗ in je rooster, of iemand anders) en welke er overblijft."
     }
   ],
-  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-108-4f9d1077817e.apk",
-  "webSig2": "E7J2oC5S6Gzweblvpyy+dil0m1w9S+F52XrBF4xqUFaW1O7ZvBMqxnSFG1WeobqBBR4Xq3ke/XNGQ7BcgHDa9IdXlo/RSgYVuCf2hBhunX+YGDdUj0ez0gDLp25rynYpUQosZazG1OjssEd+6bdEXHncrEFu48EC2ejwRbtFYNtVF8fxWjSYSN9WeyzQ5XKEX5VshYlbP0LAZC0IMmW2hYQ6FEfk7qwyjU97JES1dH4Qac1vhLTyMsMTdwJFvMBkEKCW8nTFyRx1ltJtCc2jpQzUaBe4zfaH11s/4EiVJat2LlNnBH0Ff28qIlon0yM7N3Ql49cfipDG8VyWpbOhcg=="
+  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-109-dc744b408c51.apk",
+  "webSig2": "TjjYJLxAMIMaw0O6Q5bR10iaPK2kugPzmajxGOr35avM4w6gsACAKJ+umyQF8fa1cPd0jvBV2lh7lj3Iv9yQMzHOMqHMFSHkDPpr1PiWqgMRgmT34Aqz5OvdsMz41CaFMNzMsM7CFKvdKGyeVX4MlATvc6xwhY0XsevwaABkRx2WpalK+9Nk/kt+Gp5ur+DvotaWH8/hoCDj1+aOLlj/RxAZ2AuuTxdSrGNavWVWsSeuMKzIWFSBDL4jhVA0XWpsadO40ilTNT50NDD2EbRfoubpEhxx/Js1SiYCqxsjne7lik7vk9TlNG0kfuarfDSRc4Ym0+IChHDWD1eyeGzAXA=="
 }
