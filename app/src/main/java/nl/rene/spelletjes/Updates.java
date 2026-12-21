@@ -10,12 +10,6 @@ import android.provider.Settings;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import java.io.ByteArrayOutputStream;
-import java.io.InputStream;
-import java.net.HttpURLConnection;
-import java.net.URL;
-import java.nio.charset.StandardCharsets;
-
 import nl.rene.kern.Kern;
 import nl.rene.kern.Updater;
 import nl.rene.kern.WebStart;
@@ -30,8 +24,6 @@ final class Updates {
     static final int NATIVE_LEVEL = 12;
     static final String UPDATE_BASE = "https://raw.githubusercontent.com/renevanes/renes-spelletjes/main/update/";
     static final String ACTION_INSTALL_STATUS = "nl.rene.spelletjes.INSTALL_STATUS";
-    /** Gegevens van de release naast de updatelijst (zonder handtekening): alleen het adres van melden (feedbackUrl). */
-    private static final String BOUW = UPDATE_BASE + "bouw.json";
 
     private final MainActivity act;
     private final Context app;
@@ -139,25 +131,4 @@ final class Updates {
 
     /** Alleen statusberichten van onze eigen installatiesessie tellen (MainActivity is geëxporteerd). */
     boolean validInstallToken(String t) { return t != null && t.equals(App.token(app)); }
-
-    // ---------- adres van melden (feedbackUrl uit update/bouw.json) ----------
-    String feedbackUrl() { return prefs.getString("feedbackUrl", null); }
-
-    void loadFeedbackUrl() {
-        try {
-            HttpURLConnection c = (HttpURLConnection) new URL(BOUW + "?t=" + System.currentTimeMillis()).openConnection();
-            c.setInstanceFollowRedirects(false); c.setConnectTimeout(15000); c.setReadTimeout(30000); c.setUseCaches(false);
-            try {
-                if (c.getResponseCode() != 200) return;
-                ByteArrayOutputStream out = new ByteArrayOutputStream();
-                try (InputStream in = c.getInputStream()) {
-                    byte[] buf = new byte[8192]; int n;
-                    while ((n = in.read(buf)) > 0) { out.write(buf, 0, n); if (out.size() > 64 * 1024) return; }
-                }
-                String fb = new JSONObject(new String(out.toByteArray(), StandardCharsets.UTF_8)).optString("feedbackUrl", "");
-                if (fb.startsWith("https://") && fb.length() < 300) prefs.edit().putString("feedbackUrl", fb).apply();
-                else prefs.edit().remove("feedbackUrl").apply();
-            } finally { c.disconnect(); }
-        } catch (Exception ignored) { }
-    }
 }

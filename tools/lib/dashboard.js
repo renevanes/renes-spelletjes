@@ -77,7 +77,6 @@
       ["#statBtn", "stats", "Statistieken"],
       ["#trophyBtn", "trophy", "Trofeeën"],
       ["#scBtn", "pin", "Snelkoppelingen"],
-      ["#fbBtn", "feedback", "Feedback"],
     ];
     for (const [sel, glyph, text] of map) {
       const el = $(sel);
@@ -160,11 +159,6 @@
     if (ft) ft.innerHTML = `${G.icon("star")} Kies je favorieten`;
     const th = $("#themeModal h3");
     if (th) th.innerHTML = `${G.icon("theme")} Thema`;
-    const fb = $("#fbModal h3, #feedbackModal h3");
-    // feedback modal title may vary
-    for (const h of $$(".modal h3")) {
-      if (/Feedback geven/.test(h.textContent)) h.innerHTML = `${G.icon("feedback")} Feedback geven`;
-    }
   }
 
   function refresh(cfg) {

@@ -25,14 +25,14 @@ CONTRACT = os.path.join(ROOT, 'app', 'src', 'main', 'web', 'kern-app.js')
 def kern_blok():
     """The kern interface for Spelletjes (kern/hulp/web.py): the fixed windows (#modal, #sheet, #undo, #toast, #vg,
     #lockscr) and the kern scripts in kern/web/volgorde.txt with our contract script. Without the kern's own styling
-    (ontwerp.css, iconen.css): Spelletjes keeps its own look (Rene, 20-12-2026); index.html styles the kern windows."""
+    (rollen.css, iconen.css, werking.css) and without vooraf.html (light/dark is Spelletjes' own, html.light): Spelletjes keeps its own look (Rene, 20-12-2026); index.html styles the kern windows."""
     spec = importlib.util.spec_from_file_location('kernweb', os.path.join(ROOT, 'kern', 'hulp', 'web.py'))
     web = importlib.util.module_from_spec(spec); spec.loader.exec_module(web)
     versie = open(os.path.join(ROOT, 'kern', 'VERSION'), encoding='utf-8').read().strip()
     js = []
     for p in web.volgorde():
-        if p.endswith('.css'):
-            continue
+        if p.endswith('.css') or p.endswith('.html'):
+            continue  # the kern's look (rollen/iconen/werking.css) and theme-before-paint (vooraf.html): Spelletjes has its own
         f = CONTRACT if p == 'contract' else os.path.join(ROOT, 'kern', 'web', p)
         t = open(f, encoding='utf-8').read().replace('__KERN_VERSIE__', versie)
         if '</script' in t.lower():

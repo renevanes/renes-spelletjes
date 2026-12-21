@@ -3,13 +3,13 @@
 De kern is het deel van Tools dat elke app van Rene nodig heeft: updates ophalen en controleren, regio en taal,
 thema, dialogen en vaste interface-patronen, opslag en lijsten in pagina's. Hij staat nu als map in deze
 repository (keuze van Rene, 19-12-2026: "map in Tools, later los") en is zo opgezet dat hij later een eigen
-repository kan worden, of dat een andere app (Spelletjes, Eigen Cloud) hem kan overnemen.
+repository kan worden, of dat een andere app hem kan overnemen.
 
 ## Indeling
 - `VERSION`: de versie van de kern (semver, los van de versie van Tools). `Kern.VERSIE` is gelijk.
 - `java/nl/rene/kern/`: Java (package `nl.rene.kern`, Java 8, minSdk 24, dezelfde regels als in `AGENTS.md`).
 - `tests/jvm/nl/rene/kern/`: Java-tests van de kern (`tests/run-jvm.sh` draait ze mee).
-- `web/script/*.js`, `web/*.css`: interface. In `web/src/volgorde.txt` van de app staan ze als `kern:script/…`;
+- `web/script/*.js`, `web/*.css`, `web/vooraf.html`: interface (zie "Weergave" hieronder). In `web/src/volgorde.txt` van de app staan ze als `kern:script/…`;
   `tools/web-samenvoegen.py` zet ze op die plek in `web/index.html` en vult `__KERN_VERSIE__` in.
 - `WIJZIGINGEN.md`: wat er per versie van de kern veranderde.
 
@@ -32,11 +32,29 @@ repository kan worden, of dat een andere app (Spelletjes, Eigen Cloud) hem kan o
   `#sheet-*`, `#undo`, `#toast`, `#vg` (voortgangsbalk) en `#lockscr`. Een andere app krijgt ze met
   `kern/hulp/web.py --vensters` (uit `kern/hulp/vensters.html`, bewaakt gelijk aan die van Tools). Het blok van `#modal` heeft ook `#cmh-keuze` en `#cmh-wacht` van Tools (verborgen, door geen kernscript gebruikt; ze blijven zodat het blok gelijk blijft).
 - **Bewust zo** (geen bezwaar voor een andere app): `Lock` gebruikt vaste sleutelnamen `rt-lock*` en de tekst `Lock.CHALLENGE` (de
-  Keystore is per app, dus dat werkt in elke app). `ontwerp.css` bevat ook opmaak van schermen van Tools; de opslag in de
-  interface heet `rt.…` (per app eigen). De bewaker kijkt alleen naar namen in JavaScript en packages in Java, per bestand
+  Keystore is per app, dus dat werkt in elke app). De opslag in de interface heet `rt.…` (per app eigen). De bewaker kijkt alleen naar namen in JavaScript en packages in Java, per bestand
   (een lokale naam in een kernbestand verbergt een gelijknamige van de app), en naar het vaste merk van Tools in Java.
 - De brug `Android` is de native kant; welke functies de kern gebruikt, staat in de scripts zelf.
 - `KERN_VERSIE`: de versie in de interface.
+
+## Weergave: de werking in de kern, de look in de app (sinds 2.3.0)
+Keuze van Rene (21-12-2026): de techniek onder de weergave delen, maar elke app houdt haar eigen look, indeling en thema.
+- `rollen.css`: de namen waarmee de kern kleurt (`--bg --card --hi --ink --muted --line --outline --primary --on-primary
+  --tonal --on-tonal --chip --on-chip --inv --inv-ink --ok --warn --bad --on-bad`) en vormt (`--r-card --r-ctl`), met
+  standaardwaarden voor licht en donker. Een app zet haar eigen waarden in `:root{…}` en `@media (prefers-color-scheme:
+  dark){:root{…}}` in haar eigen opmaak; Zwart (AMOLED) is `html.th-zwart` (eigen waarden met `:root:root.th-zwart`).
+  Een paar maten hebben een rol met een standaard in `werking.css`: `--scrim` (de waas achter een venster) en
+  `--kop-hoogte` (waar de tabbladen blijven staan).
+- `werking.css`: hoe wat de kern levert werkt en waar het staat: de vaste vensters (`#modal`, `#sheet`, `#toast`,
+  `#undo`, `#vg`, `#lockscr`), knoppen (`.big`, `.tonal`, `.ghost`), het zoekveld, de schakelaar (`.tg`,
+  `input.switch`), tabbladen (`.pctabs`), pagina's (`.ui-pager`), Hoe werkt dit?, Eenmalig instellen, een lege lijst,
+  wachten (`.wacht`, `.upd-prog`) en zoomen (`.bz-*`). Alleen kleuren uit de rollen, geen schermen van een app
+  (`tests/kern/controle.py`). Het is een nette standaard; de look (lettertype, maten, afronding, schaduw, eigen schermen)
+  zet de app in haar eigen opmaak **na** het blok van de kern, die wint dan. Tools doet dat in `web/src/ontwerp.css`.
+- `vooraf.html`: het thema vóór de eerste weergave (`thCss`: zet de regels voor donker vast op licht of donker, met de
+  stand uit `rt.themeNow`). Moet vooraan in de `<body>`, ná alle opmaak (ook die van de app): `hulp/web.py --deel vooraf`.
+- Bewust niet in de kern: de navigatie (schermen, terug, Start), het startscherm, de speler en de indeling van schermen.
+  Die verschillen per app (Schakel heeft een eigen router); delen zou een app juist meer werk geven.
 
 ## Contract met de app (Java)
 - `Kern.logboek(l)`: de app geeft bij het starten haar logboek (Tools: `App.log` in `App.onCreate`); zonder logt de kern niets.
@@ -63,6 +81,28 @@ repository kan worden, of dat een andere app (Spelletjes, Eigen Cloud) hem kan o
   `onVoortgang` in `kern/web/script/patronen.js`).
 - `Taal.kanalen`: de meldingskanalen van de app `{id, naam, uitleg}` in het Nederlands; het woordenboek `taal/en.json`
   staat in de assets van de app.
+
+## Losse onderdelen (sinds 2.1.0; een app gebruikt wat hij nodig heeft)
+- `Voorlezen` (met `Zinnen`): de stem van de telefoon, zin voor zin (`spreekZinnen`, `Luisteraar.zin`), standaard alleen
+  een stem die zonder internet werkt (`Opties`). Foutcodes `GEEN_STEM`, `GELUID_BEZIG`, `MISLUKT`: de tekst maakt de app
+  (Tools: `SystemSpeech`). `magNu(…)`: wanneer het mag (Tools: alleen met de app in beeld).
+- `Scherm`: scherm aan houden, kleur van de systeembalken, tekst delen, kort trillen (waarden begrensd).
+- `Snelkoppeling`: een snelkoppeling op het startscherm en de snelle keuzes bij lang drukken; het Intent maakt de app.
+- `Doorgeven`: een melding naar een eigen https-doorgeefadres (geen sleutel op de telefoon), kop `X-App` = het merk.
+- `Updater.stilToestaan(true)` + de keuze `Updater.stilZet` + `Updater.installeerStil(c, inBeeld, pr)`: een
+  klaargezette update zonder tik installeren (Android 12+, niet met de app in beeld). Standaard uit; Tools zet het nooit aan.
+- `WachtzinKluis`: een bestand versleuteld met een wachtwoordzin (PBKDF2 + AES-GCM), met openen via een bewaarde
+  sleutel voor de vingerafdruk.
+- `Embedden` (sinds 2.2.0): teksten omzetten naar vectoren met één model voor al je apps. De app met het model zet
+  `Embedden.aanbieden(motor, mag)` en per toegelaten app `Embedden.toestaan(pakket, sha256)`, en in zijn manifest
+  `<provider android:name="nl.rene.kern.EmbedAanbieder" android:authorities="<pakket>.kern.embedden" android:exported="true" />`.
+  Een andere app vraagt `Embedden.vraag(c, "<pakket van de aanbieder>", "<SHA-256 van zijn certificaat>", teksten, dims)`
+  (niet op de hoofddraad; de teksten gaan alleen naar precies die app, ook als een andere app de naam opeist) met in
+  zijn manifest `<queries><provider android:authorities="<pakket van de aanbieder>.kern.embedden" /></queries>`. De
+  uitkomst noemt het model (`model`): vectoren van een ander model zijn niet te vergelijken. Grenzen: `MAX_TEKSTEN`,
+  `MAX_TEKST`, `MAX_SAMEN`, dims 32–1024. Foutcodes (`GEEN_AANBIEDER`, `GEWEIGERD`, `UIT`, `GEEN_MODEL`, `BEZIG` (de
+  aanbieder gebruikt het model zelf: later opnieuw), `ONGELDIG`, `HOOFDDRAAD`, `MISLUKT`): de tekst maakt de app.
+  De aanbieder roept `toestaan` vóór `aanbieden` aan: tot dan wacht een vraag hooguit 5 seconden. Tools biedt zijn zoekmodel aan (`EmbedVoorApps`).
 
 ## Versie bijhouden
 - Patch: een fout opgelost, niets anders voor de app. Minor: iets bij, de app hoeft niets. Hoofd: de app moet iets

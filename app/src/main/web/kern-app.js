@@ -1,7 +1,7 @@
 /* ---------- Spelletjes op de kern: het contract (kern/LEESMIJ.md, "Contract met de app (interface)") ----------
  * Staat tussen basis.js en de andere kernscripts (kern/web/volgorde.txt, plek 'contract'); tools/build_web.py zet het
  * kernblok vóór het eigen script van Spelletjes. Spelletjes houdt zijn eigen uiterlijk (keuze van Rene, 20-12-2026):
- * de opmaak van de kern (ontwerp.css, iconen.css) gaat niet mee, de vensters van de kern krijgen de stijl van Spelletjes.
+ * de opmaak van de kern (rollen.css, iconen.css, werking.css) en vooraf.html gaan niet mee, de vensters van de kern krijgen de stijl van Spelletjes.
  * Spelletjes heeft geen kernschermen: navigatie loopt via de eigen schermen (.screen) en window.appBack. */
 Object.assign(kernApp, {
   scherm: () => { const s = document.querySelector('.screen.active'); return s ? s.id : ''; },
@@ -11,8 +11,8 @@ Object.assign(kernApp, {
   ouder: () => 'menu',
   balken: () => { },
 });
-/* thema.js van de kern roept thCss(forced) aan; in Tools zet die de @media (prefers-color-scheme)-regels vast
- * (web/src/body-begin.html). Spelletjes regelt licht en donker zelf (instelling Thema, html.light), dus hier niets. */
+/* thema.js van de kern roept thCss(forced) aan; die staat in kern/web/vooraf.html en zet de @media (prefers-color-scheme)-
+ * regels vast. Spelletjes regelt licht en donker zelf (instelling Thema, html.light) en neemt vooraf.html niet over, dus hier niets. */
 function thCss(forced){ }
 /* Terugknop: eerst een open venster van de kern sluiten (vraag of menu), daarna wat Spelletjes zelf doet. */
 addEventListener('load', () => {

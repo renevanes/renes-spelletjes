@@ -1,10 +1,39 @@
 # Wijzigingen van de kern
 
+## 2.4.0 (21-12-2026)
+- Geen vaste naam "Tools" meer in de Java van de kern (gevonden bij de overstap van Spelletjes): `Kern.naam(String)`
+  (de app geeft haar naam als ze geen `Kern.Omgeving` heeft; anders die van de omgeving, anders "App") voor het
+  slotscherm en het logcat-label van `Opstart` (`Opstart.tag()`: naam + "Start", bij Tools nog steeds `ToolsStart`;
+  `Opstart.TAG` blijft, verouderd). De wakelock van `Doorwerken` heet naar het pakket, `Lock.CHALLENGE` en de opmerking
+  in de opslag van `WebUpdateStore` zijn neutraal. `org.json` voor de JVM-tests staat nu in `kern/tests/jvm`, zodat een
+  andere app het niet uit Tools hoeft te kopiëren. Alleen toevoegingen: het contract blijft.
+
+## 2.3.0 (21-12-2026)
+- Weergave: de kern levert de werking, de app de look (wens van Rene: "de techniek eronder delen, elke app zijn eigen
+  look en feel"). Nieuw: `rollen.css` (de kleurrollen en twee vormrollen met standaardwaarden, licht en donker, en
+  Zwart via `html.th-zwart`), `werking.css` (de opmaak van wat de kern levert: de vaste vensters, knoppen, tabbladen,
+  pagina's, schakelaars, wachten, zoomen en de interface-patronen; alleen kleuren uit de rollen) en `vooraf.html` (het
+  thema vóór de eerste weergave, `thCss`; stond nog in de app). `ontwerp.css` is weg uit de kern: dat was de look van
+  Tools en staat nu in Tools zelf. Een app met de kern ziet er dus niet meer uit als Tools en hoeft niets op te
+  heffen; ze zet haar eigen rollen en look in haar eigen opmaak na het blok. `tests/kern/controle.py` bewaakt dat de
+  opmaak van de kern alleen rollen gebruikt en geen schermen van een app kent. Tools ziet er precies hetzelfde uit.
+
+## 2.2.0 (20-12-2026)
+- `Embedden` en `EmbedAanbieder`: teksten omzetten naar getallen met één model voor al je apps. Eén app heeft het
+  model en biedt het aan (`Embedden.aanbieden`, `Embedden.toestaan` met pakket en SHA-256 van het certificaat); andere
+  apps vragen het met `Embedden.vraag`. Alleen toegelaten apps, alles op de telefoon. Tools biedt zijn zoekmodel aan.
+
+## 2.1.0 (20-12-2026)
+- Nieuwe onderdelen (alleen toevoegingen, het contract blijft): `Voorlezen` en `Zinnen` (de stem van de telefoon, zin
+  voor zin), `Scherm` (scherm aan, balkkleur, delen, trillen), `Snelkoppeling`, `Doorgeven` (melden via een eigen
+  doorgeefadres), `WachtzinKluis` (bestand met een wachtwoordzin) en in `Updater` stil installeren als keuze per app
+  (standaard uit). Tools gebruikt nu `Voorlezen`, `Zinnen`, `Scherm` en `Snelkoppeling`.
+
 ## 2.0.0 (20-12-2026)
-- De stabiele versie (keuze van Rene: met wat Spelletjes nodig heeft). Vanaf nu is het contract (`AppGegevens`,
+- De stabiele versie (keuze van Rene: met wat de eerste app nodig heeft die overstapt). Vanaf nu is het contract (`AppGegevens`,
   `Kern.Omgeving`, de haken in de interface, `hulp/`) vast binnen 2.x: een app die overstapt blijft werken zonder
   aanpassing. Breken kan alleen met 3.0.0. Ten opzichte van 1.8.0 verandert er in de code niets.
-- Een andere app kan nu overstappen (`OVERSTAPPEN.md`); wat nog alleen Schakel of Eigen Cloud nodig heeft (interface als
+- Een andere app kan nu overstappen (`OVERSTAPPEN.md`); wat nog alleen een latere app nodig heeft (interface als
   zip, voorlezen, stil installeren, de kluis) komt bij hun overstap als uitbreiding (`ROUTEKAART.md`).
 
 ## 1.8.0 (20-12-2026)
@@ -17,7 +46,7 @@
   kern-interface als één blok, in de volgorde van `web/volgorde.txt` (gelijk aan die van Tools, bewaakt).
 
 ## 1.6.0 (20-12-2026)
-- Meeneembaar voor een andere app (Spelletjes): `Updater.AppGegevens` heeft een `merk` (Tools: `renes-tools`). De
+- Meeneembaar voor een andere app: `Updater.AppGegevens` heeft een `merk` (Tools: `renes-tools`). De
   handtekening van de updatelijst begint met `<merk>-web2`, de interface en het startscherm moeten `<MERK>-UI` en
   `<MERK>-START` bevatten, en de map van `updateBase` op de tak main volgt de nieuwste commit (andere adressen: zoals ze
   zijn, zonder vastzetten op een commit). Het contract verandert (`AppGegevens` heeft een parameter erbij); tot 2.0.0

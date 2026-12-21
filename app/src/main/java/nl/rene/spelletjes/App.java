@@ -12,13 +12,14 @@ import nl.rene.kern.Updater;
 
 /**
  * Start van de app: vult het contract van de kern in (kern/LEESMIJ.md, kern/OVERSTAPPEN.md stap 3), vóór al het andere.
- * Geen Kern.omgeving: Spelletjes stuurt geen logboek of statistieken naar buiten (melden gaat via de eigen worker).
+ * Geen Kern.omgeving: Spelletjes stuurt geen logboek, statistieken of meldingen naar buiten.
  */
 public final class App extends Application {
 
     @Override
     public void onCreate() {
         super.onCreate();
+        Kern.naam("Spelletjes"); // slotscherm en logcat-label SpelletjesStart (kern 2.4.0)
         Kern.logboek(App::log);
         Updater.app(gegevens(this));
     }
