@@ -36,12 +36,12 @@ Spelletjes is moving onto the shared base framework of Rene's apps, the *kern*, 
   `Updates.java`. `kern/java` is compiled into the APK; Checks compiles app + kern and runs `kern/tests/jvm`.
 - Interface (Rene, 20-12-2026: kern scripts, own look): `tools/build_web.py` puts the kern windows (`kern/hulp/vensters.html`)
   and the kern scripts (`kern/web/volgorde.txt`, with `app/src/main/web/kern-app.js` as the contract) at the
-  `<!--KERN: …-->` marker in `index.html`, **without** the kern's CSS (`ontwerp.css`, `iconen.css`). Globals of the kern
+  `<!--KERN: …-->` marker in `index.html`, **without** the kern's CSS (`rollen.css`, `iconen.css`, `werking.css`) and without `vooraf.html`. Globals of the kern
   are now available everywhere: `$`, `esc`, `store` (keys `rt.…`), `toast`, `askConfirm`, `openModal`, `openSheet`,
   `undoToast`, `t`, `fmtDate`/`fmtNum`/…, `KERN_VERSIE`. Spelletjes' own `$`, `store`, `openModal`, `askConfirm` live
   inside its IIFE and shadow them there; don't add top-level names that clash with the kern. Reserved element ids:
   `#modal`, `#sheet`, `#undo`, `#toast`, `#vg`, `#lockscr` (styled in Spelletjes' look at the end of the main `<style>`).
-  Light/dark stays Spelletjes' own (`html.light`); the kern's `thCss` is a no-op in `kern-app.js`.
+  Light/dark stays Spelletjes' own (`html.light`); the kern's `thCss` (from `vooraf.html`) is a no-op in `kern-app.js`.
 - Updates: apps with the kern read `update/update.json` (signed with the APK key by `kern/hulp/updatelijst.py`, merk
   `renes-spelletjes-web2`) and download the APK from the GitHub release `app` (`tools/apk_bijlage.sh`). `update/bouw.json`
   keeps the native hash. The old format (root `update.json`, `web/`, `apk/`, EC key) is gone since 1.106 (Rene,

@@ -19,6 +19,7 @@ public final class App extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
+        Kern.naam("Spelletjes"); // slotscherm en logcat-label SpelletjesStart (kern 2.4.0)
         Kern.logboek(App::log);
         Updater.app(gegevens(this));
     }
