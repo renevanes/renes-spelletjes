@@ -1,1 +1,0 @@
-Een nieuwe versie van de app wordt nu vanzelf gedownload (alleen via wifi). In het menu staat dan "Versie … is gedownload; tik op Installeren", en tijdens het downloaden zie je hoe ver het is. Wat is er nieuw toont de veranderingen van alle versies sinds de vorige keer.
