@@ -27,6 +27,8 @@ public class MainActivity extends Activity {
     private WebView web;
     private OnBackInvokedCallback backCallback;
     Updates updater;
+    /** Het venster dat het laatst in beeld kwam: daar gaan de uitkomsten van Bijwerken heen (App). */
+    static volatile java.lang.ref.WeakReference<MainActivity> live = new java.lang.ref.WeakReference<>(null);
     /** Versie van de gedownloade interface die nu geladen is (0 = de meegeleverde). */
     private int webCode = 0;
 
@@ -150,6 +152,19 @@ public class MainActivity extends Activity {
         else web.loadUrl("file:///android_asset/index.html");
     }
 
+    /** Een uitkomst van Bijwerken (JSON) naar de pagina: window.onUpdateStatus in kern/web/script/bijwerken.js. */
+    void updateStatus(String json) { js("window.onUpdateStatus&&onUpdateStatus(" + json + ")"); }
+
+    /** Installeren lukte niet: met de versie die nog klaarstaat (dan hoeft Installeren alleen nog te installeren). */
+    private String installFout(String tekst) {
+        try {
+            org.json.JSONObject o = new org.json.JSONObject().put("state", "error").put("kind", "apk").put("error", tekst);
+            org.json.JSONObject k = nl.rene.kern.Updater.klaar(this);
+            if (k != null) o.put("klaar", k.optString("versionName"));
+            return o.toString();
+        } catch (Exception e) { return "{\"state\":\"error\",\"kind\":\"apk\",\"error\":\"Installatie afgebroken\"}"; }
+    }
+
     /** Run JavaScript in the page from any thread. */
     void js(String code) {
         runOnUiThread(() -> { if (web != null) web.evaluateJavascript(code, null); });
@@ -171,9 +186,16 @@ public class MainActivity extends Activity {
         if (!updater.validInstallToken(intent.getStringExtra("tok"))) return;
         if (status == PackageInstaller.STATUS_PENDING_USER_ACTION) {
             Intent confirm = intent.getParcelableExtra(Intent.EXTRA_INTENT);
-            if (confirm != null && (confirm.getFlags() & (Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION)) == 0) startActivity(confirm);
+            if (confirm == null || (confirm.getFlags() & (Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION)) != 0) {
+                updateStatus(installFout("Installeren kon niet starten")); return;
+            }
+            updateStatus("{\"state\":\"confirm\",\"kind\":\"apk\"}"); // Android vraagt om te bevestigen
+            try { startActivity(confirm); } catch (Exception e) { updateStatus(installFout("Installeren kon niet starten")); }
         } else if (status != PackageInstaller.STATUS_SUCCESS) {
-            js("window.onUpdateProgress&&onUpdateProgress(-1)");
+            // De download blijft bewaard (Installeren hoeft dan alleen nog te installeren), behalve als hij nooit kan lukken
+            if (status == PackageInstaller.STATUS_FAILURE_INVALID || status == PackageInstaller.STATUS_FAILURE_INCOMPATIBLE
+                    || status == PackageInstaller.STATUS_FAILURE_CONFLICT) nl.rene.kern.Updater.klaarWeg(this);
+            updateStatus(installFout(status == PackageInstaller.STATUS_FAILURE_ABORTED ? "Installatie geannuleerd" : "Installatie afgebroken"));
         }
     }
 
@@ -245,7 +267,8 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         web.onResume();
-        if (updater.shouldAutoCheck()) updater.check(false);
+        live = new java.lang.ref.WeakReference<>(this);
+        nl.rene.kern.Bijwerken.kijkVanzelf(this); // hooguit eens per half uur, volgens Updates ophalen (auto/wifi/manual)
     }
 
     @Override
@@ -280,7 +303,7 @@ public class MainActivity extends Activity {
         public void setShortcuts(String json) { if (json != null && json.length() < 2_000_000) Shortcuts.setDynamic(ctx, json); }
 
         @JavascriptInterface
-        public void setUpdateMode(String m) { if ("auto".equals(m) || "wifi".equals(m) || "manual".equals(m)) act.updater.setMode(m); }
+        public void setUpdateMode(String m) { if ("auto".equals(m) || "wifi".equals(m) || "manual".equals(m)) nl.rene.kern.Bijwerken.kijkenZet(ctx, m); }
 
         @JavascriptInterface
         public void saveFile(String name, String text) {
@@ -314,10 +337,10 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
-        public void checkUpdates() { act.updater.check(true); }
+        public void checkUpdates() { nl.rene.kern.Bijwerken.controleer(ctx, true); }
 
         @JavascriptInterface
-        public void installUpdate() { act.updater.installApk(); }
+        public void installUpdate() { nl.rene.kern.Bijwerken.installeer(ctx); }
 
         @JavascriptInterface
         public void reloadContent() { act.runOnUiThread(act::loadContent); }

@@ -76,7 +76,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .tile.soon .art{display:flex;align-items:center;justify-content:center;font-size:36px}
 .section-title{padding:8px 24px 0;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:1px}
 .upd{margin:4px 20px 0;padding:14px 16px;border-radius:16px;background:rgba(242,193,78,.14);border:1px solid rgba(242,193,78,.5);display:flex;gap:12px;align-items:center}
-.upd[hidden]{display:none}
+.upd[hidden],.upd .btn[hidden]{display:none}
 .upd-txt{flex:1;min-width:0}
 .upd-txt b{display:block;font-size:16px}
 .upd-txt p{margin:3px 0 0;color:var(--muted);font-size:13px;line-height:1.35}
@@ -3308,6 +3308,7 @@ html.light #modal .modal-btns button:not(#modal-ok),html.light #sheet .sheet-box
     <div class="upd-txt"><b id="updTitle">Nieuwe versie</b><p id="updText"></p></div>
     <button class="btn primary small" id="updBtn">Installeren</button>
   </div>
+  <div id="upd-live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap"></div>
   <div class="games">
     <button class="tile" id="tilePatience">
       <div class="art">
@@ -42138,29 +42139,27 @@ function menuToast(t, ms) {
   const e = $('#menuToast'); e.textContent = t; e.classList.add('show');
   clearTimeout(menuToastT); menuToastT = setTimeout(() => e.classList.remove('show'), ms || 2600);
 }
-window.onUpdate = info => {
-  if (info.type === 'none') menuToast(`Je hebt de nieuwste versie (${APP_VERSION}) ✓`);
-  else if (info.type === 'error') menuToast('Kon niet controleren op updates. Is er internet?');
-  else if (info.type === 'web') {
-    store.set('app.updatedTo', { name: info.name, notes: info.notes });
-    if (current === 'menu' && !anyModal()) native('reloadContent'); else pendingReload = true;
-  } else if (info.type === 'apk') {
-    $('#updTitle').textContent = `Nieuwe versie ${info.name} beschikbaar`;
-    $('#updText').textContent = info.notes || 'Tik op Installeren om bij te werken.';
-    $('#updBtn').textContent = 'Installeren'; $('#updBtn').disabled = false;
-    $('#updBanner').hidden = false;
-  }
-};
-window.onUpdateProgress = pct => {
-  const b = $('#updBtn');
-  if (pct === -2) { b.disabled = false; b.textContent = 'Opnieuw'; $('#updText').textContent = "Zet 'Toestaan uit deze bron' aan voor Games, ga terug en tik op Opnieuw."; }
-  else if (pct === -1) { b.disabled = false; b.textContent = 'Opnieuw'; $('#updText').textContent = 'Bijwerken is niet gelukt. Probeer het nog eens.'; }
-  else if (pct >= 100) { b.textContent = 'Installeren…'; }
-  else { b.disabled = true; b.textContent = `Downloaden ${pct}%`; }
-};
-$('#updBtn').addEventListener('click', () => { $('#updBtn').disabled = true; $('#updBtn').textContent = 'Downloaden…'; native('installUpdate'); });
+/* Bijwerken via de kern (kern/web/script/bijwerken.js, kern 2.7.0): de kern beslist wat de balk zegt en wanneer de knop
+ * kan; Spelletjes tekent het in zijn eigen balk op het menu (#updBanner) en de knop Controleren op updates. */
+Object.assign(kernApp, {
+  versie: () => APP_VERSION,
+  updBalk: (tekst, procent, knop) => {
+    const b = $('#updBanner');
+    if (tekst == null) { b.hidden = true; return; }
+    $('#updTitle').textContent = tekst;
+    $('#updText').textContent = procent != null && procent < 0 ? 'Even geduld…' : ''; // het percentage staat al in de tekst
+    const k = $('#updBtn');
+    k.hidden = !knop;
+    if (knop) { k.textContent = knop[0]; k.disabled = !!knop[1]; }
+    b.hidden = false;
+  },
+  updControle: tekst => { $('#checkUpd').textContent = tekst || 'Controleren op updates'; },
+  // een nieuwe interface staat klaar: meteen op het menu (of als de speler het vraagt), anders bij terugkomen op het menu
+  updInterface: handmatig => { if (handmatig || (current === 'menu' && !anyModal())) native('reloadContent'); else pendingReload = true; },
+});
+$('#updBtn').addEventListener('click', () => installUpdate());
 $('#checkUpd').addEventListener('click', () => {
-  if (native('checkUpdates')) menuToast('Controleren op updates…', 1500);
+  if (window.Android && Android.checkUpdates) checkUpdates();
   else menuToast('Updates controleren kan alleen in de app');
 });
 (() => {
@@ -43089,9 +43088,9 @@ const Shell = (() => {
     if (!force && !veteran && (!seen || seen === APP_VERSION)) return;
     if (!force && current !== 'menu') { appCfg.seen = seen; saveApp(); setTimeout(() => showNews(false), 5000); return; }
     if (veteran && !force) { const c = CHANGELOG.find(c => c.v === APP_VERSION); if (!c) return; $('#newsBody').innerHTML = `<ul class="clog"><li><b>${esc(c.v)}</b><p>${esc(c.notes)}</p></li></ul>`; openModal('newsModal'); return; }
-    let list = CHANGELOG.filter(c => !seen || force ? true : cmp(c.v, seen) > 0); if (force) list = list.slice(0, 5);
+    const list = kernNieuw(CHANGELOG, force || !seen ? '0' : seen, force ? 5 : 30); // kern 2.7.0: nieuwste eerst
     if (!list.length) return;
-    $('#newsBody').innerHTML = `<ul class="clog">${list.map(c => `<li><b>${esc(c.v)}</b><p>${esc(c.notes)}</p></li>`).join('')}</ul>`;
+    $('#newsBody').innerHTML = `<ul class="clog">${list.map(c => `<li><b>${esc(c.versie)}</b>${c.regels.map(r => `<p>${esc(r)}</p>`).join('')}</li>`).join('')}</ul>`;
     openModal('newsModal');
   }
 
