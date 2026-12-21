@@ -543,5 +543,10 @@
   "v": "1.108",
   "date": "2026-12-21",
   "notes": "Kleine verbeteringen en reparaties."
+ },
+ {
+  "v": "1.109",
+  "date": "2026-12-21",
+  "notes": "De app start sneller en laat bij het openen niet meer eerst het oude groene menu zien: je ziet meteen de kleuren van je eigen stijl en licht/donker."
  }
 ]
