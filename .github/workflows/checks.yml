@@ -1,9 +1,9 @@
-# Checks for branches and pull requests: build the web bundle and run the app tests. Never publishes.
+# Checks for every push (also main) and pull request: build the web bundle and run the app tests. Never publishes.
+# On main this also catches what the Release workflow does not run (Java, kern tests, test:improvements).
 name: Checks
 on:
   pull_request:
   push:
-    branches-ignore: [main]
 jobs:
   checks:
     runs-on: ubuntu-24.04
@@ -14,6 +14,14 @@ jobs:
         with: { node-version: '22', cache: npm }
       - name: Kern-kopie ongewijzigd (kern/hulp/kopie.py)
         run: python3 kern/hulp/kopie.py controleer kern
+      - name: Nieuwere kern in renes-tools? (alleen een waarschuwing)
+        continue-on-error: true
+        run: |
+          hier=$(python3 -c 'import json; print(json.load(open("kern/KOPIE.json"))["versie"])')
+          daar=$(curl -fsSL --retry 2 https://raw.githubusercontent.com/renevanes/renes-tools/main/kern/VERSION | tr -d '[:space:]') || { echo "kern/VERSION van renes-tools niet te lezen"; exit 0; }
+          if [ -n "$daar" ] && [ "$daar" != "$hier" ]; then
+            echo "::warning::De kern in renes-tools is $daar, deze kopie is $hier. Bijwerken: git clone --depth=1 https://github.com/renevanes/renes-tools /tmp/tools && python3 /tmp/tools/kern/hulp/kopie.py maak ."
+          else echo "Kern-kopie $hier is de nieuwste"; fi
       - name: Java compileert (app + kern) en tests van de kern
         run: |
           JAR="$ANDROID_HOME/platforms/android-36/android.jar"

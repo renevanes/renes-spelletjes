@@ -1,7 +1,8 @@
 # Games
 
-Android-app met spelletjes. Installeer: [Games voor Android](apk/Renes-spelletjes.apk) — daarna werkt de app
-zichzelf bij vanuit deze repository (`update.json`).
+Android-app met spelletjes. Installeer de nieuwste APK uit de release
+[App (APK)](https://github.com/renevanes/renes-spelletjes/releases/tag/app) — daarna werkt de app zichzelf bij vanuit
+deze repository (`update/update.json`).
 
 Of speel meteen in de browser: **[renevanes.github.io/renes-spelletjes](https://renevanes.github.io/renes-spelletjes/)**
 (na elke release vanzelf bijgewerkt door GitHub Actions → *Webversie*; je voortgang blijft in die browser).
@@ -12,4 +13,4 @@ de werkafspraken in **[AGENTS.md](AGENTS.md)**. De broncode staat in `app/` (de 
 `app/src/main/assets/index.html`), spelbronnen in `games/`, tests in `tests/`.
 
 Elke wijziging op `main` wordt automatisch getest, gebouwd, ondertekend en gepubliceerd (GitHub Actions → *Release*).
-`update.json`, `web/`, `apk/` en `changelog.json` zijn de gepubliceerde versie: niet met de hand wijzigen.
+`update/` en `changelog.json` zijn de gepubliceerde versie: niet met de hand wijzigen.

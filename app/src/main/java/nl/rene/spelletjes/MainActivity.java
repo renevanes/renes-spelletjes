@@ -280,30 +280,6 @@ public class MainActivity extends Activity {
         @JavascriptInterface
         public void openFile() { act.runOnUiThread(act::openFile); }
 
-        /** Send in-app feedback (JSON) to the feedback service; the answer arrives in window.onFeedbackSent(ok). */
-        @JavascriptInterface
-        public boolean sendFeedback(final String json) {
-            if (json == null || json.length() > 20000) return false;
-            new Thread(() -> {
-                boolean ok = false;
-                try {
-                    String url = act.updater.feedbackUrl();
-                    if (url == null) { act.updater.loadFeedbackUrl(); url = act.updater.feedbackUrl(); }
-                    if (url != null) {
-                        java.net.HttpURLConnection c = (java.net.HttpURLConnection) new java.net.URL(url).openConnection();
-                        c.setRequestMethod("POST"); c.setDoOutput(true); c.setConnectTimeout(10000); c.setReadTimeout(15000);
-                        c.setRequestProperty("Content-Type", "application/json; charset=utf-8");
-                        c.setRequestProperty("X-App", "renes-spelletjes");
-                        try (java.io.OutputStream o = c.getOutputStream()) { o.write(json.getBytes(java.nio.charset.StandardCharsets.UTF_8)); }
-                        ok = c.getResponseCode() / 100 == 2;
-                        c.disconnect();
-                    }
-                } catch (Exception ignored) {}
-                act.js("window.onFeedbackSent&&onFeedbackSent(" + ok + ")");
-            }).start();
-            return true;
-        }
-
         @JavascriptInterface
         public void shareText(String subject, String text) {
             if (text == null || text.length() > 100000) return;

@@ -98,17 +98,10 @@ def kern_updatelijst(code, name, native, cl):
 
 
 def vorige():
-    """The previous release: the signed list update/update.json plus update/bouw.json (nativeHash, feedbackUrl).
-    Before the switch these were in the old root update.json (frozen since 1.104, only for phones without the kern)."""
-    if os.path.exists(J('update', 'update.json')):
-        p = json.load(open(J('update', 'update.json'), encoding='utf-8'))
-        b = json.load(open(J('update', 'bouw.json'), encoding='utf-8')) if os.path.exists(J('update', 'bouw.json')) else {}
-        if not b and os.path.exists(J('update.json')):
-            o = json.load(open(J('update.json'), encoding='utf-8'))
-            b = {'nativeHash': o.get('nativeHash', ''), 'feedbackUrl': o.get('feedbackUrl', '')}
-        return int(p['versionCode']), int(p.get('nativeLevel', 1)), b
-    o = json.load(open(J('update.json'), encoding='utf-8'))
-    return int(o['versionCode']), int(o.get('nativeLevel', 1)), {'nativeHash': o.get('nativeHash', ''), 'feedbackUrl': o.get('feedbackUrl', '')}
+    """The previous release: the signed list update/update.json plus update/bouw.json (nativeHash)."""
+    p = json.load(open(J('update', 'update.json'), encoding='utf-8'))
+    b = json.load(open(J('update', 'bouw.json'), encoding='utf-8')) if os.path.exists(J('update', 'bouw.json')) else {}
+    return int(p['versionCode']), int(p.get('nativeLevel', 1)), b
 
 
 def main():
@@ -137,13 +130,13 @@ def main():
     run(['bash', 'tools/build_apk.sh'], env=env)
 
     nieuw = kern_updatelijst(code, name, native, cl)
-    bouw = {'nativeHash': nh, 'feedbackUrl': bouw.get('feedbackUrl', '')}
+    bouw = {'nativeHash': nh}
     if a.dry_run:
         json.dump(bouw, open(os.path.join(nieuw, 'bouw.json'), 'w'), indent=2)
         print('release: dry run, results in build/ (published files untouched)')
         return
-    # update/update.json + update/index.html (read by the kern Updater) and update/bouw.json (for the next release and
-    # the feedback address); the APK itself goes to the GitHub release "app" (tools/apk_bijlage.sh, before the push)
+    # update/update.json + update/index.html (read by the kern Updater) and update/bouw.json (for the next release);
+    # the APK itself goes to the GitHub release "app" (tools/apk_bijlage.sh, before the push)
     os.makedirs(J('update'), exist_ok=True)
     shutil.copy(os.path.join(nieuw, 'index.html'), J('update', 'index.html'))
     shutil.copy(os.path.join(nieuw, 'update.json'), J('update', 'update.json'))

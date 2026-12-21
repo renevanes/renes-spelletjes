@@ -917,13 +917,6 @@ html.big-text #sdHint{font-size:16.5px} html.big-text .sd-hh b{font-size:18px}
 #kp.land .topbar{min-height:44px;padding:4px 10px}#kp.land .kp-sc b{font-size:18px}
 @media (max-width:360px){.kp-crits small{display:none}.kp-hud{gap:8px}}
 
-.fb-in{width:100%;box-sizing:border-box;background:rgba(0,0,0,.25);color:var(--ink);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:10px 12px;font:inherit;font-size:15px;margin-bottom:10px}
-textarea.fb-in{resize:vertical;min-height:110px}
-select.fb-in option{color:#111}
-.fb-stars{display:flex;gap:4px} .fb-stars button{font-size:30px;line-height:1;color:rgba(255,255,255,.25);background:none;border:0;padding:2px 4px} .fb-stars button.on{color:#ffc93a}
-#fbType button{font-size:14px;padding-left:4px;padding-right:4px}
-.fb-check{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin:2px 0 8px}
-html.light .fb-in{background:#fff;color:#1b2b22;border-color:rgba(0,0,0,.15)}
 #wb{background:radial-gradient(130% 90% at 50% 0%,#2f3e49 0%,#161d23 72%)}
 #wb .topbar{background:#18222a;gap:4px;padding:6px 6px;min-height:50px}
 #wb .topbar .iconbtn{width:38px;flex:0 0 38px;font-size:20px}#wbBack{font-size:28px!important}
@@ -3504,7 +3497,7 @@ html.light #modal .modal-btns button:not(#modal-ok),html.light #sheet .sheet-box
       <span class="badge">Doorgaan</span>
     </button>
   </div>
-  <div class="menu-links"><button id="statBtn" class="glyph-btn">Statistieken</button><button id="trophyBtn" class="glyph-btn">Trofeeën</button><button id="scBtn" class="glyph-btn">Snelkoppelingen</button><button id="fbBtn" class="glyph-btn">Feedback</button></div>
+  <div class="menu-links"><button id="statBtn" class="glyph-btn">Statistieken</button><button id="trophyBtn" class="glyph-btn">Trofeeën</button><button id="scBtn" class="glyph-btn">Snelkoppelingen</button></div>
   <div class="version">Versie __VERSION__ · <button id="aboutBtn">Over deze app</button> · <button id="checkUpd">Controleren op updates</button></div>
   <div id="menuToast"></div>
 </section>
@@ -5070,20 +5063,7 @@ html.light #modal .modal-btns button:not(#modal-ok),html.light #sheet .sheet-box
 <div class="modal center" id="pinModal" style="z-index:7000"><div class="sheet"><div class="big-emoji">🔒</div><h3 id="pinTitle">Pincode</h3><div class="pin-dots" id="pinDots"></div><div class="pin-err" id="pinErr"></div>
   <div class="pin-pad" id="pinPad"><button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button><button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button><button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button><button data-k="x">✕</button><button data-k="0">0</button><button data-k="<">⌫</button></div></div></div>
 <div class="overlay" id="limitOverlay"><div><div class="big-emoji">⏰</div><h3>Tijd voor een pauze!</h3><p id="limitText"></p><div class="col"><button class="btn primary" id="limitMenu">Naar het menu</button><button class="btn" id="limitMore">+15 minuten (pincode)</button></div></div></div>
-<div class="overlay" id="errOverlay"><div><div class="big-emoji">🛠️</div><h3>Oeps, er ging iets mis</h3><p>Je voortgang is bewaard. Je kunt terug naar het menu of gewoon doorspelen.</p><div class="col"><button class="btn primary" id="errMenu">Terug naar het menu</button><button class="btn" id="errGo">Doorspelen</button><button class="btn" id="errReport">📤 Probleem melden</button></div></div></div>
-<div class="modal" id="fbModal">
-  <div class="sheet">
-    <h3>Feedback geven</h3>
-    <p class="note" style="color:var(--muted);margin-top:0">Wat vind je van de app? Ideeën, problemen of complimenten: alles is welkom en wordt gelezen.</p>
-    <div class="opt"><div class="opt-label">Soort</div><div class="seg" id="fbType"><button data-v="idee" class="on">💡 Idee</button><button data-v="probleem">🐞 Probleem</button><button data-v="compliment">❤️ Compliment</button></div></div>
-    <div class="opt"><div class="opt-label">Over</div><select id="fbGame" class="fb-in"></select></div>
-    <div class="opt"><div class="opt-label">Waardering (mag leeg blijven)</div><div class="fb-stars" id="fbStars"><button data-r="1">★</button><button data-r="2">★</button><button data-r="3">★</button><button data-r="4">★</button><button data-r="5">★</button></div></div>
-    <textarea id="fbMsg" class="fb-in" maxlength="2000" rows="5" placeholder="Vertel het maar…"></textarea>
-    <input id="fbContact" class="fb-in" maxlength="80" placeholder="Naam of e-mail (alleen als je antwoord wilt)">
-    <label class="fb-check"><input type="checkbox" id="fbTech" checked> Technische gegevens meesturen (versie, toestel, foutmeldingen)</label>
-    <div class="row sticky-actions"><button class="btn" data-close>Annuleren</button><button class="btn primary" id="fbSend">Versturen</button></div>
-  </div>
-</div>
+<div class="overlay" id="errOverlay"><div><div class="big-emoji">🛠️</div><h3>Oeps, er ging iets mis</h3><p>Je voortgang is bewaard. Je kunt terug naar het menu of gewoon doorspelen.</p><div class="col"><button class="btn primary" id="errMenu">Terug naar het menu</button><button class="btn" id="errGo">Doorspelen</button></div></div></div>
 <div class="modal" id="scModal">
   <div class="sheet">
     <h3>📌 Snelkoppelingen</h3>
@@ -6315,7 +6295,6 @@ html.light #modal .modal-btns button:not(#modal-ok),html.light #sheet .sheet-box
       ["#statBtn", "stats", "Statistieken"],
       ["#trophyBtn", "trophy", "Trofeeën"],
       ["#scBtn", "pin", "Snelkoppelingen"],
-      ["#fbBtn", "feedback", "Feedback"],
     ];
     for (const [sel, glyph, text] of map) {
       const el = $(sel);
@@ -6398,11 +6377,6 @@ html.light #modal .modal-btns button:not(#modal-ok),html.light #sheet .sheet-box
     if (ft) ft.innerHTML = `${G.icon("star")} Kies je favorieten`;
     const th = $("#themeModal h3");
     if (th) th.innerHTML = `${G.icon("theme")} Thema`;
-    const fb = $("#fbModal h3, #feedbackModal h3");
-    // feedback modal title may vary
-    for (const h of $$(".modal h3")) {
-      if (/Feedback geven/.test(h.textContent)) h.innerHTML = `${G.icon("feedback")} Feedback geven`;
-    }
   }
 
   function refresh(cfg) {
@@ -42550,7 +42524,7 @@ const Shell = (() => {
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const seg = (key, ch) => `<div class="seg">` + ch.map(([v, l]) => `<button data-app="${key}" data-val='${JSON.stringify(v)}' class="${appCfg[key] === v ? 'on' : ''}">${l}</button>`).join('') + `</div>`;
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
-  const fmtMin = s => s < 60 ? Math.round(s) + ' s' : s < 3600 ? Math.round(s / 60) + ' min' : (s / 3600).toFixed(1).replace('.', ',') + ' uur';
+  const fmtMin = s => s < 60 ? Math.round(s) + ' s' : s < 3600 ? Math.round(s / 60) + ' min' : fmtNum(s / 3600, 1) + ' uur';
 
   /* ---------- appearance ---------- */
   const mq = window.matchMedia ? matchMedia('(prefers-color-scheme: light)') : null;
@@ -42585,7 +42559,7 @@ const Shell = (() => {
   /* ---------- the main screen: which parts are shown (Instellingen → Hoofdscherm) ---------- */
   const HOME_PARTS = [['cont', 'Verder waar je was', 'Grote knop naar het spel dat je het laatst speelde'], ['recent', 'Laatst gespeeld', ''], ['fav', 'Favorieten', 'Tabblad met de spellen die je vastzet'], ['daily', 'Vandaag', 'Tabblad met de puzzels en ritten van de dag'],
     ['search', 'Zoeken', 'Zoekveld boven de spellen'], ['cats', 'Soorten spellen', 'Knoppen Puzzels, Actie, Strategie …'], ['count', 'Aantal spellen', 'Regel met het aantal spellen'], ['games', 'Alle spellen', 'De tegels met alle spellen'],
-    ['theme', 'Themaknop', 'Knop bovenaan om snel stijl en licht, donker of nacht te kiezen'], ['links', 'Knoppen onderaan', 'Statistieken, Trofeeën, Snelkoppelingen en Feedback'], ['version', 'Versie en updates', 'Regel met de versie onderaan'], ['sub', 'Tekst onder de titel', '„Kies een spel om te spelen”']];
+    ['theme', 'Themaknop', 'Knop bovenaan om snel stijl en licht, donker of nacht te kiezen'], ['links', 'Knoppen onderaan', 'Statistieken, Trofeeën en Snelkoppelingen'], ['version', 'Versie en updates', 'Regel met de versie onderaan'], ['sub', 'Tekst onder de titel', '„Kies een spel om te spelen”']];
   const RECENT_N = [0, 2, 3, 4, 6, 8];
   const homeCfg = () => { if (!appCfg.home || typeof appCfg.home !== 'object' || Array.isArray(appCfg.home)) appCfg.home = {}; return appCfg.home; };
   const recentN = () => { const n = homeCfg().recentN; return RECENT_N.includes(n) ? n : 4; };
@@ -42863,7 +42837,7 @@ const Shell = (() => {
   let setPage = null;
   const SET_PAGES = [
     ['geluid', '♪', 'Geluid en trillen'], ['weergave', '◐', 'Weergave'], ['hoofd', '⌂', 'Hoofdscherm'], ['spellen', '▦', 'Spellen in het menu'],
-    ['gezin', '◉', 'Gezin en spelers'], ['updates', '⇩', 'Updates en back-up'], ['wissen', '×', 'Voortgang wissen'], ['over', 'i', 'Over en feedback']];
+    ['gezin', '◉', 'Gezin en spelers'], ['updates', '⇩', 'Updates en back-up'], ['wissen', '×', 'Voortgang wissen'], ['over', 'i', 'Over deze app']];
   const STYLES = [['klassiek', 'Klassiek', 'Het bekende groen', ['#123f2c', '#f2c14e', '#23704b']], ['luchtig', 'Luchtig', 'Rustig, veel ruimte, zachte kleuren', ['#f6f7fb', '#ffffff', '#dbe7ff', '#141824']], ['speels', 'Speels', 'Donkerblauw met gekleurde gloed', ['#0b1020', '#7c5cff', '#e255d0', '#0e6b8a']], ['kleur', 'Kleurrijk', 'Elk spel in zijn eigen kleur', ['#fffaf2', '#c8f2e0', '#d9dcff', '#ffd8c2']]];
   const LBL = { nacht: 'nacht', uit: 'uit', zacht: 'zacht', normaal: 'normaal', hard: 'hard', auto: 'automatisch', donker: 'donker', licht: 'licht', raster: 'raster', lijst: 'lijst', wifi: 'alleen wifi', manual: 'zelf' };
   // Stijl and Licht of donker: on the settings page and behind the 🎨 button on the main screen
@@ -42887,7 +42861,7 @@ const Shell = (() => {
       case 'gezin': { const n = profiles().length; return `${appCfg.limit ? 'Speeltijd ' + (appCfg.limit < 60 ? appCfg.limit + ' min' : String(appCfg.limit / 60).replace('.', ',') + ' uur') : 'Geen speeltijdlimiet'} · pincode ${appCfg.pin ? 'aan' : 'uit'} · ${n} ${n === 1 ? 'speler' : 'spelers'}`; }
       case 'updates': return `Updates ${appCfg.update === 'auto' ? 'automatisch' : LBL[appCfg.update]} · back-up maken of terugzetten`;
       case 'wissen': return `Per spel, van ${currentProfile().name}`;
-      case 'over': return `Versie ${APP_VERSION} · wat is er nieuw · feedback`;
+      case 'over': return `Versie ${APP_VERSION} · wat is er nieuw`;
     }
     return '';
   }
@@ -42929,7 +42903,7 @@ const Shell = (() => {
       <p class="set-intro">Wist alle voortgang en statistieken van één spel, voor ${esc(currentProfile().name)}. Je krijgt eerst nog een vraag.</p>
       <div class="wipe">${GAMES.map(g => `<button data-wipe="${g.id}">${g.emoji} ${g.label}</button>`).join('')}</div>`;
       case 'over': return `
-      <div class="row"><button class="btn small" data-s="about">ℹ️ Over deze app</button><button class="btn small" data-s="news">✨ Wat is er nieuw</button></div><div class="row"><button class="btn small" data-s="feedback">💬 Feedback geven</button></div>`;
+      <div class="row"><button class="btn small" data-s="about">ℹ️ Over deze app</button><button class="btn small" data-s="news">✨ Wat is er nieuw</button></div>`;
     }
     return '';
   }
@@ -42985,7 +42959,6 @@ const Shell = (() => {
     else if (a === 'restore') restore();
     else if (a === 'about') { closeModals(); $('#aboutBtn').click(); }
     else if (a === 'news') { closeModals(); showNews(true); }
-    else if (a === 'feedback') { closeModals(); openFeedback(); }
   });
   $('#setBtn').addEventListener('click', openSettings);
   /* ---------- navigation back to the main screen: the same look and words in every game ----------
@@ -43046,58 +43019,14 @@ const Shell = (() => {
     let backup;
     try { backup = RenePersistence.validateBackup(text, APP_VERSION); }
     catch (error) { menuToast(error.message, 3500); return; }
-    if (!(await askConfirm('Back-up terugzetten?', `Back-up van ${new Date(backup.date).toLocaleString('nl-NL')} terugzetten? Alle huidige voortgang wordt vervangen.`, 'Terugzetten'))) return;
+    if (!(await askConfirm('Back-up terugzetten?', `Back-up van ${fmtDT(backup.date, { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' })} terugzetten? Alle huidige voortgang wordt vervangen.`, 'Terugzetten'))) return;
     window.__noSave = true;
     try { RenePersistence.restore(localStorage, backup.data); }
     catch (error) { window.__noSave = false; menuToast(error.message, 5000); return; }
     menuToast('✅ Back-up teruggezet', 1500); reloadApp(800);
   };
 
-  /* ---------- feedback ----------
-     Sent through the app (Android) to the developer's feedback service; when that is not possible
-     (offline, not set up yet) it is kept and sent later, and can also be shared via another app. */
-  let fbType = 'idee', fbRating = 0;
-  function openFeedback(pre = {}) {
-    fbType = pre.type || 'idee'; fbRating = 0;
-    $('#fbType').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === fbType));
-    $('#fbStars').querySelectorAll('button').forEach(b => b.classList.remove('on'));
-    const last = (store.get('recent', [])[0]) || '';
-    $('#fbGame').innerHTML = `<option value="">De app in het algemeen</option>` + GAMES.map(g => `<option value="${g.id}"${(pre.game || '') === g.id ? ' selected' : ''}>${esc(g.label)}</option>`).join('');
-    if (!pre.game && SCREEN_GAME[current]) $('#fbGame').value = SCREEN_GAME[current];
-    $('#fbMsg').value = pre.msg || ''; $('#fbTech').checked = true;
-    closeModals(); openModal('fbModal'); setTimeout(() => $('#fbMsg').focus(), 250);
-  }
-  $('#fbBtn').addEventListener('click', () => openFeedback());
-  $('#fbType').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; fbType = b.dataset.v; $('#fbType').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); });
-  $('#fbStars').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; fbRating = +b.dataset.r === fbRating ? 0 : +b.dataset.r; $('#fbStars').querySelectorAll('button').forEach(x => x.classList.toggle('on', +x.dataset.r <= fbRating)); });
-  const fbQueue = () => store.get('app.fbQueue', []);
-  let fbBusy = false;
-  function fbFlush() {                      // send the oldest waiting message; the next one follows after the answer
-    const q = fbQueue(); if (!q.length || fbBusy) return false;
-    if (!native('sendFeedback', JSON.stringify(q[0]))) return false;
-    fbBusy = true; return true;
-  }
-  window.onFeedbackSent = ok => {
-    fbBusy = false;
-    const q = fbQueue(), item = q[0];
-    if (ok && item) { q.shift(); store.set('app.fbQueue', q); if (item.fresh) menuToast('✅ Bedankt! Je feedback is verstuurd', 2500); setTimeout(fbFlush, 1500); }
-    else if (item && item.fresh) { item.fresh = false; store.set('app.fbQueue', q); menuToast('📮 Bewaard: je feedback wordt verstuurd zodra dat lukt', 3000); }
-  };
-  $('#fbSend').addEventListener('click', () => {
-    const msg = $('#fbMsg').value.trim();
-    if (msg.length < 3) { menuToast('Schrijf eerst even wat je wilt zeggen', 1800); $('#fbMsg').focus(); return; }
-    const tech = $('#fbTech').checked ? { ua: navigator.userAgent.slice(0, 200), screen: `${screen.width}x${screen.height}@${devicePixelRatio}`, lang: navigator.language, errors: store.get('app.errors', []).slice(0, 5) } : null;
-    const item = { app: 'renes-spelletjes', id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), t: new Date().toISOString(), v: APP_VERSION, type: fbType, game: $('#fbGame').value, rating: fbRating, msg: msg.slice(0, 2000), contact: $('#fbContact').value.trim().slice(0, 80), tech, fresh: true };
-    const q = fbQueue(); q.push(item); store.set('app.fbQueue', q.slice(-20));
-    closeModals();
-    if (!fbFlush() && !fbBusy) {           // not possible right now (e.g. on a computer, or older app version): offer to share instead
-      item.fresh = false; store.set('app.fbQueue', fbQueue().map(x => x.id === item.id ? item : x));
-      const label = (GAMES.find(g => g.id === item.game) || { label: 'algemeen' }).label;
-      const txt = `Feedback voor Games ${APP_VERSION}\nSoort: ${item.type}\nOver: ${label}${item.rating ? `\nWaardering: ${'★'.repeat(item.rating)}` : ''}\n\n${item.msg}`;
-      if (!native('shareText', 'Feedback Games', txt)) menuToast('📮 Feedback bewaard; die wordt verstuurd zodra dat kan', 3000);
-    }
-  });
-  setTimeout(fbFlush, 8000);               // send anything that is still waiting
+  localStorage.removeItem('app.fbQueue');   // left over from the old Feedback screen (removed in 1.106)
 
   /* ---------- what's new ---------- */
   function showNews(force) {
@@ -43124,12 +43053,6 @@ const Shell = (() => {
   window.addEventListener('unhandledrejection', e => onError(e.reason && e.reason.message || e.reason, 'promise'));
   $('#errMenu').addEventListener('click', () => { $('#errOverlay').classList.remove('show'); closeModals(); try { window.appBack(); } catch (e) {} if (current !== 'menu') show('menu'); });
   $('#errGo').addEventListener('click', () => $('#errOverlay').classList.remove('show'));
-  $('#errReport').addEventListener('click', () => { $('#errOverlay').classList.remove('show'); openFeedback({ type: 'probleem', msg: 'Er ging iets mis in ' + ((GAMES.find(g => g.id === SCREEN_GAME[current]) || {}).label || 'de app') + '. Wat deed je net? ' }); });
-  $('#errReportShare') && $('#errReportShare').addEventListener('click', () => {
-    const e = store.get('app.errors', []).slice(0, 5).map(x => `${x.t} [${x.s}] ${x.m} (${x.w})`).join('\n');
-    const txt = `Probleem in Games ${APP_VERSION}\n${navigator.userAgent}\n\n${e}`;
-    if (!native('shareText', 'Probleem in Games', txt)) { try { navigator.clipboard.writeText(txt); menuToast('Gekopieerd', 1200); } catch (_) {} }
-  });
 
   /* ---------- hooks ---------- */
   const _show2 = show;

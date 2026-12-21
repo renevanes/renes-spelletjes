@@ -19,9 +19,7 @@ themselves from this repository: they read `update/update.json` on `main` and do
 | `tools/` | `build_web.py` (web bundle), `build_apk.sh` (APK), `release.py` (release pipeline) | rarely |
 | `changes/` | release-note fragments, one file per change (see below) | agents |
 | `update/`, `changelog.json` | **published release** — written only by the release workflow | **nobody by hand** |
-| `update.json`, `web/`, `apk/` | old update format, **frozen** at 1.104 so phones without the kern still find the kern APK; removed later | **nobody** |
 | `secrets/`, `keys/` | signing material (encrypted / never committed) | **never** |
-| `feedback-worker/` | Cloudflare worker for in-app feedback | rarely |
 | `app/src/main/web/kern-app.js` | the app's side of the kern interface contract (`kernApp`, back button, `thCss`) | agents, rarely |
 | `kern/` | **read-only copy** of the shared base framework ("de kern") from `renevanes/renes-tools`, with `KOPIE.json` | **nobody by hand** (see below) |
 
@@ -46,8 +44,8 @@ Spelletjes is moving onto the shared base framework of Rene's apps, the *kern*, 
   Light/dark stays Spelletjes' own (`html.light`); the kern's `thCss` is a no-op in `kern-app.js`.
 - Updates: apps with the kern read `update/update.json` (signed with the APK key by `kern/hulp/updatelijst.py`, merk
   `renes-spelletjes-web2`) and download the APK from the GitHub release `app` (`tools/apk_bijlage.sh`). `update/bouw.json`
-  keeps the native hash and the feedback address. The old format (`update.json`, `web/`, `apk/`, EC key) is no longer
-  written; its files stay frozen at 1.104 (nativeLevel 13) for phones that still run an APK without the kern. The web bundle must contain `RENES-SPELLETJES-UI` (meta tag in `index.html`).
+  keeps the native hash. The old format (root `update.json`, `web/`, `apk/`, EC key) is gone since 1.106 (Rene,
+  21-12-2026); the app has no in-app feedback anymore. The web bundle must contain `RENES-SPELLETJES-UI` (meta tag in `index.html`).
 
 ## How to work (parallel-safe)
 1. `git pull --rebase origin main` before you start and again right before you push.
@@ -56,7 +54,7 @@ Spelletjes is moving onto the shared base framework of Rene's apps, the *kern*, 
 3. Add a release-note fragment for every user-visible change: `changes/<short-slug>.md` containing 1–3 sentences in
    **Dutch**, written for players (e.g. `changes/klaverjas-scorebord.md`). Use a unique file name; never edit other
    agents' fragments. No fragment needed for invisible refactors/tests.
-4. **Do not** change version numbers, `NATIVE_LEVEL`, `update/`, `update.json`, `web/`, `apk/` or `changelog.json`.
+4. **Do not** change version numbers, `NATIVE_LEVEL`, `update/` or `changelog.json`.
    The release pipeline sets the version (code +1, name `1.<code-1>`), raises the native level automatically when Java,
    resources or the manifest changed, and publishes.
 5. Build and test locally (needs Node 22 + Python 3; no Android SDK needed):
