@@ -528,5 +528,10 @@
   "v": "1.105",
   "date": "2026-12-20",
   "notes": "Achter de schermen opgeruimd: bijwerken loopt nu alleen nog via het nieuwe updatekanaal. De app vraagt hiervoor nog één keer om een nieuwe versie te installeren.\nAchter de schermen gebruikt Games nu ook de gedeelde onderdelen van het basisframework voor vensters, meldingen en datums; het uiterlijk blijft hetzelfde.\nWereldquiz: als je de dagquiz opent en meteen teruggaat, start er niet meer stiekem een quiz op de achtergrond."
+ },
+ {
+  "v": "1.106",
+  "date": "2026-12-21",
+  "notes": "Het scherm Feedback is weg: het versturen werkte niet meer. Problemen of ideeën kun je gewoon rechtstreeks aan Rene vertellen."
  }
 ]

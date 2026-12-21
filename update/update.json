@@ -1,13 +1,18 @@
 {
   "app": "Spelletjes",
-  "versionName": "1.105",
-  "versionCode": 106,
-  "nativeLevel": 14,
+  "versionName": "1.106",
+  "versionCode": 107,
+  "nativeLevel": 15,
   "web": "index.html",
-  "webSha256": "b9c34192b2e068532bd4d384c298f262ba034e8bfd741cec2ca41d3455c3b3b4",
-  "apkSha256": "324211d02ec033587d091bf32120682fadfbe8fad61920184b84dd7205bd137e",
-  "apkBytes": 2295579,
+  "webSha256": "2210a06151b7a5919812936f2d38e3163f3cb92affa51ca517b280b25cac5f19",
+  "apkSha256": "e53fb1a7332f4e727e197eeffe6a249b42868c5a6dc9d5409b00c0947a8d0a64",
+  "apkBytes": 2311963,
   "changelog": [
+    {
+      "v": "1.106",
+      "date": "2026-12-21",
+      "notes": "Het scherm Feedback is weg: het versturen werkte niet meer. Problemen of ideeën kun je gewoon rechtstreeks aan Rene vertellen."
+    },
     {
       "v": "1.105",
       "date": "2026-12-20",
@@ -102,13 +107,8 @@
       "v": "1.87",
       "date": "2026-11-25",
       "notes": "Logigram: nieuwe knop **Lijnen**. Die verbindt de ✓'s die bij elkaar horen: zijwaarts bij dezelfde naam, op en neer bij hetzelfde ding. Elke groep die al vastligt, krijgt een eigen kleur, zodat je direct ziet wat al aan elkaar vastzit."
-    },
-    {
-      "v": "1.86",
-      "date": "2026-11-21",
-      "notes": "Sudoku: de zaklamp is nu een aparte stand. Zolang hij aan staat, kies je met een cijfer onder het veld of een cijfer in het veld alleen welk cijfer oplicht; er wordt niets ingevuld. Tik op Zaklamp (Stoppen) om weer in te vullen."
     }
   ],
-  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-106-324211d02ec0.apk",
-  "webSig2": "BDYb9rpCi38LVwrPyPKLQA9CA7zTRI90QmcZaBh63K3lThwmivtCwScJkYEfLAn6TakSVQEZ/SS8+N7d3Zz8J0pJoi4Be3pdZp8E3dssJCh8GA06yAETCt41D6PRQbRv53xVQB02V0w7iyhpa8Y4GDeVl36zjt2r9yMBy2XLrBI3dvXfDYGVZyHE5vTZSFpTRYciHwGYuhmJv81wob7plIfdiaAeNrDunPDD5+jJinRjg6oC/j4HcmfmR4Ikvr7uwVvFVP044V1FASg57KpSeL/jRBOsPZlJeTjxY93NXWLxQ2vYaF/+u3+iP0RBby6W9zciWosXNGxDHO/Xy4wtGw=="
+  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-107-e53fb1a7332f.apk",
+  "webSig2": "EV51mSl5ODNTFsX+WSiiOED3hpKp0jFL3OZSVopF+lnamxj78DphGBnlc2cpErU4v2FUgOcW6JjkH82ESU56pCvKawjiooognsvqaXgWyEoUNh0ZYahtuJDyFhnaEBu8K2/ow0fATG4/7lKcuk6wELgFBBqYoRS8qZEQsMSxWsewXnP4x59VpMevlheS4levAREyXm4VmDCuIRu8AtxV7uUpaOQfS5+TzxY/ZJWlqB1s2KjyM+J+0NnNByI8OytPT7oF79pliplj0IG7RO+vKY/kcSP2a6qZB5lrlM1JBlJumJpTT7epJ/OMBjJBJdGBiK11dLAQcBCVE3x1K20k+Q=="
 }
