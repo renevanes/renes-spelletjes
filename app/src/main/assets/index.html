@@ -43082,12 +43082,13 @@ const Shell = (() => {
 
   /* ---------- what's new ---------- */
   function showNews(force) {
+    const cmp = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); return (x[0] - y[0]) || (x[1] - y[1]); };
+    if (!force && appCfg.seen && cmp(appCfg.seen, APP_VERSION) > 0) return;   // already saw a newer version: nothing new, and no write
     const seen = appCfg.seen; appCfg.seen = APP_VERSION; saveApp();
     const veteran = !seen && !FRESH_INSTALL;
     if (!force && !veteran && (!seen || seen === APP_VERSION)) return;
     if (!force && current !== 'menu') { appCfg.seen = seen; saveApp(); setTimeout(() => showNews(false), 5000); return; }
     if (veteran && !force) { const c = CHANGELOG.find(c => c.v === APP_VERSION); if (!c) return; $('#newsBody').innerHTML = `<ul class="clog"><li><b>${esc(c.v)}</b><p>${esc(c.notes)}</p></li></ul>`; openModal('newsModal'); return; }
-    const cmp = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); return (x[0] - y[0]) || (x[1] - y[1]); };
     let list = CHANGELOG.filter(c => !seen || force ? true : cmp(c.v, seen) > 0); if (force) list = list.slice(0, 5);
     if (!list.length) return;
     $('#newsBody').innerHTML = `<ul class="clog">${list.map(c => `<li><b>${esc(c.v)}</b><p>${esc(c.notes)}</p></li>`).join('')}</ul>`;
