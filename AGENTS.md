@@ -32,7 +32,7 @@ Spelletjes is moving onto the shared base framework of Rene's apps, the *kern*, 
 - How the app connects to it: `kern/OVERSTAPPEN.md` and `kern/LEESMIJ.md` (contract, stable within 2.x).
 - License: GPL-3.0-or-later (`LICENSE`), like Tools and the kern.
 - Java: `App` fills in the kern contract (`Updater.app`, merk `renes-spelletjes`); `Updates` drives the kern `Updater`
-  and keeps the page's update API (`onUpdate`, `onUpdateProgress`, `updateInfo`, `setUpdateMode`). `NATIVE_LEVEL` lives in
+  and keeps `updateInfo` and the startup guard (`WebStart`); updating itself is `Bijwerken` (below). `NATIVE_LEVEL` lives in
   `Updates.java`. `kern/java` is compiled into the APK; Checks compiles app + kern and runs `kern/tests/jvm`.
 - Interface (Rene, 20-12-2026: kern scripts, own look): `tools/build_web.py` puts the kern windows (`kern/hulp/vensters.html`)
   and the kern scripts (`kern/web/volgorde.txt`, with `app/src/main/web/kern-app.js` as the contract) at the
@@ -45,7 +45,10 @@ Spelletjes is moving onto the shared base framework of Rene's apps, the *kern*, 
 - Updates: apps with the kern read `update/update.json` (signed with the APK key by `kern/hulp/updatelijst.py`, merk
   `renes-spelletjes-web2`) and download the APK from the GitHub release `app` (`tools/apk_bijlage.sh`). `update/bouw.json`
   keeps the native hash. The old format (root `update.json`, `web/`, `apk/`, EC key) is gone since 1.106 (Rene,
-  21-12-2026); the app has no in-app feedback anymore. The web bundle must contain `RENES-SPELLETJES-UI` (meta tag in `index.html`).
+  21-12-2026); the app has no in-app feedback anymore. Checking, auto-download (wifi, then the menu bar says "tik op Installeren") and
+  installing are `nl.rene.kern.Bijwerken` (kern 2.7.0; `App` sets the `Melder`, the Bridge calls `controleer`/`installeer`/
+  `kijkenZet`); the page side is `kern/web/script/bijwerken.js` (`onUpdateStatus`), drawn by Spelletjes via
+  `kernApp.updBalk`/`updControle`/`updInterface`/`versie` in the UPDATES section of `index.html`. Wat is er nieuw uses `kernNieuw`. The web bundle must contain `RENES-SPELLETJES-UI` (meta tag in `index.html`).
 
 ## How to work (parallel-safe)
 1. `git pull --rebase origin main` before you start and again right before you push.
