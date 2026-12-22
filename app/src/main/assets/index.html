@@ -1581,7 +1581,7 @@ html.big-text .bs-coins{display:none}
 .wq-cg button.on{border-color:var(--accent);background:rgba(242,193,78,.18)}
 html.big-text .wq-cg button b{font-size:14px}
 @media (orientation:landscape){ .wq-cg button{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:7px;align-items:center;text-align:left;padding:5px 9px} .wq-cg button span{grid-row:1/3;font-size:20px} .wq-cg button b{text-align:left} .wq-cg button.w{display:flex} }
-.wq-modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 10px}
+.wq-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 10px}
 .wq-modes button{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center;text-align:left;padding:10px 10px;border-radius:16px;background:rgba(255,255,255,.08);border:2px solid transparent;color:#fff;-webkit-tap-highlight-color:transparent}
 .wq-modes button .e{grid-row:1/3;font-size:28px;line-height:1}
 .wq-modes button b{font-size:15px;line-height:1.15}.wq-modes button small{font-size:11.5px;color:#a9c6df;line-height:1.25}
@@ -1639,7 +1639,7 @@ html.big-text .wq-cg button b{font-size:14px}
 #wq.land #wqProgSkill{grid-area:skill}#wq.land #wqProgCont{grid-area:cont}#wq.land #wqProgHead{grid-area:head}#wq.land .wq-prest{grid-area:rest;overflow-y:auto;min-height:0}
 html.big-text .wq-opts button{font-size:19px}html.big-text .wq-opts.n6 button{font-size:17px}html.big-text .wq-ask{font-size:18px}html.big-text .wq-big{font-size:34px}
 html.big-text .wq-fbl{font-size:17px}html.big-text #wqFb small{font-size:15px}html.big-text #wqMapAsk b{font-size:25px}
-@media (max-width:370px){.wq-pill{padding:3px 7px;font-size:13px}#wqTitle{font-size:15px}.wq-modes button small{display:none}}
+@media (max-width:370px){.wq-pill{padding:3px 7px;font-size:13px}#wqTitle{font-size:15px}.wq-modes button small{display:none}.wq-modes button{padding:10px 8px;column-gap:6px}.wq-modes button .e{font-size:24px}.wq-modes button b{font-size:14px;min-width:0;overflow-wrap:anywhere}}
 .wq-capcard>div{min-width:0;flex:0 1 auto}
 
 #vd{background:#120c1e;padding:0}
