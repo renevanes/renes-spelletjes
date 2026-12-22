@@ -1,4 +1,5 @@
-// Phone layout: the main screen opens at the top, tiles and bars fit, and the start dialogs have one way back and no cut-off buttons.
+// Phone layout: the main screen opens at the top, tiles and bars fit, the start dialogs have one way back,
+// and no dialog (pause, result, options, settings) has a cut-off button, also with a wide font.
 //   node tests/mobile.mjs        (default build/web/index.html, or APP_HTML)
 import { existsSync } from 'node:fs';
 import { chromium } from 'playwright';
@@ -37,6 +38,34 @@ async function run(w, h) {
   ok(`${n} startvensters: één terugknop, alles in beeld en groot genoeg`, !bad.length, bad.slice(0, 12).join(' | '));
   await p.close();
 }
+// alle andere vensters met een lange titel en tekst erin: geen knop steekt uit of is afgekapt, en verder gaan staat boven de rest
+async function dialogs(w, h, font) {
+  const p = await (await b.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true })).newPage();
+  p.on('pageerror', e => errs.push(e.message));
+  await p.addInitScript(() => localStorage.setItem('app.cfg', '{"seen":"9.99","mute":true}'));
+  await p.goto(target); await p.waitForTimeout(900);
+  if (font) await p.addStyleTag({ content: `*{font-family:"${font}"!important}` });
+  const r = await p.evaluate(() => {
+    document.documentElement.classList.add('reduced-motion');
+    const bad = [], all = [...document.querySelectorAll('.modal:not([id$="StartModal"]):not(#modal)')];
+    for (const d of all) {
+      d.classList.add('show');
+      const s = d.querySelector('.sheet'), box = s.getBoundingClientRect(), btns = [...d.querySelectorAll('.btn')].filter(x => x.getClientRects().length), of = x => x.id || x.textContent.trim();
+      for (const x of btns) {
+        const q = x.getBoundingClientRect();
+        if (q.right > box.right + 1 || q.left < box.left - 1 || x.scrollWidth > x.clientWidth + 1) bad.push(`${d.id}: ${of(x)} afgesneden`);
+        if (q.height < 40) bad.push(`${d.id}: ${of(x)} te laag (${Math.round(q.height)})`);
+      }
+      if (s.scrollWidth > s.clientWidth + 1) bad.push(`${d.id}: venster breder dan het scherm`);
+      if (innerHeight > 520 && /End|Win|win/.test(d.id)) for (const x of btns.filter(x => x.matches('.row > .primary'))) for (const y of x.parentElement.children) if (y !== x && y.getClientRects().length && y.getBoundingClientRect().top < x.getBoundingClientRect().bottom) bad.push(`${d.id}: ${of(x)} staat niet bovenaan`);
+      d.classList.remove('show');
+    }
+    return { bad, n: all.length };
+  });
+  ok(`${w}x${h}${font ? ' breed lettertype' : ''}: ${r.n} tussenvensters zonder afgesneden knoppen`, r.n > 60 && !r.bad.length, r.bad.slice(0, 12).join(' | '));
+  await p.close();
+}
+await Promise.all([dialogs(360, 740), dialogs(360, 740, 'DejaVu Sans'), dialogs(740, 360)]);
 await Promise.all([run(360, 740), run(412, 915)]);
 await b.close();
 if (errs.length) console.log('console/page errors: ' + errs.join(' | '));
