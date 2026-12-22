@@ -1,0 +1,1 @@
+Het hoofdscherm is opnieuw ingedeeld voor de telefoon: de app opent weer bovenaan, er staan drie spellen naast elkaar en onderin zit een balk met Spellen, Statistieken en Trofeeën. In de startvensters van de spellen staat nog één terugknop, zijn lange teksten ingeklapt (tik voor de rest) en wordt geen knop meer afgesneden. Te kleine knoppen en levelvakjes zijn groter gemaakt.

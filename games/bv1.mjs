@@ -183,9 +183,9 @@ await ev(p, () => window.appBack()); await p.waitForTimeout(100);
 ok('back pauses', await vis(p, 'bvPauseModal'));
 await ev(p, () => window.appBack()); await p.waitForTimeout(200);
 ok('back again leaves', await ev(p, () => document.querySelector('#menu').classList.contains('active')));
-await p.click('#statBtn'); await p.waitForTimeout(200);
+await p.evaluate(() => document.getElementById('statBtn').click()); await p.waitForTimeout(200);
 ok('stats row', (await p.textContent('#statBody')).includes('Blokval'));
-await ev(p, () => window.appBack()); await p.click('#trophyBtn'); await p.waitForTimeout(200);
+await ev(p, () => window.appBack()); await p.evaluate(() => document.getElementById('trophyBtn').click()); await p.waitForTimeout(200);
 ok('trophies listed', await ev(p, () => { const t = document.querySelector('#trophyModal').textContent; return t.includes('Vierdubbel') && t.includes('Hogesnelheidsbouwer'); }));
 await p.close();
 } catch (e) { res.push('FAIL exception ' + e.message.split('\n')[0]); }

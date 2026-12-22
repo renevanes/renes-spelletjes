@@ -1581,7 +1581,7 @@ html.big-text .bs-coins{display:none}
 .wq-cg button.on{border-color:var(--accent);background:rgba(242,193,78,.18)}
 html.big-text .wq-cg button b{font-size:14px}
 @media (orientation:landscape){ .wq-cg button{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:7px;align-items:center;text-align:left;padding:5px 9px} .wq-cg button span{grid-row:1/3;font-size:20px} .wq-cg button b{text-align:left} .wq-cg button.w{display:flex} }
-.wq-modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 10px}
+.wq-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 10px}
 .wq-modes button{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:8px;align-items:center;text-align:left;padding:10px 10px;border-radius:16px;background:rgba(255,255,255,.08);border:2px solid transparent;color:#fff;-webkit-tap-highlight-color:transparent}
 .wq-modes button .e{grid-row:1/3;font-size:28px;line-height:1}
 .wq-modes button b{font-size:15px;line-height:1.15}.wq-modes button small{font-size:11.5px;color:#a9c6df;line-height:1.25}
@@ -1639,7 +1639,7 @@ html.big-text .wq-cg button b{font-size:14px}
 #wq.land #wqProgSkill{grid-area:skill}#wq.land #wqProgCont{grid-area:cont}#wq.land #wqProgHead{grid-area:head}#wq.land .wq-prest{grid-area:rest;overflow-y:auto;min-height:0}
 html.big-text .wq-opts button{font-size:19px}html.big-text .wq-opts.n6 button{font-size:17px}html.big-text .wq-ask{font-size:18px}html.big-text .wq-big{font-size:34px}
 html.big-text .wq-fbl{font-size:17px}html.big-text #wqFb small{font-size:15px}html.big-text #wqMapAsk b{font-size:25px}
-@media (max-width:370px){.wq-pill{padding:3px 7px;font-size:13px}#wqTitle{font-size:15px}.wq-modes button small{display:none}}
+@media (max-width:370px){.wq-pill{padding:3px 7px;font-size:13px}#wqTitle{font-size:15px}.wq-modes button small{display:none}.wq-modes button{padding:10px 8px;column-gap:6px}.wq-modes button .e{font-size:24px}.wq-modes button b{font-size:14px;min-width:0;overflow-wrap:anywhere}}
 .wq-capcard>div{min-width:0;flex:0 1 auto}
 
 #vd{background:#120c1e;padding:0}
@@ -2473,12 +2473,12 @@ html.light #menu.dash-ready .tile.hero .hero-actions .btn.ghost{background:rgba(
 @media (min-width:900px){
   #menu.dash-ready{
     display:grid;grid-template-columns:92px minmax(0,1fr);
-    grid-template-rows:auto 1fr;align-content:start;
+    align-content:start;
     padding-left:max(env(safe-area-inset-left),0px);
     padding-right:max(env(safe-area-inset-right),calc((100% - 1240px) / 2));
   }
   #menu.dash-ready > .dash-nav{
-    display:flex;grid-column:1;grid-row:1 / span 2;position:sticky;top:0;align-self:start;
+    display:flex;grid-column:1;grid-row:1 / span 12;position:sticky;top:0;align-self:start;
     height:100vh;max-height:100%;padding-top:calc(12px + env(safe-area-inset-top))
   }
   #menu.dash-ready > header,
@@ -3282,6 +3282,109 @@ html.night body::after{content:'';position:fixed;inset:0;pointer-events:none;z-i
 #vg.vgbar[hidden],#lockscr.lockscr{display:none}
 html.light #modal .modal-box,html.light #sheet .sheet-box{background:#f7f5ef;--ink:#1b2b22;--muted:#5d6f63;color:var(--ink)}
 html.light #modal .modal-btns button:not(#modal-ok),html.light #sheet .sheet-box button.cancel{background:rgba(0,0,0,.07)}
+
+/* ================= mobiel: hoofdscherm, startvensters en kleine knoppen =================
+   Maten: alles wat je aantikt is 44px of hoger, niets is groter dan nodig. */
+#menu{overflow-anchor:none}
+#menu.dash-ready .tile .art{background:none}
+/* startvensters: ‹ en titel op een regel, onderin alleen nog knoppen waarmee je verder gaat (terug zit al bovenaan) */
+.nav-top{float:left;position:sticky;top:0;z-index:3;width:44px;height:44px;min-height:44px;margin:0 10px 0 -6px;padding:0;justify-content:center;gap:0;background:rgba(70,80,90,.55);color:#fff}
+.nav-top span{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);font-size:14px;white-space:nowrap}
+.nav-top .glyph{width:24px;height:24px}
+.nav-top:active{background:rgba(110,120,130,.7)}
+html.light .nav-top{background:rgba(70,80,90,.55)}
+.sheet:has(> .nav-top){padding-top:14px}
+.nav-top + h3{display:flex;align-items:center;min-height:44px;margin:0 0 10px;font-size:21px;line-height:1.15}
+.nav-top:has(+ :is(.rk-lobby-hero,.zr-hero)){float:none;display:flex;margin:6px 0 -50px 6px}
+.sticky-actions > :is([id$="StartBack"],#rkStartMenu){display:none}
+.sticky-actions:not(:has(> :not([hidden],[id$="StartBack"],#rkStartMenu))){display:none}
+.sheet > .row > #rkStartMenu{display:none}
+/* lange uitleg: twee regels, tik voor de rest */
+.sheet > p.intro-fold{position:relative;padding-right:30px;margin-bottom:12px;cursor:pointer}
+.sheet > p.intro-fold:not(.open){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.sheet > p.intro-fold::after{content:'';position:absolute;right:6px;top:12px;width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.sheet > p.intro-fold.open::after{transform:translateY(5px) rotate(225deg)}
+/* Aan/Uit: naast de naam in plaats van eronder */
+.opt:has(> .seg > button:is([data-v="true"],[data-val="true"]):first-child){display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.opt:has(> .seg > button:is([data-v="true"],[data-val="true"]):first-child) > .opt-label{flex:1;min-width:0;margin:0}
+.opt > .seg:has(> button:is([data-v="true"],[data-val="true"]):first-child){flex:0 0 132px;padding:3px}
+#msStartModal .opt:has(> :is(#msLiveOpt,#msSoundOpt,#msMusicOpt)){display:flex;align-items:center;gap:12px;margin-bottom:8px}
+#msStartModal .opt > :is(#msLiveOpt,#msSoundOpt,#msMusicOpt){flex:0 0 132px}
+#msStartModal .opt:has(> :is(#msLiveOpt,#msSoundOpt,#msMusicOpt)) > .opt-label{flex:1;min-width:0;margin:0}
+/* levels: vakjes van minstens 44px */
+:is(.bh-levels,.ls-levels){grid-template-columns:repeat(auto-fill,minmax(44px,1fr))}
+@media (max-width:479px){.bs-levels{grid-template-columns:repeat(5,1fr);gap:8px}.bs-levels button{aspect-ratio:1.25/1}.bs-levels button b{font-size:18px}.bs-levels button span{font-size:12px}}
+#rsStartModal :is(#rsSound,#rsMusic){flex:0 0 74px;padding:8px 4px;font-size:14px;white-space:nowrap}
+#rsStartModal #rsGo{white-space:nowrap}
+#rkStartModal .sheet > p{font-size:14px;margin-top:12px}
+.rk-presets b{font-size:13px}.rk-presets small{font-size:12px}
+/* te kleine knoppen in de spellen */
+.td-spell{height:44px}
+#kjTricksBtn{min-height:40px;padding:6px 14px}
+.ms-kchip{min-height:40px}
+#wzRetry{width:44px;height:40px}
+#lgTabs button,.wk-worlds button,.dr-worlds button{min-height:44px}
+.zs-shiplist{grid-template-columns:repeat(5,minmax(0,1fr))}
+.zs-shiplist button{min-height:50px;justify-content:center}.zs-shiplist button small{font-size:10px;max-width:100%;hyphens:manual}
+#kbUse,#kbGive{height:40px}
+@media (max-width:380px){.kb-hud{gap:3px}.kb-por{gap:2px}.kb-por img{width:27px;height:27px}.kb-pi{min-width:0}.kb-h{font-size:9px;letter-spacing:0}}
+
+@media (max-width:899px){
+  /* een regel: titel links, knoppen rechts */
+  #menu.dash-ready > header{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:8px;padding:8px 12px 4px 16px}
+  #menu.dash-ready > header h1{grid-column:1;grid-row:1;order:0;font-size:22px;gap:8px}
+  #menu.dash-ready > header .menu-top{grid-column:2;grid-row:1;justify-content:flex-end;gap:0;margin:0;min-width:0}
+  #menu.dash-ready > header .menu-top > span{display:none}
+  #menu.dash-ready > header > p{grid-column:1 / -1;margin:0;font-size:14px}
+  #menu.dash-ready .prof-chip{order:9;flex:none;width:44px;height:44px;max-width:none;padding:0;justify-content:center;gap:0;font-size:0;background:none!important;border:0;box-shadow:none}
+  #menu.dash-ready .prof-chip span{width:36px;height:36px;font-size:20px}
+  #menu .discovery{padding-left:12px;padding-right:12px}
+  .hm-tabs button{min-height:44px}
+  .hm-tabbed #favoritesSection{margin-bottom:8px}
+  .category-filters{margin:0 -12px;padding:10px 12px 6px;scrollbar-width:none}
+  .category-filters::-webkit-scrollbar{display:none}
+  .game-results{padding:0 16px}
+  #menu.dash-ready .menu-links :is(#statBtn,#trophyBtn){display:none}
+  #menu.dash-ready .menu-links button{min-height:44px;padding:8px 16px}
+
+  /* raster: drie op een rij, pictogram met naam */
+  #menu.dash-ready .games{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px 12px 20px}
+  #menu.dash-ready .tile.hero{grid-column:auto;display:flex;grid-template-columns:none}
+  #menu.dash-ready .tile.hero .hero-actions{display:none}
+  #menu.dash-ready .tile .badge{position:static;order:1;z-index:1;align-self:center;margin:-15px 0 -3px;padding:2px 9px;border-radius:99px}
+  html.compact #menu.dash-ready .tile{align-items:stretch;text-align:center;padding:8px 6px 9px;border-radius:18px;box-shadow:0 1px 3px rgba(0,0,0,.14)}
+  html.compact #menu.dash-ready .tile .art,html.compact #menu.dash-ready .tile.hero .art{flex:none;width:auto;height:auto;min-height:0;aspect-ratio:1/1;margin:0 3px;transform:none}
+  html.compact #menu.dash-ready .tile > div:not(.art),html.compact #menu.dash-ready .tile.hero > div:not(.art){order:2;display:flex;flex:1;flex-direction:column;justify-content:center;gap:0;padding:7px 0 0;min-height:36px}
+  html.compact #menu.dash-ready .tile h2,html.compact #menu.dash-ready .tile.hero h2{font-size:12.5px;line-height:1.15;letter-spacing:-.15px;overflow-wrap:break-word}
+  html.compact #menu.dash-ready .tile p{display:none}
+  /* lijst: pictogram links, naam en uitleg ernaast */
+  html:not(.compact) #menu.dash-ready .games{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+  html:not(.compact) #menu.dash-ready .tile{flex-direction:row;align-items:center;gap:12px;padding:8px 12px 8px 8px;border-radius:18px;box-shadow:0 1px 3px rgba(0,0,0,.14)}
+  html:not(.compact) #menu.dash-ready .tile .art{flex:0 0 60px;width:60px;height:60px;min-height:0;aspect-ratio:auto;transform:none}
+  html:not(.compact) #menu.dash-ready .tile > div:not(.art){display:block;flex:1;padding:0}
+  html:not(.compact) #menu.dash-ready .tile h2{font-size:16px;letter-spacing:0}
+  html:not(.compact) #menu.dash-ready .tile p{font-size:13px}
+  html:not(.compact) #menu.dash-ready .tile .badge{margin:0}
+
+  /* onderbalk */
+  #menu.dash-ready{--nav-bg:#12151c}
+  html.light #menu.dash-ready{--nav-bg:#fff}
+  html.night #menu.dash-ready{--nav-bg:#0c0e13}
+  html:is(.st-luchtig,.st-speels,.st-kleur) #menu.dash-ready{--nav-bg:var(--m-sheet)}
+  html #menu.dash-ready .dash-nav-mobile,html.light #menu.dash-ready .dash-nav-mobile{margin-top:auto;gap:0;padding:6px 12px calc(6px + env(safe-area-inset-bottom));background:var(--nav-bg);border-top:1px solid rgba(127,127,127,.22)}
+  #menu.dash-ready .dash-nav-mobile button,#menu.dash-ready .dash-nav-mobile button.on{display:flex;align-items:center;justify-content:center;gap:3px;min-height:48px;padding:0 4px;background:none;color:var(--muted);font-size:12px;line-height:1.1}
+  #menu.dash-ready .dash-nav-mobile .glyph{width:52px;height:26px;padding:1px 0;border-radius:99px}
+  #menu.dash-ready .dash-nav-mobile button.on{color:var(--ink)}
+  #menu.dash-ready .dash-nav-mobile button.on .glyph{background:var(--accent);color:#2b2100}
+}
+@media (max-width:899px) and (min-width:480px){
+  html.compact #menu.dash-ready .games{grid-template-columns:repeat(auto-fill,minmax(112px,1fr))}
+}
+@media (max-width:380px){html:not(.big-text) #menu .recent-card b{font-size:11px;letter-spacing:-.25px}}
+@media (max-width:400px){html.big-text.compact #menu.dash-ready .games{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:899px) and (max-height:520px){
+  #menu.dash-ready .dash-nav-mobile button,#menu.dash-ready .dash-nav-mobile button.on{flex-direction:row;min-height:44px;gap:6px}
+}
 </style>
 </head>
 <body>
@@ -3336,7 +3439,7 @@ html.light #modal .modal-btns button:not(#modal-ok),html.light #sheet .sheet-box
     <button class="tile" id="tileTd">
       <div class="art"><div class="td-art"><i></i><b>🏰</b><em>🏹</em></div></div>
       <div>
-        <h2>Torenverdediging</h2>
+        <h2>Toren&shy;verdediging</h2>
         <p>Tower defense · bouw torens, stop de vijand</p>
       </div>
       <span class="badge">Doorgaan</span>
@@ -6269,26 +6372,37 @@ html.light #modal .modal-btns button:not(#modal-ok),html.light #sheet .sheet-box
     const mobile = document.createElement("nav");
     mobile.className = "dash-nav-mobile";
     mobile.setAttribute("aria-label", "Snelmenu");
-    mobile.innerHTML = nav.innerHTML;
+    // phone: favourites and today are tabs at the top already, so the bar holds what was only at the very end of the page
+    mobile.innerHTML = [
+      ["games", "games", "Spellen"],
+      ["stats", "stats", "Statistieken"],
+      ["trophy", "trophy", "Trofeeën"],
+    ]
+      .map(
+        ([glyph, id, label]) =>
+          `<button type="button" data-dash="${id}">${window.ReneGlyphs.icon(glyph)}<span>${label}</span></button>`,
+      )
+      .join("");
     menu.appendChild(mobile);
 
-    const go = (id) => {
+    const mark = (id) =>
       $$(".dash-nav button, .dash-nav-mobile button", menu).forEach((b) =>
         b.classList.toggle("on", b.dataset.dash === id),
       );
-      if (id === "settings") {
-        $("#setBtn")?.click();
+    const DIALOG = { settings: "#setBtn", stats: "#statBtn", trophy: "#trophyBtn" };
+    const go = (id) => {
+      if (DIALOG[id]) {
+        $(DIALOG[id])?.click();
+        return;
+      }
+      mark(id);
+      if (id === "games") {
+        menu.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
       if (id === "fav") $("#menu .hm-tabs [data-tab='fav']")?.click();
-      else if (id === "daily") $("#menu .hm-tabs [data-tab='daily']")?.click();
-      else $("#menu .hm-tabs [data-tab='recent']")?.click();
-      const target =
-        id === "fav"
-          ? $("#favoritesSection")
-          : id === "daily"
-            ? $("#dailySection")
-            : $(".games", menu);
+      else $("#menu .hm-tabs [data-tab='daily']")?.click();
+      const target = id === "fav" ? $("#favoritesSection") : $("#dailySection");
       target?.scrollIntoView({ behavior: "smooth", block: "start" });
     };
     menu.addEventListener("click", (e) => {
@@ -6296,7 +6410,7 @@ html.light #modal .modal-btns button:not(#modal-ok),html.light #sheet .sheet-box
       if (!b || !menu.contains(b)) return;
       go(b.dataset.dash);
     });
-    go("games");
+    mark("games"); // only the highlight: scrolling here made the app open halfway down the page
   }
 
   function paintChrome(cfg) {
@@ -14199,7 +14313,7 @@ const Zeeslag = (() => {
       area.className = 'placing';
       area.innerHTML = `<div class="zs-wrap-own big">${boardHtml(S.placer, 'place')}</div>
         <div class="zs-place">
-          <div class="zs-shiplist">${b.ships.map((s, i) => `<button data-ship="${i}" class="${i === sel ? 'on' : ''}${s.cells ? ' done' : ''}"><b>${'■'.repeat(s.len)}</b><small>${s.n}${s.cells ? ' ✓' : ''}</small></button>`).join('')}</div>
+          <div class="zs-shiplist">${b.ships.map((s, i) => `<button data-ship="${i}" class="${i === sel ? 'on' : ''}${s.cells ? ' done' : ''}"><b>${'■'.repeat(s.len)}</b><small>${s.n.replace(/(dekschip|bootjager)$/, '&shy;$1')}${s.cells ? ' ✓' : ''}</small></button>`).join('')}</div>
           <div class="row"><button class="btn small" data-a="rot">${horiz ? '↔ Liggend' : '↕ Staand'}</button><button class="btn small" data-a="rand">🎲 Willekeurig</button><button class="btn small" data-a="clear">Wissen</button></div>
           <button class="btn primary" data-a="done" ${allPlaced(b) ? '' : 'disabled'}>Klaar ▶</button>
           <p class="zs-hint">Kies een schip en tik op het bord. Tik een geplaatst schip aan om het te verplaatsen.${rule('noTouch') ? ' Schepen mogen elkaar niet raken.' : ''}</p>
@@ -21459,7 +21573,7 @@ const WoefKarel = (() => {
     const lv = worldLevels(w), n = lv.length, pts = lv.map((_, k) => [8 + k * 84 / (n - 1), k % 2 ? 66 : 32]);
     let next = -1; for (const i of lv) if (levelOpen(i) && !doneLv(i)) { next = i; break; }
     box.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts.map(p => p.join(',')).join(' ')}" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="2.2" stroke-dasharray="1 3.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>`
-      + lv.map((i, k) => { const r = stats.lv[i] || {}, open = levelOpen(i); return `<button class="wk-node${open ? '' : ' lock'}${i === next ? ' next' : ''}${LEVELS[i].final ? ' final' : ''}" data-i="${i}" style="left:${pts[k][0]}%;top:${pts[k][1]}%"><span class="wk-th"><img src="${Art.thumb(i)}" alt="">${open ? '' : '<em>🔒</em>'}</span><b>${LEVELS[i].final ? '🏁' : i + 1}</b><small>${esc(LEVELS[i].n.replace(/^(De|Het) /, ''))}</small><i>${[1, 2, 3].map(s => `<u class="${(r.s || 0) >= s ? 'on' : ''}">★</u>`).join('')}</i></button>`; }).join('');
+      + lv.map((i, k) => { const r = stats.lv[i] || {}, open = levelOpen(i); return `<button class="wk-node${open ? '' : ' lock'}${i === next ? ' next' : ''}${LEVELS[i].final ? ' final' : ''}" data-i="${i}" style="left:clamp(50px,${pts[k][0]}%,calc(100% - 50px));top:${pts[k][1]}%"><span class="wk-th"><img src="${Art.thumb(i)}" alt="">${open ? '' : '<em>🔒</em>'}</span><b>${LEVELS[i].final ? '🏁' : i + 1}</b><small>${esc(LEVELS[i].n.replace(/^(De|Het) /, ''))}</small><i>${[1, 2, 3].map(s => `<u class="${(r.s || 0) >= s ? 'on' : ''}">★</u>`).join('')}</i></button>`; }).join('');
   }
   $('#wkWorlds').addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (!b) return; opt.world = +b.dataset.w; saveOpt(); sfx('wkSel'); renderMap(); });
   $('#wkMapBox').addEventListener('click', e => {
@@ -43028,6 +43142,13 @@ const Shell = (() => {
       const t = document.createElement('button'); t.type = 'button'; t.className = 'nav-top'; t.dataset.for = back.id;
       t.innerHTML = '<span aria-hidden="true">‹</span>Hoofdscherm'; t.setAttribute('aria-label', 'Naar het hoofdscherm');
       t.addEventListener('click', () => back.click()); sheet.prepend(t);
+    }
+    // long explanations in a start dialog: two lines, tap for the rest
+    for (const n of document.querySelectorAll('.modal[id$="StartModal"] > .sheet > p.note')) {
+      if (n.textContent.trim().length < 110) continue;
+      n.classList.add('intro-fold'); n.tabIndex = 0; n.setAttribute('role', 'button'); n.setAttribute('aria-expanded', 'false');
+      const flip = () => n.setAttribute('aria-expanded', String(n.classList.toggle('open')));
+      n.addEventListener('click', flip); n.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
     }
     const SUB = /(Sel|Lv|Map|Rot|Camp|Brief|Sk|Start)Back$/;
     for (const b of document.querySelectorAll('.screen:not(#menu) button[id$="Back"]')) if (!SUB.test(b.id) && b.textContent.trim() === '‹') { b.setAttribute('aria-label', 'Naar het hoofdscherm'); b.title = 'Naar het hoofdscherm'; }

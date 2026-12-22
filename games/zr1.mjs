@@ -203,7 +203,7 @@ if (want('save')) {
   await tapEl(p, '#zrPResume'); await wait(p, 1500);
   ok('na herladen: speelt verder', await ev(p, t => __zr.S.t > t, snap.t) && await finite(p));
   // leaving saves; the menu badge stays
-  await ev(p, () => window.appBack()); await wait(p, 200); await tapEl(p, '#zrPQuit'); await wait(p, 300); await tapEl(p, '#zrStartBack'); await wait(p, 300);
+  await ev(p, () => window.appBack()); await wait(p, 200); await tapEl(p, '#zrPQuit'); await wait(p, 300); await tapEl(p, '#zrStartModal .nav-top'); await wait(p, 300);
   ok('weggaan: terug in het menu met badge', await ev(p, () => __zr.cur() === 'menu' && document.getElementById('tileZr').classList.contains('has-save')));
   await p.ctx.close();
 }
