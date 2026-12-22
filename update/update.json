@@ -1,13 +1,18 @@
 {
   "app": "Spelletjes",
-  "versionName": "1.111",
-  "versionCode": 112,
+  "versionName": "1.112",
+  "versionCode": 113,
   "nativeLevel": 17,
   "web": "index.html",
-  "webSha256": "83769ea3e2bd5b61cf811facea1869710a4122a63b066157a2064b432f714fac",
-  "apkSha256": "75ff81e3abd6244eb9ccfad9fdcbcc5d0493475fde504a991929b683b5c1f26b",
+  "webSha256": "81aa1c84f7d2dcfb5e74d75a906ebee9500ec4741adff0380c6b8069b4e499c6",
+  "apkSha256": "67642b80d432f8ed07084f7dd9a4d94746b42637c81779c3895ca9e8500174d0",
   "apkBytes": 2324251,
   "changelog": [
+    {
+      "v": "1.112",
+      "date": "2026-12-22",
+      "notes": "Een bijgewerkte versie blijft nu ook na het afsluiten van de app bewaard. Voorheen viel de app na een paar keer openen terug op een oudere versie."
+    },
     {
       "v": "1.111",
       "date": "2026-12-22",
@@ -102,13 +107,8 @@
       "v": "1.93",
       "date": "2026-11-29",
       "notes": "Logigram: de aanwijzingen en hints zijn in gewoner Nederlands geschreven. Zo staat er nu \"Anna heeft geen kat en ook geen hond\" in plaats van \"noch … noch …\", en \"Anna en Bram: de een … en de ander …\" in plaats van \"Van Anna en Bram …\"."
-    },
-    {
-      "v": "1.92",
-      "date": "2026-11-27",
-      "notes": "Logigram: in het lijnenpaneel zet je nu ook losse groepen, rijen en kolommen aan of uit. Met \"Losse lijnen kiezen\" tik je in het rooster op een lijn, een ✓ of een naam om die lijnen te verbergen of terug te zetten. Het paneel scrolt nu, zodat je alle opties kunt bereiken."
     }
   ],
-  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-112-75ff81e3abd6.apk",
-  "webSig2": "ovcTdCcgEgD3COhAnEBQubRi4HvDu6r12D6fJ0xQMKs/eDgJDHHj2g8ZyFF0Ln6hnDufX5js31ZThCyohawnzUHtWe9bQlScg0kRY9zFquWr0b8blTeXkw3GQhn93Q+gGpUT/yg4HDXtQSqFLrHIRM9QlDgs8/DUFiUiO2QRXJlFFDgTTBAePMiqhZrrD6lq0qC1ulRPRoo05UHfuzG9N8xBPZo7++VZuoaIFRVufc97uSRJdsZ2VhoerqbNwzP/c7dT1TraWBnlILEPR42wSwRMS0FNZ7z5S0M3vrWqbAGfM8nLEeYq7obNRxuMNC2MXg1n6Ov0BrXhDoEXxjhTcQ=="
+  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-113-67642b80d432.apk",
+  "webSig2": "AuTSueyIdO5pR2ivHrbHqWh7miwPEYhxRM8MGkCrQYNoepLeBQbzomkgxynCfeN1DeufICW9t6YaVQ6bM9kDL9+U65x3+AWqwWkSPTEPVLb97eZDNbZm917/kerZ9vibwfLZdE2T60c44/2WvhW7USkdVtV8760hXKAR1JxPpbckqfIzVnhk8WP7qvKEvg19pT9JRrBo4oJz+sUNm02GjJjjaS1vmdojZVo6n+3tIffqGWWXJDja68GbY1cCW15KCZdemIx8NatAJ3WqB/tlIQUqtbvPoitBsVVD+BPe5FKCMlx5ZgCRDzLlJz5E/TE1LDuJCwyvzpFbYCiupH7rug=="
 }
