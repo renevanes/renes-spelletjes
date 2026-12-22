@@ -1,0 +1,1 @@
+Favorieten toevoegen gaat nu makkelijker: houd in het menu een spel ingedrukt en tik op “Bij favorieten zetten”. Of tik bij Favorieten op Kiezen en tik de spellen aan. Je favorieten krijgen een sterretje.

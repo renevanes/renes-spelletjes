@@ -7,7 +7,7 @@
     "build:debug": "python3 tools/build_web.py --no-minify",
     "test": "node tests/startbewaking.mjs && node tests/tiles.mjs && node tests/smoke.mjs && node tests/mobile.mjs",
     "check": "npm run build && npm test",
-    "test:improvements": "node --test tests/persistence.test.cjs games/rk.test.cjs games/rk-gameplay.test.cjs && node tests/improvements.mjs && node games/rk1.mjs && node games/rk-mobile.mjs && node games/rk-ux.mjs && node games/rkfuzz.mjs"
+    "test:improvements": "node --test tests/persistence.test.cjs games/rk.test.cjs games/rk-gameplay.test.cjs && node tests/improvements.mjs && node tests/favorieten.mjs && node games/rk1.mjs && node games/rk-mobile.mjs && node games/rk-ux.mjs && node games/rkfuzz.mjs"
   },
   "devDependencies": {
     "html-minifier-terser": "7.2.0",
