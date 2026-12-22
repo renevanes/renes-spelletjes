@@ -1,13 +1,18 @@
 {
   "app": "Spelletjes",
-  "versionName": "1.109",
-  "versionCode": 110,
+  "versionName": "1.110",
+  "versionCode": 111,
   "nativeLevel": 17,
   "web": "index.html",
-  "webSha256": "37bb4410ef44f36646f2e975f11d8af609590c1eb524835cb99dfc96f8ddf2ae",
-  "apkSha256": "502135121a8bde2f36aedf86704b4b81317d3722b7164066624850c88fd68248",
+  "webSha256": "a70627331203a14cd0ddfe59c4016056048eec794d108d0edec7c4ba5a018e5f",
+  "apkSha256": "ccdfd1bc5aee5598c308ed7ed11b0363817f35879c6ddba213efdaadfaf58e79",
   "apkBytes": 2320155,
   "changelog": [
+    {
+      "v": "1.110",
+      "date": "2026-12-22",
+      "notes": "Het hoofdscherm is opnieuw ingedeeld voor de telefoon: de app opent weer bovenaan, er staan drie spellen naast elkaar en onderin zit een balk met Spellen, Statistieken en Trofeeën. In de startvensters van de spellen staat nog één terugknop, zijn lange teksten ingeklapt (tik voor de rest) en wordt geen knop meer afgesneden. Te kleine knoppen en levelvakjes zijn groter gemaakt."
+    },
     {
       "v": "1.109",
       "date": "2026-12-21",
@@ -102,13 +107,8 @@
       "v": "1.91",
       "date": "2026-11-26",
       "notes": "Logigram: de knop 🔗 Lijnen opent nu een keuzepaneel. Kies zelf welke lijnen je ziet: zijwaarts, op en neer, hoeklijnen, lijntjes naar de namen en titels van de rijen en kolommen, en gestippelde lijnen waar al een ✓ uit volgt. Ook kleur per groep en ringen zijn aan of uit te zetten."
-    },
-    {
-      "v": "1.90",
-      "date": "2026-11-25",
-      "notes": "Logigram: de knop Lijnen tekent nu ook hoeklijnen. Staat een ding zowel boven als links in het rooster, dan verbindt een gestippelde lijn met een hoek die twee plekken door het lege deel rechtsonder. Zo zie je een hele groep als één keten."
     }
   ],
-  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-110-502135121a8b.apk",
-  "webSig2": "AQi7hWGU5hOXZeZSDqZcOdwEQNJoGIfkfXMDV9hzhqXQ/EEa6jL1nOmcb3A3w6ftvTGopR6jOt9XSzwOif37QZMZJCVZyG7y15WBmlGf9G+5QzP7u5Gc1HWUb3eOdTmQcFtn9Kqq86nONzb9rBcVfEUnqouLDrEtQiKabXL8AWJxlWSN6X6YNb7Ww0r/ciEavYgU+SgIY93y/S5Ld61LjEuAl5bISAuAGeWJJsCJvDQWlE9D6OOVmflmt0D0j30bRTwdcwwQyRA0ejXWpTtPpXc2Oj+GpxbPqtco6fM91xn2VPEw+u1z9BxI8BZFDdX8HHOMsQQ2HB1R1lei27GjqQ=="
+  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-111-ccdfd1bc5aee.apk",
+  "webSig2": "eiohmbI/lCUkCIKzUT7ZZqo17Yd6+6PMCoeOUK/1Z5w9jc1Jev23OL5ZAN+qoR5Tngp4itGkiC2XrUhKUXpOMcWoOCP1zRhpI4ejT4nKB+imVLZtd0mqPq/Nc1H8TBn2JGXOqbIuN0J7DZxkFQplHWvEM3Dxco/s2fARB9mrIZNg86N3oBFTXkC9T4jgoonhzTE7mIR+PxVSTbzty9OwSVTo+iotj8oBj8SpoTDZtyk3d4VuxqLiJHhXtewporrKe7SbGN5GPn2altki4x61HDpd2i0YdYCG6D8Xov/TDzR5o2+QIZYtTE5dLITjL2ZShIuB1cR4861ngJEhgIws6Q=="
 }
