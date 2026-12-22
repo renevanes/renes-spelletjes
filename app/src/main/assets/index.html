@@ -3385,6 +3385,145 @@ html.light .nav-top{background:rgba(70,80,90,.55)}
 @media (max-width:899px) and (max-height:520px){
   #menu.dash-ready .dash-nav-mobile button,#menu.dash-ready .dash-nav-mobile button.on{flex-direction:row;min-height:44px;gap:6px}
 }
+/* ================= tussenschermen en menu's =================
+   Eén vormentaal voor alle vensters. Spellen zonder eigen kleur zetten alleen --s1 en --s2 (boven- en onderkant van het venster). */
+.modal{background:rgba(5,8,14,.66)}
+.sheet{border-radius:28px 28px 0 0;box-shadow:0 -10px 44px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.13)}
+.modal.center .sheet{border-radius:28px;padding:24px 20px 20px;max-width:400px;box-shadow:0 22px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.13)}
+.modal.center:is(#rkHelpModal,#kjLogModal,#kjResModal,#newsModal,#themeModal,#sndModal) .sheet{max-width:520px}
+.modal.show{animation:venster-achter .2s ease-out}
+.modal.show .sheet{animation:venster-op .28s cubic-bezier(.2,.85,.3,1)}
+.modal.center.show .sheet{animation-name:venster-in}
+.overlay.show > div{animation:venster-in .28s cubic-bezier(.2,.85,.3,1)}
+@keyframes venster-achter{from{background-color:transparent}}
+@keyframes venster-op{from{transform:translateY(44px)}}
+@keyframes venster-in{from{transform:translateY(10px) scale(.95)}}
+
+.modal:is([id^="ah"],[id^="td"],[id^="pf"],[id^="rs"],[id^="zs"],[id^="sd"],[id^="ms"],[id^="gg"],[id^="bv"],[id^="wk"],[id^="kj"],#optModal,#winModal,#stuckModal,#confirmModal,#askModal) .sheet,
+.modal:is(#setModal,#profModal,#statModal,#trophyModal,#newsModal,#pinModal,#scModal,#aboutModal,#favoritesModal,#themeModal,#sndModal) .sheet{background:linear-gradient(var(--s1),var(--s2) var(--loop,100%))}
+.modal:not(.center){--loop:150px}
+.modal:is([id^="ah"],[id^="td"],[id^="pf"],[id^="rs"],[id^="zs"],[id^="sd"],[id^="ms"],[id^="gg"],[id^="bv"],[id^="wk"],[id^="kj"],#optModal,#winModal,#stuckModal,#confirmModal,#askModal,
+  #setModal,#profModal,#statModal,#trophyModal,#newsModal,#pinModal,#scModal,#aboutModal,#favoritesModal,#themeModal,#sndModal) .sticky-actions{background:var(--s2)}
+.modal{--s1:#262c3a;--s2:#1a1f2a}
+.modal[id^="ah"]{--s1:#21364d;--s2:#142130;--muted:#a9bccf}
+.modal[id^="td"]{--s1:#2b4a30;--s2:#182c1d}
+.modal[id^="pf"]{--s1:#2a4152;--s2:#182836;--muted:#b0c5d0}
+.modal[id^="rs"]{--s1:#2d3a52;--s2:#1a2333;--muted:#b3bfd3}
+.modal[id^="zs"]{--s1:#173c63;--s2:#0d2340;--muted:#a9c4dd}
+.modal[id^="sd"]{--s1:#2b4260;--s2:#1a2a3e;--muted:#afc2d8}
+.modal[id^="ms"]{--s1:#275440;--s2:#173628}
+.modal[id^="gg"]{--s1:#44302a;--s2:#271b18;--muted:#d3bfb1}
+.modal[id^="bv"]{--s1:#2e2668;--s2:#19143c;--muted:#bdb6e6}
+.modal[id^="wk"]{--s1:#593a22;--s2:#332013;--muted:#dcc4a9}
+.modal:is([id^="kj"],#optModal,#winModal,#stuckModal,#confirmModal){--s1:#1f5540;--s2:#113526}
+
+/* vragen en vensters van de app zelf: rustig antraciet, of licht zoals het hoofdscherm */
+.modal:is(#setModal,#profModal,#statModal,#trophyModal,#newsModal,#pinModal,#scModal,#aboutModal,#favoritesModal,#themeModal,#sndModal,#askModal){--muted:#a9b3c4;--kop:var(--accent)}
+#modal .modal-box,#sheet .sheet-box{background:linear-gradient(#262c3a,#1a1f2a);--muted:#a9b3c4;border-radius:28px}
+#sheet .sheet-box{border-radius:28px 28px 0 0}
+html.light .modal:is(#setModal,#profModal,#statModal,#trophyModal,#newsModal,#pinModal,#scModal,#aboutModal,#favoritesModal,#themeModal,#sndModal),html.light #menu.active ~ #askModal{--s1:#fff;--s2:#f3f5f9;--ink:#171a22;--muted:#5a6374;--kop:#8a5a00}
+html.light .modal:is(#setModal,#profModal,#statModal,#trophyModal,#newsModal,#pinModal,#scModal,#aboutModal,#favoritesModal,#themeModal,#sndModal) .sheet,html.light:not(.st-x) #menu.active ~ #askModal .sheet{background:linear-gradient(var(--s1),var(--s2) var(--loop,100%));--ink:#171a22;--muted:#5a6374;color:var(--ink);box-shadow:0 14px 50px rgba(20,28,45,.34)}
+html.light .modal:is(#setModal,#profModal,#statModal,#trophyModal,#newsModal,#pinModal,#scModal,#aboutModal,#favoritesModal,#themeModal,#sndModal) .sticky-actions{background:var(--s2)}
+html.light #menu.active ~ #askModal .btn:not(.primary){background:rgba(23,26,34,.08)}
+html.light #modal .modal-box,html.light #sheet .sheet-box{background:linear-gradient(#fff,#f3f5f9);--ink:#171a22;--muted:#5a6374}
+html:is(.st-luchtig,.st-speels,.st-kleur) #menu.active ~ #askModal .sheet{background:var(--m-sheet);--ink:var(--m-ink);--muted:var(--m-muted);color:var(--m-ink)}
+html:is(.st-luchtig,.st-speels,.st-kleur) #menu.active ~ #askModal .btn:not(.primary){background:var(--m-row);color:var(--m-ink)}
+
+html.light:not(.st-luchtig):not(.st-speels):not(.st-kleur) .modal:is(#themeModal,#sndModal) .sheet{background:linear-gradient(#fff,#f3f5f9);--ink:#171a22;--muted:#5a6374;color:var(--ink)}
+#themeBody,#sndBody,#newsBody{margin-bottom:18px;text-align:left}
+.st-row i[style^="width:0%"]{visibility:hidden}
+
+/* koppen */
+.sheet h3{font-size:21px;font-weight:800;line-height:1.2;letter-spacing:-.2px}
+.modal.center .sheet > h3{margin-bottom:10px;text-wrap:balance}
+.modal.center .sheet > p{text-wrap:pretty}
+.sheet h3:has(> .h-ic){display:flex;align-items:center;gap:11px;min-height:40px;text-align:left}
+.h-ic{flex:none;display:flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:13px;background:var(--accent);color:#2b2100}
+.h-ic .glyph{width:24px;height:24px}
+.opt-section{margin:22px 0 10px;color:var(--kop,var(--accent));font-size:15px;font-weight:800;letter-spacing:0;text-transform:none}
+
+/* grote emoji in een rond schildje */
+:is(.modal,.overlay,#zsCover,#wbCover) .big-emoji{display:flex;align-items:center;justify-content:center;width:88px;height:88px;margin:2px auto 14px;border-radius:50%;background:radial-gradient(circle at 50% 32%,rgba(255,255,255,.24),rgba(255,255,255,.07) 72%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 8px 26px rgba(0,0,0,.22);font-size:46px;line-height:1;white-space:nowrap}
+html.light .modal:is(#newsModal,#pinModal) .big-emoji{background:rgba(242,193,78,.2);box-shadow:inset 0 0 0 1px rgba(200,140,20,.2)}
+.modal.show .big-emoji{animation:embleem .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes embleem{from{transform:scale(.6)}}
+
+/* knoppen */
+:is(.modal,.overlay,#zsCover,#wbCover) .btn{min-height:50px;padding:12px 14px;border-radius:16px;line-height:1.2;transition:transform .12s ease-out}
+:is(.modal,.overlay) .btn.small{min-height:44px;padding:9px 12px;border-radius:14px}
+:is(.modal,.overlay,#zsCover,#wbCover) .btn.primary{background-image:linear-gradient(rgba(255,255,255,.26),rgba(255,255,255,0) 60%);box-shadow:0 4px 14px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.4);font-weight:800}
+:is(.modal,.overlay,#zsCover,#wbCover) .btn:active{transform:scale(.97)}
+#modal .modal-btns button{min-height:50px;padding:12px;border-radius:16px}
+/* eind- en pauzevensters: verder gaan staat bovenaan over de volle breedte, de rest eronder */
+@media (min-height:521px){
+  .modal.center:not(#askModal,#confirmModal,#kjConfirm) .sheet .row:has(> .btn.primary){flex-wrap:wrap}
+  .modal.center:not(#askModal,#confirmModal,#kjConfirm) .sheet .row > .btn.primary{order:-1;flex:1 0 100%}
+}
+.modal.center .sheet .row > .btn{min-width:0;padding-left:8px;padding-right:8px}
+.modal.center .sheet .row > .btn:not(.primary){font-size:15px}
+:is(#_,.modal.center) .sheet .row > .btn{white-space:normal}
+.modal.center .row > .nav-home:nth-last-child(n+3) .glyph{display:none}
+@media (max-height:520px){.modal.center .sheet{max-width:560px;padding:16px 20px 14px;max-height:calc(100vh - 16px);margin:8px 20px}:is(.modal,.overlay,#zsCover) .sheet .big-emoji{width:60px;height:60px;margin-bottom:8px;font-size:32px}}
+.modal.center .sheet .ms-statsbtn{margin-top:10px}
+
+/* keuzes, cijfers en rijen */
+.sheet .seg{padding:4px;border-radius:15px}
+.sheet .seg button{min-height:40px;border-radius:11px;transition:background-color .15s,color .15s}
+.sheet .seg button.on{box-shadow:0 2px 6px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.35)}
+.stat{padding:12px 6px;border-radius:16px}
+.stat b{font-weight:800}
+.set-list{gap:8px}
+.set-row{gap:13px;padding:11px 12px;border-radius:18px;transition:transform .12s ease-out}
+.set-row:active{transform:scale(.985)}
+.set-ic{width:40px;height:40px;border-radius:13px;background:var(--c,#667085);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+.set-ic .glyph{width:24px;height:24px}
+.set-back{width:44px;height:44px;margin:-4px 0 -4px -6px;padding-bottom:3px}
+.prof-row{min-height:56px;border-radius:18px}
+.prof-row em{color:var(--kop,var(--accent));font-weight:700}
+.prof-row button{min-height:40px;border-radius:12px}
+.ord-row{gap:6px}
+.ord-row button{width:38px;height:40px;border-radius:12px}
+.wipe{gap:8px}.wipe button{min-height:44px;border-radius:14px}
+.sc-row b{min-width:0;overflow-wrap:anywhere;hyphens:auto}
+.sc-row button{flex:none;min-height:40px;padding:8px 11px;border-radius:13px;font-size:14px}
+.favorite-choices button{min-height:54px;border-radius:16px}
+.favorite-choices button > span:nth-of-type(1){flex:1;min-width:0}
+.favorite-choices button > span:nth-of-type(2){color:var(--kop,var(--accent));font-size:21px;line-height:1}
+.pin-pad button{height:60px;border-radius:20px}
+.sheet .st-row img{border-radius:12px}
+.sheet .opt-label{font-weight:600}
+/* levels op slot: het nummer met een klein slotje, in plaats van een rij hangsloten */
+.sheet button.lock .lk{display:block;color:inherit;font-size:15px;line-height:1.1;text-shadow:none}
+.lk::after{content:'';display:block;width:11px;height:11px;margin:3px auto 0;background:currentColor;opacity:.75;-webkit-mask:var(--slot) center/contain no-repeat;mask:var(--slot) center/contain no-repeat}
+:root{--slot:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 5V4a3 3 0 0 1 6 0v1h.6c.5 0 .9.4.9.9v4.7c0 .5-.4.9-.9.9H2.4a.9.9 0 0 1-.9-.9V5.9c0-.5.4-.9.9-.9zm1.3 0h3.4V4a1.7 1.7 0 0 0-3.4 0z'/%3E%3C/svg%3E")}
+.sheet .lock:has(> .lk) > :is(span,.st,em):empty{display:none}
+/* knoppen boven het speelveld */
+.iconbtn{width:44px;height:44px;border-radius:14px;transition:transform .12s ease-out}
+.iconbtn .glyph{width:26px;height:26px}
+.iconbtn:active{transform:scale(.92)}
+#menuToast,#toast.toast,#undo.undo{padding:12px 18px;border-radius:18px;background:rgba(24,28,39,.95);box-shadow:0 8px 26px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12);font-weight:600;line-height:1.35}
+#menuToast{width:max-content}
+/* trofeeën */
+.tr-head b{font-size:28px;font-weight:800}.tr-head b small{color:var(--muted);font-size:14px;font-weight:600}
+.tr-bar{height:10px;margin:8px 0 4px;border-radius:99px;background:rgba(127,127,127,.25);overflow:hidden}
+.tr-bar i{display:block;height:100%;min-width:10px;border-radius:99px;background:linear-gradient(90deg,#f7d57e,#eaa92f)}
+.trophy{position:relative;padding:14px 10px 12px;border-radius:18px;background:rgba(127,127,127,.12);opacity:1}
+.trophy.on{background:linear-gradient(rgba(242,193,78,.28),rgba(242,193,78,.1));border-color:rgba(226,166,40,.5)}
+.trophy > span{font-size:34px;line-height:1.2}
+.trophy:not(.on) > span{filter:grayscale(1);opacity:.45}
+.trophy b{font-size:14px}.trophy small{margin-top:2px;font-size:12px;line-height:1.3}
+.tr-lock{position:absolute;right:8px;top:8px;color:var(--muted);opacity:.8}.tr-lock .glyph{display:block;width:18px;height:18px}
+/* over deze app */
+.about-head{margin-bottom:12px}
+.about-icon{display:block;border-radius:16px;background:none;object-fit:cover}
+.about-text{font-size:14px}
+.clog li b,.clog-more{color:var(--kop,var(--accent))}
+.clog li{padding:12px 0;font-size:14px}
+html.light .modal :is(.clog li,.sc-row,.ord-row,.st-row){border-bottom-color:rgba(23,26,34,.09)}
+/* schermvullende meldingen */
+.overlay{background:radial-gradient(120% 80% at 50% 40%,rgba(34,40,56,.97),rgba(10,12,18,.98))}
+.overlay h3{font-size:24px;font-weight:800}
+.overlay .btn{width:100%}
 </style>
 </head>
 <body>
@@ -5204,7 +5343,7 @@ html.light .nav-top{background:rgba(70,80,90,.55)}
 </div>
 <div class="modal" id="aboutModal">
   <div class="sheet">
-    <div class="about-head"><div class="about-icon">🃏</div><div><h3>Games</h3><div class="about-ver">Versie __VERSION__</div></div></div>
+    <div class="about-head"><img class="about-icon" id="aboutLogo" alt=""><div><h3>Games</h3><div class="about-ver">Versie __VERSION__</div></div></div>
     <div id="aboutBody"></div>
     <div class="row sticky-actions"><button class="btn" id="aboutUpd">Controleren op updates</button><button class="btn primary" data-close>Sluiten</button></div>
   </div>
@@ -6282,7 +6421,7 @@ html.light .nav-top{background:rgba(70,80,90,.55)}
       `<path d="M6.5 16.5h11M12 4.5v1.2M8 10.2a4 4 0 0 1 8 0c0 3.2 1.2 4.4 1.2 4.4H6.8S8 13.4 8 10.2z" ${stroke}/>`,
     ),
     settings: svg(
-      `<circle cx="12" cy="12" r="3.1" ${stroke}/><path d="M12 3.6v2.2M12 18.2v2.2M4.8 7.4l1.9 1.1M17.3 15.5l1.9 1.1M4.8 16.6l1.9-1.1M17.3 8.5l1.9-1.1M3.6 12h2.2M18.2 12h2.2" ${stroke}/>`,
+      `<path d="M10.3 5.8L10.6 3.7L13.4 3.7L13.7 5.8L15.2 6.4L16.8 5.1L18.9 7.2L17.6 8.8L18.2 10.3L20.3 10.6L20.3 13.4L18.2 13.7L17.6 15.2L18.9 16.8L16.8 18.9L15.2 17.6L13.7 18.2L13.4 20.3L10.6 20.3L10.3 18.2L8.8 17.6L7.2 18.9L5.1 16.8L6.4 15.2L5.8 13.7L3.7 13.4L3.7 10.6L5.8 10.3L6.4 8.8L5.1 7.2L7.2 5.1L8.8 6.4z" ${stroke}/><circle cx="12" cy="12" r="2.6" ${stroke}/>`,
     ),
     home: svg(
       `<path d="M4.5 11.2 12 4.8l7.5 6.4M7 10.5V19h10v-8.5" ${stroke}/>`,
@@ -6313,7 +6452,7 @@ html.light .nav-top{background:rgba(70,80,90,.55)}
       `<path d="M8.5 19.2h7M12 15.5v3.7M7.2 5.5h9.6v4.2a4.8 4.8 0 0 1-9.6 0z" ${stroke}/><path d="M7.2 7H5.4a2.4 2.4 0 0 0 2.3 3.4M16.8 7h1.8a2.4 2.4 0 0 1-2.3 3.4" ${stroke}/>`,
     ),
     pin: svg(
-      `<path d="M9.2 13.8 5.8 18.5M10 4.8l6.5 3.4-2.2 4.2-4.3-2.3zM14.2 12.5l2.8 5.2" ${stroke}/>`,
+      `<path d="M8.6 4.8h6.8M9.8 4.8v5.2L7 13.6h10L14.2 10V4.8M12 13.6v5.8" ${stroke}/>`,
     ),
     feedback: svg(
       `<path d="M5.5 6.5h13a1.5 1.5 0 0 1 1.5 1.5v7a1.5 1.5 0 0 1-1.5 1.5H11l-3.8 3v-3H5.5A1.5 1.5 0 0 1 4 15V8a1.5 1.5 0 0 1 1.5-1.5z" ${stroke}/>`,
@@ -6325,6 +6464,24 @@ html.light .nav-top{background:rgba(70,80,90,.55)}
       `<rect x="4.5" y="4.5" width="6.5" height="6.5" rx="1.4" ${stroke}/><rect x="13" y="4.5" width="6.5" height="6.5" rx="1.4" ${stroke}/><rect x="4.5" y="13" width="6.5" height="6.5" rx="1.4" ${stroke}/><rect x="13" y="13" width="6.5" height="6.5" rx="1.4" ${stroke}/>`,
     ),
     chevron: svg(`<path d="M14.5 6.5 9 12l5.5 5.5" ${stroke}/>`),
+    players: svg(
+      `<circle cx="9.2" cy="9" r="3.2" ${stroke}/><path d="M3.8 18.5c.5-3 2.6-4.6 5.4-4.6s4.9 1.6 5.4 4.6M15.3 6.2a3 3 0 0 1 0 5.7M17 14.3c1.8.6 2.9 2 3.2 4.2" ${stroke}/>`,
+    ),
+    lock: svg(
+      `<rect x="5.5" y="10.8" width="13" height="8.7" rx="2.2" ${stroke}/><path d="M8.5 10.5V8.2a3.5 3.5 0 0 1 7 0v2.3" ${stroke}/>`,
+    ),
+    download: svg(
+      `<path d="M12 4.5v10M7.8 10.6l4.2 4.2 4.2-4.2M5.5 19h13" ${stroke}/>`,
+    ),
+    trash: svg(
+      `<path d="M5 7.2h14M9.5 7V4.8h5V7M7 7.5l.9 12h8.2l.9-12M10.5 11v5M13.5 11v5" ${stroke}/>`,
+    ),
+    again: svg(
+      `<path d="M18.6 9.2A7.2 7.2 0 1 0 19.2 12.8M18.9 4.9v4.5h-4.5" ${stroke}/>`,
+    ),
+    info: svg(
+      `<circle cx="12" cy="12" r="7.8" ${stroke}/><path d="M12 11.3v4.7M12 7.9v.2" ${stroke}/>`,
+    ),
   };
   function icon(name) {
     return Glyphs[name] || "";
@@ -6513,10 +6670,18 @@ html.light .nav-top{background:rgba(70,80,90,.55)}
       if (tab === "fav") b.innerHTML = `${G.icon("star")}<span>Favorieten</span>`;
       if (tab === "daily") b.innerHTML = `${G.icon("calendar")}<span>Vandaag</span>`;
     }
-    const ft = $("#favoritesTitle");
-    if (ft) ft.innerHTML = `${G.icon("star")} Kies je favorieten`;
-    const th = $("#themeModal h3");
-    if (th) th.innerHTML = `${G.icon("theme")} Thema`;
+    for (const [sel, glyph, text] of [
+      ["#favoritesTitle", "star", "Kies je favorieten"],
+      ["#themeModal h3", "theme", "Thema"],
+      ["#sndModal h3", "sound", "Geluid"],
+      ["#statModal h3", "stats", "Statistieken"],
+      ["#trophyModal h3", "trophy", "Trofeeën"],
+      ["#profModal h3", "players", "Spelers"],
+      ["#scModal h3", "pin", "Snelkoppelingen"],
+    ]) {
+      const h = $(sel);
+      if (h) h.innerHTML = `<span class="h-ic">${G.icon(glyph)}</span>${text}`;
+    }
   }
 
   function refresh(cfg) {
@@ -13084,7 +13249,7 @@ const Springvos = (() => {
       html += `<div class="pf-world">${['🌷', '🍂', '💎', '🌙'][w]} ${THEMES[w].name}</div>`;
       for (let i = 1; i <= 3; i++) {
         const n = w * 3 + i, lock = n > prog.unlocked, b = prog.best[n], t = b ? (b.tulips || []).length : 0;
-        html += `<button data-n="${n}" ${lock ? 'disabled' : ''} class="${lock ? 'lock' : ''}${isBoss(n) ? ' boss' : ''}"><b>${lock ? '🔒' : n}${isBoss(n) && !lock ? ' 👑' : ''}</b><span>${lock ? '' : '🌷'.repeat(t) + '<i>' + '🌷'.repeat(3 - t) + '</i>'}</span><small>${b && b.time ? '⏱ ' + fmtT(b.time) : '&nbsp;'}</small></button>`;
+        html += `<button data-n="${n}" ${lock ? 'disabled' : ''} class="${lock ? 'lock' : ''}${isBoss(n) ? ' boss' : ''}"><b${lock ? ' class="lk"' : ''}>${n}${isBoss(n) ? ' 👑' : ''}</b><span>${lock ? '' : '🌷'.repeat(t) + '<i>' + '🌷'.repeat(3 - t) + '</i>'}</span><small>${b && b.time ? '⏱ ' + fmtT(b.time) : '&nbsp;'}</small></button>`;
       }
     }
     $('#pfLevels').innerHTML = html;
@@ -31405,7 +31570,7 @@ const Bellenschieter = (() => {
     LV.forEach((L, i) => {
       if (i % 10 === 0) h += `<div class="bs-world">${WORLDS[L.w][1]} ${WORLDS[L.w][0]}</div>`;
       const n = i + 1, st = stats.stars[n] || 0, lock = n > un;
-      h += `<button data-n="${n}" class="${lock ? 'lock' : ''}${n === un && !st ? ' next' : ''}"${lock ? ' aria-disabled="true"' : ''}>${lock ? '<b>🔒</b>' : `<b>${n}</b><span>${[1, 2, 3].map(k => `<i class="${k <= st ? 'on' : ''}">★</i>`).join('')}</span>`}</button>`;
+      h += `<button data-n="${n}" class="${lock ? 'lock' : ''}${n === un && !st ? ' next' : ''}"${lock ? ' aria-disabled="true"' : ''}>${lock ? `<b class="lk">${n}</b>` : `<b>${n}</b><span>${[1, 2, 3].map(k => `<i class="${k <= st ? 'on' : ''}">★</i>`).join('')}</span>`}</button>`;
     });
     $('#bsLevels').innerHTML = h;
     $('#bsEndless').innerHTML = `<span class="bs-eico">♾️</span><span class="bs-etx"><b>Eindeloos</b><small>Hoe lang hou jij het vol? Record: ${fmt(stats.endBest || 0)}</small></span><em>Speel ▶</em>`;
@@ -32379,7 +32544,7 @@ const Kleurbuisjes = (() => {
     const un = unlocked();
     $('#lsLevels').innerHTML = LV.map((_, i) => {
       const n = i + 1, st = stats.stars[n] || 0, lock = n > un;
-      return `<button data-n="${n}" class="${lock ? 'lock' : ''}${n === un && !st ? ' next' : ''}"${lock ? ' aria-disabled="true"' : ''}>${lock ? '<b>🔒</b>' : `<b>${n}</b><span>${[1, 2, 3].map(k => `<i class="${k <= st ? 'on' : ''}">★</i>`).join('')}</span>`}</button>`;
+      return `<button data-n="${n}" class="${lock ? 'lock' : ''}${n === un && !st ? ' next' : ''}"${lock ? ' aria-disabled="true"' : ''}>${lock ? `<b class="lk">${n}</b>` : `<b>${n}</b><span>${[1, 2, 3].map(k => `<i class="${k <= st ? 'on' : ''}">★</i>`).join('')}</span>`}</button>`;
     }).join('');
     const d = dayStr(), dn = new Date().toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' }), done = stats.daily[d], dlock = !dailyOpen();
     $('#lsDaily').innerHTML = `<span class="ls-dico">📅</span><span class="ls-dtx"><b>Dagpuzzel</b><small>${dlock ? 'Elke dag een nieuwe puzzel, vanaf level ' + DAILY_FROM : esc(dn) + ' · elke dag een nieuwe puzzel'}</small></span><em>${dlock ? '🔒' : done ? '✓ ' + '★'.repeat(done) : 'Speel ▶'}</em>`;
@@ -33549,7 +33714,7 @@ const Bushalte = (() => {
     const un = unlocked();
     $('#bhLevels').innerHTML = LV.map((_, i) => {
       const n = i + 1, st = stats.stars[n] || 0, lock = n > un;
-      return `<button data-n="${n}" class="${lock ? 'lock' : ''}${n === un && !st ? ' next' : ''}"${lock ? ' aria-disabled="true"' : ''}>${lock ? '<b>🔒</b>' : `<b>${n}</b><span>${[1, 2, 3].map(k => `<i class="${k <= st ? 'on' : ''}">★</i>`).join('')}</span>`}</button>`;
+      return `<button data-n="${n}" class="${lock ? 'lock' : ''}${n === un && !st ? ' next' : ''}"${lock ? ' aria-disabled="true"' : ''}>${lock ? `<b class="lk">${n}</b>` : `<b>${n}</b><span>${[1, 2, 3].map(k => `<i class="${k <= st ? 'on' : ''}">★</i>`).join('')}</span>`}</button>`;
     }).join('');
     const d = dayStr(), dn = new Date().toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' }), done = stats.daily[d];
     const dlock = !dailyOpen();
@@ -36866,7 +37031,7 @@ var PL=(()=>{var Ji=Object.defineProperty;var $s=Object.getOwnPropertyDescriptor
     LEVELS.forEach((L, i) => {
       if (i === 0 || LEVELS[i - 1].th !== L.th) html += `<div class="kp-th">${['🌳', '⚓', '🏰'][L.th]} ${THEMES[L.th].n}</div>`;
       const lock = i + 1 > prog.unlocked, st = prog.stars[i] || 0, next = !lock && !st;
-      html += `<button data-n="${i}" class="t${L.th}${lock ? ' lock' : ''}${next ? ' next' : ''}" ${lock ? 'disabled' : ''}><b>${lock ? '🔒' : i + 1}</b><span>${[0, 1, 2].map(k => `<i class="${k < st ? 'on' : ''}">★</i>`).join('')}</span></button>`;
+      html += `<button data-n="${i}" class="t${L.th}${lock ? ' lock' : ''}${next ? ' next' : ''}" ${lock ? 'disabled' : ''}><b${lock ? ' class="lk"' : ''}>${i + 1}</b><span>${[0, 1, 2].map(k => `<i class="${k < st ? 'on' : ''}">★</i>`).join('')}</span></button>`;
     });
     $('#kpLevels').innerHTML = html;
     $('#kpStarSum').textContent = `${totalStars} / ${LEVELS.length * 3} ★`;
@@ -37915,7 +38080,7 @@ const Snoepmix = (() => {
   /* ---------- menus ---------- */
   function renderStart() {
     const tot = Object.values(prog.stars).reduce((a, b) => a + b, 0);
-    $('#smLevels').innerHTML = LEVELS.map((L, i) => { const lock = i + 1 > prog.unlocked, st = prog.stars[i] || 0; return `<button data-n="${i}" ${lock ? 'disabled' : ''} class="${lock ? 'lock' : ''}${!lock && i + 1 === prog.unlocked && !st ? ' next' : ''}" aria-label="Level ${i + 1}"><b>${lock ? '🔒' : i + 1}</b><span>${[1, 2, 3].map(s => `<i class="${s <= st ? 'on' : ''}">★</i>`).join('')}</span></button>`; }).join('');
+    $('#smLevels').innerHTML = LEVELS.map((L, i) => { const lock = i + 1 > prog.unlocked, st = prog.stars[i] || 0; return `<button data-n="${i}" ${lock ? 'disabled' : ''} class="${lock ? 'lock' : ''}${!lock && i + 1 === prog.unlocked && !st ? ' next' : ''}" aria-label="Level ${i + 1}"><b${lock ? ' class="lk"' : ''}>${i + 1}</b><span>${[1, 2, 3].map(s => `<i class="${s <= st ? 'on' : ''}">★</i>`).join('')}</span></button>`; }).join('');
     $('#smEndless').innerHTML = `<span>🍭</span><div><b>Vrij spel</b><small>Speel zolang je zetten hebt · record ${fmtN(prog.endless || 0)}</small></div>`;
     $('#smOptList').innerHTML = [['hints', 'Tips na 5 seconden', [[true, 'Aan'], [false, 'Uit']]], ['sound', 'Geluidseffecten', [[true, 'Aan'], [false, 'Uit']]], ['music', 'Achtergrondmuziek', [[true, 'Aan'], [false, 'Uit']]]].map(([k, l, ch]) => `<div class="opt"><div class="opt-label">${l}</div><div class="seg">${ch.map(([v, t]) => `<button data-k="${k}" data-v='${JSON.stringify(v)}' class="${opt[k] === v ? 'on' : ''}">${t}</button>`).join('')}</div></div>`).join('');
     $('#smStats').innerHTML = [['Levels', `${Object.keys(prog.stars).length}/${LEVELS.length}`], ['Sterren', `${tot}/${LEVELS.length * 3}`], ['Record', fmtN(prog.endless || 0)]].map(([l, v]) => `<div class="stat"><b>${v}</b><small>${l}</small></div>`).join('');
@@ -41268,7 +41433,7 @@ const Gnomes = (() => {
       html += `<div class="kb-world w${wi}"><div class="kb-wh"><span>${Wo.ic}</span><b>${Wo.n}</b><small>${ids.reduce((a, i) => a + (prog.stars[i] || 0), 0)}/${ids.length * 3} ★</small></div><div class="kb-levels">`;
       for (const i of ids) {
         const lock = i + 1 > prog.unlocked, s = prog.stars[i] || 0, b = prog.best[i]; sum += s;
-        html += `<button data-n="${i}" ${lock ? 'disabled' : ''} class="${lock ? 'lock' : ''}${i === lv && L ? ' cur' : ''}"><b>${lock ? '🔒' : i + 1}</b><small>${LEVELS[i].n}</small><span class="st">${lock ? '' : [0, 1, 2].map(k => `<i class="${k < s ? 'on' : ''}">★</i>`).join('')}</span><em>${b != null ? '⏱ ' + fmt(b) : ''}</em></button>`;
+        html += `<button data-n="${i}" ${lock ? 'disabled' : ''} class="${lock ? 'lock' : ''}${i === lv && L ? ' cur' : ''}"><b${lock ? ' class="lk"' : ''}>${i + 1}</b><small>${LEVELS[i].n}</small><span class="st">${lock ? '' : [0, 1, 2].map(k => `<i class="${k < s ? 'on' : ''}">★</i>`).join('')}</span><em>${b != null ? '⏱ ' + fmt(b) : ''}</em></button>`;
       }
       html += '</div></div>';
     });
@@ -41748,7 +41913,7 @@ const Goldmine = (() => {
     openModal('ggEndModal');
   }
   function renderStart() {
-    $('#ggLevels').innerHTML = LEVELS.map((L, i) => { const lock = i + 1 > prog.unlocked, b = prog.best[i]; return `<button data-n="${i}" ${lock ? 'disabled' : ''} class="${lock ? 'lock' : ''}"><b>${lock ? '🔒' : i + 1}</b><small>${L.n}</small><span>${b != null ? '⏱ ' + fmt(b) : ''}</span></button>`; }).join('');
+    $('#ggLevels').innerHTML = LEVELS.map((L, i) => { const lock = i + 1 > prog.unlocked, b = prog.best[i]; return `<button data-n="${i}" ${lock ? 'disabled' : ''} class="${lock ? 'lock' : ''}"><b${lock ? ' class="lk"' : ''}>${i + 1}</b><small>${L.n}</small><span>${b != null ? '⏱ ' + fmt(b) : ''}</span></button>`; }).join('');
     $('#ggOptList').innerHTML = [['diff', 'Moeilijkheid', [['makkelijk', 'Makkelijk'], ['normaal', 'Normaal'], ['moeilijk', 'Moeilijk']]], ['sound', 'Geluidseffecten', [[true, 'Aan'], [false, 'Uit']]], ['music', 'Achtergrondmuziek', [[true, 'Aan'], [false, 'Uit']]], ['ctl', 'Knoppen', [['normaal', 'Normaal'], ['groot', 'Groot']]]].map(([k, l, ch]) => `<div class="opt"><div class="opt-label">${l}</div><div class="seg">${ch.map(([v, t]) => `<button data-k="${k}" data-v='${JSON.stringify(v)}' class="${opt[k] === v ? 'on' : ''}">${t}</button>`).join('')}</div></div>`).join('');
   }
   $('#ggLevels').addEventListener('click', e => { const b = e.target.closest('button[data-n]'); if (b && !b.disabled) load(+b.dataset.n); });
@@ -42292,22 +42457,18 @@ function renderAbout() {
   let nat = null; try { if (window.Android && Android.updateInfo) nat = JSON.parse(Android.updateInfo()); } catch (e) {}
   const ua = navigator.userAgent, andr = (ua.match(/Android [\d.]+/) || [''])[0], chrome = (ua.match(/Chrome\/([\d]+)/) || [])[1];
   const st = k => store.get(k, {}) || {};
-  const ps = st('patience.stats'), ks = st('kj.stats'), as = st('air.stats'), ts = st('td.stats');
-  const stars = Object.values(ts.stars || {}).reduce((a, b) => a + b, 0);
+  const pt = st('playtime'), secs = GAMES.reduce((a, g) => a + (pt[g.id] || 0), 0), played = GAMES.filter(g => pt[g.id] > 0).length;
   const row = (l, v) => `<span>${l}</span><b>${v}</b>`;
   const esc = t => String(t).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
   const list = aboutAll ? CHANGELOG : CHANGELOG.slice(0, 6);
   const fmtD = d => { const [y, m, dd] = (d || '').split('-'); return y ? `${+dd}-${+m}-${y}` : ''; };
   $('#aboutBody').innerHTML =
-    `<p style="color:var(--muted);font-size:13px;margin:8px 0 0">Een eigen verzameling spelletjes: Patience, Klaverjassen, Airhockey, Torenverdediging, Springvos, Spoorsprinter en Zeeslag. Zonder reclame, zonder account en je spel wordt bewaard op je telefoon.</p>
+    `<p class="about-text">Een eigen verzameling van ${GAMES.length} spellen: kaarten, puzzels, woorden, actie en strategie. Zonder reclame, zonder account en je spel wordt bewaard op je telefoon.</p>
     <div class="opt-section">Jouw spellen</div>
     <div class="stats">
-      <div class="stat"><b>${ps.won || 0}/${ps.played || 0}</b><small>Patience gewonnen</small></div>
-      <div class="stat"><b>${ks.won || 0}/${ks.played || 0}</b><small>Klaverjassen gewonnen</small></div>
-      <div class="stat"><b>${as.won || 0}/${as.played || 0}</b><small>Airhockey gewonnen</small></div>
-      <div class="stat"><b>${ts.won || 0}/${ts.played || 0}</b><small>Toren&shy;verdediging</small></div>
-      <div class="stat"><b>${stars} ★ · ${Object.keys(ts.challenges || {}).length} 🎯</b><small>Sterren · uitdagingen</small></div>
-      <div class="stat"><b>${ps.bestStreak || 0}</b><small>Langste reeks Patience</small></div>
+      <div class="stat"><b>${played}/${GAMES.length}</b><small>Spellen gespeeld</small></div>
+      <div class="stat"><b>${secs < 3600 ? Math.floor(secs / 60) + ' min' : Math.floor(secs / 3600) + ' uur'}</b><small>Speeltijd</small></div>
+      <div class="stat"><b>${(store.get('trophies.seen', null) || []).length}</b><small>Trofeeën</small></div>
     </div>
     <div class="opt-section">Versiegeschiedenis</div>
     <ul class="clog">${list.map(c => `<li class="${c.v === APP_VERSION ? 'cur' : ''}"><b>${esc(c.v)}</b><small>${fmtD(c.date)}</small><p>${esc(c.notes)}</p></li>`).join('')}</ul>` +
@@ -42565,7 +42726,7 @@ const GameIcons = (() => {
 })();
 
 // menu tiles get the vector icons; Android shortcuts need PNGs, rendered once in the background
-$('#appLogo').src = GameIcons.url('app');
+$('#appLogo').src = $('#aboutLogo').src = GameIcons.url('app');
 for (const g of GAMES) { const art = $('#' + g.tile + ' .art'); if (art) art.innerHTML = `<img class="tile-img gi" src="${GameIcons.url(g.id)}" alt="">`; }
 const iconCache = {};
 function emojiIcon(g) {             // fallback while the vector icon is still being rendered
@@ -42986,7 +43147,10 @@ const Shell = (() => {
   const unlockedTrophies = () => { const S = readStats(); return TROPHIES.filter(t => { try { return t[4](S); } catch (e) { return false; } }).map(t => t[0]); };
   function renderTrophies() {
     const got = unlockedTrophies();
-    $('#trophyBody').innerHTML = `<p style="margin:0 0 12px">${got.length} van de ${TROPHIES.length} trofeeën verdiend</p><div class="trophies">` + TROPHIES.map(t => `<div class="trophy${got.includes(t[0]) ? ' on' : ''}"><span>${got.includes(t[0]) ? t[1] : '🔒'}</span><b>${t[2]}</b><small>${t[3]}</small></div>`).join('') + `</div>`;
+    const card = t => { const on = got.includes(t[0]); return `<div class="trophy${on ? ' on' : ''}"><span>${t[1]}</span><b>${t[2]}</b><small>${t[3]}</small>${on ? '' : `<i class="tr-lock" title="Nog niet verdiend">${window.ReneGlyphs.icon('lock')}</i>`}</div>`; };
+    const part = (title, list) => list.length ? `<div class="opt-section">${title} <small>${list.length}</small></div><div class="trophies">${list.map(card).join('')}</div>` : '';
+    $('#trophyBody').innerHTML = `<div class="tr-head"><b>${got.length} <small>van de ${TROPHIES.length} verdiend</small></b><div class="tr-bar"><i style="width:${(got.length / TROPHIES.length * 100).toFixed(1)}%"></i></div></div>`
+      + part('Verdiend', TROPHIES.filter(t => got.includes(t[0]))) + part('Nog te verdienen', TROPHIES.filter(t => !got.includes(t[0])));
   }
   $('#trophyBtn').addEventListener('click', () => { renderTrophies(); openModal('trophyModal'); });
   function checkTrophies() {
@@ -43000,9 +43164,10 @@ const Shell = (() => {
   /* ---------- settings page ---------- */
   /* settings: an overview with one row per topic; each topic has its own page (back = to the overview) */
   let setPage = null;
-  const SET_PAGES = [
-    ['geluid', '♪', 'Geluid en trillen'], ['weergave', '◐', 'Weergave'], ['hoofd', '⌂', 'Hoofdscherm'], ['spellen', '▦', 'Spellen in het menu'],
-    ['gezin', '◉', 'Gezin en spelers'], ['updates', '⇩', 'Updates en back-up'], ['wissen', '×', 'Voortgang wissen'], ['over', 'i', 'Over deze app']];
+  const SET_PAGES = [ // id, pictogram, titel, kleur van het pictogram
+    ['geluid', 'sound', 'Geluid en trillen', '#d6457c'], ['weergave', 'theme', 'Weergave', '#7a5be0'], ['hoofd', 'home', 'Hoofdscherm', '#2f77d8'], ['spellen', 'games', 'Spellen in het menu', '#12876a'],
+    ['gezin', 'players', 'Gezin en spelers', '#c9581b'], ['updates', 'download', 'Updates en back-up', '#2583a0'], ['wissen', 'trash', 'Voortgang wissen', '#c93a45'], ['over', 'info', 'Over deze app', '#667085']];
+  const setIcon = p => `<span class="set-ic" style="--c:${p[3]}">${window.ReneGlyphs.icon(p[1])}</span>`;
   const STYLES = [['klassiek', 'Klassiek', 'Het bekende groen', ['#123f2c', '#f2c14e', '#23704b']], ['luchtig', 'Luchtig', 'Rustig, veel ruimte, zachte kleuren', ['#f6f7fb', '#ffffff', '#dbe7ff', '#141824']], ['speels', 'Speels', 'Donkerblauw met gekleurde gloed', ['#0b1020', '#7c5cff', '#e255d0', '#0e6b8a']], ['kleur', 'Kleurrijk', 'Elk spel in zijn eigen kleur', ['#fffaf2', '#c8f2e0', '#d9dcff', '#ffd8c2']]];
   const LBL = { nacht: 'nacht', uit: 'uit', zacht: 'zacht', normaal: 'normaal', hard: 'hard', auto: 'automatisch', donker: 'donker', licht: 'licht', raster: 'raster', lijst: 'lijst', wifi: 'alleen wifi', manual: 'zelf' };
   // Stijl and Licht of donker: on the settings page and behind the 🎨 button on the main screen
@@ -43076,8 +43241,8 @@ const Shell = (() => {
   function renderSettings() {
     const body = $('#setBody'), title = $('#setModal h3'), pg = SET_PAGES.find(p => p[0] === setPage);
     if (!pg) setPage = null;
-    title.innerHTML = pg ? `<button class="set-back" data-s="back" aria-label="Terug naar instellingen">‹</button><span>${pg[1]} ${pg[2]}</span>` : '⚙ Instellingen';
-    body.innerHTML = pg ? setPageHtml(pg[0]) : `<div class="set-list">${SET_PAGES.map(([id, ic, l]) => `<button class="set-row" data-page="${id}"><span class="set-ic">${ic}</span><span class="set-tx"><b>${l}</b><small>${esc(setSummary(id))}</small></span><span class="set-chev" aria-hidden="true">›</span></button>`).join('')}</div>`;
+    title.innerHTML = pg ? `<button class="set-back" data-s="back" aria-label="Terug naar instellingen">‹</button><span>${pg[2]}</span>` : `<span class="h-ic">${window.ReneGlyphs.icon('settings')}</span>Instellingen`;
+    body.innerHTML = pg ? setPageHtml(pg[0]) : `<div class="set-list">${SET_PAGES.map(p => `<button class="set-row" data-page="${p[0]}">${setIcon(p)}<span class="set-tx"><b>${p[2]}</b><small>${esc(setSummary(p[0]))}</small></span><span class="set-chev" aria-hidden="true">›</span></button>`).join('')}</div>`;
   }
   function setGo(id) {
     setPage = id; renderSettings(); const sh = $('#setModal .sheet'); if (sh) sh.scrollTop = 0;
@@ -43152,10 +43317,13 @@ const Shell = (() => {
     }
     const SUB = /(Sel|Lv|Map|Rot|Camp|Brief|Sk|Start)Back$/;
     for (const b of document.querySelectorAll('.screen:not(#menu) button[id$="Back"]')) if (!SUB.test(b.id) && b.textContent.trim() === '‹') { b.setAttribute('aria-label', 'Naar het hoofdscherm'); b.title = 'Naar het hoofdscherm'; }
+    // dezelfde getekende pictogrammen boven elk spel, in plaats van tekens uit het lettertype
+    const TOP = { '‹': 'chevron', '☰': 'menu', '↻': 'again', '⚙': 'settings' };
+    for (const b of document.querySelectorAll('.iconbtn')) { const g = TOP[b.textContent.trim().replace('\uFE0E', '')]; if (g) b.innerHTML = window.ReneGlyphs.icon(g); }
   })();
   function renderSound() {
     const sg = (k, ch) => `<div class="seg">` + ch.map(([v, l]) => `<button data-app="${k}" data-val='${JSON.stringify(v)}' class="${appCfg[k] === v ? 'on' : ''}">${l}</button>`).join('') + `</div>`;
-    $('#sndBody').innerHTML = (appCfg.mute ? `<div class="note">🔇 Alle geluid staat uit.</div><button class="btn primary" data-unmute style="width:100%;margin-bottom:12px">🔊 Geluid weer aanzetten</button>` : '')
+    $('#sndBody').innerHTML = (appCfg.mute ? `<div class="note" style="color:var(--kop);margin-bottom:10px">🔇 Alle geluid staat uit.</div><button class="btn primary" data-unmute style="width:100%;margin-bottom:12px">🔊 Geluid weer aanzetten</button>` : '')
       + `<div class="opt"><div class="opt-label">🎵 Achtergrondmuziek</div>${sg('music', [['uit', 'Uit'], ['zacht', 'Zacht'], ['normaal', 'Normaal']])}</div>`
       + `<div class="opt"><div class="opt-label">🔔 Geluidseffecten in de spellen</div>${sg('sfxVol', [['uit', 'Uit'], ['zacht', 'Zacht'], ['normaal', 'Normaal'], ['hard', 'Hard']])}</div>`
       + `<div class="hint">Geldt voor alle spellen. Per spel kun je ze ook apart regelen bij de opties van dat spel.</div>`;
