@@ -27,7 +27,7 @@ const openGame = async p => { await ev(p, () => document.querySelector('#tileWq'
 // choose options in the start dialog with real taps
 async function choose(p, mode, sel = {}) {
   await p.tap(`#wqModes button[data-m="${mode}"]`); await p.waitForTimeout(60);
-  for (const [k, v] of Object.entries(sel)) { const s = k === 'cont' ? `#wqCont button[data-cont="${v}"]` : `#wqOpts button[data-k="${k}"][data-v='${JSON.stringify(v)}']`; await ev(p, s => document.querySelector(s).scrollIntoView({ block: 'center' }), s); await p.tap(s); await p.waitForTimeout(40); }
+  for (const [k, v] of Object.entries(sel)) { const s = k === 'cont' ? `#wqCont button[data-cont="${v}"]` : `#wqOpts button[data-k="${k}"][data-v='${JSON.stringify(v)}']`; /* een schuifknop die al goed staat zou door een tik juist omgaan */ if (await ev(p, s => document.querySelector(s).matches('.sw > .on'), s)) continue; await ev(p, s => document.querySelector(s).scrollIntoView({ block: 'center' }), s); await p.tap(s); await p.waitForTimeout(40); }
 }
 const startBtn = async p => { await ev(p, () => document.getElementById('wqGo').scrollIntoView({ block: 'center' })); await p.tap('#wqGo'); await p.waitForTimeout(500); };
 const q = p => ev(p, () => { const G = __wq.G, q = G && G.qs[G.i]; return q ? Object.assign({ i: G.i, phase: G.phase, score: G.score, streak: G.streak }, q) : null; });
