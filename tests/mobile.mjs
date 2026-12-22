@@ -65,6 +65,23 @@ async function dialogs(w, h, font) {
   ok(`${w}x${h}${font ? ' breed lettertype' : ''}: ${r.n} tussenvensters zonder afgesneden knoppen`, r.n > 60 && !r.bad.length, r.bad.slice(0, 12).join(' | '));
   await p.close();
 }
+// het pauzemenu van een lopend spel: past zonder scrollen, en een tik ergens op de regel zet een schakelaar om
+async function pauze(w, h) {
+  const p = await (await b.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true })).newPage();
+  p.on('pageerror', e => errs.push(e.message));
+  await p.addInitScript(() => localStorage.setItem('app.cfg', '{"seen":"9.99","mute":true}'));
+  await p.goto(target); await p.waitForTimeout(900);
+  await p.evaluate(() => document.getElementById('tileLg').click()); await p.waitForTimeout(500);
+  await p.evaluate(() => document.querySelector('#lgStartModal .btn.primary').click()); await p.waitForTimeout(700);
+  await p.tap('#lgMenu'); await p.waitForTimeout(500);
+  const st = () => p.evaluate(() => { const s = document.querySelector('#lgMenuModal .sheet'), g = [...document.querySelectorAll('#lgMOpts .sw')]; return { fit: s.scrollHeight <= s.clientHeight + 1, n: g.length, on: g.map(x => x.querySelector('.aan').classList.contains('on')), h: Math.min(...g.map(x => x.parentElement.offsetHeight)) }; });
+  const a = await st(), r = await p.evaluate(() => { const q = [...document.querySelectorAll('#lgMOpts .sw-row')][1].getBoundingClientRect(); return [q.left + 30, q.top + q.height / 2]; });
+  await p.touchscreen.tap(...r); await p.waitForTimeout(200); const c = await st(); await p.touchscreen.tap(...r); await p.waitForTimeout(200); const d = await st();
+  ok(`${w}x${h}: pauzemenu past zonder scrollen, schakelaars minstens 44px`, a.fit && a.n === 4 && a.h >= 44, JSON.stringify(a));
+  ok(`${w}x${h}: tik op de regel zet de schakelaar om en terug`, c.on[1] !== a.on[1] && d.on[1] === a.on[1] && c.n === 4, JSON.stringify([a.on, c.on, d.on]));
+  await p.close();
+}
+await Promise.all([pauze(360, 740), pauze(412, 915)]);
 await Promise.all([dialogs(360, 740), dialogs(360, 740, 'DejaVu Sans'), dialogs(740, 360)]);
 await Promise.all([run(360, 740), run(412, 915)]);
 await b.close();

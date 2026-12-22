@@ -3308,9 +3308,6 @@ html.light .nav-top{background:rgba(70,80,90,.55)}
 .opt:has(> .seg > button:is([data-v="true"],[data-val="true"]):first-child){display:flex;align-items:center;gap:12px;margin-bottom:8px}
 .opt:has(> .seg > button:is([data-v="true"],[data-val="true"]):first-child) > .opt-label{flex:1;min-width:0;margin:0}
 .opt > .seg:has(> button:is([data-v="true"],[data-val="true"]):first-child){flex:0 0 132px;padding:3px}
-#msStartModal .opt:has(> :is(#msLiveOpt,#msSoundOpt,#msMusicOpt)){display:flex;align-items:center;gap:12px;margin-bottom:8px}
-#msStartModal .opt > :is(#msLiveOpt,#msSoundOpt,#msMusicOpt){flex:0 0 132px}
-#msStartModal .opt:has(> :is(#msLiveOpt,#msSoundOpt,#msMusicOpt)) > .opt-label{flex:1;min-width:0;margin:0}
 /* levels: vakjes van minstens 44px */
 :is(.bh-levels,.ls-levels){grid-template-columns:repeat(auto-fill,minmax(44px,1fr))}
 @media (max-width:479px){.bs-levels{grid-template-columns:repeat(5,1fr);gap:8px}.bs-levels button{aspect-ratio:1.25/1}.bs-levels button b{font-size:18px}.bs-levels button span{font-size:12px}}
@@ -3462,10 +3459,63 @@ html.light .modal:is(#newsModal,#pinModal) .big-emoji{background:rgba(242,193,78
 .modal.center .sheet .row > .btn{min-width:0;padding-left:8px;padding-right:8px}
 .modal.center .sheet .row > .btn:not(.primary){font-size:15px}
 :is(#_,.modal.center) .sheet .row > .btn{white-space:normal}
-.modal.center .row > .nav-home:nth-last-child(n+3) .glyph{display:none}
 @media (max-height:520px){.modal.center .sheet{max-width:560px;padding:16px 20px 14px;max-height:calc(100vh - 16px);margin:8px 20px}:is(.modal,.overlay,#zsCover) .sheet .big-emoji{width:60px;height:60px;margin-bottom:8px;font-size:32px}}
 .modal.center .sheet .ms-statsbtn{margin-top:10px}
 
+/* pauzemenu's: kop met spelpictogram, verder, tegels, opties */
+.zr-objs:empty{display:none}
+.pz-kop{display:flex;align-items:center;gap:14px;margin:0 0 16px;text-align:left}
+.pz-kop img{flex:none;width:56px;height:56px;border-radius:16px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.pz-kop > div{flex:1;min-width:0}
+.pz-kop h3{margin:0!important;font-size:22px}
+.pz-kop p{text-wrap:balance;margin:2px 0 0!important;font-size:14px;line-height:1.35}
+.modal .col > :is(.row,div:not(:empty)){margin:0}
+/* knop met pictogram */
+.modal .btn:has(> .glyph + span){display:flex;align-items:center;justify-content:center;gap:8px}
+.modal .btn.primary:has(> .glyph + span){padding-left:8px;padding-right:8px;gap:5px}
+.modal .btn > .glyph{flex:none;width:22px;height:22px}
+.modal .btn.primary > .glyph{width:26px;height:26px;margin:-4px 0 -4px -10px}
+/* bijknoppen als tegels: pictogram boven, naam eronder */
+:is(#_,.modal.center) .sheet .tegels > .btn:not(.primary){flex:1 1 0;flex-direction:column;gap:3px;min-height:66px;padding:8px 1px;border-radius:18px;font-size:12.5px;letter-spacing:-.15px;line-height:1.15;overflow-wrap:anywhere}
+:is(#_,.modal.center) .sheet .tegels > .btn:not(.primary) > .glyph{display:block;width:25px;height:25px;opacity:.92}
+.modal.center .sheet .tegels{gap:8px 6px}
+/* Aan/Uit: een schuifknop, tikken op de hele regel */
+.sheet .sw-row{position:relative;display:flex;align-items:center;gap:12px;min-height:52px;margin:0!important;padding:8px 14px!important;background:rgba(0,0,0,.2);border-radius:0;text-align:left}
+.sheet .sw-row:not(.sw-z)::after{content:'';position:absolute;left:14px;right:14px;bottom:0;height:1px;background:rgba(255,255,255,.09);pointer-events:none}
+.sheet .sw-row.sw-a{border-top-left-radius:18px;border-top-right-radius:18px}
+.sheet .sw-row.sw-z{border-bottom-left-radius:18px;border-bottom-right-radius:18px;margin-bottom:12px!important}
+.modal.center .sheet .col > div > .sw-z:last-child{margin-bottom:0!important}
+.sheet .sw-row > .opt-label{flex:1;min-width:0;margin:0;font-weight:600}
+:is(#_,.sheet) .sw-row .seg.sw{position:static;flex:none!important;display:block;width:52px;min-width:0;height:32px;padding:0;border-radius:99px;background:rgba(150,160,175,.42)!important;transition:background-color .18s}
+:is(#_,.sheet) .sw-row .seg.sw::after{content:'';position:absolute;right:37px;top:50%;width:26px;height:26px;margin-top:-13px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.35);pointer-events:none}
+:is(#_,.sheet) .sw-row .seg.sw:has(> .aan.on){background:var(--accent)!important}
+:is(#_,.sheet) .sw-row .seg.sw:has(> .aan.on)::after{right:17px}
+:is(#_,.sheet) .sw-row .seg.sw > button{position:absolute;inset:0;z-index:1;min-height:0;height:auto;width:auto;padding:0;border-radius:inherit;background:none!important;box-shadow:none!important;color:transparent!important;font-size:0}
+:is(#_,.sheet) .sw-row .seg.sw > button.on{z-index:0;pointer-events:none}
+html.light .modal:is(#setModal,#profModal) .sw-row{background:rgba(23,26,34,.055)}
+html.light .modal:is(#setModal,#profModal) .sw-row::after{background:rgba(23,26,34,.09)}
+.sheet .rk-auto-option{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:2px 12px;margin:0;padding:10px 14px;border:0;border-radius:18px;background:rgba(0,0,0,.2);text-align:left}
+.sheet .rk-auto-option + .rk-auto-option{margin-top:8px}
+.sheet .row + .rk-auto-option{margin-top:12px}
+.sheet .rk-auto-option > :is(b,small,span){grid-column:1;font-size:14px}.sheet .rk-auto-option > :is(small,span){font-size:12px;line-height:1.35}
+.sheet .rk-auto-option > input{grid-column:2;grid-row:1/3;-webkit-appearance:none;appearance:none;position:relative;width:52px;height:32px;margin:0;border-radius:99px;background:rgba(150,160,175,.42);transition:background-color .18s}
+.sheet .rk-auto-option > input::after{content:'';position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.35);transition:transform .18s}
+.sheet .rk-auto-option > input:checked{background:var(--accent)}.sheet .rk-auto-option > input:checked::after{transform:translateX(20px)}
+.hm-row i{width:52px;height:32px;border-radius:99px}.hm-row i::after{width:26px;height:26px}.hm-row.on i::after{transform:translateX(20px)}
+/* opties onder de tegels */
+:is(#lgMOpts,#zrPOpts,#bvPauseOpts) > .opt:first-child:not(.sw-row){margin-top:6px}
+:is(#lgMOpts,#drPOpts,#vdPOpts,#zrPOpts,#wkPOpts,#bvPauseOpts) > .opt:not(.sw-row){margin-bottom:12px;text-align:left}
+#bvPauseOpts{margin-top:14px}
+/* uitklapbare uitleg */
+.sheet details:is(.lg-help,.zr-help,.wz-help,.wz-themes,.sd-tech){margin:0 0 12px;padding:0 14px;border-radius:18px;background:rgba(0,0,0,.2)}
+.sheet .col details.lg-help{margin:0}
+.sheet details:is(.lg-help,.zr-help,.wz-help,.wz-themes,.sd-tech)[open]{padding-bottom:12px}
+.sheet details:is(.lg-help,.zr-help,.wz-help,.wz-themes,.sd-tech) > summary{display:flex;align-items:center;min-height:50px;padding:0;list-style:none;font-size:15px;font-weight:600}
+.sheet details > summary::-webkit-details-marker{display:none}
+.sheet details:is(.lg-help,.zr-help,.wz-help,.wz-themes,.sd-tech) > summary::after{content:'';flex:none;width:8px;height:8px;margin:-4px 4px 0 auto;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);opacity:.75}
+.sheet details:is(.lg-help,.zr-help,.wz-help,.wz-themes,.sd-tech)[open] > summary::after{margin-top:4px;transform:rotate(225deg)}
+@media (max-height:520px){.pz-kop{margin-bottom:10px}.pz-kop img{width:42px;height:42px;border-radius:12px}.sheet .sw-row{min-height:46px}
+  :is(#drPOpts,#zrPOpts) .sw-row{border-radius:14px!important;margin-bottom:6px!important}:is(#drPOpts,#zrPOpts) .sw-row::after{display:none}}
 /* keuzes, cijfers en rijen */
 .sheet .seg{padding:4px;border-radius:15px}
 .sheet .seg button{min-height:40px;border-radius:11px;transition:background-color .15s,color .15s}
@@ -4382,8 +4432,7 @@ html.light .modal :is(.clog li,.sc-row,.ord-row,.st-row){border-bottom-color:rgb
     <h3 id="msEndTitle"></h3>
     <p id="msEndText"></p>
     <p class="ms-endodds" id="msEndOdds"></p>
-    <div class="row"><button class="btn" id="msEndMenu">Niveau kiezen</button><button class="btn primary" id="msEndNew">Nog een keer ▶</button></div>
-    <button class="btn ms-statsbtn" id="msEndStats">📊 Statistieken</button>
+    <div class="row"><button class="btn" id="msEndMenu">Niveau kiezen</button><button class="btn" id="msEndStats">📊 Statistieken</button><button class="btn primary" id="msEndNew">Nog een keer ▶</button></div>
   </div>
 </div>
 <div class="modal" id="msStatsModal">
@@ -4496,10 +4545,9 @@ html.light .modal :is(.clog li,.sc-row,.ord-row,.st-row){border-bottom-color:rgb
 </div>
 <div class="modal center" id="bvPauseModal">
   <div class="sheet">
-    <h3>Pauze</h3>
-    <p id="bvPauseInfo"></p>
-    <div id="bvPauseOpts" style="text-align:left"></div>
-    <div class="row"><button class="btn" id="bvPauseMenu">Menu</button><button class="btn" id="bvPauseRestart">Opnieuw</button><button class="btn primary" id="bvPauseGo">Verder</button></div>
+    <div class="pz-kop"><img data-gi="bv" alt=""><div><h3>Pauze</h3><p id="bvPauseInfo"></p></div></div>
+    <div class="row"><button class="btn primary" id="bvPauseGo">Verder</button><button class="btn" id="bvPauseRestart">Opnieuw</button><button class="btn" id="bvPauseMenu">Menu</button></div>
+    <div id="bvPauseOpts"></div>
   </div>
 </div>
 <div class="modal center" id="bvEndModal">
@@ -4747,13 +4795,12 @@ html.light .modal :is(.clog li,.sc-row,.ord-row,.st-row){border-bottom-color:rgb
 </div>
 <div class="modal center" id="vdPauseModal">
   <div class="sheet">
-    <h3>Pauze</h3>
+    <div class="pz-kop"><img data-gi="vd" alt=""><div><h3>Pauze</h3></div></div>
     <div class="col">
       <button class="btn primary" id="vdPResume">▶ Verder</button>
-      <button class="btn" id="vdPMoves">📜 Bewegingen</button>
+      <div class="row"><button class="btn" id="vdPRestart">↻ Opnieuw</button><button class="btn" id="vdPMoves">📜 Bewegingen</button><button class="btn" id="vdPQuit">Stoppen</button></div>
       <div id="vdPTrain"></div>
       <div id="vdPOpts"></div>
-      <div class="row"><button class="btn" id="vdPRestart">↻ Opnieuw</button><button class="btn" id="vdPQuit">Stoppen</button></div>
     </div>
   </div>
 </div>
@@ -4897,15 +4944,10 @@ html.light .modal :is(.clog li,.sc-row,.ord-row,.st-row){border-bottom-color:rgb
 </div>
 <div id="rkPauseModal" class="modal center">
   <div class="sheet">
-    <h3>Wereldmacht staat op pauze</h3>
-    <p>Je spel wordt na elke actie opgeslagen.</p>
+    <div class="pz-kop"><img data-gi="rk" alt=""><div><h3>Pauze</h3><p>Je spel wordt na elke actie opgeslagen.</p></div></div>
+    <div class="row"><button id="rkContinue" class="btn primary">Verder spelen</button><button id="rkNew" class="btn">Nieuw spel</button><button id="rkPauseMenu" class="btn">Naar menu</button></div>
     <label class="rk-auto-option"><input id="rkPauseAutoAdvance" type="checkbox" checked><b>Automatisch naar de aanvalsfase</b><small>Zodra alle versterkingen staan. Je kiest en bevestigt aanvallen zelf.</small></label>
     <label class="rk-auto-option"><input id="rkPauseAutoEndTurn" type="checkbox" checked><b>Na verplaatsen automatisch beurt afronden</b><small>Na een bevestigde verplaatsing gaat de beurt naar de volgende speler.</small></label>
-    <button id="rkNew" class="btn" style="width:100%;margin-bottom:12px">Nieuw Wereldmacht-spel</button>
-    <div class="row">
-      <button id="rkPauseMenu" class="btn">Naar menu</button
-      ><button id="rkContinue" class="btn primary">Verder spelen</button>
-    </div>
   </div>
 </div>
 <div id="rkHandoffModal" class="modal center">
@@ -4937,13 +4979,11 @@ html.light .modal :is(.clog li,.sc-row,.ord-row,.st-row){border-bottom-color:rgb
 </div>
 <div class="modal center" id="drPauseModal">
   <div class="sheet">
-    <h3>Pauze</h3>
-    <p id="drPInfo" class="dr-pinfo"></p>
+    <div class="pz-kop"><img data-gi="dr" alt=""><div><h3>Pauze</h3><p id="drPInfo" class="dr-pinfo"></p></div></div>
     <div class="col">
       <button class="btn primary" id="drPResume">▶ Verder</button>
-      <div class="row"><button class="btn" id="drPCheck">🚩 Naar vlag</button><button class="btn" id="drPRestart">↻ Opnieuw</button></div>
+      <div class="row"><button class="btn" id="drPCheck">🚩 Naar vlag</button><button class="btn" id="drPRestart">↻ Opnieuw</button><button class="btn" id="drPLevels">Levels</button><button class="btn" id="drPQuit">Stoppen</button></div>
       <div id="drPOpts"></div>
-      <div class="row"><button class="btn" id="drPLevels">Levels</button><button class="btn" id="drPQuit">Stoppen</button></div>
     </div>
   </div>
 </div>
@@ -4970,13 +5010,11 @@ html.light .modal :is(.clog li,.sc-row,.ord-row,.st-row){border-bottom-color:rgb
 </div>
 <div class="modal center" id="wkPauseModal">
   <div class="sheet">
-    <h3>Pauze</h3>
-    <p id="wkPInfo" class="wk-pinfo"></p>
+    <div class="pz-kop"><img data-gi="wk" alt=""><div><h3>Pauze</h3><p id="wkPInfo" class="wk-pinfo"></p></div></div>
     <div class="col">
       <button class="btn primary" id="wkPResume">▶ Verder</button>
-      <div class="row"><button class="btn" id="wkPRestart">↻ Opnieuw</button><button class="btn" id="wkPMap">🗺️ Kaart</button></div>
+      <div class="row"><button class="btn" id="wkPRestart">↻ Opnieuw</button><button class="btn" id="wkPMap">🗺️ Kaart</button><button class="btn" id="wkPQuit">Stoppen</button></div>
       <div id="wkPOpts"></div>
-      <button class="btn" id="wkPQuit">Stoppen</button>
     </div>
   </div>
 </div>
@@ -5042,13 +5080,12 @@ html.light .modal :is(.clog li,.sc-row,.ord-row,.st-row){border-bottom-color:rgb
 </div>
 <div class="modal center" id="zrPauseModal">
   <div class="sheet">
-    <h3>Pauze</h3>
-    <p id="zrPInfo" class="zr-pinfo"></p>
+    <div class="pz-kop"><img data-gi="zr" alt=""><div><h3>Pauze</h3><p id="zrPInfo" class="zr-pinfo"></p></div></div>
     <div id="zrPObj" class="zr-objs"></div>
     <div class="col">
       <button class="btn primary" id="zrPResume">▶ Verder</button>
-      <div id="zrPOpts"></div>
       <div class="row"><button class="btn" id="zrPRestart">↻ Opnieuw</button><button class="btn" id="zrPQuit">Stoppen</button></div>
+      <div id="zrPOpts"></div>
     </div>
   </div>
 </div>
@@ -5078,14 +5115,12 @@ html.light .modal :is(.clog li,.sc-row,.ord-row,.st-row){border-bottom-color:rgb
 </div>
 <div class="modal center" id="lgMenuModal">
   <div class="sheet">
-    <h3>Logigram</h3>
-    <p id="lgMInfo" class="lg-minfo"></p>
+    <div class="pz-kop"><img data-gi="lg" alt=""><div><h3>Logigram</h3><p id="lgMInfo" class="lg-minfo"></p></div></div>
     <div class="col">
       <button class="btn primary" id="lgMResume">▶ Verder</button>
-      <div class="row"><button class="btn" id="lgMRestart">↻ Opnieuw</button><button class="btn" id="lgMNew">Nieuwe puzzel</button></div>
-      <div id="lgHelpM"></div>
+      <div class="row"><button class="btn" id="lgMRestart">↻ Opnieuw</button><button class="btn" id="lgMNew">Nieuwe puzzel</button><button class="btn" id="lgMQuit">Stoppen</button></div>
       <div id="lgMOpts"></div>
-      <button class="btn" id="lgMQuit">Stoppen</button>
+      <div id="lgHelpM"></div>
     </div>
   </div>
 </div>
@@ -5144,8 +5179,7 @@ html.light .modal :is(.clog li,.sc-row,.ord-row,.st-row){border-bottom-color:rgb
     <h3 id="zsEndTitle"></h3>
     <p id="zsEndText"></p>
     <p class="ms-endodds" id="zsEndOdds"></p>
-    <div class="row"><button class="btn" id="zsEndMenu">Menu</button><button class="btn" id="zsEndView">👀 Bord</button><button class="btn primary" id="zsEndNew">Nog een keer ▶</button></div>
-    <button class="btn ms-statsbtn" id="zsEndStats">📊 Statistieken</button>
+    <div class="row"><button class="btn" id="zsEndMenu">Menu</button><button class="btn" id="zsEndView">👀 Bord</button><button class="btn" id="zsEndStats">📊 Statistieken</button><button class="btn primary" id="zsEndNew">Nog een keer ▶</button></div>
   </div>
 </div>
 <div class="modal" id="zsStatsModal">
@@ -5292,8 +5326,7 @@ html.light .modal :is(.clog li,.sc-row,.ord-row,.st-row){border-bottom-color:rgb
     <h3 id="kjResTitle"></h3>
     <table class="kj-table" id="kjResTable"></table>
     <p id="kjResNote" style="margin-top:12px;color:var(--accent);font-weight:700"></p>
-    <div class="row" style="margin-bottom:10px"><button class="btn" id="kjResTricks">🂠 Slagen</button><button class="btn" id="kjResLog">📊 Rondes</button></div>
-    <button class="btn primary" id="kjResNext" style="width:100%">Volgende ronde ▶</button>
+    <div class="row"><button class="btn" id="kjResTricks">🂠 Slagen</button><button class="btn" id="kjResLog">📊 Rondes</button><button class="btn primary" id="kjResNext">Volgende ronde ▶</button></div>
   </div>
 </div>
 <div class="modal center" id="kjEndModal">
@@ -5301,8 +5334,7 @@ html.light .modal :is(.clog li,.sc-row,.ord-row,.st-row){border-bottom-color:rgb
     <div class="big-emoji" id="kjEndEmoji">🏆</div>
     <h3 id="kjEndTitle"></h3>
     <p id="kjEndText"></p>
-    <div class="row" style="margin-bottom:10px"><button class="btn" id="kjEndLog">📊 Alle rondes</button><button class="btn" id="kjEndTricks">🂠 Slagen</button></div>
-    <div class="row"><button class="btn" id="kjEndMenu">Menu</button><button class="btn primary" id="kjEndNew">Nieuw potje</button></div>
+    <div class="row"><button class="btn" id="kjEndLog">📊 Alle rondes</button><button class="btn" id="kjEndTricks">🂠 Slagen</button><button class="btn" id="kjEndMenu">Menu</button><button class="btn primary" id="kjEndNew">Nieuw potje</button></div>
   </div>
 </div>
 
@@ -6481,6 +6513,14 @@ html.light .modal :is(.clog li,.sc-row,.ord-row,.st-row){border-bottom-color:rgb
     again: svg(
       `<path d="M18.6 9.2A7.2 7.2 0 1 0 19.2 12.8M18.9 4.9v4.5h-4.5" ${stroke}/>`,
     ),
+    plus: svg(`<path d="M12 5.5v13M5.5 12h13" ${stroke}/>`),
+    map: svg(`<path d="M9 5.5 4.5 7.3v11.4L9 16.9l6 2.2 4.5-1.8V5.9L15 7.7zM9 5.5v11.4M15 7.7v11.4" ${stroke}/>`),
+    flag: svg(`<path d="M6.5 20V4.8M6.5 5.5c4-2 6.5 2 11 0v7.8c-4.5 2-7-2-11 0" ${stroke}/>`),
+    list: svg(`<path d="M9 7h10M9 12h10M9 17h10M5 7h.1M5 12h.1M5 17h.1" ${stroke}/>`),
+    exit: svg(`<path d="M13.5 5H6.5v14h7M11 12h9M16.5 8.5 20 12l-3.5 3.5" ${stroke}/>`),
+    cards: svg(`<path d="M5 8.2 12.5 6l3.6 11.8-7.5 2.2zM14.5 5.2l4.8 1-2 9.6" ${stroke}/>`),
+    eye: svg(`<path d="M3.5 12S6.5 6.5 12 6.5 20.5 12 20.5 12 17.5 17.5 12 17.5 3.5 12 3.5 12z" ${stroke}/><circle cx="12" cy="12" r="2.6" ${stroke}/>`),
+    undo: svg(`<path d="M8.5 5 4.5 9l4 4M5 9h9a5 5 0 0 1 0 10H9" ${stroke}/>`),
     info: svg(
       `<circle cx="12" cy="12" r="7.8" ${stroke}/><path d="M12 11.3v4.7M12 7.9v.2" ${stroke}/>`,
     ),
@@ -16768,7 +16808,7 @@ const Logigram = (() => {
   }
 
   /* ---------- dialogs: start, menu, solved ---------- */
-  const OPTS = [['tap', 'Tikken op een vakje', [['xv', '✗ → ✓ → leeg'], ['vx', '✓ → ✗ → leeg'], ['kies', 'Zelf kiezen']]], ['auto', 'Automatisch wegstrepen bij ✓'], ['err', 'Fouten meteen tonen'], ['sound', 'Geluidseffecten'], ['music', 'Achtergrondmuziek']];
+  const OPTS = [['tap', 'Tikken op een vakje', [['xv', '✗ eerst'], ['vx', '✓ eerst'], ['kies', 'Zelf kiezen']]], ['auto', 'Automatisch wegstrepen bij ✓'], ['err', 'Fouten meteen tonen'], ['sound', 'Geluidseffecten'], ['music', 'Achtergrondmuziek']];
   const optRows = () => OPTS.map(([k, l, ch]) => `<div class="opt"><div class="opt-label">${l}</div><div class="seg">${(ch || [[true, 'Aan'], [false, 'Uit']]).map(([v, t]) => `<button data-k="${k}" data-v='${JSON.stringify(v)}' class="${opt[k] === v ? 'on' : ''}">${t}</button>`).join('')}</div></div>`).join('');
   function onOpt(e, again) { const b = e.target.closest('button[data-k]'); if (!b) return; opt[b.dataset.k] = JSON.parse(b.dataset.v); saveOpt(); Sfx.refresh && Sfx.refresh(); sfx('lgTap'); again(); renderSide(); need(); }
   const HELP = `<details class="lg-help"><summary>Hoe speel je?</summary><ul>
@@ -43304,6 +43344,41 @@ const Shell = (() => {
     for (const b of [...starts, ...HOME.map(id => document.getElementById(id))]) if (b) { b.classList.add('nav-home'); b.textContent = 'Hoofdscherm'; b.setAttribute('aria-label', 'Naar het hoofdscherm'); }
     for (const id of GMENU) { const b = document.getElementById(id); if (b) { b.classList.add('nav-gmenu'); b.textContent = 'Spelmenu'; b.setAttribute('aria-label', 'Terug naar het menu van dit spel'); } }
     if (window.ReneDashboard) ReneDashboard.relabelNav();
+    /* Alle vensters krijgen dezelfde bouwstenen, wat een spel er ook in zet:
+       - Aan/Uit wordt een schuifknop; tikken kan op de hele regel. De twee knoppen blijven bestaan: die van de andere stand ligt bovenop.
+       - knoppen krijgen een getekend pictogram in plaats van een emoji of pijltje; twee of meer bijknoppen worden tegels. */
+    const ICO = { 'Opnieuw': 'again', 'Revanche': 'again', 'Oefen fouten': 'again', 'Levels': 'games', 'Niveau kiezen': 'games', 'Andere modus': 'games', 'Vorm kiezen': 'games', 'Kaart': 'map', 'Naar vlag': 'flag', 'Bewegingen': 'list',
+      'Statistieken': 'stats', 'Rondes': 'stats', 'Alle rondes': 'stats', 'Slagen': 'cards', 'Stoppen': 'exit', 'Nieuwe puzzel': 'plus', 'Nieuw spel': 'plus', 'Bord': 'eye', 'Upgrades': 'star', 'Opties': 'settings', 'Menu': 'menu', 'Spelmenu': 'menu', 'Naar menu': 'menu',
+      'Hoofdscherm': 'home', 'Zet terug': 'undo', 'Extra vak': 'plus', 'Extra buisje': 'plus', '+5 schoten': 'plus' };
+    const VRAAG = /^(askModal|confirmModal|kjConfirm|pinModal|newsModal|themeModal|sndModal|setModal)$/;
+    const bare = t => t.replace(/^[^\p{L}\d+]+|[^\p{L}\d!?)]+$/gu, '');
+    function dress(m) {
+      for (const g of m.querySelectorAll('.seg:not(.sw)')) {
+        const b = g.children; if (b.length !== 2) continue;
+        const t = [b[0].textContent.trim(), b[1].textContent.trim()], a = t.indexOf('Aan');
+        if (a < 0 || t[1 - a] !== 'Uit') continue;
+        g.classList.add('sw'); b[a].classList.add('aan');
+        const o = g.closest('.opt'), row = o && o.querySelectorAll('.seg').length === 1 ? o : g.parentElement;
+        row.classList.add('sw-row'); if (g.parentElement !== row) g.parentElement.style.display = 'contents';
+      }
+      for (const o of m.querySelectorAll('.sw-row')) {
+        const near = (e, d) => { do e = e[d]; while (e && e.hidden); return !!e && e.classList.contains('sw-row'); };
+        o.classList.toggle('sw-a', !near(o, 'previousElementSibling')); o.classList.toggle('sw-z', !near(o, 'nextElementSibling'));
+      }
+      if (VRAAG.test(m.id)) return;
+      const mid = m.classList.contains('center');
+      for (const b of m.querySelectorAll('.btn')) {
+        if (b.children.length || b.classList.contains('small')) continue;
+        const raw = b.textContent.trim(), t = bare(raw), go = b.classList.contains('primary');
+        const ic = go ? (/^↻|^Opnieuw/.test(raw) ? 'again' : /▶|^(Verder|Volgende|Nog een|Nieuw|Start|Spelen)/.test(raw) ? 'play' : '') : mid ? (raw === '↶ Terug' ? 'undo' : ICO[t]) : '';
+        if (ic) b.innerHTML = `${window.ReneGlyphs.icon(ic)}<span>${t.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</span>`;
+      }
+      if (mid) for (const w of m.querySelectorAll('.row,.bh-lrow,.ls-lrow')) w.classList.toggle('tegels', [...w.children].filter(b => b.matches('.btn:not(.primary)') && !b.hidden && b.querySelector('.glyph')).length > 1);
+    }
+    for (const m of document.querySelectorAll('.modal:not(#modal)')) {
+      dress(m); new MutationObserver(() => dress(m)).observe(m, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+    }
+    for (const i of document.querySelectorAll('.pz-kop img')) i.src = GameIcons.url(i.dataset.gi);
     for (const back of starts) {
       const sheet = back.closest('.modal')?.querySelector('.sheet'); if (!sheet || sheet.querySelector(':scope > .nav-top')) continue;
       const t = document.createElement('button'); t.type = 'button'; t.className = 'nav-top'; t.dataset.for = back.id;

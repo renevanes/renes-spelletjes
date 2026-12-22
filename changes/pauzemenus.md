@@ -1,0 +1,1 @@
+De pauzemenu's en tussenschermen zijn opnieuw ontworpen: bovenaan het spel met je stand, een grote knop om verder te gaan en daaronder compacte tegels met pictogrammen. Aan en uit zetten gaat overal met een schuifknop; tik gewoon ergens op de regel. De menu's zijn korter, zodat je minder hoeft te scrollen.
