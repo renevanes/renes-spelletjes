@@ -49,6 +49,9 @@ Spelletjes is moving onto the shared base framework of Rene's apps, the *kern*, 
   installing are `nl.rene.kern.Bijwerken` (kern 2.7.0; `App` sets the `Melder`, the Bridge calls `controleer`/`installeer`/
   `kijkenZet`); the page side is `kern/web/script/bijwerken.js` (`onUpdateStatus`), drawn by Spelletjes via
   `kernApp.updBalk`/`updControle`/`updInterface`/`versie` in the UPDATES section of `index.html`. Wat is er nieuw uses `kernNieuw`. The web bundle must contain `RENES-SPELLETJES-UI` (meta tag in `index.html`).
+- Start guard: after loading a downloaded bundle, `MainActivity.pageLoaded` checks that the globals `Shell` and `GAMES` exist; two
+  misses reject that version and the phone falls back to the one in the APK. `index.html` sets them as its very last step;
+  keep that (`tests/startbewaking.mjs`, part of `npm test`).
 
 ## How to work (parallel-safe)
 1. `git pull --rebase origin main` before you start and again right before you push.

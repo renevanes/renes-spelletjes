@@ -43425,6 +43425,10 @@ function refreshMenu() { $('#tileWz').classList.toggle('has-save', Woordzoeker.h
 $('#tilePatience').addEventListener('click', () => Patience.enter());
 window.addEventListener('pagehide', () => { if (!window.__noSave) Patience.save(); });
 refreshMenu();
+// Startbewaking: de Android-schil (MainActivity.pageLoaded) kijkt na het laden of Shell en GAMES bestaan. Deze app staat in
+// een IIFE, dus zonder deze regel lijkt elke gedownloade versie niet gestart en valt de telefoon terug op de versie uit de APK.
+// Als allerlaatste, zodat een versie die halverwege stopt zich terecht niet meldt. Zie tests/startbewaking.mjs.
+window.GAMES = GAMES; window.Shell = Shell;
 })();
 </script>
 </body>
