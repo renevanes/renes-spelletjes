@@ -87,6 +87,10 @@ Spelletjes is moving onto the shared base framework of Rene's apps, the *kern*, 
 - **Sound** is procedural (the `G` table in `Sfx`). Rene dislikes crackly/tinny sound: only smooth sounds — sine /
   polyBLEP tones and filtered pink noise, attacks ≥ 1–2 ms, no white-noise click bursts, no `tanh` overdrive, no random
   impulses. The master chain already limits loudness.
+- **Icons and colour** (Rene, 22-12-2026): no stock emoji or icon sets and no yellow buttons. Every emoji/symbol is drawn by us in
+  `tools/iconen/tekeningen.py`; `tools/iconen/maak.py` turns them into the font "Games Iconen" (first in every `font-family`, also on
+  canvas) and the `ReneGlyphs` svgs. Using a new emoji means drawing it there first (`tests/mobile.mjs` checks this). Buttons are flat in
+  the game's own `--accent` with `--on-accent` text; `--goud` is only for coins, stars and medals.
 - Performance target: smooth on a mid-range Android phone (test with Playwright CPU throttling 6×, ≥ 50 fps, after ~30 s
   warm-up because the app pre-renders its sound bank after the first tap). Stop render loops when nothing moves.
 - Robustness: after undo/restart/resume rebuild the view from the logic state; animation timers must stay finite and

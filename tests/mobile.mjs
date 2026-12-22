@@ -1,3 +1,4 @@
+import fs from 'node:fs';
 // Phone layout: the main screen opens at the top, tiles and bars fit, the start dialogs have one way back,
 // and no dialog (pause, result, options, settings) has a cut-off button, also with a wide font.
 //   node tests/mobile.mjs        (default build/web/index.html, or APP_HTML)
@@ -80,6 +81,13 @@ async function pauze(w, h) {
   ok(`${w}x${h}: pauzemenu past zonder scrollen, schakelaars minstens 44px`, a.fit && a.n === 4 && a.h >= 44, JSON.stringify(a));
   ok(`${w}x${h}: tik op de regel zet de schakelaar om en terug`, c.on[1] !== a.on[1] && d.on[1] === a.on[1] && c.n === 4, JSON.stringify([a.on, c.on, d.on]));
   await p.close();
+}
+// eigen pictogrammen: elk emoji dat de app gebruikt is getekend (tools/iconen/tekeningen.py), anders toont de telefoon het standaardteken
+{
+  const src = fs.readFileSync(new URL('../app/src/main/assets/index.html', import.meta.url), 'utf8');
+  const range = src.match(/font-family:"Games Iconen"[^}]*unicode-range:([^}]*)\}/), own = new Set(range ? range[1].split(',').map(u => String.fromCodePoint(parseInt(u.slice(2), 16))) : []);
+  const mist = [...new Set(src.match(/\p{Emoji_Presentation}/gu))].filter(c => !own.has(c));
+  ok('elk emoji heeft een eigen pictogram', own.size > 300 && !mist.length, mist.join(' '));
 }
 await Promise.all([pauze(360, 740), pauze(412, 915)]);
 await Promise.all([dialogs(360, 740), dialogs(360, 740, 'DejaVu Sans'), dialogs(740, 360)]);

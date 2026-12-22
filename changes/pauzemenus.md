@@ -1,1 +1,2 @@
-De pauzemenu's en tussenschermen zijn opnieuw ontworpen: bovenaan het spel met je stand, een grote knop om verder te gaan en daaronder compacte tegels met pictogrammen. Aan en uit zetten gaat overal met een schuifknop; tik gewoon ergens op de regel. De menu's zijn korter, zodat je minder hoeft te scrollen.
+Alle pauzemenu's, start- en eindschermen zijn opnieuw ontworpen: strakker, met vlakke knoppen in de kleur van het spel en schuifknoppen voor aan en uit. De gele knoppen zijn weg.
+De app heeft nu eigen getekende pictogrammen: ruim 340 nieuwe tekeningen vervangen de standaard emoji en iconen, van de spelbalken tot de trofeeën en spelersplaatjes.
