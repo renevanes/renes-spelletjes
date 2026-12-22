@@ -21,7 +21,7 @@ from tekeningen import NAMEN, TEKENS, VLAGGEN, SMAL, BALK
 
 HIER = os.path.dirname(os.path.abspath(__file__))
 INDEX = os.environ.get('INDEX') or os.path.join(HIER, '../../app/src/main/assets/index.html')
-ZACHT, ROND = .4, 1.1
+ZACHT, VLAK, ROND = .4, .45, .7   # dekking van z en t, afronding van dichte paden
 n = lambda v: f'{v:.2f}'.rstrip('0').rstrip('.')
 
 def vorm(s):
@@ -49,17 +49,19 @@ def lagen(tekening):
     """-> [(pathops.Path, kleur of None, dekking)]"""
     uit = []
     for laag in tekening.split('|'):
-        m = re.match(r'(kl|[stlzk])([\d.]*)(#[0-9a-f]{6})? ?(.*)$', laag.strip(), re.S)
+        m = re.match(r'(kl|[stlzk])([\d.]*)(#[0-9a-f]{6})?(?:\*([\d.]+))? ?(.*)$', laag.strip(), re.S)
         if not m: raise SystemExit(f'Onleesbare laag: {laag!r}')
-        soort, dik, kleur, rest = m.groups()
+        soort, dik, kleur, schaal, rest = m.groups()
         p = pathops.Path()
         for s in rest.split(';'):
             d, eigen = vorm(s.strip())
-            q = pad(d, lijn=float(dik or 2)) if soort in ('l', 'z', 'kl') else pad(d, rond=0 if eigen or soort == 'k' else ROND)
+            q = pad(d, lijn=float(dik or (1.7 if soort != 'kl' else 2))) if soort in ('l', 'z', 'kl') else pad(d, rond=0 if eigen or soort == 'k' else ROND)
             p = pathops.op(p, q, pathops.PathOp.UNION)
+        if schaal:
+            f = float(schaal); q = pathops.Path(); p.draw(TransformPen(q.getPen(glyphSet=None), (f, 0, 0, f, 12 - 12 * f, 12 - 12 * f))); p = q
         if soort[0] == 'k':
             v, k, a = uit[-1]; uit[-1] = (pathops.op(v, p, pathops.PathOp.DIFFERENCE), k, a)
-        else: uit.append((p, kleur, ZACHT if soort in 'tz' else 1))
+        else: uit.append((p, kleur, {'z': ZACHT, 't': VLAK}.get(soort, 1)))
     return uit
 
 def svgpad(p):
