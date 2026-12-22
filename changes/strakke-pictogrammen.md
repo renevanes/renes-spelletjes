@@ -1,0 +1,1 @@
+Alle pictogrammen zijn opnieuw getekend: fijne, strakke lijnen in één stijl en veel rustiger van kleur. Ook de dieren en gezichten van spelers, de plaatjes in Logigram en Woordzoeker en de sterren na een level zijn vernieuwd.

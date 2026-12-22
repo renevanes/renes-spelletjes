@@ -88,6 +88,8 @@ async function pauze(w, h) {
   const range = src.match(/font-family:"Games Iconen"[^}]*unicode-range:([^}]*)\}/), own = new Set(range ? range[1].split(',').map(u => String.fromCodePoint(parseInt(u.slice(2), 16))) : []);
   const mist = [...new Set(src.match(/\p{Emoji_Presentation}/gu))].filter(c => !own.has(c));
   ok('elk emoji heeft een eigen pictogram', own.size > 300 && !mist.length, mist.join(' '));
+  const zonder = [...src.matchAll(/font-family:("Inter"|system-ui)[^;}]*/g)].map(m => src.slice(Math.max(0, m.index - 60), m.index + 40));
+  ok('elke stijl gebruikt het eigen pictogrammen-lettertype', !zonder.length, zonder.join(' | '));
 }
 await Promise.all([pauze(360, 740), pauze(412, 915)]);
 await Promise.all([dialogs(360, 740), dialogs(360, 740, 'DejaVu Sans'), dialogs(740, 360)]);
