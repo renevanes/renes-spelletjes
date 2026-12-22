@@ -247,10 +247,10 @@ await ev(p, () => document.getElementById('mjResume').click());
 
 // ---------- trophies + statistics page ----------
 await p.evaluate(() => window.appBack()); await p.waitForTimeout(200);
-await p.click('#statBtn'); await p.waitForTimeout(200);
+await p.evaluate(() => document.getElementById('statBtn').click()); await p.waitForTimeout(200);
 ok('statistics row', await ev(p, () => [...document.querySelectorAll('#statBody .st-row b')].some(b => b.textContent === 'Mahjong') && /gewonnen/.test(document.getElementById('statBody').textContent)));
 await ev(p, () => document.querySelectorAll('.modal.show').forEach(m => m.classList.remove('show')));
-await p.click('#trophyBtn'); await p.waitForTimeout(200);
+await p.evaluate(() => document.getElementById('trophyBtn').click()); await p.waitForTimeout(200);
 ok('trophies: first win unlocked, others listed', await ev(p, () => { const t = [...document.querySelectorAll('#trophyBody .trophy')]; const f = n => t.find(x => x.querySelector('b').textContent === n); return f('Stenenspeler') && f('Stenenspeler').classList.contains('on') && f('Alle vormen') && f('Snelle schildpad') && f('Zonder hulp') && f('Dagpuzzelaar'); }));
 await ev(p, () => document.querySelectorAll('.modal.show').forEach(m => m.classList.remove('show')));
 

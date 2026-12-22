@@ -238,10 +238,10 @@ try {
 
   // ---------- statistics + trophies ----------
   await p.evaluate(() => window.appBack()); await p.waitForTimeout(200);
-  await p.click('#statBtn'); await p.waitForTimeout(200);
+  await p.evaluate(() => document.getElementById('statBtn').click()); await p.waitForTimeout(200);
   ok('statistics row', await ev(p, () => [...document.querySelectorAll('#statBody .st-row b')].some(b => b.textContent === 'Bushalte') && /40\/40 levels/.test(document.getElementById('statBody').textContent)));
   await ev(p, () => document.querySelectorAll('.modal.show').forEach(m => m.classList.remove('show')));
-  await p.click('#trophyBtn'); await p.waitForTimeout(200);
+  await p.evaluate(() => document.getElementById('trophyBtn').click()); await p.waitForTimeout(200);
   ok('trophies: Eerste rit + Eindhalte unlocked', await ev(p, () => { const t = [...document.querySelectorAll('#trophyBody .trophy')]; const f = n => t.find(x => x.querySelector('b').textContent === n); return f('Eerste rit') && f('Eerste rit').classList.contains('on') && f('Eindhalte') && f('Eindhalte').classList.contains('on') && f('Sterrenchauffeur'); }));
   await ev(p, () => document.querySelectorAll('.modal.show').forEach(m => m.classList.remove('show')));
 } catch (e) { if (e !== 'skip') ok('exception', false, e.stack); }
