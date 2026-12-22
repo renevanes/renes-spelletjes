@@ -553,5 +553,10 @@
   "v": "1.110",
   "date": "2026-12-22",
   "notes": "Het hoofdscherm is opnieuw ingedeeld voor de telefoon: de app opent weer bovenaan, er staan drie spellen naast elkaar en onderin zit een balk met Spellen, Statistieken en Trofeeën. In de startvensters van de spellen staat nog één terugknop, zijn lange teksten ingeklapt (tik voor de rest) en wordt geen knop meer afgesneden. Te kleine knoppen en levelvakjes zijn groter gemaakt."
+ },
+ {
+  "v": "1.111",
+  "date": "2026-12-22",
+  "notes": "Alle tussenschermen en menu's zien er moderner uit: vensters in de kleur van het spel, rondere knoppen en een rustige beweging bij het openen. In eind- en pauzeschermen staat de knop om verder te gaan groot bovenaan en wordt niets meer afgesneden. Instellingen, trofeeën en Over deze app zijn opnieuw vormgegeven, levels op slot tonen nu hun nummer en de knoppen boven elk spel hebben dezelfde nette pictogrammen."
  }
 ]
