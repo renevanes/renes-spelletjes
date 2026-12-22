@@ -1,13 +1,18 @@
 {
   "app": "Spelletjes",
-  "versionName": "1.113",
-  "versionCode": 114,
+  "versionName": "1.114",
+  "versionCode": 115,
   "nativeLevel": 17,
   "web": "index.html",
-  "webSha256": "cb89fbba063694262d96cac76a974352a7bd0a897376de9f407532af17b3a592",
-  "apkSha256": "58f5d64de519c0ef94c6ada45b30e21133b1bc24fb73c249ec1faaf7110c656d",
-  "apkBytes": 2381595,
+  "webSha256": "8997b6f56d62f28c57cd494fd0a8533a561574a69a3cba5b846f7353f99df138",
+  "apkSha256": "218ef2eee8e3302564f8c9c09f032bc5958f355b92a9f94adae6df84d92bebc6",
+  "apkBytes": 2389787,
   "changelog": [
+    {
+      "v": "1.114",
+      "date": "2026-12-22",
+      "notes": "Alle pictogrammen zijn opnieuw getekend: fijne, strakke lijnen in één stijl en veel rustiger van kleur. Ook de dieren en gezichten van spelers, de plaatjes in Logigram en Woordzoeker en de sterren na een level zijn vernieuwd."
+    },
     {
       "v": "1.113",
       "date": "2026-12-22",
@@ -102,13 +107,8 @@
       "v": "1.95",
       "date": "2026-11-29",
       "notes": "De instellingen zijn overzichtelijker: je ziet eerst een kort overzicht met onderwerpen (Geluid en trillen, Weergave, Hoofdscherm, Spellen in het menu, Gezin en spelers, Updates en back-up, Voortgang wissen, Over en feedback), elk met de huidige stand eronder. Tik op een onderwerp voor de instellingen; terug brengt je weer naar het overzicht."
-    },
-    {
-      "v": "1.94",
-      "date": "2026-11-29",
-      "notes": "Op het hoofdscherm staat nu \"Laatst gespeeld\" met de spellen die je het laatst speelde (standaard 4). Bij Instellingen → Hoofdscherm kies je hoeveel dat er zijn, en zet je alles op het hoofdscherm los aan of uit: Verder waar je was, Favorieten, Vandaag, Zoeken, Soorten spellen, Alle spellen, de knoppen onderaan en meer."
     }
   ],
-  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-114-58f5d64de519.apk",
-  "webSig2": "hWYySVYe/g+XAavWigoBAFa2w7gLfdjgFJsfH0yTUFGrX0rsgLAFgnvjP4DcJ1/hJlr2Tj+Tggaq9nJgSnSyZ1Qe79dYxAuHZbPgmq7BKyco9JW49spUVKqTL/nwS4+wwdU5L0q3DcXJkxtCdYocYnppjoaecHV/+xahi2rA/1OV0jatiWEccjf9q4XbQCVaZbDIqtAfdfUjuPLuS8xmo+hAreyiAqiMrUEsGJHdS/+8K/KEXBv0pJyUL4gXb1788nci8k0xkEG+1IGqphAa39GJHx6ZEnQoNhQQAnL8K3AoLUElKBPEveUa6kri9D/Im/6Qlod7Ww7MRbrFfAUvNw=="
+  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-115-218ef2eee8e3.apk",
+  "webSig2": "p3Jh4wNjTPTWGVduBqbE8zlWAMpp8JNwhKTphc88dpa9NkPr/ezI79hkeYh822aygrtI2poGytuKsAZl9o4KwQXbafI5uvXmeXLSQs1WycT/GMTlcIvmuG/Sjf1UZk9l8r89GwLq40weppd2UHw8c5Eccdpw/1Uis0ihRA01c0fdUC8ikSQft5viBSCqRFbrbW673ijhCpLiGrppDdQ481E1cXDrz+YYAOQFiEYXaAx6vqcnRaC1j150Ll9XizJ4dbiJoNKNq6oVrJ51oJErzDqaknQf1Hm77god9kKMvZphKF33MSGsB6VA2Uqb0QPA+yv2tauDg1OsIKeSLDdomQ=="
 }
