@@ -103,6 +103,10 @@ Games are installed into `index.html` as JSON packages: see `games/addgame.py` a
 `INDEX=path/to/copy.html python3 games/addgame.py games/<id>.json` installs into a copy; without `INDEX` it edits
 `app/src/main/assets/index.html`. Pick an unused 2-letter id (see `MODAL_GAME` in `index.html`).
 
+Planetensmelt (`pn`), Bergkoerier (`bk`) and Spinnezwaai (`sw`) share `games/arcade/kit.js`/`kit.css` (loop, particles, dialogs, options, save).
+Edit `games/<id>src/` or the kit and run `python3 games/arcade/build.py install` (also replaces an installed version); levels come from
+`games/<id>gen.mjs`; tests: `node games/arcade/core.test.mjs` and `node games/arcade/ui.test.mjs [id]` (`PERF=1` measures frame times).
+
 ## Never
 - Commit keys, passwords or tokens (signing keys live only encrypted in `secrets/` and as a GitHub secret).
 - Hand-edit the published files or force-push `main`.
