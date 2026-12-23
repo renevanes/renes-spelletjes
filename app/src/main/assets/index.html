@@ -15068,6 +15068,8 @@ const ArcadeKit = cfg => {
   /* ---------- touch ---------- */
   const at = (f, e) => { if (!live() || result || !cfg[f]) return; const r = stage.getBoundingClientRect(); cfg[f](e.clientX - r.left, e.clientY - r.top, e.pointerId); };
   cv.addEventListener('pointerdown', e => { e.preventDefault(); try { cv.setPointerCapture(e.pointerId); } catch (er) {} at('down', e); });
+  // no browser gestures from the canvas: a swipe let go while moving counts as a fling, and the browser then swallows the next tap on a button
+  cv.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
   cv.addEventListener('pointermove', e => at('move', e)); cv.addEventListener('pointerup', e => at('up', e));
   cv.addEventListener('pointercancel', () => { if (cfg.release) cfg.release(); });
   document.addEventListener('keydown', e => { if (current !== id || K.view !== 'play') return; if ((e.code === 'Escape' || e.code === 'KeyP') && !anyModal()) { openPause(); return; } if (live() && cfg.key && cfg.key(e.code, true, e.repeat)) e.preventDefault(); });
