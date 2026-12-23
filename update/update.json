@@ -1,13 +1,18 @@
 {
   "app": "Spelletjes",
-  "versionName": "1.117",
-  "versionCode": 118,
-  "nativeLevel": 18,
+  "versionName": "1.118",
+  "versionCode": 119,
+  "nativeLevel": 19,
   "web": "index.html",
-  "webSha256": "28648a3d7386a4e49644756b25c206ac5d98dc2e0975f1ce437e995139703260",
-  "apkSha256": "7bee49762814346bfc082e2dfdee3096e7754638a76fa1c649de7ad2b50abfa1",
+  "webSha256": "003b8ef58d76b4deab31325c8bc6d1d8fb21239658c83f958ce13bf010b03849",
+  "apkSha256": "62422069722269f0b8e67dbf8897113a01932974e3a6d1ca0b2af516698cb404",
   "apkBytes": 2443035,
   "changelog": [
+    {
+      "v": "1.118",
+      "date": "2026-12-23",
+      "notes": "Updates: wordt het downloaden van een nieuwe versie onderbroken, dan gaat het de volgende keer verder waar het gebleven was. Valt de verbinding even weg, dan zie je dat in de updatebalk en gaat het downloaden vanzelf verder."
+    },
     {
       "v": "1.117",
       "date": "2026-12-23",
@@ -102,13 +107,8 @@
       "v": "1.99",
       "date": "2026-12-01",
       "notes": "Nieuw: kies zelf een stijl voor de app bij Instellingen → Weergave: Klassiek, Luchtig, Speels of Kleurrijk (elk spel in zijn eigen kleur), allemaal in licht en donker. Ook nieuw is de Nacht-stand: donker, en alles (ook de spellen) een beetje donkerder en warmer, prettig voor je ogen in bed."
-    },
-    {
-      "v": "1.98",
-      "date": "2026-12-01",
-      "notes": "Het startscherm past zich nu aan grotere schermen aan, zoals een tablet, een computer of je telefoon in liggende stand. Je ziet meer spellen naast elkaar, de inhoud wordt niet te breed, en Recent, Favorieten en Vandaag staan naast het zoeken."
     }
   ],
-  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-118-7bee49762814.apk",
-  "webSig2": "UhMrBbgjyQRF0a3h7Hp15RUIPiqs26lhp7wm8Xa9sruPoptEOcAqZeUli5PDzE+iytNt4jGLDNIJ80pV/6rs8rgm4KV6hxcKH1lig+BvML1HAa2ZAawCYwX5arx5dBsYlxQ0dMPEzc0XU+uFgZXhgyjceDVCWNFfYJQMXtAVtpVbgIhVtAYIMfZ5+v3FfJiiDKWV9qhu1ujKWSUng7m8WINzC8V2ln3KEk8ZqAgkrFnfLlkCYs2GI6r1NKPs5jwbFP41B8Hyi5Jb5A24kZHfIcvnOlu7hc7eeY+QK+uAqiHeFZfr/ocDEpzYs5DPWO6/4jz26uC9XPqxw/8d7LLRVw=="
+  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-119-624220697222.apk",
+  "webSig2": "HA4C4HJsysE04FNGvIInFkbMl5ra/RdW8MDYMUo26rO46lZjPRAdf29Sc7kWEqm9ABZzNID1JtVv/S97T+47BD/UqPj72+MCgqN9XOf+oyRXUAxZaV2iN5RSPsMKrcw54tHAE0rperlsceAAhgKRUr+rI2qZD1FFYuf7tQ91t2cK5xBVoaev8WOpjxIVxJ7qQnjrID/zSpQSUyNnGMSDToTUl+FgL2PuyPzsMn4Vd9KZgxOrcicMnsPWyzfv1V+kV0Jz2FePoGm6VZuqbgepivlGMtCCO4wF90rV8vyi/5N3FeJ1txS2EYjvzC+3Px9G35qLfbEojCQCrT6i0dDHcQ=="
 }
