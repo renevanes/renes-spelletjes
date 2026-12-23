@@ -1,0 +1,37 @@
+/* ---------- ArcadeKit (Planetensmelt, Bergkoerier, Spinnezwaai) ---------- */
+.ark{padding:0}
+.ark-stage{position:absolute;inset:0;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.ark-stage>canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.ark-hud{position:absolute;left:calc(10px + env(safe-area-inset-left));right:calc(64px + env(safe-area-inset-right));top:calc(8px + env(safe-area-inset-top));display:none;flex-wrap:wrap;gap:6px;align-items:center;pointer-events:none;color:#fff}
+.ark.play .ark-hud{display:flex}
+.ark-chip{display:flex;align-items:center;gap:6px;min-height:36px;padding:5px 12px;border-radius:99px;background:rgba(12,16,34,.55);font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ark-chip:empty,.ark-chip[hidden]{display:none}
+.ark-chip small{font-size:12px;font-weight:600;opacity:.8}
+.ark-chip.pop{animation:arkPop .3s ease-out}
+@keyframes arkPop{40%{transform:scale(1.16)}}
+html.big-text .ark-chip{font-size:19px;min-height:42px}html.big-text .ark-chip small{font-size:15px}
+.ark-pause{position:absolute;right:calc(10px + env(safe-area-inset-right));top:calc(6px + env(safe-area-inset-top));display:none;width:44px;height:44px;border-radius:14px;background:rgba(12,16,34,.55);color:#fff;font-size:15px}
+.ark.play .ark-pause{display:block}
+.ark-tip{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,16px);max-width:min(88%,460px);width:max-content;padding:11px 16px;border-radius:16px;background:rgba(12,16,34,.82);color:#fff;font-size:15px;line-height:1.35;text-align:center;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s}
+.ark-tip.show{opacity:1;transform:translate(-50%,0)}html.big-text .ark-tip{font-size:18px}
+.ark-go{width:100%;display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 14px;border-radius:18px;margin-bottom:10px;background:rgba(0,0,0,.2);color:var(--ink);text-align:left}
+.ark-go[hidden]{display:none}
+.ark-go.main{background:rgba(var(--accent-rgb),.2)}
+.ark-go span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.ark-go b{font-size:16px}.ark-go small{font-size:12.5px;color:var(--muted)}
+.ark-go em{font-style:normal;font-size:14px;font-weight:700;white-space:nowrap;padding:7px 12px;border-radius:99px;background:var(--accent);color:var(--on-accent)}
+.ark-levels{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin:4px 0 14px}
+@media (orientation:landscape){.ark-levels{grid-template-columns:repeat(8,minmax(0,1fr))}}
+.ark-levels button{min-height:50px;border-radius:14px;padding:4px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:rgba(var(--accent-rgb),.22);color:var(--ink)}
+.ark-levels button:active{transform:scale(.95)}
+.ark-levels b{font-size:17px;font-weight:800;line-height:1.1}.ark-levels span{font-size:10px;line-height:1}
+.ark-levels i{font-style:normal;opacity:.3}.ark-levels i.on{color:var(--goud);opacity:1}
+.ark-levels .next{background:var(--accent);color:var(--on-accent)}
+.ark-levels .lock{background:rgba(0,0,0,.18);opacity:.6}
+.ark-stars{display:flex;justify-content:center;align-items:flex-end;gap:6px;min-height:64px}
+.ark-stars em{font-style:normal;font-size:54px;line-height:1.1}
+.ark-stars span{font-size:46px;line-height:1;color:rgba(255,255,255,.16)}.ark-stars span:nth-child(2){font-size:60px;margin-bottom:6px}
+.ark-stars span.on{color:var(--goud);animation:arkStar .5s cubic-bezier(.3,1.7,.5,1) both}
+@keyframes arkStar{from{transform:scale(0) rotate(-50deg);opacity:0}}
+.ark-res{display:flex;gap:8px;margin:8px 0 14px}
+.ark-res div{flex:1;min-width:0;padding:10px 4px;border-radius:16px;background:rgba(0,0,0,.2);text-align:center}
+.ark-res b{display:block;font-size:20px;font-variant-numeric:tabular-nums}.ark-res small{font-size:12px;color:var(--muted)}
