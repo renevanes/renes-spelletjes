@@ -1,1 +1,0 @@
-Drie nieuwe spellen! Planetensmelt: schiet gelijke planeten tegen elkaar tot er een zon ontstaat. Bergkoerier: breng de pakjes heel over de heuvels. Spinnezwaai: slinger als spin van lantaarn naar lantaarn. Elk spel heeft 24 levels en een eindeloze stand.

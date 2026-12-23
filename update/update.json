@@ -1,13 +1,18 @@
 {
   "app": "Spelletjes",
-  "versionName": "1.116",
-  "versionCode": 117,
+  "versionName": "1.117",
+  "versionCode": 118,
   "nativeLevel": 18,
   "web": "index.html",
-  "webSha256": "e0ebbd529404ceedfce613f4eb6da907d56f492e59b1e06a808566e8aaebd9d6",
-  "apkSha256": "23d6b6959313b3dfffac4ac1ca7da202b03c09b1ce09d75b47852bea89bce7e1",
-  "apkBytes": 2389787,
+  "webSha256": "28648a3d7386a4e49644756b25c206ac5d98dc2e0975f1ce437e995139703260",
+  "apkSha256": "7bee49762814346bfc082e2dfdee3096e7754638a76fa1c649de7ad2b50abfa1",
+  "apkBytes": 2443035,
   "changelog": [
+    {
+      "v": "1.117",
+      "date": "2026-12-23",
+      "notes": "Drie nieuwe spellen! Planetensmelt: schiet gelijke planeten tegen elkaar tot er een zon ontstaat. Bergkoerier: breng de pakjes heel over de heuvels. Spinnezwaai: slinger als spin van lantaarn naar lantaarn. Elk spel heeft 24 levels en een eindeloze stand."
+    },
     {
       "v": "1.116",
       "date": "2026-12-23",
@@ -102,13 +107,8 @@
       "v": "1.98",
       "date": "2026-12-01",
       "notes": "Het startscherm past zich nu aan grotere schermen aan, zoals een tablet, een computer of je telefoon in liggende stand. Je ziet meer spellen naast elkaar, de inhoud wordt niet te breed, en Recent, Favorieten en Vandaag staan naast het zoeken."
-    },
-    {
-      "v": "1.97",
-      "date": "2026-11-30",
-      "notes": "Logigram: als je een puzzel hebt opgelost, zie je nu altijd hoeveel hints je hebt gebruikt en hoe vaak je hebt gecontroleerd, ook als dat nul is."
     }
   ],
-  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-117-23d6b6959313.apk",
-  "webSig2": "IyPI9Z5o11n5zToIk0e5QGsMR067RB2oFeAIz981WUTFWdGL9KPVZDuBedudmo8yCBacPMMIrMdzw+QCXXKYvLsSWoAhpybIuR5yaiWY5cwTLP3HQaEOFbOWid6JdYehZ92DnrKOxMfetcWrbGE3qSfT08ZwxDmxO3pJF7nP3yzpQuFZHfc5R7ubPG1QoIKoi3Z0EulORjyDKu7LQr5oCPDxxCPs2q4zOD4oHKwZ4gNfS++bf3uLNKe6HcnIP7j+bZW4esJ9Qd9ahaNaQfsd9qSOrX/xXvGjlzuK18WKh2KhmgRsZNFLmKYI534La67xN04q6gsrSlKUC1JfU1YVpA=="
+  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-118-7bee49762814.apk",
+  "webSig2": "UhMrBbgjyQRF0a3h7Hp15RUIPiqs26lhp7wm8Xa9sruPoptEOcAqZeUli5PDzE+iytNt4jGLDNIJ80pV/6rs8rgm4KV6hxcKH1lig+BvML1HAa2ZAawCYwX5arx5dBsYlxQ0dMPEzc0XU+uFgZXhgyjceDVCWNFfYJQMXtAVtpVbgIhVtAYIMfZ5+v3FfJiiDKWV9qhu1ujKWSUng7m8WINzC8V2ln3KEk8ZqAgkrFnfLlkCYs2GI6r1NKPs5jwbFP41B8Hyi5Jb5A24kZHfIcvnOlu7hc7eeY+QK+uAqiHeFZfr/ocDEpzYs5DPWO6/4jz26uC9XPqxw/8d7LLRVw=="
 }
