@@ -1,11 +1,11 @@
 {
  "bestanden": {
   "BIJDRAGEN.md": "058b3941b1d34de9d1901a3533b1ad8fdff336137aa91cd74bbf44fcb356104d",
-  "LEESMIJ.md": "f13111dfde97d88f24e6eb0d9993b3e599b94e4c461dad12f2f0ad91f630265b",
+  "LEESMIJ.md": "09d1034d1e50c08b9b328a303723c2e77e94a33ece3e7bdd95d93d4ede1bb7f0",
   "OVERSTAPPEN.md": "149ce2182534961570157167f99eac61c5a79847360c79791d6830a4f1376cec",
   "ROUTEKAART.md": "ef6c7675f7b6a9ceb9eaf3fd8b8f8dbd84cf4866631205b0b64d33d3e2fee486",
-  "VERSION": "362148d7721ad4a1bb64981ff8d604ef7f4d22267ea8845042f54f90940f24fd",
-  "WIJZIGINGEN.md": "58ce0d5b682458fb3d4d22e7625732f44fc2747fa3c4f413a7d3add0ee3931c3",
+  "VERSION": "dceb827995520dae388b7283c5bc7847ef58a16e8013318c3bb436feeb5dc51e",
+  "WIJZIGINGEN.md": "84df871649363bd4ec6f2d9ffb7c89528d7020a4ba33bdd051dbaa1c28f260af",
   "hulp/kopie.py": "5f5d3a402dad9173a9ab31961c9199bc3b3c017fab1f587b42a2a6da8a0b4516",
   "hulp/updatelijst.py": "14cb27f3152265f808ef8d19a7191573321ef2e7bd26856c7a9f440baf2fd3e0",
   "hulp/vensters.html": "7d85f39c713a3241dfd6f37e10bc6c5510a468f4465b92d1144c63e80a46c6c8",
@@ -19,7 +19,7 @@
   "java/nl/rene/kern/Embedden.java": "d249dcbfd60767e81bc1d402fb3c16d66578f8c39613b3ba27b2685915f536d5",
   "java/nl/rene/kern/FoutInstellingen.java": "5e6309439396d8850fe2528ae71736fa3b0f63a0a718407f3fb7eac2a55b79cf",
   "java/nl/rene/kern/JsonFileStore.java": "4f05f7401aa7ea2b5e5fa7ff2dacdfe9d2cd965033c76d4d39439300e125af5e",
-  "java/nl/rene/kern/Kern.java": "ffdb9f45d9579b9f44d3b4a8469e7d35b865a92921800d202ae2b22f563bdb2b",
+  "java/nl/rene/kern/Kern.java": "d76660e824303acb5d10c6ada1b44493ee963851a0f58bbd25c73890ece7d86e",
   "java/nl/rene/kern/LijstPagina.java": "03053f8f13d0fd86b02c6e797d71173f9c22c623afd75d36a4863c600aaa5e8e",
   "java/nl/rene/kern/Lock.java": "127f747d70a5794841b80eb0701b6405faad2c6aed1054e1c08dcd28174f0328",
   "java/nl/rene/kern/Logboek.java": "3075e0d9631386d8ed9e23782be3ee380717546de052ad05a80f3c61e074965e",
@@ -41,7 +41,7 @@
   "java/nl/rene/kern/WebStart.java": "4bd876bdb58ee3aff97edb378072e92a12123162be762d3430383e684d921c70",
   "java/nl/rene/kern/WebUpdateStore.java": "a7457bcac074e3f8c2e5a0d79baa6c8bffff95f9350bdf71ae9dd68a20a5a64a",
   "java/nl/rene/kern/Weergave.java": "413251ac09583e028dd7cdf4f697fce3024fb372d9a08095b6024b724f181c2e",
-  "java/nl/rene/kern/WeergaveBewaking.java": "b04135f760b7bd598434547b8f7695da1a8ac9aa5dcd803d4728ede3297c6f32",
+  "java/nl/rene/kern/WeergaveBewaking.java": "6f95ae079c9765fd85a6148af530f806a8aa79dfa3c1c40d22774a28fe240885",
   "java/nl/rene/kern/Zinnen.java": "40b88b36098639588c3a56a722b2d105b66d464d0f3242190b9b5a22c844deb7",
   "java/nl/rene/kern/ZoekWoorden.java": "69c013235d0291baf8ef5e762001b64a248016f8efcdbbc1a894c7578678d970",
   "tests/jvm/nl/rene/kern/BeeldControleTest.java": "c0b710e98c948fa5837d4f97e891d3ee8a8ad1f887600a51503b4fbf381db721",
@@ -59,6 +59,7 @@
   "tests/jvm/nl/rene/kern/VoorlezenTest.java": "9280bcf5fc69f4ee0869cd5bc9963306228a5510afd13ddea09bf37bb8ba3b60",
   "tests/jvm/nl/rene/kern/VoortgangTest.java": "4127d1f261a10ab08e914b9dd1721f745bd8544d976b5db9596d848c56448a6c",
   "tests/jvm/nl/rene/kern/WachtzinKluisTest.java": "df1fc3635531613357c03e19444552029eb122d8eb160a4d70bc34ddff0a3681",
+  "tests/jvm/nl/rene/kern/WeergaveBewakingTest.java": "fcca0093323b5ae96a6685254cb34f93c250bb9423eeb5ce8e185c3ed2224db2",
   "tests/jvm/nl/rene/kern/ZoekWoordenTest.java": "c40ed58c46d2ee4217879a59543bfd5e7b3e0907f992c0e25a83d99bee819f64",
   "tests/jvm/org/json/JSONArray.java": "4653fe4d336627293ae85991148fc605a1400e0422f6c308499bd59138cf5da5",
   "tests/jvm/org/json/JSONException.java": "b350ffd24fd875a64b03d99ecb11b36754a743ec032efd56fc67abee300988ef",
@@ -81,6 +82,6 @@
   "web/werking.css": "88d09198380e7d85c6b255f46918e0df0879266874aa649926266dcd3c43fe83"
  },
  "bron": "renevanes/renes-tools",
- "commit": "c51e16b1cd99367d2f5411f0a3a8d1efd8de26b0",
- "versie": "2.7.0"
+ "commit": "8eed7aa7bab36dd5b67c3f1dbe17c3320e2eabae",
+ "versie": "2.8.0"
 }
