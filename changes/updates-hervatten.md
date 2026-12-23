@@ -1,0 +1,1 @@
+Updates: wordt het downloaden van een nieuwe versie onderbroken, dan gaat het de volgende keer verder waar het gebleven was. Valt de verbinding even weg, dan zie je dat in de updatebalk en gaat het downloaden vanzelf verder.
