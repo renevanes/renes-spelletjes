@@ -1,13 +1,18 @@
 {
   "app": "Spelletjes",
-  "versionName": "1.115",
-  "versionCode": 116,
-  "nativeLevel": 17,
+  "versionName": "1.116",
+  "versionCode": 117,
+  "nativeLevel": 18,
   "web": "index.html",
-  "webSha256": "76abafc66e1540814e5beb0d8c3f72acf07e3a27b8a537011aaf541a966c5f59",
-  "apkSha256": "468eb7779b8ba2778240a4d2f0b016046e81dbacf65ae75dcce0551b30e02d28",
+  "webSha256": "e0ebbd529404ceedfce613f4eb6da907d56f492e59b1e06a808566e8aaebd9d6",
+  "apkSha256": "23d6b6959313b3dfffac4ac1ca7da202b03c09b1ce09d75b47852bea89bce7e1",
   "apkBytes": 2389787,
   "changelog": [
+    {
+      "v": "1.116",
+      "date": "2026-12-23",
+      "notes": "Kleine verbeteringen en reparaties."
+    },
     {
       "v": "1.115",
       "date": "2026-12-22",
@@ -102,13 +107,8 @@
       "v": "1.97",
       "date": "2026-11-30",
       "notes": "Logigram: als je een puzzel hebt opgelost, zie je nu altijd hoeveel hints je hebt gebruikt en hoe vaak je hebt gecontroleerd, ook als dat nul is."
-    },
-    {
-      "v": "1.96",
-      "date": "2026-11-29",
-      "notes": "Het begin van het startscherm is rustiger: een kleinere kop en één rij met de tabbladen Recent, Favorieten en Vandaag, waarvan je er steeds één ziet (je keuze wordt onthouden). \"Verder waar je was\", het aantal spellen en de tekst onder de titel staan standaard uit; je zet ze weer aan bij Instellingen → Hoofdscherm."
     }
   ],
-  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-116-468eb7779b8b.apk",
-  "webSig2": "U7/WaAVXYMWBEQMiS1xxVt+U1G9DvethzIYeAhQlcMUmXF/l1KHf3tMmgvB6s9FyQWQPIZI9dkW/CQJ1AjIUZLuUGZiAOJ/lSbQWuKw9ShM/m8Dw/1396TZ+YqFoxnZ25EuBiB9GI8y7P2fEUbZH4pM5nh3a8GXBDcoohIqbJhJFYrZmUIgsBHRLWblPS5WwtEMBzHuv8Nu5v8RyPxDjvbCTGRKvBsFPPoOROEobaZP//YK8GkdikxRmKsPOULFrUwyHiY43x3EYDHLMjhTOGGMCZYAshYfuRVnQgJog+2b/fvEilEDkntDPzMu0IvjbJwQ0OsMwMd0UgBUpGVkvAg=="
+  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-117-23d6b6959313.apk",
+  "webSig2": "IyPI9Z5o11n5zToIk0e5QGsMR067RB2oFeAIz981WUTFWdGL9KPVZDuBedudmo8yCBacPMMIrMdzw+QCXXKYvLsSWoAhpybIuR5yaiWY5cwTLP3HQaEOFbOWid6JdYehZ92DnrKOxMfetcWrbGE3qSfT08ZwxDmxO3pJF7nP3yzpQuFZHfc5R7ubPG1QoIKoi3Z0EulORjyDKu7LQr5oCPDxxCPs2q4zOD4oHKwZ4gNfS++bf3uLNKe6HcnIP7j+bZW4esJ9Qd9ahaNaQfsd9qSOrX/xXvGjlzuK18WKh2KhmgRsZNFLmKYI534La67xN04q6gsrSlKUC1JfU1YVpA=="
 }
