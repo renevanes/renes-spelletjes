@@ -1,13 +1,18 @@
 {
   "app": "Spelletjes",
-  "versionName": "1.118",
-  "versionCode": 119,
-  "nativeLevel": 19,
+  "versionName": "1.119",
+  "versionCode": 120,
+  "nativeLevel": 20,
   "web": "index.html",
-  "webSha256": "003b8ef58d76b4deab31325c8bc6d1d8fb21239658c83f958ce13bf010b03849",
-  "apkSha256": "62422069722269f0b8e67dbf8897113a01932974e3a6d1ca0b2af516698cb404",
+  "webSha256": "6475b25eaa0ce53185f97de0af65292601234c88783e36484b658287ed07b931",
+  "apkSha256": "64084635d0551490f9a73559732e66ac3d89b53b29bcf2833648535dc43accb2",
   "apkBytes": 2443035,
   "changelog": [
+    {
+      "v": "1.119",
+      "date": "2026-12-25",
+      "notes": "Kleine verbeteringen en reparaties."
+    },
     {
       "v": "1.118",
       "date": "2026-12-23",
@@ -102,13 +107,8 @@
       "v": "1.100",
       "date": "2026-12-01",
       "notes": "Op het hoofdscherm staat nu een knop 🎨 naast het geluid. Daarmee kies je snel een stijl (Klassiek, Luchtig, Speels of Kleurrijk) en licht, donker of nacht, zonder naar de instellingen te gaan. De knop kun je verbergen bij Instellingen → Hoofdscherm."
-    },
-    {
-      "v": "1.99",
-      "date": "2026-12-01",
-      "notes": "Nieuw: kies zelf een stijl voor de app bij Instellingen → Weergave: Klassiek, Luchtig, Speels of Kleurrijk (elk spel in zijn eigen kleur), allemaal in licht en donker. Ook nieuw is de Nacht-stand: donker, en alles (ook de spellen) een beetje donkerder en warmer, prettig voor je ogen in bed."
     }
   ],
-  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-119-624220697222.apk",
-  "webSig2": "HA4C4HJsysE04FNGvIInFkbMl5ra/RdW8MDYMUo26rO46lZjPRAdf29Sc7kWEqm9ABZzNID1JtVv/S97T+47BD/UqPj72+MCgqN9XOf+oyRXUAxZaV2iN5RSPsMKrcw54tHAE0rperlsceAAhgKRUr+rI2qZD1FFYuf7tQ91t2cK5xBVoaev8WOpjxIVxJ7qQnjrID/zSpQSUyNnGMSDToTUl+FgL2PuyPzsMn4Vd9KZgxOrcicMnsPWyzfv1V+kV0Jz2FePoGm6VZuqbgepivlGMtCCO4wF90rV8vyi/5N3FeJ1txS2EYjvzC+3Px9G35qLfbEojCQCrT6i0dDHcQ=="
+  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-120-64084635d055.apk",
+  "webSig2": "ic/Oqwv158wLkoBpmtsgCivFRzCxWNDUcQh3+pFomyDUu+0BUCOsNMRVz+2Gv7zLHEcB5u/0pCgGFrt5ZtJdIc8GZyAWDmz/FrKjeswDAPY5z/jQR7Keuyo9xISjw+rvafYv7Y6vDVUfL79BBF92o3oLVNXWMO3VRESB34s+jnZVpo2w0izo8+fA72eTRhK9RlKG/4KLDxZQ4VN6AGPTjjJ1NlduwJRlCeCnBpV6iGNJcc55yz9syuFIhGNN+pifihC24+rI5lZCHeziefYaKs7N2Q+uH3q4d7JUjyXjHpS9U6pPSdgvKcWdRPuWImoGnJtFYr8JTY3+zrw3D7ukqg=="
 }

@@ -593,5 +593,10 @@
   "v": "1.118",
   "date": "2026-12-23",
   "notes": "Updates: wordt het downloaden van een nieuwe versie onderbroken, dan gaat het de volgende keer verder waar het gebleven was. Valt de verbinding even weg, dan zie je dat in de updatebalk en gaat het downloaden vanzelf verder."
+ },
+ {
+  "v": "1.119",
+  "date": "2026-12-25",
+  "notes": "Kleine verbeteringen en reparaties."
  }
 ]
