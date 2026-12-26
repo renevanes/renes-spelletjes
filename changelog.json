@@ -608,5 +608,10 @@
   "v": "1.121",
   "date": "2026-12-26",
   "notes": "De back-up bewaart nu ook je voortgang in Woordzoeker, Logigram, Zandrijk, Woef tegen Karel, Dakrenner, Planetensmelt, Bergkoerier en Spinnezwaai. Maak een nieuwe back-up om ze mee te nemen. Zet je een oudere back-up terug, dan blijft je voortgang in deze spellen staan."
+ },
+ {
+  "v": "1.122",
+  "date": "2026-12-26",
+  "notes": "Nieuwe spellen herken je nu aan het label \"Nieuw\" op het hoofdscherm. Het label blijft 30 dagen staan, en met de knop Nieuw boven de spellen zie je alleen de nieuwste.\nAlle spellen staan nu ook onder hun eigen soort, zoals Puzzels, Actie en Strategie. Acht spellen ontbraken daar nog."
  }
 ]

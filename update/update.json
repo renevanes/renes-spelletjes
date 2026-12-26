@@ -1,13 +1,18 @@
 {
   "app": "Spelletjes",
-  "versionName": "1.121",
-  "versionCode": 122,
+  "versionName": "1.122",
+  "versionCode": 123,
   "nativeLevel": 20,
   "web": "index.html",
-  "webSha256": "5e285111bda4f04929ed1382211c050b0418ba218c90878f02d5c13830205605",
-  "apkSha256": "3bb4c33ed22e88761f83ba85ef80b5ede4b5ec24bd3f0d17974d5254a3eb443e",
+  "webSha256": "06e54f63b1f1fba3dc4aa2034999e8532ce79b36557bca6bbf6cfb984a56f9a7",
+  "apkSha256": "83e4227922cb88b1f0b12be2b42a1245101af3b0de20e94306339c399e89e745",
   "apkBytes": 2479899,
   "changelog": [
+    {
+      "v": "1.122",
+      "date": "2026-12-26",
+      "notes": "Nieuwe spellen herken je nu aan het label \"Nieuw\" op het hoofdscherm. Het label blijft 30 dagen staan, en met de knop Nieuw boven de spellen zie je alleen de nieuwste.\nAlle spellen staan nu ook onder hun eigen soort, zoals Puzzels, Actie en Strategie. Acht spellen ontbraken daar nog."
+    },
     {
       "v": "1.121",
       "date": "2026-12-26",
@@ -102,13 +107,8 @@
       "v": "1.103",
       "date": "2026-12-02",
       "notes": "Logigram: twee nieuwe moeilijkheden, Beginner (3 × 3, voor wie net begint) en Meester (5 soorten × 6). Kies nu ook \"Met een straat\": de personen wonen in een rij huizen, met aanwijzingen als links, rechts en naast. Nieuwe aanwijzingen zijn \"naast\" en \"als … dan …\", en er zijn nieuwe onderwerpen: vakantie, verkleedfeest, ijsjes, cadeaus, de dierentuin, boeken en taarten. Ook zijn er twee nieuwe trofeeën."
-    },
-    {
-      "v": "1.102",
-      "date": "2026-12-01",
-      "notes": "Het hoofdscherm is een eigen speelhub: links een menu, een grote speeltegel en een rooster met covers. Knoppen gebruiken eigen tekeningetjes in plaats van emoji."
     }
   ],
-  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-122-3bb4c33ed22e.apk",
-  "webSig2": "X0KJaL67x48LkPCJscL/poQf1uHJqHeybPquJIIiTIA6qqT0I+UhYGq3nTD92DhQYdM1k2aHRmpEzZOCv67IHnYZTBEthZGxLlBhPKZR9w/c+CB0JzCNo5uSpMW3XtZx5o+b5h1ztgLlBO+kFi3Y3gNGNMzYYvnBTM52ZjhTKcplmhOrH8PAkrxRu+IhI2sXfO9y85vz7p7cIPop07SaBiSNaX/VhoBtKNQmBXEgaqtj00Jr+X8j8xIN06N2l7Iz8P90YyysZpPTB0TnLnFUjs429sebbiM4BICGYK/kDhExFVTTxQTQTdHkt721FsJZjLMAk268XNVWYJG0hn2Z0w=="
+  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-123-83e4227922cb.apk",
+  "webSig2": "LNEsbekjuTmLgc73MiCkf6k66LjG0I2rCs9nFlPoaGS8A61UdSGXh95BIZSMDzyLnmdrdOWloIZhFcSy/HmUja7hnicmLwxN8XCkm5FC8IAtXVsCyl6gAYPLab44dUl5O8yH0Mk6/dltLswuCLB/u27DQlywY2mbLLLzbODSeET2h1DC8OwXC02Z3EgjnBYDZODl/pMkXzfWaFOfdpJbYO4Upzv8z8jLGyg+HdTEkGH9lJI1zK8VEDX12SbfnVj5dSWkPtaUxhxsk7e3ZRa3qHcGsF4Fw5NZz5xV9DtOIp+hmwSjAwZefapJ4Lrs06MDbMkicG4+lC3HwLBodsmq0w=="
 }
