@@ -1,13 +1,18 @@
 {
   "app": "Spelletjes",
-  "versionName": "1.123",
-  "versionCode": 124,
+  "versionName": "1.124",
+  "versionCode": 125,
   "nativeLevel": 20,
   "web": "index.html",
-  "webSha256": "71ce08eca5cd0a9927e89ad8e2b2eea5a4391b0c7dc6fd2cf7210d7a864c6a33",
-  "apkSha256": "d023a43bfd2bacb97956c347bd2362f1a3456e3241b1e42f5f3664324ee0b269",
+  "webSha256": "8fb834b08b5421baa3547b1f50650fb641ca2b18de0b48546d2b76e0be5e1ce5",
+  "apkSha256": "0d0f9934300ce8f4c3dfdcd8b4f527ddcf0332ac352b46a3abbd010fcb3b1e85",
   "apkBytes": 2500379,
   "changelog": [
+    {
+      "v": "1.124",
+      "date": "2026-12-26",
+      "notes": "Een level gehaald? De confetti is vervangen door een stijlvoller effect: twee dunne linten van licht in de kleur van het spel kruisen elkaar en laten fijn, fonkelend stof achter. Het eindvenster wacht even, zodat je het effect rustig ziet."
+    },
     {
       "v": "1.123",
       "date": "2026-12-26",
@@ -102,13 +107,8 @@
       "v": "1.105",
       "date": "2026-12-20",
       "notes": "Achter de schermen opgeruimd: bijwerken loopt nu alleen nog via het nieuwe updatekanaal. De app vraagt hiervoor nog één keer om een nieuwe versie te installeren.\nAchter de schermen gebruikt Games nu ook de gedeelde onderdelen van het basisframework voor vensters, meldingen en datums; het uiterlijk blijft hetzelfde.\nWereldquiz: als je de dagquiz opent en meteen teruggaat, start er niet meer stiekem een quiz op de achtergrond."
-    },
-    {
-      "v": "1.104",
-      "date": "2026-12-20",
-      "notes": "Games werkt zich voortaan bij via hetzelfde basisframework als de andere apps: veiliger controleren, en een nieuwe versie die niet goed start wordt vanzelf teruggedraaid. Hiervoor is één keer een nieuwe app nodig; tik op Installeren als dat gevraagd wordt.\nDe tabbladen Recent, Favorieten en Vandaag op het startscherm passen nu ook op heel smalle schermen, zonder dat het scherm opzij gaat schuiven."
     }
   ],
-  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-124-d023a43bfd2b.apk",
-  "webSig2": "NoTuu36WaJjFSmSUgdBlTSMnjkC2uLruOeWDchUsJYj7yQuWkFP+pdEGXHDoSmyAA1Jo9pXdwWOWI1/Tq0+qP5Hy+IsiM6vQY2fjnAqTz0RiOK5EoBAIIDSjR6rrkATwNOYf417WJyaEAK0LplHZyjPSXiBpoJbfBxQ+mZrmADGq1HBpnwmICfeqBrKorKKX1wEkDSaZsC0d6m4vBKVGMBug7qb3EzC/d3B+TvbTEzUE/70muJwZtbixXdyAZ89shlb95zL5ijTvYXiNIexRSOxQStdh1/5JpPIlSyKm8eSrkz+aUc6bxUr9TOkk+zb7XUZRrwZtEJr8ps5VFGjjjQ=="
+  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-125-0d0f9934300c.apk",
+  "webSig2": "JO1Kp1z4nQPaT0alLYtPoRUJyWDDhXftZIpfs76YpOAe6RYR+A96X3YLMkBasBfP6IEcaBH2sB+BKEhGSMbiNFInTvv0eXmZeqRXBTCuSHKv8UDYtl3KThmmlJRog9p8svwx1BoGpB76OAA3H12RD4qXuDhzhhlqe9A4i6sorNMHRkZqaCiKUcjbCcwJDdM+hoUQBDz+HRjXwiILkQtHWXpNj6R32vJa9Vg/sVBZirfBMqeTi0iS9bpD3q2aW+8pkcPHHcpUsxV46+4ZqzKSLf6eJVt4h3PlX7Tg1n8UEC2ovyUt2+qnZnB3SKxire9RffP1ULoXcfBoc+4z7pDalg=="
 }

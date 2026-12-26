@@ -618,5 +618,10 @@
   "v": "1.123",
   "date": "2026-12-26",
   "notes": "Vier nieuwe puzzelspellen: Sommen invullen, Getallen wegstrepen, Wolkenkrabbers en Vakjes kleuren. Elk spel heeft 60 vaste puzzels in vier niveaus, een puzzel van de dag en eindeloos veel losse puzzels. Kom je er niet uit, dan legt de hint uit waar je moet kijken en waarom."
+ },
+ {
+  "v": "1.124",
+  "date": "2026-12-26",
+  "notes": "Een level gehaald? De confetti is vervangen door een stijlvoller effect: twee dunne linten van licht in de kleur van het spel kruisen elkaar en laten fijn, fonkelend stof achter. Het eindvenster wacht even, zodat je het effect rustig ziet."
  }
 ]
