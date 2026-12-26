@@ -553,7 +553,7 @@ const PlaatsDelict = (() => {
     clockText();
   }
   const clockText = () => { $('#pdClock').textContent = fmtTime(G ? G.time : 0); };
-  let toastT = 0; function toast(t, ms = 2600) { const el = $('#pdToast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms); }
+  let toastT = 0; function toast(t, ms = 2600) { const el = $('#pdToast'); Meld(el, t); el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms); }
   const shake = el => { if (!el) return; el.classList.remove('pd-shake'); void el.offsetWidth; el.classList.add('pd-shake'); };
 
   /* ================= klok ================= */

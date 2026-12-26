@@ -131,7 +131,7 @@
   }
 
   /* ---------- what happens ---------- */
-  let tt = 0; function tip(t, ms = 3200) { const e = $('#bkTip'); e.textContent = t; e.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('show'), ms); }
+  let tt = 0; function tip(t, ms = 3200) { const e = $('#bkTip'); Meld(e, t); e.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('show'), ms); }
   function step() {
     if (mode === 'demo') return; if (wait > 0 && !S.gas) wait -= 1 / 120;
     let L = 0, R = 0; for (const v of ptr.values()) if (v < 0) L = 1; else R = 1; if (!S.done && !S.dead) S.gas = drive ? drive(S) : L && !R ? -1 : R && !L ? 1 : 0;

@@ -96,7 +96,7 @@
   }
 
   /* ---------- what happens ---------- */
-  let tt = 0; function tip(t, ms = 3200) { const e = $('#swTip'); e.textContent = t; e.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('show'), ms); }
+  let tt = 0; function tip(t, ms = 3200) { const e = $('#swTip'); Meld(e, t); e.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('show'), ms); }
   const metres = () => Math.max(0, Math.floor(S.max));
   function step(dt) {
     if (mode === 'demo') return; if (S.done) { S.x += (WL.end + 1.6 - S.x) * .05; S.y += (6.6 - S.y) * .05; S.vx *= .95; S.vy *= .95; cheer *= .994; } Core.step(S, drive ? drive(S) : holdN.size ? 1 : 0); const fx = K.fx;

@@ -174,7 +174,7 @@
   }
   function showClock() { $('#wzClock').textContent = fmtTime(G ? G.time : 0); }
   let toastT = 0;
-  function toast(t, ms = 2400) { const el = $('#wzToast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms); }
+  function toast(t, ms = 2400) { const el = $('#wzToast'); Meld(el, t); el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms); }
 
   /* ================= the clock: runs only while you can play ================= */
   let clockT = 0, lastTick = 0;

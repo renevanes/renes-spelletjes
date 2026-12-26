@@ -183,7 +183,7 @@
     });
   }
   function toast(msg, ms = 2400, kind = '') {
-    const el = $('#wbToast'); el.innerHTML = msg; el.className = 'show' + (kind ? ' ' + kind : '');
+    const el = $('#wbToast'); Meld(el, msg, true); el.className = 'show' + (kind ? ' ' + kind : '');
     clearTimeout(toast.t); toast.t = setTimeout(() => { el.className = ''; }, ms);
   }
   function floatScore(cells, pts, bingo) {

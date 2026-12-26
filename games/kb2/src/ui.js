@@ -86,7 +86,7 @@
   }
   function onSelect() { hud(); look.x = look.y = 0; look.on = false; $('#kbLook').hidden = true; }
   let banT = 0;
-  function banner(t, ms) { const el = $('#kbBanner'); el.innerHTML = t; el.classList.add('show'); clearTimeout(banT); banT = setTimeout(() => el.classList.remove('show'), ms || 1200); }
+  function banner(t, ms) { const el = $('#kbBanner'); Meld(el, t, true); el.classList.add('show'); clearTimeout(banT); banT = setTimeout(() => el.classList.remove('show'), ms || 1200); }
   function onLoad(quiet) {
     exits = [];
     for (let r = 0; r < Ht; r++) for (let c = 0; c < Wd; c++) if (tile[r * Wd + c] === EX && tAt(c - 1, r) !== EX) { let n2 = 0; while (tAt(c + n2, r) === EX) n2++; exits.push({ c, r, n: n2 }); }

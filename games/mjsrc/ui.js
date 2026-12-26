@@ -346,7 +346,7 @@
     }, 1700);
   }
   let toastT = 0;
-  function toast(t, ms = 2200) { const el = $('#mjToast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms); }
+  function toast(t, ms = 2200) { const el = $('#mjToast'); Meld(el, t); el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms); }
   function setPause(on) {
     paused = !!on && !!S && !S.over; $('#mjPause').classList.toggle('show', paused);
     if (paused && sel >= 0) { markTiles([sel]); sel = -1; }

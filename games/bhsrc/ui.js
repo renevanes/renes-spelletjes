@@ -602,7 +602,7 @@
     openModal('bhLoseEndModal');
   }
   let toastT = 0;
-  function toast(t, ms = 2400) { const el = $('#bhToast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms); }
+  function toast(t, ms = 2400) { const el = $('#bhToast'); Meld(el, t); el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms); }
   function renderTools() {
     document.querySelectorAll('#bhTools button[data-b]').forEach(b => {
       const k = b.dataset.b, n = stats.inv[k];

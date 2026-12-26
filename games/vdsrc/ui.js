@@ -516,7 +516,7 @@
   $('#vdStartBack').addEventListener('click', () => { closeModals(); quit(); });
   $('#vdRotBack').addEventListener('click', () => { closeModals(); quit(); });
   let toastT = 0;
-  function toast(t) { const el = $('#vdToast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2200); }
+  function toast(t) { const el = $('#vdToast'); Meld(el, t); el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2200); }
 
   /* ---------- entering and leaving ---------- */
   function enter() {

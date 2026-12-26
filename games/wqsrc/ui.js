@@ -364,7 +364,7 @@
   }
   const glans = () => WinGlans($('#wqConf'), { y: .2, dim: 0 });
   let toastT = 0;
-  function toast(t, ms = 2400) { const el = $('#wqToast'); el.innerHTML = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms); }
+  function toast(t, ms = 2400) { const el = $('#wqToast'); Meld(el, t, true); el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms); }
 
   /* ================= save / resume ================= */
   let saveTm = 0;
