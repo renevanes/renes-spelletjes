@@ -148,16 +148,7 @@
     if (parts.length > 160) parts.splice(0, parts.length - 160);
     requestFx();
   }
-  function confetti() {
-    const el = $('#wzConf'); el.innerHTML = '';
-    for (let i = 0; i < 46; i++) {
-      const e = document.createElement('i'), w = 7 + Math.random() * 6;
-      e.style.cssText = `left:${(Math.random() * 100).toFixed(1)}%;width:${w.toFixed(0)}px;height:${(w * .55).toFixed(0)}px;background:${COLS[i % COLS.length]};animation-duration:${(2.2 + Math.random() * 1.4).toFixed(2)}s;animation-delay:${(Math.random() * .6).toFixed(2)}s;--dx:${((Math.random() - .5) * 80).toFixed(0)}px;--r:${(360 + Math.random() * 720).toFixed(0)}deg`;
-      el.appendChild(e);
-    }
-    clearTimeout(confT); confT = setTimeout(() => { el.innerHTML = ''; }, 4500);
-  }
-  let confT = 0;
+  const glans = () => WinGlans($('#wzConf'));
 
   /* ================= the word list and the header ================= */
   function renderList() {
@@ -337,8 +328,8 @@
     saveStats(); store.del('wz.save');
     G.res = { t, rec, prev };
     paintBoard(); hud();
-    setTimeout(() => { if (G === game && current === 'wz') confetti(); }, 250);
-    setTimeout(() => { if (G === game && current === 'wz') openEnd(); }, P.secret ? 1700 : 1300);
+    setTimeout(() => { if (G === game && current === 'wz') glans(); }, 250);
+    setTimeout(() => { if (G === game && current === 'wz') openEnd(); }, 2150);
   }
   function openEnd() {
     if (!G || !G.res) return;

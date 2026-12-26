@@ -925,7 +925,7 @@ var PL=(()=>{var Ji=Object.defineProperty;var $s=Object.getOwnPropertyDescriptor
     sfx('kpLaunch', REST.x); vibrate(12);
   }
   function endTurn() {
-    if (S.rac === 0) { state = 'bonus'; stT = 0; bonusI = 0; return; }
+    if (S.rac === 0) { state = 'bonus'; stT = 0; bonusI = 0; WinGlans($('#kpWrap')); return; }
     if (!S.queue.length) { state = 'lose'; stT = 0; laugh = 1; sfx('kpLaugh', S.mid); return; }
     startTurn();
   }
@@ -1082,9 +1082,6 @@ var PL=(()=>{var Ji=Object.defineProperty;var $s=Object.getOwnPropertyDescriptor
         } else if (stT > .9) finish(true);
       }
     } else if (state === 'lose' && stT > 2) finish(false);
-    if (state === 'bonus' || (state === 'done' && S.rac === 0)) {
-      if (Math.random() < dt * 14) addP({ k: 'confetti', x: cam.x + (Math.random() - .5) * W / cam.s, y: camY() - H / (2 * cam.s) - .3, vx: (Math.random() - .5) * 1.5, vy: 1 + Math.random(), g: .8, drag: .6, life: 4, size: .09, col: ['#ff5a7a', '#ffd23a', '#5ad1ff', '#7be05a', '#c48aff'][Math.floor(Math.random() * 5)], rot: Math.random() * 3, vr: (Math.random() - .5) * 10 });
-    }
     for (const p of parts) {
       p.life -= dt; p.vy += p.g * dt; if (p.drag) { const f = Math.exp(-p.drag * dt); p.vx *= f; p.vy *= f; }
       p.x += p.vx * dt; p.y += p.vy * dt; if (p.vr) p.rot += p.vr * dt;
@@ -1256,7 +1253,7 @@ var PL=(()=>{var Ji=Object.defineProperty;var $s=Object.getOwnPropertyDescriptor
       ctx.globalAlpha = al; ctx.fillStyle = p.col;
       if (p.k === 'spark') { ctx.globalCompositeOperation = 'lighter'; ell(ctx, p.x, p.y, p.size, p.size); ctx.fill(); ctx.globalCompositeOperation = 'source-over'; continue; }
       ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot || 0);
-      if (p.k === 'chip' || p.k === 'confetti') ctx.fillRect(-p.size * (p.long || 1) / 2, -p.size / 2, p.size * (p.long || 1), p.size * (p.k === 'confetti' ? .55 : 1));
+      if (p.k === 'chip') ctx.fillRect(-p.size * (p.long || 1) / 2, -p.size / 2, p.size * (p.long || 1), p.size);
       else if (p.k === 'shard') { ctx.beginPath(); ctx.moveTo(-p.size, p.size * .6); ctx.lineTo(p.size * .2, -p.size); ctx.lineTo(p.size, p.size * .7); ctx.closePath(); ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = .015; ctx.stroke(); }
       else if (p.k === 'fluff') { ell(ctx, 0, 0, p.size * 1.6, p.size * .8); ctx.fill(); }
       else if (p.k === 'star') { star(ctx, 0, 0, p.size, p.size * .45); ctx.fill(); }

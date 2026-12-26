@@ -48,7 +48,6 @@ const ArcadeKit = cfg => {
         else if (p.k === 'smoke') c.drawImage(glow(p.col), p.x - s, p.y - s, s * 2, s * 2);
         else if (p.k === 'ring') { c.strokeStyle = p.col; c.lineWidth = Math.max(px, (p.w || .16) * (1 - u) * Math.max(p.s, p.s1) * .5); c.beginPath(); c.arc(p.x, p.y, s, 0, 7); c.stroke(); }
         else if (p.k === 'line') { c.strokeStyle = p.col; c.lineWidth = s; c.lineCap = 'round'; c.beginPath(); c.moveTo(p.x, p.y); c.lineTo(p.x - p.vx * .05, p.y - p.vy * .05); c.stroke(); }
-        else if (p.k === 'conf') { c.save(); c.translate(p.x + Math.sin(p.t * 5 + p.rot) * s, p.y); c.rotate(p.rot + p.t * 4); c.scale(1, Math.cos(p.t * 9 + p.rot)); c.fillStyle = p.col; c.fillRect(-s, -s * .55, s * 2, s * 1.1); c.restore(); }
         else { c.fillStyle = p.col; c.beginPath(); c.arc(p.x, p.y, s, 0, 7); c.fill(); }
       }
       for (const t of FX.T) {
@@ -57,7 +56,6 @@ const ArcadeKit = cfg => {
       }
       c.globalAlpha = 1;
     },
-    confetti(x, y, w, px) { const col = ['#ff6b81', '#ffd166', '#5ce1a5', '#5cb8ff', '#c79bff', '#fff']; for (let i = 0; i < 70; i++) FX.add({ k: 'conf', x: x + (Math.random() - .5) * w, y, vx: (Math.random() - .5) * px * 260, vy: -px * (180 + Math.random() * 380), g: px * 520, drag: .8, s: px * (4 + Math.random() * 4), s1: px * 4, col: col[i % 6], life: 1.6 + Math.random(), rot: Math.random() * 6 }); },
   };
   // a scenery strip that repeats sideways: only the part that is in view is drawn, starting at its first filled row (st.top)
   K.strip = (im, off, y, w, h) => { const top = im.top || 0, y0 = Math.max(top, Math.ceil(-y)), y1 = Math.min(im.height, Math.floor(h - y)); if (y1 <= y0) return; for (let x = 0, o = ((off % im.width) + im.width) % im.width; x < w; o = 0) { const n = Math.min(im.width - o, w - x); c.drawImage(im, o, y0, n, y1 - y0, x, y + y0, n + .5, y1 - y0); x += n; } };

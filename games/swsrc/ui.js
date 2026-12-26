@@ -108,7 +108,7 @@
       else if (e.t === 'boing') { K.sfx('Boing'); K.vib(14); e.m.sq = 1; body.sv += 7; fx.burst('glow', e.x, -e.y, 14, 4, .16, ['#ffd0a8', '#ff8fb0'], { dir: -Math.PI / 2, spread: 2.2, g: 5 }); fx.text(e.x, -e.y - .8, 'Boing!', '#ffd0a8', 1.05); }
       else if (e.t === 'thorn') { K.sfx('Ouch'); fx.bump(.7); fx.burst('line', e.x, -e.y, 18, 7, .07, ['#ff8fa6', '#fff'], { drag: 2 }); fx.ring(e.x, -e.y, .3, 2, '#ff8fa6', .4); end(false, 'Au, stekels!', 'Laat eerder of later los om eromheen te zwaaien.'); }
       else if (e.t === 'splash') { K.sfx('Splash'); fx.bump(.35); ripples.push({ x: e.x, t: 0, a: .45 }); fx.burst('dot', e.x, 0, 34, 6, .1, ['#dff6ff', WD.water[0], '#fff'], { dir: -Math.PI / 2, spread: 1.4, g: 12, life: .9 }); end(false, 'Plons!', 'Houd je vinger vast om te slingeren en laat los als je omhoog gaat.'); }
-      else if (e.t === 'win') { cheer = 1; K.slowmo(.4); fx.confetti(WL.end + 1, -7, 4, 1 / u); const n = WL.dew.length, st = S.got >= Math.ceil(n * .75) ? 3 : S.got >= Math.ceil(n * .4) ? 2 : 1; end(true, st === 3 ? 'Prachtig gezwaaid!' : 'In het web!', st === 3 ? '' : `Drie sterren: vang minstens ${Math.ceil(n * .75)} druppels.`, st); }
+      else if (e.t === 'win') { cheer = 1; K.slowmo(.4); WinGlans($('#swStage')); const n = WL.dew.length, st = S.got >= Math.ceil(n * .75) ? 3 : S.got >= Math.ceil(n * .4) ? 2 : 1; end(true, st === 3 ? 'Prachtig gezwaaid!' : 'In het web!', st === 3 ? '' : `Drie sterren: vang minstens ${Math.ceil(n * .75)} druppels.`, st); }
     }
     S.ev.length = 0;
   }

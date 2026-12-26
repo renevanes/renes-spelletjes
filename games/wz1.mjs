@@ -87,7 +87,7 @@ if (want('solve')) {
   if (wrongW !== L) { await tapTiles(wrongW); await wait(p, 120); ok('verkeerd geraden: rood, letters terug', await ev(p, () => document.getElementById('wzSlots').classList.contains('bad'))); await wait(p, 900); ok('vakjes weer leeg', await ev(p, () => __wz.G.slots.length === 0)); }
   await tapTiles(L); await wait(p, 200);
   ok('geheim woord geraden', await ev(p, () => __wz.G.secOk === true && __wz.G.phase === 'done'));
-  await wait(p, 2000);
+  await wait(p, 2500);
   ok('eindscherm met tijd en record', await vis(p, 'wzEndModal') && /Tijd/.test(await ev(p, () => document.getElementById('wzEndStats').textContent)));
   const S = await ev(p, () => __wz.stats());
   ok('statistiek: opgelost, woorden, geheim woord, beste tijd', S.solved === 1 && S.words === n && S.secrets === 1 && S.best.mk > 0, JSON.stringify(S));
@@ -98,7 +98,7 @@ if (want('solve')) {
   // Expert (no hidden word): finish through commit() of the last words, the end comes straight away
   await ev(p, () => __wz.begin(3, 4242)); await wait(p, 300);
   await ev(p, () => { const P = __wz.P; for (let k = 0; k < P.words.length - 1; k++) __wz.commit(__wz.cellsOf(P.words[k], P.n)); });
-  [a, z] = await ends(p, await ev(p, () => __wz.P.words.length - 1)); await swipe(p, a, z); await wait(p, 1700);
+  [a, z] = await ends(p, await ev(p, () => __wz.P.words.length - 1)); await swipe(p, a, z); await wait(p, 2500);
   ok('Expert: geen geheim woord, meteen het eindscherm', await vis(p, 'wzEndModal') && await ev(p, () => __wz.G.phase === 'done' && !__wz.P.secret));
   ok('Expert zonder hints telt mee', (await ev(p, () => __wz.stats().expNoHint)) === 1);
   await p.ctx.close();
@@ -234,7 +234,7 @@ if (want('perf')) {
   await wait(p, 300);
   const f0 = (await ev(p, () => __wz.frames())).length;
   await ev(p, () => { __wz.useHint(); const P = __wz.P; __wz.commit(__wz.cellsOf(P.words[0], P.n)); });
-  await wait(p, 2000);
+  await wait(p, 2500);
   const fr = await ev(p, () => __wz.frames()), dt = fr.slice(f0 + 1).map((t, i) => t - fr[f0 + i]).filter(x => x < 1000);
   dt.sort((a, b) => a - b);
   const fps = 1000 / dt[dt.length >> 1], slow = dt.filter(x => x > 25).length;

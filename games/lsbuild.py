@@ -113,8 +113,6 @@ html.big-text #lsTools button small{font-size:13px}html.big-text #lsTools button
 html.big-text #lsTip{font-size:16.5px}
 #ls.land #lsTip{left:auto;right:12px;max-width:440px}
 #lsConf{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:55}
-#lsConf i{position:absolute;top:-16px;border-radius:2px;animation:lsFall linear both;will-change:transform}
-@keyframes lsFall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx),calc(100vh + 30px)) rotate(var(--r));opacity:.85}}
 #lsHand{position:absolute;z-index:58;width:0;height:0;pointer-events:none;display:none}
 #lsHand.show{display:block}
 #lsHand::before{content:'👆';position:absolute;left:-6px;top:4px;font-size:40px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.45));animation:lsPoke 1s ease-in-out infinite}

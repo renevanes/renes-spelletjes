@@ -620,11 +620,9 @@ const PlaatsDelict = (() => {
     const n = P.n, r = P.rooms[P.sol[n - 1]]; let d = ''; for (let c = 0; c < n * n; c++) if (P.rooms[c] !== r) d += `M${col(c) * 100} ${row(c) * 100}h100v100h-100z`;
     $('#pdSpot').innerHTML = `<svg viewBox="0 0 ${n * 100} ${n * 100}"><path d="${d}" fill="#140d24" fill-opacity=".72"/></svg>`; requestAnimationFrame(() => { $('#pdSpot').className = 'on'; });
     $('#pdAsk').innerHTML = `<h4>${nameOf(P, k)} is de dader!</h4><p>${cap1(roomOf(P, r).l)} waren alleen ${nameOf(P, k)} en ${nameOf(P, n - 1)}.</p>`;
-    $('#pdToast').classList.remove('show'); sfx('Win'); vibrate(30); confetti(); endT = setTimeout(() => { if (G === g && current === 'pd') openEnd(); }, 2400);
+    $('#pdToast').classList.remove('show'); sfx('Win'); vibrate(30); glans(); endT = setTimeout(() => { if (G === g && current === 'pd') openEnd(); }, 2400);
   }
-  function confetti() {
-    $('#pdConf').innerHTML = Array.from({ length: 40 }, (_, i) => { const w = 7 + Math.random() * 6; return `<i style="left:${(Math.random() * 100).toFixed(1)}%;width:${w.toFixed(0)}px;height:${(w * .55).toFixed(0)}px;background:${RING[i % 8]};animation-duration:${(2 + Math.random() * 1.4).toFixed(2)}s;animation-delay:${(Math.random() * .5).toFixed(2)}s;--dx:${((Math.random() - .5) * 80).toFixed(0)}px;--r:${(360 + Math.random() * 720).toFixed(0)}deg"></i>`; }).join('');
-  }
+  const glans = () => WinGlans($('#pdConf'));
   const nextNo = sc => { for (let i = 0; i < 10; i++) if (!stats.cases[sc + '-' + i]) return i; return -1; }, doneIn = sc => [...Array(10).keys()].filter(i => stats.cases[sc + '-' + i]).length;
   function openEnd() {
     const { t, st, k, rec } = G.res, c = castOf(P, k), next = P.no >= 0 ? nextNo(P.sc) : -1;

@@ -320,13 +320,13 @@ if (!process.env.NOPERF) for (const audio of [false, true]) {
     ok(`6x CPU (${tag}): taps answered < 100 ms`, latS.length && latS[Math.floor(latS.length * .9)] < 100, `tap->drawn median ${latS[latS.length >> 1]?.toFixed(0)} ms, p90 ${latS[Math.floor(latS.length * .9)]?.toFixed(0)} ms, max ${latS[latS.length - 1]?.toFixed(0)} ms (${lat.length} taps)`);
     ok(`6x CPU (${tag}): pour animations >= 50 fps`, st1.fps >= 50, JSON.stringify(st1));
     if (!audio) {
-      // a fast player: 3 pours per second (several pours at once), then the win confetti
+      // a fast player: 3 pours per second (several pours at once), then the win effect
       const frW = recFrames(7000); await ev(pp, () => new Promise(res => { const mv = __ls.decMoves(__ls.L.s).slice(__ls.G.moves); let i = 0; const go = () => { if (i < mv.length && i < 20) { __tapId(mv[i][0]); __tapId(mv[i][1]); i++; setTimeout(go, 330); } else res(); }; go(); })); const st2 = stat(await frW);
       ok('6x CPU: fast play (3 pours/s, pours overlapping) >= 50 fps', st2.fps >= 50, JSON.stringify(st2));
       await ev(pp, () => { const mv = __ls.decMoves(__ls.L.s).slice(__ls.G.moves); for (const [s, t] of mv) { __tapId(s); __tapId(t); } });
       const t0 = Date.now(); while (!(await ev(pp, () => document.querySelectorAll('#lsConf i').length)) && Date.now() - t0 < 60000) await pp.waitForTimeout(100);
       const st3 = stat(await recFrames(2500));
-      ok('6x CPU: win confetti >= 50 fps', st3.fps >= 50, JSON.stringify(st3));
+      ok('6x CPU: win effect >= 50 fps', st3.fps >= 50, JSON.stringify(st3));
       // idle: nothing is redrawn
       await waitFor(pp, () => document.getElementById('lsEndModal').classList.contains('show'), 20000); await ev(pp, () => __ls.startLevel(50)); await pp.waitForTimeout(3000);
       ok('idle: the render loop stops', await ev(pp, () => !__ls.loopOn() && !__ls.busy()));

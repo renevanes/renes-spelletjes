@@ -965,7 +965,7 @@ const Wereldquiz = (() => {
     updateTrophies(); saveStats();
     G.res = { n, okN, pct, rec, st: starsFor(pct), prev };
     openEnd(); sfx('wqEnd');
-    if (pct >= 80 && n >= 5) confetti();
+    if (pct >= 80 && n >= 5) glans();
   }
   function updateTrophies() {
     const tr = stats.tr || (stats.tr = {});
@@ -989,12 +989,7 @@ const Wereldquiz = (() => {
     $('#wqEndPractice').dataset.list = JSON.stringify(wrongs.map(L => [L.c, SKILL[L.t]]));
     openModal('wqEndModal');
   }
-  function confetti() {
-    const box = $('#wqConf'); box.innerHTML = '';
-    const cols = ['#ffcf3f', '#ff6b6b', '#4fd88a', '#5ab0ff', '#c38bff', '#ffffff'];
-    for (let i = 0; i < 70; i++) { const e = document.createElement('i'); e.style.left = (Math.random() * 100) + '%'; e.style.background = cols[i % cols.length]; e.style.width = (6 + Math.random() * 6) + 'px'; e.style.height = (8 + Math.random() * 8) + 'px'; e.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px'); e.style.setProperty('--r', (Math.random() * 900 - 450) + 'deg'); e.style.animationDuration = (1.8 + Math.random() * 1.6) + 's'; e.style.animationDelay = (Math.random() * .5) + 's'; box.appendChild(e); }
-    setTimeout(() => { box.innerHTML = ''; }, 4200);
-  }
+  const glans = () => WinGlans($('#wqConf'), { y: .2, dim: 0 });
   let toastT = 0;
   function toast(t, ms = 2400) { const el = $('#wqToast'); el.innerHTML = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms); }
 

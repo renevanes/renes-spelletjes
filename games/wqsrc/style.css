@@ -155,7 +155,7 @@
 #wqProgTro b{font-size:13px;line-height:1.2}#wqProgTro small{grid-column:2;font-size:11px;color:#9fbcd3;line-height:1.25}
 #wqProgTro em{grid-row:1/3;grid-column:3;font-style:normal;font-weight:800;font-size:12px;color:#ffd75a}
 .wq-sec{font-size:13px;font-weight:800;color:#ffd75a;text-transform:uppercase;letter-spacing:.8px;margin:6px 2px 0}
-/* loading, toast, confetti, idle background */
+/* loading, toast, win effect, idle background */
 #wqLoad{position:absolute;inset:0;z-index:70;display:none;align-items:center;justify-content:center;background:rgba(8,26,46,.7);text-align:center}
 #wqLoad.show{display:flex}#wqLoad b{display:block;margin-top:12px;font-size:16px}
 .wq-spin{width:44px;height:44px;margin:0 auto;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:#ffd75a;animation:wqSpin .8s linear infinite}
@@ -163,8 +163,6 @@
 #wqToast{position:absolute;left:50%;top:76px;z-index:65;transform:translate(-50%,-10px);opacity:0;pointer-events:none;background:rgba(8,26,46,.95);color:#fff;padding:10px 16px;border-radius:14px;font-size:14.5px;line-height:1.35;max-width:90%;width:max-content;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.12);transition:opacity .2s,transform .2s;display:flex;align-items:center;gap:8px}
 #wqToast.show{opacity:1;transform:translate(-50%,0)}
 #wqConf{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:6000}
-#wqConf i{position:absolute;top:-18px;border-radius:2px;animation:wqFall linear both}
-@keyframes wqFall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx),calc(100vh + 30px)) rotate(var(--r));opacity:.85}}
 #wqIdle{display:none;flex:1;align-items:center;justify-content:center;font-size:120px;opacity:.12}
 #wq:not(.v-quiz):not(.v-atlas):not(.v-prog) #wqIdle{display:flex}
 /* start / end dialogs */

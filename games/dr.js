@@ -1030,7 +1030,6 @@ const Dakrenner = (() => {
       const dust = (x, y, n, sp = 1, col = 'rgba(235,225,210,.85)') => { for (let i = 0; i < n; i++) part(0, x + (rnd() - .5) * .5, y - .05, (rnd() - .5) * 3 * sp, -rnd() * 1.4 * sp, .35 + rnd() * .3, .12 + rnd() * .12, col, -.3); };
       const sparks = (x, y, n, col = '#ffd27a') => { for (let i = 0; i < n; i++) { const a = rnd() * TAU, v = 2 + rnd() * 5; part(1, x, y, Math.cos(a) * v, Math.sin(a) * v - 1, .3 + rnd() * .3, .05, col, 1); } };
       const stars = (x, y, n, col = '#fff3a0') => { for (let i = 0; i < n; i++) { const a = rnd() * TAU, v = 1.5 + rnd() * 3; part(2, x, y, Math.cos(a) * v, Math.sin(a) * v, .5 + rnd() * .3, .13 + rnd() * .08, col, .2); } };
-      const confetti = (x, y, n) => { const cols = ['#ff5a6a', '#ffd23a', '#5ad06a', '#4aa8ff', '#c46aff', '#fff']; for (let i = 0; i < n; i++) part(3, x + (rnd() - .5) * 3, y - rnd() * 2, (rnd() - .5) * 6, -4 - rnd() * 6, 1.6 + rnd() * .8, .12, cols[i % cols.length], .55); };
       const splash = (x, y) => { for (let i = 0; i < 26; i++) part(4, x + (rnd() - .5) * .8, y, (rnd() - .5) * 5, -3 - rnd() * 7, .8, .08 + rnd() * .06, i % 3 ? '#bfe9ff' : '#ffffff', 1.2); };
       const debris = (x, y, col) => { for (let i = 0; i < 7; i++) part(5, x + rnd(), y + rnd() * .3, (rnd() - .5) * 2, rnd() * 2, .9, .12 + rnd() * .1, col, 1.2); };
 
@@ -1556,7 +1555,7 @@ const Dakrenner = (() => {
           case 'vault': dust(S.x, S.y, 4); break;
           case 'spring': R.sp = { x: a.x, t: R.t }; break;
           case 'coin': { const Q = R.L.coins[a.i]; stars(Q.x, Q.y, 14, '#ffe060'); break; }
-          case 'cp': { const P = R.L.cps[a.i]; confetti(P.x, P.y - 2, 18); break; }
+          case 'cp': { const P = R.L.cps[a.i]; stars(P.x, P.y - 2, 14, '#dcdaff'); break; }
           case 'crumble': { const ti = R.L.crum[a.i]; debris(ti % R.L.W, (ti / R.L.W) | 0, '#a87a4a'); break; }
           case 'cratehit': { const K = R.L.crates[a.i]; dust(K.x, K.y1, 10, 1.6, 'rgba(200,150,90,.8)'); break; }
           case 'crash': {
@@ -1566,7 +1565,7 @@ const Dakrenner = (() => {
           }
           case 'fall': if (R.L.water) splash(S.x, R.L.H - 1.3); break;
           case 'respawn': rag.R = null; dust(S.x, S.y, 10, 1.2, 'rgba(255,255,255,.9)'); A.rot = 0; break;
-          case 'finish': confetti(S.x + 2, S.y - 3, 60); break;
+          case 'finish': WinGlans($('#drStage')); break;
           case 'flipland': if (a.perfect) stars(S.x, S.y - .8, 12, '#ffffff'); break;
           case 'bump': if (R.optShake) R.shake = Math.max(R.shake, .2); dust(S.x + (S.face || 1) * .3, S.y - .6, 4); break;
         }
@@ -1602,11 +1601,10 @@ const Dakrenner = (() => {
           if (P.l[i] <= 0) continue;
           if (!o.still) { P.l[i] -= dt; P.vy[i] += P.g[i] * 30 * dt; P.x[i] += P.vx[i] * dt; P.y[i] += P.vy[i] * dt; }
           const k = P.k[i], a = Math.max(0, P.l[i] / P.ml[i]);
-          g.globalAlpha = k === 3 ? Math.min(1, a * 2) : a; g.fillStyle = P.c[i];
+          g.globalAlpha = a; g.fillStyle = P.c[i];
           if (k === 0) { g.beginPath(); g.arc(P.x[i], P.y[i], P.s[i] * (1.6 - a * .6), 0, TAU); g.fill(); }
           else if (k === 1) g.fillRect(P.x[i] - P.s[i], P.y[i] - P.s[i], P.s[i] * 2, P.s[i] * 2);
           else if (k === 2) star(P.x[i], P.y[i], P.s[i], P.c[i]);
-          else if (k === 3) { g.save(); g.translate(P.x[i], P.y[i]); g.rotate(P.l[i] * 8); g.fillRect(-P.s[i], -P.s[i] * .5, P.s[i] * 2, P.s[i]); g.restore(); }
           else g.fillRect(P.x[i] - P.s[i], P.y[i] - P.s[i], P.s[i] * 2, P.s[i] * 2);
         }
         g.globalAlpha = 1;
