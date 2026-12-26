@@ -148,7 +148,7 @@
       else if (e.t === 'splash') { const lava = WD.wx === 'vonk'; K.sfx('Splash'); fx.bump(.7); fx.burst('dot', x, y, 44, 7, .13, lava ? ['#ffb347', '#ff5a2a'] : ['#bfefff', '#54c6e8', '#fff'], { dir: -Math.PI / 2, spread: 1.7, g: 13, life: 1 }); fx.ring(x, y, .3, 3, '#fff', .6); end(false, lava ? 'Te heet!' : 'Plons!', 'Neem meer vaart voor een gat in de weg.'); }
       else if (e.t === 'crash') { K.sfx('Bonk'); fx.bump(.8); fx.burst('smoke', x, y, 14, 3, .6, '#d9d9e6', { life: 1 }); end(false, 'Op zijn kop!', 'In de lucht kantel je de bus met Gas en Rem.'); }
       else if (e.t === 'empty') end(false, 'Laadbak leeg!', 'Rijd rustiger over de hobbels, dan blijven de pakjes liggen.');
-      else if (e.t === 'finish') { K.slowmo(.4); fx.confetti(V.x, -V.y - 1, 5, 1 / u); end(true, S.n === S.N ? 'Alles bezorgd!' : 'Bezorgd!', S.n === S.N ? '' : 'Drie sterren: breng alle pakjes heel over.'); }
+      else if (e.t === 'finish') { K.slowmo(.4); WinGlans($('#bkStage')); end(true, S.n === S.N ? 'Alles bezorgd!' : 'Bezorgd!', S.n === S.N ? '' : 'Drie sterren: breng alle pakjes heel over.'); }
     }
     S.ev.length = 0;
   }

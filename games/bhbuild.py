@@ -132,8 +132,6 @@ html.big-text #bhTools button small{font-size:13px}html.big-text #bhTools button
 html.big-text #bhTip{font-size:16.5px}
 #bh.land #bhTip{left:auto;right:12px;max-width:420px}
 #bhConf{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
-#bhConf i{position:absolute;top:-16px;border-radius:2px;animation:bhFall linear both;will-change:transform}
-@keyframes bhFall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx),calc(100vh + 30px)) rotate(var(--r));opacity:.85}}
 #bhHand{position:absolute;z-index:4;width:0;height:0;pointer-events:none;display:none}
 #bhHand.show{display:block}
 #bhHand::before{content:'👆';position:absolute;left:-6px;top:4px;font-size:40px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.45));animation:bhPoke 1s ease-in-out infinite}

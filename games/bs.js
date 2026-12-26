@@ -918,8 +918,8 @@ const Bellenschieter = (() => {
       at(tDone + .2, () => { if (G !== game || current !== 'bs') return; sfx('bsLose'); vibrate(40); mood = 'wow'; lanDirty = true; });
       at(tDone + 1, free(openEndless));
     } else if (S.won) {
-      at(tDone + .15, () => { if (G !== game || current !== 'bs') return; confetti(); sfx('bsWin'); vibrate(30); mood = 'wow'; lanDirty = true; requestDraw(); });
-      at(tDone + 1, free(openEnd));
+      at(tDone + .15, () => { if (G !== game || current !== 'bs') return; glans(); sfx('bsWin'); vibrate(30); mood = 'wow'; lanDirty = true; requestDraw(); });
+      at(tDone + 2.05, free(openEnd));
     } else {
       at(tDone + .3, () => { if (G !== game || current !== 'bs') return; sfx('bsLose'); vibrate(40); });
       at(tDone + .8, free(openLose));
@@ -954,12 +954,7 @@ const Bellenschieter = (() => {
     b.disabled = stats.inv.plus <= 0 && stats.coins < BOOST.plus.p;
     openModal('bsLoseEndModal');
   }
-  function confetti() {
-    const box = $('#bsConf'), cols = PAL.map(p => p.b); box.innerHTML = '';
-    for (let i = 0; i < 70; i++) { const e = document.createElement('i'), w = 6 + Math.random() * 6; e.style.cssText = `left:${(Math.random() * 100).toFixed(1)}%;width:${w.toFixed(0)}px;height:${(w * .55).toFixed(0)}px;background:${cols[i % cols.length]};animation-duration:${(2.2 + Math.random() * 1.4).toFixed(2)}s;animation-delay:${(Math.random() * .6).toFixed(2)}s;--dx:${((Math.random() - .5) * 80).toFixed(0)}px;--r:${(360 + Math.random() * 720).toFixed(0)}deg`; box.appendChild(e); }
-    clearTimeout(confT); confT = setTimeout(() => { box.innerHTML = ''; }, 4500);
-  }
-  let confT = 0;
+  const glans = () => WinGlans($('#bsConf'));
 
   /* ================= boosters ================= */
   function ensure(k) {

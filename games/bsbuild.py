@@ -127,8 +127,6 @@ html.big-text #bsTools button small{font-size:13px}html.big-text #bsTools button
 html.big-text #bsTip{font-size:16.5px}
 #bs.land #bsTip{left:auto;right:12px;max-width:380px}
 #bsConf{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
-#bsConf i{position:absolute;top:-16px;border-radius:2px;animation:bsFall linear both;will-change:transform}
-@keyframes bsFall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx),calc(100vh + 30px)) rotate(var(--r));opacity:.85}}
 #bsToast{position:absolute;left:50%;bottom:14px;z-index:6;transform:translate(-50%,10px);opacity:0;pointer-events:none;background:rgba(18,26,52,.95);color:#fff;padding:10px 16px;border-radius:14px;font-size:14.5px;line-height:1.35;max-width:88%;width:max-content;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.1);transition:opacity .2s,transform .2s}
 #bsToast.show{opacity:1;transform:translate(-50%,0)}
 #bsStartModal .sheet,#bsEndModal .sheet,#bsLoseEndModal .sheet{background:linear-gradient(180deg,#2a4fa8,#182f6a)}

@@ -1,0 +1,1 @@
+Een level gehaald? De confetti is vervangen door een stijlvoller effect: twee dunne linten van licht in de kleur van het spel kruisen elkaar en laten fijn, fonkelend stof achter. Het eindvenster wacht even, zodat je het effect rustig ziet.

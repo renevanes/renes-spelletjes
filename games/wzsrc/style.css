@@ -58,8 +58,6 @@ html.big-text #wzTiles button{width:44px;height:48px;font-size:24px}
 #wzToast.show{opacity:1;transform:translate(-50%,0)}
 html.big-text #wzToast{font-size:16.5px}
 #wzConf{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:55}
-#wzConf i{position:absolute;top:-16px;border-radius:2px;animation:wzFall linear both;will-change:transform}
-@keyframes wzFall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(var(--dx),calc(100vh + 30px)) rotate(var(--r));opacity:.85}}
 #wzStartModal,#wzEndModal{touch-action:manipulation}
 #wzStartModal .sheet,#wzEndModal .sheet{background:linear-gradient(180deg,#1f4766,#132d43)}
 #wzStartModal .sticky-actions{background:#132d43}

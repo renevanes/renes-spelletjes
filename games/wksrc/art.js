@@ -703,7 +703,6 @@
     function burst(x, y, n, kinds, sp = 1) { for (let i = 0; i < n; i++) { const a = -Math.PI * (.1 + Math.random() * .8), v = (2 + Math.random() * 4) * sp; parts.push({ k: kinds[i % kinds.length], x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: Math.random() * 6, vr: (Math.random() - .5) * 10, life: 0, max: 1.4 + Math.random() * .8, s: .7 + Math.random() * .5, col: ['#c9ccd6', '#ffcf3a', '#e8453c', '#9aa0b0'][i % 4] }); } }
     function puffs(x, y, n, col = 'rgba(200,200,210,') { for (let i = 0; i < n; i++) parts.push({ k: 'puff', x: x + (Math.random() - .5) * 1.2, y: y + (Math.random() - .5) * .6, vx: (Math.random() - .5) * .8, vy: -.4 - Math.random() * .6, life: 0, max: 1.2 + Math.random() * .8, s: .25 + Math.random() * .3, col }); }
     function drops(x, y, n, col = '#6ab4ff') { for (let i = 0; i < n; i++) { const a = -Math.PI * Math.random(), v = 1.5 + Math.random() * 3; parts.push({ k: 'drop', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0, max: .7, s: .08 + Math.random() * .06, col }); } }
-    function confetti(x, y, n) { for (let i = 0; i < n; i++) { const a = -Math.PI * (.2 + Math.random() * .6), v = 3 + Math.random() * 4; parts.push({ k: 'conf', x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: Math.random() * 6, vr: (Math.random() - .5) * 12, life: 0, max: 2.2, s: .12, col: ['#e8453c', '#ffcf3a', '#3a7ce8', '#3cb45a', '#ff7ab0'][i % 5] }); } }
     function stepParts(dt) {
       const k = dt / 1000;
       for (const p of parts) {
@@ -807,7 +806,7 @@
           case 'take': RS.takeIt = a.it; RS.takeT = t + 50; break;
           case 'break': puffs(m.x, (m.y || 8.2) - 1.5, 4); break;
           case 'boom': { const d = L._od.mach, bx = d.k === 'kraan' ? S.o.motor.x : d.k === 'worst' ? 8.1 : m.x, by = d.k === 'worst' ? 8.0 : d.k === 'kraan' ? 7 : (m.y || 8.2) - Math.min(2.5, d.h * .5); burst(bx, by, 26, ['bolt', 'spring', 'gear', 'bolt'], 1.1); puffs(bx, by, 10); RS.boomT = t; break; }
-          case 'cheer': confetti(W.x, W.y - 2, 30); break;
+          case 'cheer': WinGlans($('#wkStage')); break;
           case 'fx': {
             const k = a.k;
             if (k === 'pop') { const bx = L.final ? 8.5 + a.n * .6 : m.x - .7 + a.n * .7, by = L.final ? 3.95 : m.y - 3.3; burst(bx, by, 6, ['conf'], .6); }

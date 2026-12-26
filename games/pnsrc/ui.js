@@ -109,7 +109,7 @@
       else if (e.t === 'hole') { K.sfx('Hole'); blackP = { x: e.x, y: e.y, k: e.k, t: 0 }; fx.bump(.25); }
       else if (e.t === 'wave') { K.sfx('Wave'); for (let i = 0; i < 3; i++) fx.ring(0, 0, .5, 5 + i * 1.6, ['#6fd8ff', '#9a72ee', '#fff'][i], .6 + i * .15); fx.bump(.5); }
       else if (e.t === 'lost') { stat(); K.slowmo(.4); fx.bump(.7); K.finish({ win: false, stars: 0, score: S.score, title: e.shots ? 'Geen planeten meer' : 'Buiten de ring!', rows: rows(), text: e.shots ? `Maak ${goalText()} met ${LV.shots} planeten.` : 'Een planeet bleef te lang buiten de ring.' }); }
-      else if (e.t === 'won') { stat(); fx.confetti(0, H.RING * .9, H.RING * 1.6, 1 / u); K.finish({ win: true, score: S.score, stars: S.shots <= LV.three ? 3 : S.shots <= LV.two ? 2 : 1, title: 'Gelukt!', rows: rows(), text: S.shots <= LV.three ? '' : `Drie sterren: gebruik hooguit ${LV.three} planeten.` }); }
+      else if (e.t === 'won') { stat(); WinGlans($('#pnStage')); K.finish({ win: true, score: S.score, stars: S.shots <= LV.three ? 3 : S.shots <= LV.two ? 2 : 1, title: 'Gelukt!', rows: rows(), text: S.shots <= LV.three ? '' : `Drie sterren: gebruik hooguit ${LV.three} planeten.` }); }
     }
     S.ev.length = 0;
   }

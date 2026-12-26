@@ -92,6 +92,8 @@ Spelletjes is moving onto the shared base framework of Rene's apps, the *kern*, 
   canvas) and the `ReneGlyphs` svgs. Using a new emoji means drawing it there first (`tests/mobile.mjs` checks this).
   Style: thin lines of one weight (1.7 on a 24 grid), one solid detail per icon, colour only where it means something. Buttons are flat in
   the game's own `--accent` with `--on-accent` text; `--goud` is only for coins, stars and medals.
+- **Win effect** (Rene, 26-12-2026: confetti is too simple and childish): no confetti. Every game calls the shared `WinGlans(host)` in `index.html`, two ribbons of
+  light in the game's `--accent-rgb`; open the end dialog about 1.9 s later. `tests/winglans.mjs` checks every game that uses it.
 - Performance target: smooth on a mid-range Android phone (test with Playwright CPU throttling 6×, ≥ 50 fps, after ~30 s
   warm-up because the app pre-renders its sound bank after the first tap). Stop render loops when nothing moves.
 - Robustness: after undo/restart/resume rebuild the view from the logic state; animation timers must stay finite and

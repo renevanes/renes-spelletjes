@@ -155,8 +155,7 @@ const CijferSpel = (T, NAME) => {
     if (G.daily && !stats.daily[G.daily]) { stats.daily[G.daily] = t; stats.dailyWon++; const l = Object.keys(stats.daily).sort(); while (l.length > 60) delete stats.daily[l.shift()]; }
     store.set(T + '.stats', stats); G.res = { t, st, rec: !!prev && t < prev }; sel = -1; if (BIN) G.v = P.sol.slice(); render(); scr.classList.add('klaar');
     box.querySelectorAll('.cz-c').forEach(b => { const c = +b.dataset.c, i = b.querySelector('.in'); if (!i) return; i.style.animationDelay = (Math.floor(c / P.n) + c % P.n) * 45 + 'ms'; if (P.pic) i.style.background = PAL[P.pic[c]]; });
-    $i('Toast').classList.remove('show'); sfx('Win'); vibrate(30); const cl = ['#f2b632', '#ee8fb4', '#8cc6f2', '#8d6fd8', '#58a94f'];
-    $i('Conf').innerHTML = C.range(36).map(i => `<i style="left:${(Math.random() * 100).toFixed(1)}%;background:${cl[i % 5]};animation-duration:${(2 + Math.random() * 1.4).toFixed(2)}s;animation-delay:${(Math.random() * .5).toFixed(2)}s;--dx:${((Math.random() - .5) * 80).toFixed(0)}px;--r:${(360 + Math.random() * 720).toFixed(0)}deg"></i>`).join('');
+    $i('Toast').classList.remove('show'); sfx('Win'); vibrate(30); WinGlans($i('Conf'));
     endT = setTimeout(() => { if (G === g && current === T) openEnd(); }, 2100);
   }
   const picSvg = (p, col) => { const r = p.r || C.range(P.n).map(y => P.sol.slice(y * P.n, y * P.n + P.n).map(v => v ? '#' : '.').join('')), n = r.length; return `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" aria-hidden="true">${r.map((l, y) => [...l].map((q, x) => q === '.' ? '' : `<path fill="${PAL[q] || col}" d="M${x} ${y}h1v1h-1z"/>`).join('')).join('')}</svg>`; };

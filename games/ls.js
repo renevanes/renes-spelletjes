@@ -650,16 +650,7 @@ const Kleurbuisjes = (() => {
     for (let k = 0; k < n; k++) { const a = Math.random() * 6.28, s = (.5 + Math.random() * .9) * sc * 1.1, sz = (.16 + Math.random() * .14) * sc;
       fxEl('spark', x, y, .5 + Math.random() * .35, `width:${sz.toFixed(1)}px;height:${sz.toFixed(1)}px;color:${k % 3 ? col : '#fff8d0'};--dx:${(Math.cos(a) * s).toFixed(1)}px;--dy:${(Math.sin(a) * s - sc * .3).toFixed(1)}px`); }
   }
-  function confetti() {
-    const box = $('#lsConf'), cols = PAL.slice(0, 10).map(p => p[0]); box.innerHTML = '';
-    for (let i = 0; i < 48; i++) {
-      const e = document.createElement('i'), w = 7 + Math.random() * 6;
-      e.style.cssText = `left:${(Math.random() * 100).toFixed(1)}%;width:${w.toFixed(0)}px;height:${(w * .55).toFixed(0)}px;background:${cols[i % cols.length]};animation-duration:${(2.2 + Math.random() * 1.4).toFixed(2)}s;animation-delay:${(Math.random() * .6).toFixed(2)}s;--dx:${((Math.random() - .5) * 80).toFixed(0)}px;--r:${(360 + Math.random() * 720).toFixed(0)}deg`;
-      box.appendChild(e);
-    }
-    clearTimeout(confT); confT = setTimeout(() => { box.innerHTML = ''; }, 4500);
-  }
-  let confT = 0;
+  const glans = () => WinGlans($('#lsConf'));
 
   /* ================= game ================= */
   function snapshot() { return { T: S.T.map(t => t.slice()), hid: S.hid.map(h => h.slice()) }; }
@@ -811,8 +802,8 @@ const Kleurbuisjes = (() => {
     saveStats();
     G.res = { st, gift };
     const game = G, t = Math.max(now(), ...busyUntil);
-    at(t + .15, () => { if (G !== game || current !== 'ls') return; confetti(); sfx('lsWin'); vibrate(30); VT.filter(v => v.corked).slice(0, 4).forEach((v, k) => setTimeout(() => sparkleAt(v.i, '#fff3b0', 5, .1), k * 90)); });
-    at(t + 1.6, () => { if (G !== game || current !== 'ls') return; openEnd(); });
+    at(t + .15, () => { if (G !== game || current !== 'ls') return; glans(); sfx('lsWin'); vibrate(30); VT.filter(v => v.corked).slice(0, 4).forEach((v, k) => setTimeout(() => sparkleAt(v.i, '#fff3b0', 5, .1), k * 90)); });
+    at(t + 2.05, () => { if (G !== game || current !== 'ls') return; openEnd(); });
     requestDraw();
   }
   const fmtTime = s => { s = Math.round(s); return s >= 60 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : s + ' s'; };

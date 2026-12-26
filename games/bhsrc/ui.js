@@ -413,16 +413,7 @@
       fxEl('spark', x, y, .5 + Math.random() * .3, `width:${sz.toFixed(1)}px;height:${sz.toFixed(1)}px;color:${i % 3 ? col : '#fff6c0'};--dx:${(Math.cos(a) * s).toFixed(1)}px;--dy:${(Math.sin(a) * s).toFixed(1)}px`); }
   }
   function bang(x, y) { const z = LY.c * 1; fxEl('bang', x, y - .1, .55, `width:${z.toFixed(1)}px;height:${z.toFixed(1)}px;font-size:${(z * .42).toFixed(1)}px`, '!'); }
-  function confetti() {                                          // CSS confetti: moved by the compositor, the canvas stays still
-    const box = $('#bhConf'), cols = PAL.map(p => p.b); box.innerHTML = '';
-    for (let i = 0; i < 70; i++) {
-      const e = document.createElement('i'), w = 6 + Math.random() * 6;
-      e.style.cssText = `left:${(Math.random() * 100).toFixed(1)}%;width:${w.toFixed(0)}px;height:${(w * .55).toFixed(0)}px;background:${cols[i % cols.length]};animation-duration:${(2.2 + Math.random() * 1.4).toFixed(2)}s;animation-delay:${(Math.random() * .6).toFixed(2)}s;--dx:${((Math.random() - .5) * 80).toFixed(0)}px;--r:${(360 + Math.random() * 720).toFixed(0)}deg`;
-      box.appendChild(e);
-    }
-    clearTimeout(confT); confT = setTimeout(() => { box.innerHTML = ''; }, 4500);
-  }
-  let confT = 0;
+  const glans = () => WinGlans($('#bhConf'));
 
 
   /* ================= game ================= */
@@ -587,8 +578,8 @@
     stats.coins += coins; saveStats();
     G.res = { st, coins };
     const game = G, t = Math.max(doneAt, now());
-    at(t + .1, () => { if (G !== game || current !== 'bh') return; confetti(); sfx('bhWin'); vibrate(30); });
-    at(t + 1.5, () => { if (G !== game || current !== 'bh') return; openEnd(); });
+    at(t + .1, () => { if (G !== game || current !== 'bh') return; glans(); sfx('bhWin'); vibrate(30); });
+    at(t + 2, () => { if (G !== game || current !== 'bh') return; openEnd(); });
     requestDraw();
   }
   function openEnd() {

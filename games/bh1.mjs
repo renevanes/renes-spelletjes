@@ -296,12 +296,12 @@ if (!process.env.NOPERF) for (const audio of [false, true]) {
     ok(`6x CPU (${tag}): taps answered < 100 ms`, latS.length && latS[Math.floor(latS.length * .9)] < 100, `tap->drawn median ${latS[latS.length >> 1]?.toFixed(0)} ms, p90 ${latS[Math.floor(latS.length * .9)]?.toFixed(0)} ms, max ${latS[latS.length - 1]?.toFixed(0)} ms (${lat.length} taps)`);
     ok(`6x CPU (${tag}): driving / boarding animations >= 50 fps`, st1.fps >= 50, JSON.stringify(st1));
     if (!audio) {
-      // a fast player: the rest of the level at 4 taps per second, then the win confetti
+      // a fast player: the rest of the level at 4 taps per second, then the win effect
       const frW = recFrames(7000); await ev(pp, () => new Promise(res => { const s = __bh.levelOf(38).s.filter(v => !__bh.S.gone[v]); let i = 0; const go = () => { if (i < s.length) { __tapId(s[i++]); setTimeout(go, 250); } else res(); }; go(); })); const st2 = stat(await frW);
       ok('6x CPU: fast finish (4 taps/s, many buses on the move) >= 50 fps', st2.fps >= 50, JSON.stringify(st2));
       await waitFor(pp, () => __bh.G.over, 5000); const t0 = Date.now(); while (!(await ev(pp, () => document.querySelectorAll('#bhConf i').length)) && Date.now() - t0 < 60000) await pp.waitForTimeout(100);
       const st3 = stat(await recFrames(2500));
-      ok('6x CPU: win confetti >= 50 fps', st3.fps >= 50, JSON.stringify(st3));
+      ok('6x CPU: win effect >= 50 fps', st3.fps >= 50, JSON.stringify(st3));
     }
     await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 }); await pp.close();
   } catch (e) { ok('perf exception', false, e.stack); }
