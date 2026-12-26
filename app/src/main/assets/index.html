@@ -3761,6 +3761,80 @@ html.big-text #pd .pd-row{font-size:17.5px}html.big-text .pd-head b{font-size:18
 .pd-endstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}.pd-endstats div{padding:9px 4px;border-radius:15px;background:rgba(0,0,0,.22)}.pd-endstats b{display:block;font-size:19px}.pd-endstats small{font-size:12px;color:var(--muted)}
 /* ---------- einde Plaats Delict ---------- */
 
+/* ---------- Getallen wegstrepen (games/cijfer) ---------- */
+#gw,.modal[id^="gw"]{--accent:#ffc4b9;--accent-rgb:255,196,185;--c1:#8a3d4b;--c2:#3b1b27;--c3:#ffe9e4;--c4:#ffd9d2;--c5:#c2414f}
+.modal[id^="gw"]{--s1:#6d303e;--s2:#381a25;--muted:color-mix(in srgb,#ffc4b9 72%,#8a93a5)}
+
+/* ---------- Wolkenkrabbers (games/cijfer) ---------- */
+#wo,.modal[id^="wo"]{--accent:#d3ccff;--accent-rgb:211,204,255;--c1:#514997;--c2:#1f1b42;--c3:#cbd6ff;--c4:#d5d0ff;--c5:#5a4fc0}
+.modal[id^="wo"]{--s1:#423b80;--s2:#211d47;--muted:color-mix(in srgb,#d3ccff 72%,#8a93a5)}
+
+/* ---------- Sommen invullen (games/cijfer) ---------- */
+#si,.modal[id^="si"]{--accent:#b5d3ff;--accent-rgb:181,211,255;--c1:#2f5a9f;--c2:#152a50;--c3:#e3eeff;--c4:#c9ddfb;--c5:#2a62bd}
+.modal[id^="si"]{--s1:#28497f;--s2:#152a50;--muted:color-mix(in srgb,#b5d3ff 72%,#8a93a5)}
+
+/* ---------- Cijferpuzzels (gedeeld) ---------- */
+.cz{touch-action:manipulation;user-select:none;-webkit-user-select:none;background:radial-gradient(120% 70% at 50% 0,var(--c1),var(--c2) 70%)}
+.cz .topbar{background:none;gap:4px;padding:6px}.cz .topbar .iconbtn{flex:0 0 44px}.cz .topbar .iconbtn:first-child{font-size:28px!important}
+.cz-head{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}.cz-head b{font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cz-head small{font-size:12.5px;color:rgba(255,255,255,.75);white-space:nowrap}
+.cz-pill{padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.13);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+.cz-main{position:relative;flex:1;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.cz-stage{flex:1;min-height:0;min-width:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cz-side{flex:none;display:flex;flex-direction:column;gap:10px;width:100%;max-width:560px;margin:0 auto;padding:4px 10px calc(14px + env(safe-area-inset-bottom))}
+.cz-tools{display:flex;gap:8px}.cz-modes{flex:1;display:flex;padding:3px;border-radius:15px;background:rgba(0,0,0,.24)}
+.cz-modes button{flex:1;min-width:0;min-height:46px;padding:0 4px;border-radius:12px;color:rgba(255,255,255,.85);font-size:15px;font-weight:600;white-space:nowrap}.cz-modes button.on{background:var(--accent);color:var(--on-accent)}
+.cz-undo{flex:0 0 54px;min-height:52px;border-radius:15px;background:rgba(0,0,0,.24);font-size:20px}.cz-undo:disabled{opacity:.4}
+.cz-keys{display:flex;gap:7px}.cz-keys button{flex:1;min-width:0;height:54px;border-radius:15px;background:rgba(255,255,255,.14);color:#fff;font-size:23px;font-weight:700}
+.cz-keys.twee{display:grid;grid-template-columns:repeat(5,1fr)}.cz-keys button:active{background:rgba(255,255,255,.3)}.cz-keys button.uit{opacity:.35}.cz-keys button.on{background:var(--accent);color:var(--on-accent)}
+.cz-box{display:grid;touch-action:none}.cz-box>*{position:relative;min-width:0;min-height:0;padding:0;border:0;border-radius:0;background:none;-webkit-tap-highlight-color:transparent}
+.cz-k{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px!important;color:#fff;font-size:var(--fs);line-height:1.1;font-variant-numeric:tabular-nums;font-weight:700}
+.cz-k b{font-weight:800}.cz-k small{font-size:12px;font-weight:600;opacity:.8;white-space:nowrap}.cz-k.hl{background:rgba(255,255,255,.13)}
+.cz-k.ok{color:#9be8a8}.cz-k.bad{color:#ffb0a8}.cz-k.bad::after{content:'';position:absolute;left:50%;bottom:2px;width:16px;height:3px;margin-left:-8px;border-radius:3px;background:#ff8578}
+.cz-c .in{position:absolute;inset:2.5px;display:flex;align-items:center;justify-content:center;border-radius:22%;background:#f8f9fd;color:#1c2740;box-shadow:0 2px 0 rgba(0,0,0,.2);overflow:hidden;transition:background .12s}
+.cz-c b{position:relative;font-size:calc(var(--cs)*.5);line-height:1;font-weight:700;font-variant-numeric:tabular-nums}
+.cz-c.lijn .in{background:var(--c3)}.cz-c.vast .in{background:var(--c4)}.cz-c.vast b{font-weight:800}.cz-si .cz-c:not(.vast) b{color:var(--c5)}
+.cz-c.sel .in{box-shadow:0 0 0 3px var(--accent),0 0 0 5px rgba(0,0,0,.35)}.cz-c.sel{z-index:3}.cz-c.gelijk:not(.sel) .in{box-shadow:0 0 0 2px var(--accent)}.cz-c.wijs{z-index:3}
+.cz-c.wijs .in,.cz-vk .cz-c.wijs::after{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--c5)}.cz-c.dup b,.cz-si .cz-c.dup b{color:#c92a3a!important}.cz-c.dup .in{background:#ffdcdc}
+.cz-box>button:focus-visible{outline:3px solid #fff;outline-offset:-2px}
+.cz-c .nt{display:grid;grid-template-columns:repeat(3,1fr);width:86%;text-align:center}.cz-c .nt i{font:600 max(10px,calc(var(--cs)*.22))/1.15 system-ui,sans-serif;color:#51607e}
+/* wegstrepen */
+.cz-gw .cz-c.v0 .in{background:rgba(255,255,255,.12);box-shadow:none}.cz-gw .cz-c.v0 b{color:rgba(255,255,255,.5);font-weight:500}.cz-gw .cz-c.v0 .in::after{content:'';position:absolute;left:16%;right:16%;top:50%;height:3px;margin-top:-1.5px;border-radius:3px;background:var(--accent);transform:rotate(-38deg)}
+.cz-gw .cz-c.v1 .in::after{content:'';position:absolute;inset:11%;border:2.5px solid var(--c5);border-radius:50%}
+/* wolkenkrabbers */
+.cz-wo .cz-c .in{background:#e4e6fb}.cz-wo .cz-c.lijn .in{background:var(--c3)}.cz-wo .cz-c.dup .in{background:#ffdcdc}
+.tor{position:absolute;right:9%;width:36%;bottom:0;height:calc(6% + var(--h)*82%);border-radius:4px 4px 0 0;background:repeating-linear-gradient(0deg,transparent 0 5px,rgba(255,255,255,.55) 5px 7.5px),linear-gradient(90deg,#7a72d0 50%,#5f57b8 50%)}
+.cz-wo .cz-c .in b{position:absolute;left:0;width:56%;text-align:center;font-size:calc(var(--cs)*.44);font-weight:800}
+.cz-wo .cz-c.sel .tor,.cz-wo .cz-c.gelijk .tor{filter:saturate(1.35)}
+/* vakjes kleuren */
+.cz-vk .cz-c{background:#f6f8f1;box-shadow:inset -1px -1px 0 #c3ccb8}.cz-vk .cz-c.vr{box-shadow:inset -2px 0 0 #7d8b72,inset 0 -1px 0 #c3ccb8}.cz-vk .cz-c.vb{box-shadow:inset 0 -2px 0 #7d8b72,inset -1px 0 0 #c3ccb8}.cz-vk .cz-c.vr.vb{box-shadow:inset -2px -2px 0 #7d8b72}
+.cz-vk .cz-c.lijn{background:#dff0d3}.cz-vk .cz-c .in{inset:1px 2px 2px 1px;border-radius:3px;background:#2f6b3a;box-shadow:none}.cz-vk .cz-c.wijs::after{content:'';position:absolute;inset:3px;border-radius:3px;box-shadow:0 0 0 2.5px #e08a2e}
+.kr::before,.kr::after{content:'';position:absolute;left:50%;top:50%;width:46%;height:2px;margin:-1px 0 0 -23%;border-radius:2px;background:#8b9780;transform:rotate(45deg)}.kr::after{transform:rotate(-45deg)}
+.cz-vk .cz-k{gap:0 .34em;font-weight:700;border-radius:8px!important}.cz-vk .cz-k i{font-style:normal}.cz-vk .cz-k.rij{flex-direction:row;justify-content:flex-end;padding-right:6px}.cz-vk .cz-k.kol{justify-content:flex-end;padding-bottom:4px}.cz-vk .cz-k.ok{color:rgba(255,255,255,.42)}
+/* opgelost */
+.klaar .cz-c .in{animation:czPop .5s cubic-bezier(.3,1.5,.5,1) backwards}.klaar .cz-vk .cz-c,.klaar .cz-vk .cz-c.vr,.klaar .cz-vk .cz-c.vb{box-shadow:none;transition:box-shadow .5s}.klaar .cz-vk .cz-c .in{inset:0;border-radius:0}.klaar .kr{opacity:0}
+@keyframes czPop{from{transform:scale(.55)}}@keyframes czShake{25%{transform:translateX(-5px)}60%{transform:translateX(5px)}}.cz-shake{animation:czShake .35s}
+.cz-hint{position:absolute;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:20;padding:16px;border-radius:22px;background:#fbfbff;color:#1c2740;box-shadow:0 10px 34px rgba(0,0,0,.5);transform:translateY(calc(100% + 30px));visibility:hidden;transition:transform .25s,visibility .25s;max-height:60%;overflow-y:auto}.cz-hint.show{transform:none;visibility:visible}
+.cz-hint>b{font-size:17px}.cz-hint p{margin:6px 0 0;font-size:15px;line-height:1.4;color:#1c2740}.cz-hb{display:flex;gap:8px;margin-top:14px}.cz-hb button{flex:1;min-height:46px;border-radius:15px;background:rgba(28,39,64,.1);color:#1c2740;font-weight:700;font-size:15px}.cz-hb button.primary{background:var(--c5);color:#fff}
+.cz-toast{position:absolute;left:50%;bottom:20px;z-index:30;transform:translate(-50%,10px);opacity:0;pointer-events:none;width:max-content;max-width:88%;padding:11px 17px;border-radius:17px;background:rgba(14,18,32,.95);color:#fff;font-size:14.5px;line-height:1.35;text-align:center;transition:opacity .2s,transform .2s}.cz-toast.show{opacity:1;transform:translate(-50%,0)}
+.cz-conf{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:25}.cz-conf i{position:absolute;top:-16px;width:10px;height:6px;border-radius:2px;animation:czFall linear both}@keyframes czFall{to{transform:translate(var(--dx),calc(100vh + 30px)) rotate(var(--r))}}
+.cz.land .cz-main{flex-direction:row}.cz.land .cz-side{width:min(42%,340px);margin:0;padding:4px 14px 10px 4px;justify-content:center}.cz.land .topbar{min-height:44px;padding:2px 6px}.cz.land .cz-hint{left:auto;width:min(46%,400px);max-height:94%}.cz.land .cz-keys button{height:48px}.cz.land .cz-keys:not(.twee){display:grid;grid-template-columns:repeat(4,1fr)}
+/* vensters */
+.czm .sheet{background:linear-gradient(var(--s1),var(--s2))}.czm .sticky-actions{background:var(--s2)}.czm .wz-daily{background:rgba(var(--accent-rgb),.14);border-color:rgba(var(--accent-rgb),.35)}
+.czm .seg.cz-lv button{min-width:0;font-size:13.5px;padding:9px 2px}
+.cz-levels{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin:0 0 14px}.cz-levels button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:54px;padding:4px 0;border-radius:15px;background:rgba(var(--accent-rgb),.2);color:var(--ink);font-size:17px;font-weight:800}
+.cz-levels button.next{background:var(--accent);color:var(--on-accent)}.cz-levels small{font-size:11px;letter-spacing:-1px;line-height:1.2}.cz-levels svg{width:30px;height:30px;padding:2px;border-radius:6px;background:#f6f8f1}.cz-levels i,.cz-stars i{font-style:normal;opacity:.3}.cz-levels i.on,.cz-stars i.on{color:var(--goud);opacity:1}
+@media (orientation:landscape){.cz-levels{grid-template-columns:repeat(8,1fr)}}
+.cz-stars{margin:0 0 6px;font-size:34px;line-height:1;text-align:center}.cz-pic{margin:0 auto 10px;width:min(190px,34vh);padding:10px;border-radius:20px;background:#f6f8f1}.cz-pic[hidden]{display:none}.cz-pic svg{display:block;width:100%}
+.modal.show .cz-pic{animation:embleem .45s cubic-bezier(.3,1.5,.5,1)}
+.cz-endstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 14px}.cz-endstats div{padding:9px 4px;border-radius:15px;background:rgba(0,0,0,.22)}.cz-endstats b{display:block;font-size:19px}.cz-endstats small{font-size:12px;color:var(--muted)}
+.cz-mini{justify-content:center;margin:10px auto 4px;pointer-events:none}.cz-ex{margin:0 0 8px!important;font-size:12.5px!important;text-align:center}.cz-uitleg ul{margin:6px 0 14px;padding-left:20px;text-align:left;font-size:15px;line-height:1.45;color:var(--muted)}.cz-uitleg li{margin-bottom:5px}.cz-uitleg li b{color:#fff}
+.cz-uitleg .cz-c b{color:#1c2740}
+html.big-text .cz-head b{font-size:18px}html.big-text .cz-head small{font-size:14px}html.big-text .cz-hint p,html.big-text .cz-toast,html.big-text .cz-uitleg ul{font-size:17px}html.big-text .cz-modes button{font-size:16px}
+/* ---------- einde cijferpuzzels ---------- */
+/* ---------- Vakjes kleuren (games/cijfer) ---------- */
+#vk,.modal[id^="vk"]{--accent:#c4ecb2;--accent-rgb:196,236,178;--c1:#3b7048;--c2:#182f20;--c3:#dff0d3;--c4:#dff0d3;--c5:#2f7a43}
+.modal[id^="vk"]{--s1:#315f3d;--s2:#193122;--muted:color-mix(in srgb,#c4ecb2 72%,#8a93a5)}
+
 </style>
 </head>
 <body>
@@ -4030,6 +4104,38 @@ html.big-text #pd .pd-row{font-size:17.5px}html.big-text .pd-head b{font-size:18
       <div>
         <h2>Plaats Delict</h2>
         <p>Zet iedereen op zijn plek en ontmasker de dader</p>
+      </div>
+      <span class="badge">Doorgaan</span>
+    </button>
+    <button class="tile" id="tileGw">
+      <div class="art"><img class="tile-img" id="artGw" alt=""></div>
+      <div>
+        <h2>Getallen wegstrepen</h2>
+        <p>Streep weg wat er te veel is</p>
+      </div>
+      <span class="badge">Doorgaan</span>
+    </button>
+    <button class="tile" id="tileWo">
+      <div class="art"><img class="tile-img" id="artWo" alt=""></div>
+      <div>
+        <h2>Wolkenkrabbers</h2>
+        <p>Hoeveel torens zie je vanaf de rand?</p>
+      </div>
+      <span class="badge">Doorgaan</span>
+    </button>
+    <button class="tile" id="tileSi">
+      <div class="art"><img class="tile-img" id="artSi" alt=""></div>
+      <div>
+        <h2>Sommen invullen</h2>
+        <p>Maak elke rij en kolom kloppend</p>
+      </div>
+      <span class="badge">Doorgaan</span>
+    </button>
+    <button class="tile" id="tileVk">
+      <div class="art"><img class="tile-img" id="artVk" alt=""></div>
+      <div>
+        <h2>Vakjes kleuren</h2>
+        <p>Kleur het verborgen plaatje</p>
       </div>
       <span class="badge">Doorgaan</span>
     </button>
@@ -4665,6 +4771,88 @@ html.big-text #pd .pd-row{font-size:17.5px}html.big-text .pd-head b{font-size:18
     <div id="pdHintBox" role="status"></div>
     <div id="pdConf"></div>
     <div id="pdToast" role="status"></div>
+  </div>
+</section>
+
+<!-- ============ GETALLEN WEGSTREPEN ============ -->
+<section id="gw" class="screen cz">
+  <div class="topbar">
+    <button class="iconbtn" id="gwBack" aria-label="Terug">‹</button>
+    <div class="cz-head"><b id="gwTitle">Getallen wegstrepen</b><small id="gwSub"></small></div>
+    <span class="cz-pill" id="gwClock" aria-label="Tijd">0:00</span>
+    <button class="iconbtn" id="gwHint" aria-label="Hint">💡</button>
+    <button class="iconbtn" id="gwMenu" aria-label="Menu">☰</button>
+  </div>
+  <div class="cz-main">
+    <div class="cz-stage" id="gwStage"><div class="cz-box" id="gwBox"></div></div>
+    <div class="cz-side" id="gwSide">
+      <div class="cz-tools"><div class="cz-modes" role="group" aria-label="Wat een tik doet"><button data-m="0">✕ Wegstrepen</button><button data-m="1">○ Houden</button></div><button class="cz-undo" id="gwUndo" aria-label="Ongedaan maken">↶</button></div>
+    </div>
+    <div class="cz-hint" id="gwHintbox" role="status"></div>
+    <div class="cz-conf" id="gwConf"></div>
+    <div class="cz-toast" id="gwToast" role="status"></div>
+  </div>
+</section>
+
+<!-- ============ WOLKENKRABBERS ============ -->
+<section id="wo" class="screen cz">
+  <div class="topbar">
+    <button class="iconbtn" id="woBack" aria-label="Terug">‹</button>
+    <div class="cz-head"><b id="woTitle">Wolkenkrabbers</b><small id="woSub"></small></div>
+    <span class="cz-pill" id="woClock" aria-label="Tijd">0:00</span>
+    <button class="iconbtn" id="woHint" aria-label="Hint">💡</button>
+    <button class="iconbtn" id="woMenu" aria-label="Menu">☰</button>
+  </div>
+  <div class="cz-main">
+    <div class="cz-stage" id="woStage"><div class="cz-box" id="woBox"></div></div>
+    <div class="cz-side" id="woSide">
+      <div class="cz-tools"><div class="cz-modes" role="group" aria-label="Wat een tik doet"><button data-m="put">Hoogte</button><button data-m="note">✎ Potlood</button></div><button class="cz-undo" id="woUndo" aria-label="Ongedaan maken">↶</button></div>
+      <div class="cz-keys" id="woKeys"></div>
+    </div>
+    <div class="cz-hint" id="woHintbox" role="status"></div>
+    <div class="cz-conf" id="woConf"></div>
+    <div class="cz-toast" id="woToast" role="status"></div>
+  </div>
+</section>
+
+<!-- ============ SOMMEN INVULLEN ============ -->
+<section id="si" class="screen cz">
+  <div class="topbar">
+    <button class="iconbtn" id="siBack" aria-label="Terug">‹</button>
+    <div class="cz-head"><b id="siTitle">Sommen invullen</b><small id="siSub"></small></div>
+    <span class="cz-pill" id="siClock" aria-label="Tijd">0:00</span>
+    <button class="iconbtn" id="siHint" aria-label="Hint">💡</button>
+    <button class="iconbtn" id="siMenu" aria-label="Menu">☰</button>
+  </div>
+  <div class="cz-main">
+    <div class="cz-stage" id="siStage"><div class="cz-box" id="siBox"></div></div>
+    <div class="cz-side" id="siSide">
+      <div class="cz-tools"><div class="cz-modes" role="group" aria-label="Wat een tik doet"><button data-m="put">Cijfer</button><button data-m="note">✎ Potlood</button></div><button class="cz-undo" id="siUndo" aria-label="Ongedaan maken">↶</button></div>
+      <div class="cz-keys" id="siKeys"></div>
+    </div>
+    <div class="cz-hint" id="siHintbox" role="status"></div>
+    <div class="cz-conf" id="siConf"></div>
+    <div class="cz-toast" id="siToast" role="status"></div>
+  </div>
+</section>
+
+<!-- ============ VAKJES KLEUREN ============ -->
+<section id="vk" class="screen cz">
+  <div class="topbar">
+    <button class="iconbtn" id="vkBack" aria-label="Terug">‹</button>
+    <div class="cz-head"><b id="vkTitle">Vakjes kleuren</b><small id="vkSub"></small></div>
+    <span class="cz-pill" id="vkClock" aria-label="Tijd">0:00</span>
+    <button class="iconbtn" id="vkHint" aria-label="Hint">💡</button>
+    <button class="iconbtn" id="vkMenu" aria-label="Menu">☰</button>
+  </div>
+  <div class="cz-main">
+    <div class="cz-stage" id="vkStage"><div class="cz-box" id="vkBox"></div></div>
+    <div class="cz-side" id="vkSide">
+      <div class="cz-tools"><div class="cz-modes" role="group" aria-label="Wat een tik doet"><button data-m="1">■ Kleuren</button><button data-m="0">✕ Kruisje</button></div><button class="cz-undo" id="vkUndo" aria-label="Ongedaan maken">↶</button></div>
+    </div>
+    <div class="cz-hint" id="vkHintbox" role="status"></div>
+    <div class="cz-conf" id="vkConf"></div>
+    <div class="cz-toast" id="vkToast" role="status"></div>
   </div>
 </section>
 
@@ -5565,6 +5753,182 @@ html.big-text #pd .pd-row{font-size:17.5px}html.big-text .pd-head b{font-size:18
   </div>
 </div>
 
+<div class="modal czm" id="gwStartModal">
+  <div class="sheet">
+    <div class="wz-hero"><img id="gwHeroImg" alt=""><div><h3>Getallen wegstrepen</h3><small>Streep weg tot elke rij en kolom klopt</small></div></div>
+    <button id="gwCont" class="wz-cont" hidden></button>
+    <div class="seg cz-lv" id="gwLv"></div>
+    <div class="opt-label" id="gwLbl" style="margin-top:12px"></div>
+    <div class="cz-levels" id="gwNos"></div>
+    <button id="gwDaily" class="wz-daily"></button>
+    <button id="gwFree" class="wz-daily"></button>
+    <details class="wz-help"><summary>Hoe speel je?</summary><div class="cz-uitleg" data-cz="gw" data-all="1"></div></details>
+    <div id="gwOpts"></div>
+    <div class="stats" id="gwStats"></div>
+    <div class="row sticky-actions"><button class="btn" id="gwStartBack">Menu</button><button class="btn primary" id="gwGo">Spelen ▶</button></div>
+  </div>
+</div>
+<div class="modal center czm" id="gwHelpModal">
+  <div class="sheet">
+    <h3>Zo werkt het</h3>
+    <div class="cz-uitleg" data-cz="gw"></div>
+    <div class="row"><button class="btn primary" id="gwHelpGo">Beginnen ▶</button></div>
+  </div>
+</div>
+<div class="modal center czm" id="gwPauseModal">
+  <div class="sheet">
+    <div class="pz-kop"><img data-gi="gw" alt=""><div><h3>Pauze</h3><p id="gwPInfo"></p></div></div>
+    <div class="col">
+      <button class="btn primary" id="gwPResume">▶ Verder</button>
+      <div class="row"><button class="btn" id="gwPRestart">↻ Opnieuw</button><button class="btn" id="gwPList">Puzzels</button><button class="btn" id="gwPQuit">Stoppen</button></div>
+      <details class="wz-help"><summary>Spelregels</summary><div class="cz-uitleg" data-cz="gw" data-all="1"></div></details>
+      <div id="gwPOpts"></div>
+    </div>
+  </div>
+</div>
+<div class="modal center czm" id="gwEndModal">
+  <div class="sheet">
+    <div class="cz-pic" id="gwEndPic" hidden></div>
+    <h3 id="gwEndTitle">Opgelost!</h3>
+    <div class="cz-stars" id="gwEndStars"></div>
+    <p id="gwEndText"></p>
+    <div class="cz-endstats" id="gwEndStats"></div>
+    <div class="row"><button class="btn primary" id="gwEndNext">Volgende ▶</button><button class="btn" id="gwEndMenu">Puzzels</button></div>
+  </div>
+</div>
+
+<div class="modal czm" id="woStartModal">
+  <div class="sheet">
+    <div class="wz-hero"><img id="woHeroImg" alt=""><div><h3>Wolkenkrabbers</h3><small>Zet de torens zo neer dat je er precies genoeg ziet</small></div></div>
+    <button id="woCont" class="wz-cont" hidden></button>
+    <div class="seg cz-lv" id="woLv"></div>
+    <div class="opt-label" id="woLbl" style="margin-top:12px"></div>
+    <div class="cz-levels" id="woNos"></div>
+    <button id="woDaily" class="wz-daily"></button>
+    <button id="woFree" class="wz-daily"></button>
+    <details class="wz-help"><summary>Hoe speel je?</summary><div class="cz-uitleg" data-cz="wo" data-all="1"></div></details>
+    <div id="woOpts"></div>
+    <div class="stats" id="woStats"></div>
+    <div class="row sticky-actions"><button class="btn" id="woStartBack">Menu</button><button class="btn primary" id="woGo">Spelen ▶</button></div>
+  </div>
+</div>
+<div class="modal center czm" id="woHelpModal">
+  <div class="sheet">
+    <h3>Zo werkt het</h3>
+    <div class="cz-uitleg" data-cz="wo"></div>
+    <div class="row"><button class="btn primary" id="woHelpGo">Beginnen ▶</button></div>
+  </div>
+</div>
+<div class="modal center czm" id="woPauseModal">
+  <div class="sheet">
+    <div class="pz-kop"><img data-gi="wo" alt=""><div><h3>Pauze</h3><p id="woPInfo"></p></div></div>
+    <div class="col">
+      <button class="btn primary" id="woPResume">▶ Verder</button>
+      <div class="row"><button class="btn" id="woPRestart">↻ Opnieuw</button><button class="btn" id="woPList">Puzzels</button><button class="btn" id="woPQuit">Stoppen</button></div>
+      <details class="wz-help"><summary>Spelregels</summary><div class="cz-uitleg" data-cz="wo" data-all="1"></div></details>
+      <div id="woPOpts"></div>
+    </div>
+  </div>
+</div>
+<div class="modal center czm" id="woEndModal">
+  <div class="sheet">
+    <div class="cz-pic" id="woEndPic" hidden></div>
+    <h3 id="woEndTitle">Opgelost!</h3>
+    <div class="cz-stars" id="woEndStars"></div>
+    <p id="woEndText"></p>
+    <div class="cz-endstats" id="woEndStats"></div>
+    <div class="row"><button class="btn primary" id="woEndNext">Volgende ▶</button><button class="btn" id="woEndMenu">Puzzels</button></div>
+  </div>
+</div>
+
+<div class="modal czm" id="siStartModal">
+  <div class="sheet">
+    <div class="wz-hero"><img id="siHeroImg" alt=""><div><h3>Sommen invullen</h3><small>Vul cijfers in tot elke rij en kolom klopt</small></div></div>
+    <button id="siCont" class="wz-cont" hidden></button>
+    <div class="seg cz-lv" id="siLv"></div>
+    <div class="opt-label" id="siLbl" style="margin-top:12px"></div>
+    <div class="cz-levels" id="siNos"></div>
+    <button id="siDaily" class="wz-daily"></button>
+    <button id="siFree" class="wz-daily"></button>
+    <details class="wz-help"><summary>Hoe speel je?</summary><div class="cz-uitleg" data-cz="si" data-all="1"></div></details>
+    <div id="siOpts"></div>
+    <div class="stats" id="siStats"></div>
+    <div class="row sticky-actions"><button class="btn" id="siStartBack">Menu</button><button class="btn primary" id="siGo">Spelen ▶</button></div>
+  </div>
+</div>
+<div class="modal center czm" id="siHelpModal">
+  <div class="sheet">
+    <h3>Zo werkt het</h3>
+    <div class="cz-uitleg" data-cz="si"></div>
+    <div class="row"><button class="btn primary" id="siHelpGo">Beginnen ▶</button></div>
+  </div>
+</div>
+<div class="modal center czm" id="siPauseModal">
+  <div class="sheet">
+    <div class="pz-kop"><img data-gi="si" alt=""><div><h3>Pauze</h3><p id="siPInfo"></p></div></div>
+    <div class="col">
+      <button class="btn primary" id="siPResume">▶ Verder</button>
+      <div class="row"><button class="btn" id="siPRestart">↻ Opnieuw</button><button class="btn" id="siPList">Puzzels</button><button class="btn" id="siPQuit">Stoppen</button></div>
+      <details class="wz-help"><summary>Spelregels</summary><div class="cz-uitleg" data-cz="si" data-all="1"></div></details>
+      <div id="siPOpts"></div>
+    </div>
+  </div>
+</div>
+<div class="modal center czm" id="siEndModal">
+  <div class="sheet">
+    <div class="cz-pic" id="siEndPic" hidden></div>
+    <h3 id="siEndTitle">Opgelost!</h3>
+    <div class="cz-stars" id="siEndStars"></div>
+    <p id="siEndText"></p>
+    <div class="cz-endstats" id="siEndStats"></div>
+    <div class="row"><button class="btn primary" id="siEndNext">Volgende ▶</button><button class="btn" id="siEndMenu">Puzzels</button></div>
+  </div>
+</div>
+
+<div class="modal czm" id="vkStartModal">
+  <div class="sheet">
+    <div class="wz-hero"><img id="vkHeroImg" alt=""><div><h3>Vakjes kleuren</h3><small>Volg de cijfers en ontdek het plaatje</small></div></div>
+    <button id="vkCont" class="wz-cont" hidden></button>
+    <div class="seg cz-lv" id="vkLv"></div>
+    <div class="opt-label" id="vkLbl" style="margin-top:12px"></div>
+    <div class="cz-levels" id="vkNos"></div>
+    <button id="vkDaily" class="wz-daily"></button>
+    <button id="vkFree" class="wz-daily"></button>
+    <details class="wz-help"><summary>Hoe speel je?</summary><div class="cz-uitleg" data-cz="vk" data-all="1"></div></details>
+    <div id="vkOpts"></div>
+    <div class="stats" id="vkStats"></div>
+    <div class="row sticky-actions"><button class="btn" id="vkStartBack">Menu</button><button class="btn primary" id="vkGo">Spelen ▶</button></div>
+  </div>
+</div>
+<div class="modal center czm" id="vkHelpModal">
+  <div class="sheet">
+    <h3>Zo werkt het</h3>
+    <div class="cz-uitleg" data-cz="vk"></div>
+    <div class="row"><button class="btn primary" id="vkHelpGo">Beginnen ▶</button></div>
+  </div>
+</div>
+<div class="modal center czm" id="vkPauseModal">
+  <div class="sheet">
+    <div class="pz-kop"><img data-gi="vk" alt=""><div><h3>Pauze</h3><p id="vkPInfo"></p></div></div>
+    <div class="col">
+      <button class="btn primary" id="vkPResume">▶ Verder</button>
+      <div class="row"><button class="btn" id="vkPRestart">↻ Opnieuw</button><button class="btn" id="vkPList">Puzzels</button><button class="btn" id="vkPQuit">Stoppen</button></div>
+      <details class="wz-help"><summary>Spelregels</summary><div class="cz-uitleg" data-cz="vk" data-all="1"></div></details>
+      <div id="vkPOpts"></div>
+    </div>
+  </div>
+</div>
+<div class="modal center czm" id="vkEndModal">
+  <div class="sheet">
+    <div class="cz-pic" id="vkEndPic" hidden></div>
+    <h3 id="vkEndTitle">Opgelost!</h3>
+    <div class="cz-stars" id="vkEndStars"></div>
+    <p id="vkEndText"></p>
+    <div class="cz-endstats" id="vkEndStats"></div>
+    <div class="row"><button class="btn primary" id="vkEndNext">Volgende ▶</button><button class="btn" id="vkEndMenu">Puzzels</button></div>
+  </div>
+</div>
+
 <div class="modal" id="zsStartModal">
   <div class="sheet">
     <h3>⚓ Zeeslag</h3>
@@ -5898,6 +6262,7 @@ html.big-text #pd .pd-row{font-size:17.5px}html.big-text .pd-head b{font-size:18
     "bv",
     "dr",
     "gg",
+    "gw",
     "kb",
     "kj",
     "kp",
@@ -5912,19 +6277,22 @@ html.big-text #pd .pd-row{font-size:17.5px}html.big-text .pd-head b{font-size:18
     "rk",
     "rs",
     "sd",
+    "si",
     "sm",
     "sw",
     "td",
     "vd",
+    "vk",
     "wb",
     "wk",
+    "wo",
     "wq",
     "wz",
     "zr",
     "zs",
   ];
   // Backups without a "games" list (before 1.121) never held these games: restoring one must not erase their progress.
-  const missingBefore = ["bk", "dr", "lg", "pd", "pn", "sw", "wk", "wz", "zr"];
+  const missingBefore = ["bk", "dr", "gw", "lg", "pd", "pn", "si", "sw", "vk", "wk", "wo", "wz", "zr"];
   const allowed = new Set(
     games
       .flatMap((g) =>
@@ -6110,6 +6478,18 @@ html.big-text #pd .pd-row{font-size:17.5px}html.big-text .pd-head b{font-size:18
           numbers(v.val, 81, 0, 9) &&
           numbers(v.notes, 81, 0, 1023) &&
           num(v.time)
+        );
+      case "si.save":
+      case "gw.save":
+      case "wo.save":
+      case "vk.save":
+        return (
+          object(v.P) &&
+          v.P.t === name.slice(0, 2) &&
+          array(v.P.sol) &&
+          array(v.P.clue) &&
+          object(v.G) &&
+          array(v.G.v)
         );
       case "pd.save":
         return object(v.P) && object(v.G) && array(v.P.sol) && array(v.G.at);
@@ -6504,7 +6884,7 @@ html.big-text #pd .pd-row{font-size:17.5px}html.big-text .pd-head b{font-size:18
     );
   const categories = {
     cards: ["patience", "klaverjas", "wb", "wz"],
-    puzzles: ["pd", "sd", "ms", "mj", "ls", "bh", "sm", "kb", "wq", "lg", "wz", "pn", "wk"],
+    puzzles: ["si", "gw", "wo", "vk", "pd", "sd", "ms", "mj", "ls", "bh", "sm", "kb", "wq", "lg", "wz", "pn", "wk"],
     action: ["td", "airhockey", "pf", "rs", "bs", "kp", "bv", "gg", "vd", "pn", "bk", "sw", "dr"],
     strategy: ["rk", "td", "zs", "klaverjas", "wb", "zr"],
     multiplayer: ["rk", "airhockey", "zs", "wb", "vd"],
@@ -7915,6 +8295,42 @@ const Music = (() => {
       });
       melody(a, { chords: ch, root: K + 12, scale: 'harm', lo: 65, hi: 81, rhythm: 'sparse', rest: .24 }).forEach(n => a.marimba(a.at(n.b, n.s), n.m, .2, n.m % 2 ? .25 : -.25));
     } },
+    // Getallen wegstrepen: calm thinking music (original)
+    gw: { bpm: 94, bars: 8, seed: 6202, swing: .1, rev: 2.6, revAmt: .34, fn(a) {
+      const K = 50, ch = [[0, 'm7'], [5, 'm7'], [10, 'M'], [3, 'M7'], [8, 'M7'], [5, 'm7'], [7, 'm7'], [0, 'm7']];
+      ch.forEach(([r, q], b) => {
+        const cm = a.chord(K + 12 + r, q, 62); a.bass(a.at(b), K - 12 + r, a.beat * 1.8, .4, 'sub'); a.bass(a.at(b, 10), K - 5 + r, a.beat, .26, 'sub'); if (b % 2 === 0) a.pad(a.at(b), cm, a.bar * 2, .3, { cut: 850, vol: .065, a: 1, r: 1.5 });
+        [0, 3, 6, 10].forEach((s, k) => a.rhodes(a.at(b, s), cm[(k + b) % cm.length], a.st * 3, .07, k % 2 ? .3 : -.3)); a.kick(a.at(b), .22); a.kick(a.at(b, 8), .16); [4, 12].forEach(s => a.shaker(a.at(b, s), .1, .3));
+      });
+      melody(a, { chords: ch, root: K + 12, scale: 'minor', lo: 67, hi: 83, rhythm: 'sparse', rest: .26 }).forEach(n => a.pluck(a.at(n.b, n.s), n.m, a.st * 3, .16, n.m % 2 ? .25 : -.25));
+    } },
+    // Wolkenkrabbers: calm thinking music (original)
+    wo: { bpm: 80, bars: 8, seed: 6303, swing: .1, rev: 2.6, revAmt: .34, fn(a) {
+      const K = 51, ch = [[0, 'M7'], [2, 'm7'], [9, 'm7'], [5, 'M7'], [0, 'M7'], [7, 'm7'], [5, 'M7'], [5, 'M7']];
+      ch.forEach(([r, q], b) => {
+        const cm = a.chord(K + 12 + r, q, 62); a.bass(a.at(b), K - 12 + r, a.beat * 1.8, .4, 'sub'); a.bass(a.at(b, 10), K - 5 + r, a.beat, .26, 'sub'); if (b % 2 === 0) a.pad(a.at(b), cm, a.bar * 2, .3, { cut: 850, vol: .065, a: 1, r: 1.5 });
+        [0, 3, 6, 10].forEach((s, k) => a.rhodes(a.at(b, s), cm[(k + b) % cm.length], a.st * 3, .07, k % 2 ? .3 : -.3)); a.shaker(a.at(b, 4), .07, .3); a.shaker(a.at(b, 12), .07, .3);
+      });
+      melody(a, { chords: ch, root: K + 12, scale: 'major', lo: 67, hi: 83, rhythm: 'sparse', rest: .26 }).forEach(n => a.rhodes(a.at(n.b, n.s), n.m, a.st * 4, .15, n.m % 2 ? .25 : -.25));
+    } },
+    // Sommen invullen: calm thinking music (original)
+    si: { bpm: 88, bars: 8, seed: 6101, swing: .1, rev: 2.6, revAmt: .34, fn(a) {
+      const K = 53, ch = [[0, 'M7'], [9, 'm7'], [5, 'M7'], [7, '7'], [0, 'M7'], [4, 'm7'], [5, 'M7'], [7, '7']];
+      ch.forEach(([r, q], b) => {
+        const cm = a.chord(K + 12 + r, q, 62); a.bass(a.at(b), K - 12 + r, a.beat * 1.8, .4, 'sub'); a.bass(a.at(b, 10), K - 5 + r, a.beat, .26, 'sub'); if (b % 2 === 0) a.pad(a.at(b), cm, a.bar * 2, .3, { cut: 850, vol: .065, a: 1, r: 1.5 });
+        [0, 3, 6, 10].forEach((s, k) => a.rhodes(a.at(b, s), cm[(k + b) % cm.length], a.st * 3, .07, k % 2 ? .3 : -.3)); [4, 12].forEach(s => a.rim(a.at(b, s), .12)); for (let s = 2; s < 16; s += 4) a.shaker(a.at(b, s), .07, .3);
+      });
+      melody(a, { chords: ch, root: K + 12, scale: 'major', lo: 67, hi: 83, rhythm: 'sparse', rest: .26 }).forEach(n => a.marimba(a.at(n.b, n.s), n.m, .2, n.m % 2 ? .25 : -.25));
+    } },
+    // Vakjes kleuren: calm thinking music (original)
+    vk: { bpm: 86, bars: 8, seed: 6404, swing: .1, rev: 2.6, revAmt: .34, fn(a) {
+      const K = 55, ch = [[0, 'M'], [5, 'M7'], [9, 'm7'], [7, '7'], [2, 'm7'], [5, 'M7'], [0, 'M'], [7, 's4']];
+      ch.forEach(([r, q], b) => {
+        const cm = a.chord(K + 12 + r, q, 62); a.bass(a.at(b), K - 12 + r, a.beat * 1.8, .4, 'sub'); a.bass(a.at(b, 10), K - 5 + r, a.beat, .26, 'sub'); if (b % 2 === 0) a.pad(a.at(b), cm, a.bar * 2, .3, { cut: 850, vol: .065, a: 1, r: 1.5 });
+        [0, 3, 6, 10].forEach((s, k) => a.rhodes(a.at(b, s), cm[(k + b) % cm.length], a.st * 3, .07, k % 2 ? .3 : -.3)); a.shaker(a.at(b, 4), .07, .3); a.shaker(a.at(b, 12), .07, .3);
+      });
+      melody(a, { chords: ch, root: K + 12, scale: 'major', lo: 67, hi: 83, rhythm: 'sparse', rest: .26 }).forEach(n => a.bell(a.at(n.b, n.s), n.m, .13, n.m % 2 ? .3 : -.3, 1.8, 'vkb'));
+    } },
     // Card games: relaxed lounge jazz
     cards: { bpm: 84, bars: 8, seed: 101, swing: .6, gain: .7, fn(a) {
       const K = 53, ch = [[2, 'm7'], [7, '7'], [0, 'M7'], [9, 'm7'], [2, 'm7'], [7, '7'], [4, 'm7'], [9, '7']];
@@ -7964,7 +8380,7 @@ const Music = (() => {
 const Sfx = (() => {
   let ac = null, out = null, rev = null, musBus = null, sr = 44100, voices = 0;
   // ---- music player: one looping track per screen, crossfaded, ducked under big jingles ----
-  const DEF = { pd: 'pd', pn: 'pn', bk: 'bk', sw: 'sw', wz: 'wz', lg: 'lg', zr: 'zrm', wk: 'wkm', dr: 'drm', rk: 'rk', vd: 'vdm', wq: 'wq', bs: 'bs', ls: 'ls', bh: 'bh', mj: 'mj', wb: 'wb', kp: 'kp', sm: 'sm', bv: 'bv', sd: 'sd', kb: 'kb', gg: 'gg', ms: 'ms', patience: 'cards', klaverjas: 'cards', airhockey: 'air', td: 'td', pf: 'pf0', rs: 'rs', zs: 'zs' };
+  const DEF = { vk: 'vk', si: 'si', wo: 'wo', gw: 'gw', pd: 'pd', pn: 'pn', bk: 'bk', sw: 'sw', wz: 'wz', lg: 'lg', zr: 'zrm', wk: 'wkm', dr: 'drm', rk: 'rk', vd: 'vdm', wq: 'wq', bs: 'bs', ls: 'ls', bh: 'bh', mj: 'mj', wb: 'wb', kp: 'kp', sm: 'sm', bv: 'bv', sd: 'sd', kb: 'kb', gg: 'gg', ms: 'ms', patience: 'cards', klaverjas: 'cards', airhockey: 'air', td: 'td', pf: 'pf0', rs: 'rs', zs: 'zs' };
   const want = {}, gates = {}, mCache = new Map(), DUCK = new Set(['zsSink', 'win', 'lose', 'pfWin', 'boss', 'spec', 'goal', 'against', 'meteor', 'bossdie', 'cardWin', 'wave', 'clear', 'leak', 'natLose', 'kbWin', 'kbBossDie']);
   let mNow = null, mBusy = null, duckUntil = 0;
   const level = () => appCfg.mute ? 0 : ({ uit: 0, zacht: .28, normaal: .5 }[appCfg.music] ?? .5);
@@ -8656,6 +9072,34 @@ const Sfx = (() => {
     pdHint: [() => { const d = buf(1.1); [[0, 784], [.1, 932.3], [.2, 1174.7]].forEach(([t, f]) => bell(d, t, f, .17, .4)); return d; }, .3, .26, 1],
     pdFull: [() => { const d = buf(1.8); [[0, 293.7], [.18, 349.2], [.36, 440], [.54, 554.4]].forEach(([t, f]) => { bell(d, t, f * 2, .15, .5); tone(d, t, f, f, .05, .22, .16, .01, .3); }); return d; }, .35, .32, 1],
     pdWin: [() => { const d = buf(3); tone(d, 0, 98, 73, .1, .3, .5, .006, .4); [587.3, 740, 880, 1174.7, 1480].forEach((f, i) => bell(d, .22 + i * .11, f, .21, .8)); [293.7, 370, 440].forEach(f => tone(d, .75, f, f, 0, 1, .09, .06, .3)); return d; }, .45, .42, 1],
+    gwPick: [() => { const d = buf(.16); tone(d, 0, 440 * 1.5, 440 * 1.42, .012, .025, .2, .003); return d; }, .05, .16, 2],
+    gwPut: [() => { const d = buf(.4); tone(d, 0, 440 / 2, 440 / 2.6, .03, .06, .42, .003, .3); bell(d, .015, 440 * 2, .1, .16); wash(d, 0, .08, 900, 450, .08, .004, .025, 1, 'lp'); return d; }, .08, .27, 3],
+    gwNote: [() => { const d = buf(.2); wash(d, 0, .1, 1600, 2200, .2, .012, .03, 1.6, 'bp'); tone(d, 0, 440, 440 * .95, .01, .025, .1, .003); return d; }, .05, .17, 3],
+    gwLine: [() => { const d = buf(.9); [[0, 2], [.08, 2.5], [.16, 3]].forEach(([t, m]) => bell(d, t, 440 * m, .16, .32)); return d; }, .22, .27, 1],
+    gwNo: [() => { const d = buf(.4); tone(d, 0, 294, 262, .05, .06, .32, .005, .25); tone(d, .1, 233, 208, .05, .07, .26, .005, .25); return d; }, .06, .22, 1],
+    gwHint: [() => { const d = buf(1.1); [[0, 1.5], [.1, 2], [.2, 2.25]].forEach(([t, m]) => bell(d, t, 440 * m, .17, .4)); return d; }, .3, .25, 1],
+    gwWin: [() => { const d = buf(2.8); [1, 1.25, 1.5, 2, 2.5, 3].forEach((m, i) => bell(d, i * .1, 440 * m, .2, .75)); [.5, .75, 1].forEach(m => tone(d, .6, 440 * m, 440 * m, 0, 1, .09, .06, .3)); return d; }, .45, .42, 1],
+    woPick: [() => { const d = buf(.16); tone(d, 0, 392 * 1.5, 392 * 1.42, .012, .025, .2, .003); return d; }, .05, .16, 2],
+    woPut: [() => { const d = buf(.4); tone(d, 0, 392 / 2, 392 / 2.6, .03, .06, .42, .003, .3); bell(d, .015, 392 * 2, .1, .16); wash(d, 0, .08, 900, 450, .08, .004, .025, 1, 'lp'); return d; }, .08, .27, 3],
+    woNote: [() => { const d = buf(.2); wash(d, 0, .1, 1600, 2200, .2, .012, .03, 1.6, 'bp'); tone(d, 0, 392, 392 * .95, .01, .025, .1, .003); return d; }, .05, .17, 3],
+    woLine: [() => { const d = buf(.9); [[0, 2], [.08, 2.5], [.16, 3]].forEach(([t, m]) => bell(d, t, 392 * m, .16, .32)); return d; }, .22, .27, 1],
+    woNo: [() => { const d = buf(.4); tone(d, 0, 294, 262, .05, .06, .32, .005, .25); tone(d, .1, 233, 208, .05, .07, .26, .005, .25); return d; }, .06, .22, 1],
+    woHint: [() => { const d = buf(1.1); [[0, 1.5], [.1, 2], [.2, 2.25]].forEach(([t, m]) => bell(d, t, 392 * m, .17, .4)); return d; }, .3, .25, 1],
+    woWin: [() => { const d = buf(2.8); [1, 1.25, 1.5, 2, 2.5, 3].forEach((m, i) => bell(d, i * .1, 392 * m, .2, .75)); [.5, .75, 1].forEach(m => tone(d, .6, 392 * m, 392 * m, 0, 1, .09, .06, .3)); return d; }, .45, .42, 1],
+    siPick: [() => { const d = buf(.16); tone(d, 0, 523.3 * 1.5, 523.3 * 1.42, .012, .025, .2, .003); return d; }, .05, .16, 2],
+    siPut: [() => { const d = buf(.4); tone(d, 0, 523.3 / 2, 523.3 / 2.6, .03, .06, .42, .003, .3); bell(d, .015, 523.3 * 2, .1, .16); wash(d, 0, .08, 900, 450, .08, .004, .025, 1, 'lp'); return d; }, .08, .27, 3],
+    siNote: [() => { const d = buf(.2); wash(d, 0, .1, 1600, 2200, .2, .012, .03, 1.6, 'bp'); tone(d, 0, 523.3, 523.3 * .95, .01, .025, .1, .003); return d; }, .05, .17, 3],
+    siLine: [() => { const d = buf(.9); [[0, 2], [.08, 2.5], [.16, 3]].forEach(([t, m]) => bell(d, t, 523.3 * m, .16, .32)); return d; }, .22, .27, 1],
+    siNo: [() => { const d = buf(.4); tone(d, 0, 294, 262, .05, .06, .32, .005, .25); tone(d, .1, 233, 208, .05, .07, .26, .005, .25); return d; }, .06, .22, 1],
+    siHint: [() => { const d = buf(1.1); [[0, 1.5], [.1, 2], [.2, 2.25]].forEach(([t, m]) => bell(d, t, 523.3 * m, .17, .4)); return d; }, .3, .25, 1],
+    siWin: [() => { const d = buf(2.8); [1, 1.25, 1.5, 2, 2.5, 3].forEach((m, i) => bell(d, i * .1, 523.3 * m, .2, .75)); [.5, .75, 1].forEach(m => tone(d, .6, 523.3 * m, 523.3 * m, 0, 1, .09, .06, .3)); return d; }, .45, .42, 1],
+    vkPick: [() => { const d = buf(.16); tone(d, 0, 466.2 * 1.5, 466.2 * 1.42, .012, .025, .2, .003); return d; }, .05, .16, 2],
+    vkPut: [() => { const d = buf(.4); tone(d, 0, 466.2 / 2, 466.2 / 2.6, .03, .06, .42, .003, .3); bell(d, .015, 466.2 * 2, .1, .16); wash(d, 0, .08, 900, 450, .08, .004, .025, 1, 'lp'); return d; }, .08, .27, 3],
+    vkNote: [() => { const d = buf(.2); wash(d, 0, .1, 1600, 2200, .2, .012, .03, 1.6, 'bp'); tone(d, 0, 466.2, 466.2 * .95, .01, .025, .1, .003); return d; }, .05, .17, 3],
+    vkLine: [() => { const d = buf(.9); [[0, 2], [.08, 2.5], [.16, 3]].forEach(([t, m]) => bell(d, t, 466.2 * m, .16, .32)); return d; }, .22, .27, 1],
+    vkNo: [() => { const d = buf(.4); tone(d, 0, 294, 262, .05, .06, .32, .005, .25); tone(d, .1, 233, 208, .05, .07, .26, .005, .25); return d; }, .06, .22, 1],
+    vkHint: [() => { const d = buf(1.1); [[0, 1.5], [.1, 2], [.2, 2.25]].forEach(([t, m]) => bell(d, t, 466.2 * m, .17, .4)); return d; }, .3, .25, 1],
+    vkWin: [() => { const d = buf(2.8); [1, 1.25, 1.5, 2, 2.5, 3].forEach((m, i) => bell(d, i * .1, 466.2 * m, .2, .75)); [.5, .75, 1].forEach(m => tone(d, .6, 466.2 * m, 466.2 * m, 0, 1, .09, .06, .3)); return d; }, .45, .42, 1],
     // airhockey
     hit:     [() => { const d = buf(.15), b1 = biq('bp', 2300 + Math.random() * 400, 6), b2 = biq('bp', 900, 4); for (let i = 0; i < d.length; i++) { const t = i / sr, x = wn(); d[i] = b1(x) * Math.exp(-t / .006) * 2.5 + b2(x) * Math.exp(-t / .018) * 1.2 + Math.sin(TAU * 680 * t) * Math.exp(-t / .01) * .3; } return d; }, .06, .6, 3],
     wall:    [() => { const d = buf(.2), lp = biq('lp', 700, .8), b = biq('bp', 330, 3); for (let i = 0; i < d.length; i++) { const t = i / sr, x = wn(); d[i] = lp(x) * Math.exp(-t / .012) * 1.5 + b(x) * Math.exp(-t / .03) * 1.5; } return d; }, .06, .35, 2],
@@ -8822,12 +9266,12 @@ function show(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
   current = id;
   keepAwake(id !== 'menu' && appCfg.awake);
-  native('setBarColor', id === 'menu' ? (window.__menuBar ? window.__menuBar() : '#123f2c') : id === 'airhockey' ? '#14202e' : id === 'klaverjas' ? (TABLES[settings.table] || TABLES.groen)[1] : id === 'td' ? '#1a3220' : id === 'pf' ? '#18202e' : id === 'rs' ? '#1a2230' : id === 'zs' ? '#0b2238' : id === 'pd' ? '#4a3b69' : id === 'pn' ? '#0d0b26' : id === 'bk' ? '#24506e' : id === 'sw' ? '#251d4b' : id === 'wz' ? '#173048' : id === 'lg' ? '#142335' : id === 'zr' ? '#1a120a' : id === 'wk' ? '#3b2418' : id === 'dr' ? '#151a2e' : id === 'rk' ? '#233544' : id === 'vd' ? '#120c1e' : id === 'wq' ? '#0f3556' : id === 'bs' ? '#1f3f8a' : id === 'ls' ? '#231a4f' : id === 'bh' ? '#1d5a78' : id === 'mj' ? '#13261d' : id === 'wb' ? '#18222a' : id === 'kp' ? '#1f4f7a' : id === 'sm' ? '#3a1752' : id === 'bv' ? '#141133' : id === 'sd' ? '#1c2c3c' : id === 'kb' ? '#1d3324' : id === 'gg' ? '#22171c' : id === 'ms' ? '#173525' : (TABLES[settings.table] || TABLES.groen)[1]);
+  native('setBarColor', id === 'menu' ? (window.__menuBar ? window.__menuBar() : '#123f2c') : id === 'airhockey' ? '#14202e' : id === 'klaverjas' ? (TABLES[settings.table] || TABLES.groen)[1] : id === 'td' ? '#1a3220' : id === 'pf' ? '#18202e' : id === 'rs' ? '#1a2230' : id === 'zs' ? '#0b2238' : id === 'vk' ? '#356446' : id === 'si' ? '#2b5191' : id === 'wo' ? '#463f86' : id === 'gw' ? '#7c3644' : id === 'pd' ? '#4a3b69' : id === 'pn' ? '#0d0b26' : id === 'bk' ? '#24506e' : id === 'sw' ? '#251d4b' : id === 'wz' ? '#173048' : id === 'lg' ? '#142335' : id === 'zr' ? '#1a120a' : id === 'wk' ? '#3b2418' : id === 'dr' ? '#151a2e' : id === 'rk' ? '#233544' : id === 'vd' ? '#120c1e' : id === 'wq' ? '#0f3556' : id === 'bs' ? '#1f3f8a' : id === 'ls' ? '#231a4f' : id === 'bh' ? '#1d5a78' : id === 'mj' ? '#13261d' : id === 'wb' ? '#18222a' : id === 'kp' ? '#1f4f7a' : id === 'sm' ? '#3a1752' : id === 'bv' ? '#141133' : id === 'sd' ? '#1c2c3c' : id === 'kb' ? '#1d3324' : id === 'gg' ? '#22171c' : id === 'ms' ? '#173525' : (TABLES[settings.table] || TABLES.groen)[1]);
 }
 // a game's own dialogs may only appear while that game is on screen (late timers can otherwise pop them up over the menu)
-const MODAL_GAME = { pd: 'pd', pn: 'pn', bk: 'bk', sw: 'sw', wz: 'wz', lg: 'lg', zr: 'zr', wk: 'wk', dr: 'dr', rk: 'rk', vd: 'vd', wq: 'wq', bs: 'bs', ls: 'ls', bh: 'bh', mj: 'mj', wb: 'wb', kp: 'kp', sm: 'sm', bv: 'bv', ah: 'airhockey', kj: 'klaverjas', td: 'td', pf: 'pf', rs: 'rs', zs: 'zs', sd: 'sd', kb: 'kb', gg: 'gg', ms: 'ms' };
+const MODAL_GAME = { vk: 'vk', si: 'si', wo: 'wo', gw: 'gw', pd: 'pd', pn: 'pn', bk: 'bk', sw: 'sw', wz: 'wz', lg: 'lg', zr: 'zr', wk: 'wk', dr: 'dr', rk: 'rk', vd: 'vd', wq: 'wq', bs: 'bs', ls: 'ls', bh: 'bh', mj: 'mj', wb: 'wb', kp: 'kp', sm: 'sm', bv: 'bv', ah: 'airhockey', kj: 'klaverjas', td: 'td', pf: 'pf', rs: 'rs', zs: 'zs', sd: 'sd', kb: 'kb', gg: 'gg', ms: 'ms' };
 function openModal(id) {
-  const m = id.match(/^(pd|pn|bk|sw|wz|lg|zr|wk|dr|rk|vd|wq|bs|ls|bh|mj|wb|kp|sm|bv|ah|kj|td|pf|rs|zs|sd|kb|gg|ms)[A-Z]/);
+  const m = id.match(/^(vk|si|wo|gw|pd|pn|bk|sw|wz|lg|zr|wk|dr|rk|vd|wq|bs|ls|bh|mj|wb|kp|sm|bv|ah|kj|td|pf|rs|zs|sd|kb|gg|ms)[A-Z]/);
   if (m && current !== MODAL_GAME[m[1]]) return;
   if (id === 'winModal' && current !== 'patience') return;
   $('#' + id).classList.add('show');
@@ -8852,7 +9296,7 @@ document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click
 const STICKY = id => /(Start|End|Win|Res)Modal$/.test(id) || id === 'winModal' || id === 'askModal';
 document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => { if (e.target === m && !STICKY(m.id)) closeModals(); }));
 
-const LEAVE = { patience: () => Patience.leave(), airhockey: () => AirHockey.leave(), klaverjas: () => Klaverjas.leave(), td: () => TowerDefense.leave(), pf: () => Springvos.leave(), rs: () => Sprinter.leave(), zs: () => Zeeslag.leave(), sd: () => Sudoku.leave(), kb: () => Gnomes.leave(), gg: () => Goldmine.leave(), ms: () => Mines.leave(), pd: () => PlaatsDelict.leave(), pn: () => Planetensmelt.leave(), bk: () => Bergkoerier.leave(), sw: () => Spinnezwaai.leave(), wz: () => Woordzoeker.leave(), lg: () => Logigram.leave(), zr: () => Zandrijk.leave(), wk: () => WoefKarel.leave(), dr: () => Dakrenner.leave(), rk: () => Wereldmacht.leave(), vd: () => Vuistduel.leave(), wq: () => Wereldquiz.leave(), bs: () => Bellenschieter.leave(), ls: () => Kleurbuisjes.leave(), bh: () => Bushalte.leave(), mj: () => Mahjong.leave(), wb: () => Woordbord.leave(), kp: () => Katapult.leave(), sm: () => Snoepmix.leave(), bv: () => Blokval.leave() };
+const LEAVE = { patience: () => Patience.leave(), airhockey: () => AirHockey.leave(), klaverjas: () => Klaverjas.leave(), td: () => TowerDefense.leave(), pf: () => Springvos.leave(), rs: () => Sprinter.leave(), zs: () => Zeeslag.leave(), sd: () => Sudoku.leave(), kb: () => Gnomes.leave(), gg: () => Goldmine.leave(), ms: () => Mines.leave(), vk: () => VakjesKleuren.leave(), si: () => SommenInvullen.leave(), wo: () => Wolkenkrabbers.leave(), gw: () => GetallenWegstrepen.leave(), pd: () => PlaatsDelict.leave(), pn: () => Planetensmelt.leave(), bk: () => Bergkoerier.leave(), sw: () => Spinnezwaai.leave(), wz: () => Woordzoeker.leave(), lg: () => Logigram.leave(), zr: () => Zandrijk.leave(), wk: () => WoefKarel.leave(), dr: () => Dakrenner.leave(), rk: () => Wereldmacht.leave(), vd: () => Vuistduel.leave(), wq: () => Wereldquiz.leave(), bs: () => Bellenschieter.leave(), ls: () => Kleurbuisjes.leave(), bh: () => Bushalte.leave(), mj: () => Mahjong.leave(), wb: () => Woordbord.leave(), kp: () => Katapult.leave(), sm: () => Snoepmix.leave(), bv: () => Blokval.leave() };
 window.appBack = () => {
   if ($('#limitOverlay').classList.contains('show')) { $('#limitMenu').click(); return true; }
   if ($('#errOverlay').classList.contains('show')) { $('#errMenu').click(); return true; }
@@ -15200,6 +15644,455 @@ const Zeeslag = (() => {
   return { enter, leave, hasSave: () => !!store.get('zs.save', null) };
 })();
 $('#tileZs').addEventListener('click', () => Zeeslag.enter());
+/* ---------- cijferpuzzels: puzzels maken, oplossen en uitleggen (geen scherm; draait ook in Node, zie load.mjs) ----------
+   Vier soorten, één opzet. Een rij of kolom heet hier een lijn: k < n is rij k, anders kolom k - n. Elk vakje heeft een verzameling
+   mogelijke waarden (bit v = waarde v): si 1-9 · wo 1-n · gw 1 = houden, 0 = weg · vk 1 = gekleurd, 0 = leeg.
+   Per soort loopt een kleine automaat over een lijn (begin, stap, klaar); filter() bewaart alleen waarden die in een goede lijn passen.
+   Een puzzel is pas goed als dat alleen al alles oplost: dan is er één oplossing en hoeft niemand te gokken. */
+const CijferCore = (() => {
+  const rngOf = seed => { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
+  const shuffle = (l, r) => { for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
+  const range = n => [...Array(n).keys()], sum = l => l.reduce((a, b) => a + b, 0), one = m => m !== 0 && (m & (m - 1)) === 0, valOf = m => 31 - Math.clz32(m), high = m => m ? 31 - Math.clz32(m) : 0;
+  const cellsOf = (n, k) => range(n).map(i => k < n ? k * n + i : i * n + k - n), linesOf = (n, c) => [Math.floor(c / n), n + c % n];
+  const runs = l => { const o = []; let k = 0; for (const v of l) { if (v) k++; else if (k) { o.push(k); k = 0; } } if (k) o.push(k); return o; };
+  const seen = l => { let m = 0, k = 0; for (const v of l) if (v > m) { m = v; k++; } return k; };
+  /* P: { t: soort, n, clue: per lijn (si/gw totaal, vk rijtje aantallen, wo [van voren, van achteren], 0 = niet gegeven), num: cijfers (gw), given: { vakje: waarde }, sol } */
+  const all = P => P.t === 'si' ? 1022 : P.t === 'wo' ? (2 << P.n) - 2 : 3;
+  function auto(P, k) {
+    const c = P.clue[k], n = P.n;
+    if (P.t === 'si') return { s: 0, step: (m, i, v) => m >> v & 1 ? -1 : m | 1 << v, ok: m => { let t = 0; for (let v = 1; v < 10; v++) if (m >> v & 1) t += v; return t === c; } };
+    if (P.t === 'gw') { const a = cellsOf(n, k).map(x => P.num[x]); return { s: 0, step: (t, i, v) => { t += v ? a[i] : 0; return t > c ? -1 : t; }, ok: t => t === c }; }
+    if (P.t === 'wo') return { s: 0, step: (s, i, v) => {         // toestand: gebruikte hoogtes + 256 × gezien van voren + 4096 × gezien van achteren
+      const m = s & 255; if (m >> v & 1) return -1; const rest = all(P) & ~(m | 1 << v); return s + (1 << v) + (v > high(m) ? 256 : 0) + (v > high(rest) ? 4096 : 0); },
+      ok: s => (!c[0] || (s >> 8 & 15) === c[0]) && (!c[1] || s >> 12 === c[1]) };
+    const pat = [0]; c.forEach((r, i) => { if (i) pat.push(0); for (let j = 0; j < r; j++) pat.push(1); }); pat.push(0); const L = pat.length - 1;   // vk: 0* 111 0+ 1 0*
+    return { s: 0, step: (s, i, v) => v ? (pat[s + 1] === 1 ? s + 1 : -1) : pat[s] === 0 ? s : pat[s + 1] === 0 ? s + 1 : -1, ok: s => c.length ? s >= L - 1 : s === 0 };
+  }
+  function filter(P, k, dom) {                                      // nieuwe mogelijkheden voor de vakjes van lijn k, of null als niets past
+    const A = auto(P, k), cs = cellsOf(P.n, k), n = P.n, F = [new Set([A.s])];
+    for (let i = 0; i < n; i++) { const t = new Set(); for (const s of F[i]) for (let m = dom[cs[i]]; m; m &= m - 1) { const x = A.step(s, i, valOf(m & -m)); if (x >= 0) t.add(x); } F.push(t); }
+    let good = new Set([...F[n]].filter(A.ok)); if (!good.size) return null; const out = new Array(n).fill(0);
+    for (let i = n - 1; i >= 0; i--) { const g = new Set(); for (const s of F[i]) for (let m = dom[cs[i]]; m; m &= m - 1) { const v = valOf(m & -m); if (good.has(A.step(s, i, v))) { g.add(s); out[i] |= 1 << v; } } good = g; }
+    return out;
+  }
+  const domOf = (P, vals) => range(P.n * P.n).map(c => P.given && P.given[c] !== undefined ? 1 << P.given[c] : vals && vals[c] >= 0 ? 1 << vals[c] : all(P));
+  function solve(P, vals) {
+    const n = P.n, dom = domOf(P, vals), q = range(2 * n), inq = new Array(2 * n).fill(true);
+    while (q.length) { const k = q.shift(); inq[k] = false; const f = filter(P, k, dom); if (!f) return null; cellsOf(n, k).forEach((c, i) => { if (f[i] !== dom[c]) { dom[c] = f[i]; const o = linesOf(n, c)[k < n ? 1 : 0]; if (!inq[o]) { inq[o] = true; q.push(o); } } }); }
+    return dom;
+  }
+  const solved = P => { const d = solve(P); return !!d && d.every(one); };
+  const clueOf = P => range(2 * P.n).map(k => { const l = cellsOf(P.n, k).map(c => P.sol[c]); return P.t === 'si' ? sum(l) : P.t === 'gw' ? sum(cellsOf(P.n, k).map(c => P.sol[c] ? P.num[c] : 0)) : P.t === 'vk' ? runs(l) : [seen(l), seen([...l].reverse())]; });
+
+  function latin(n, top, r) {                                       // raster zonder dubbele waarden in een rij of kolom
+    const g = new Array(n * n).fill(0), go = c => { if (c === n * n) return true; for (const v of shuffle(range(top).map(i => i + 1), r)) { let ok = true; for (let i = c % n; i < c; i += n) if (g[i] === v) ok = false; for (let i = c - c % n; i < c; i++) if (g[i] === v) ok = false; if (ok) { g[c] = v; if (go(c + 1)) return true; } } g[c] = 0; return false; };
+    go(0); return g;
+  }
+  const MAKE = {
+    si(L, r) {
+      const n = L.n, P = { t: 'si', n, sol: latin(n, 9, r), given: {} }; P.clue = clueOf(P); P.sol.forEach((v, c) => { P.given[c] = v; });
+      const gone = []; for (const c of shuffle(range(n * n), r)) { delete P.given[c]; if (solved(P)) gone.push(c); else P.given[c] = P.sol[c]; }
+      gone.slice(0, L.extra).forEach(c => { P.given[c] = P.sol[c]; }); return P;
+    },
+    gw(L, r) {
+      const n = L.n; for (let t = 0; t < 60; t++) {
+        const P = { t: 'gw', n, num: range(n * n).map(() => 1 + Math.floor(r() * 9)), sol: range(n * n).map(() => r() < L.keep ? 1 : 0) };
+        if (range(2 * n).some(k => { const s = sum(cellsOf(n, k).map(c => P.sol[c])); return s < 1 || s === n; })) continue;
+        for (let i = 0; i < 60; i++) { P.clue = clueOf(P); const d = solve(P), open = range(n * n).filter(c => !one(d[c])); if (!open.length) return P; shuffle(open, r).slice(0, Math.max(1, open.length >> 2)).forEach(c => { P.num[c] = 1 + Math.floor(r() * 9); }); }
+      } return null;
+    },
+    wo(L, r) {
+      const n = L.n; for (let t = 0; t < 80; t++) {
+        const P = { t: 'wo', n, sol: latin(n, n, r), given: {} }; P.clue = clueOf(P); if (!solved(P)) continue;
+        let left = 4 * n; for (const x of shuffle(range(4 * n), r)) { if (left <= L.clues) break; const k = x >> 1, e = x & 1, v = P.clue[k][e]; P.clue[k][e] = 0; if (solved(P)) left--; else P.clue[k][e] = v; } return P;
+      } return null;
+    },
+    vk(L, r) {                                                      // losse puzzel: een gespiegeld patroon
+      const n = L.n; for (let t = 0; t < 400; t++) {
+        const h = Math.ceil(n / 2), a = range(n * n).map(() => 0); for (let y = 0; y < n; y++) for (let x = 0; x < h; x++) a[y * n + x] = r() < .56 ? 1 : 0;
+        const at = (y, x) => y < 0 || y >= n || x < 0 ? 0 : a[y * n + (x < h ? x : n - 1 - x)], b = [];
+        for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const X = x < h ? x : n - 1 - x, s = at(y - 1, X) + at(y + 1, X) + at(y, X - 1) + at(y, X + 1); b.push(n < 6 ? at(y, X) : s >= 3 ? 1 : s <= 1 ? 0 : at(y, X)); }
+        const P = { t: 'vk', n, sol: b }, tot = sum(b); if (tot < n * n * .4 || tot > n * n * .75) continue; P.clue = clueOf(P); if (P.clue.every(c => c.length) && solved(P)) return P;
+      } return null;
+    },
+  };
+  function generate(t, L, seed) { for (let i = 0; i < 20; i++) { const P = MAKE[t](L, rngOf(seed + i * 7919)); if (P) { P.seed = seed; return P; } } return null; }
+  function picture(p) { const n = p.r.length, P = { t: 'vk', n, sol: p.r.join('').split('').map(c => c === '.' ? 0 : 1), pic: p.r.join(''), name: p.n }; P.clue = clueOf(P); return P; }
+
+  /* hint: { wrong: vakje } of { k: lijn, cells: [[vakje, waarde]], deep: ook andere lijnen nodig } */
+  function nextHint(P, vals) {
+    const n = P.n, bin = P.t === 'gw' || P.t === 'vk', bad = vals.findIndex((v, c) => v >= 0 && v !== P.sol[c]); if (bad >= 0) return { wrong: bad };
+    let dom = domOf(P, vals); const open = dom.map(m => !one(m)); if (!open.some(Boolean)) return null;
+    for (let round = 0; round < 60; round++) {
+      let best = null; const next = dom.slice();
+      for (let k = 0; k < 2 * n; k++) {
+        const f = filter(P, k, dom); if (!f) return null; const cs = cellsOf(n, k), hit = cs.map((c, i) => [c, i]).filter(([c, i]) => open[c] && one(f[i])).map(([c, i]) => [c, valOf(f[i])]);
+        const free = cs.filter(c => open[c]).length; if (hit.length && (!best || free < best.free)) best = { k, free, deep: round > 0, cells: bin ? hit : hit.slice(0, 1) };
+        cs.forEach((c, i) => { next[c] &= f[i]; });
+      }
+      if (best) return best; dom = next;
+    } return null;
+  }
+  function verify(P) {                                              // fouten in een puzzel (ook voor bewaarde spellen)
+    try {
+      const n = P.n; if (!MAKE[P.t] || !(n >= 3 && n <= 12) || P.sol.length !== n * n || P.sol.some(v => !(all(P) >> v & 1))) return ['vorm'];
+      if (P.t === 'gw' && (P.num.length !== n * n || P.num.some(v => !(v >= 1 && v <= 9)))) return ['cijfers'];
+      const c = clueOf(P); for (let k = 0; k < 2 * n; k++) if (P.t === 'wo' ? P.clue[k].some((v, e) => v && v !== c[k][e]) : JSON.stringify(P.clue[k]) !== JSON.stringify(c[k])) return ['rand ' + k];
+      for (const x in P.given || {}) if (P.given[x] !== P.sol[x]) return ['gegeven ' + x]; const d = solve(P); return d && d.every((m, c) => m === 1 << P.sol[c]) ? [] : ['niet zonder gokken op te lossen'];
+    } catch (e) { return [e.message]; }
+  }
+  return { generate, picture, nextHint, verify, solve, cellsOf, linesOf, runs, seen, range, sum, rngOf };
+})();
+/* moeilijkheid per soort; 60 vaste puzzels: 15 per niveau (vk: de plaatjes uit pics.js) */
+const CIJFER = {
+  names: ['Makkelijk', 'Normaal', 'Moeilijk', 'Expert'], per: 15,
+  si: [{ n: 3, extra: 1 }, { n: 4, extra: 2 }, { n: 5, extra: 2 }, { n: 6, extra: 0 }],
+  gw: [{ n: 4, keep: .6 }, { n: 5, keep: .6 }, { n: 6, keep: .6 }, { n: 7, keep: .6 }],
+  wo: [{ n: 4, clues: 16 }, { n: 5, clues: 17 }, { n: 5, clues: 11 }, { n: 6, clues: 16 }],
+  vk: [{ n: 5 }, { n: 8 }, { n: 10 }, { n: 12 }],
+};
+/* de 60 plaatjes van Vakjes kleuren: 15 van 5, 8, 10 en 12 breed; elke letter is een kleur (PAL in kit.js), een punt is leeg.
+   Elk plaatje moet zonder gokken op te lossen zijn (cijfer.test.mjs) */
+const PICS = [
+  { n: "Hartje", r: ".r.r. rrrrr rrrrr .rrr. ..r..".split(' ') },
+  { n: "Huisje", r: "..r.. .rrr. rrrrr .sss. .sns.".split(' ') },
+  { n: "Bootje", r: "..w.. ..ww. ..n.. nnnnn .nnn.".split(' ') },
+  { n: "Paddenstoel", r: ".rrr. rrrrr rrrrr ..s.. ..s..".split(' ') },
+  { n: "Boom", r: ".ggg. ggggg .ggg. ..n.. ..n..".split(' ') },
+  { n: "Pijl", r: "..b.. .bbb. bbbbb ..b.. ..b..".split(' ') },
+  { n: "Kroon", r: "y.y.y y.y.y yyyyy yyyyy yyyyy".split(' ') },
+  { n: "Vis", r: ".oo.o o.ooo ooooo .oo.o .....".split(' ') },
+  { n: "Lampje", r: ".yyy. yyyyy yyyyy .yyy. ..k..".split(' ') },
+  { n: "Beker", r: "bbbb. bbbbb bbb.b bbbbb bbbb.".split(' ') },
+  { n: "Sleutel", r: "yyy.. y.y.. yyyyy ...y. ...yy".split(' ') },
+  { n: "Bloem", r: "..p.. .pyp. ..p.. .gg.. ..g..".split(' ') },
+  { n: "Eendje", r: ".yy.. .yyo. .yy.. yyyyy .yyy.".split(' ') },
+  { n: "Kat", r: "k...k kkkkk k.k.k kkkkk .kkk.".split(' ') },
+  { n: "Paraplu", r: "..v.. .vvv. vvvvv ..k.. .kk..".split(' ') },
+  { n: "Appel", r: "....n... ...ngg.. .rrnrrr. rrrrrrrr rrrrrrrr rrrrrrrr .rrrrrr. ..rr.rr.".split(' ') },
+  { n: "Raket", r: "...rr... ..rrrr.. ..wllw.. ..wllw.. ..wwww.. .rwwwwr. rrwwwwrr ...oo...".split(' ') },
+  { n: "Spook", r: "..vvvv.. .vvvvvv. v..vv..v v..vv..v vvvvvvvv vvvvvvvv vvvvvvvv v.vv.vv.".split(' ') },
+  { n: "Auto", r: "........ ..bbbb.. .bl.blb. .bl.bl.b bbbbbbbb bbbbbbbb .kk..kk. .kk..kk.".split(' ') },
+  { n: "Vlinder", r: "vv.k..vv vvv.kvvv vvvkkvvv .vvkkvv. ..pkkp.. .ppkkpp. .pp..pp. .p....p.".split(' ') },
+  { n: "IJsje", r: "..pppp.. .pppppp. pppppppp pppppppp .ssssss. ..ssss.. ..ssss.. ...ss...".split(' ') },
+  { n: "Kersen", r: ".....gg. ....ngg. ...n.n.. ..n...n. .rrr..n. rrrrrrrr rrrrrrrr .rrr.rr.".split(' ') },
+  { n: "Zeilboot", r: "...w.... ...ww... ...www.. ...wwww. ...n.... nnnnnnnn .nnnnnn. llllllll".split(' ') },
+  { n: "Muzieknoot", r: "...vvvvv ...vvvvv ...v...v ...v...v ...v...v .vvv.vvv vvvvvvvv .vv..vv.".split(' ') },
+  { n: "Anker", r: "...bb... ..b..b.. ...bb... .bbbbbb. ...bb... b..bb..b bb.bb.bb ..bbbb..".split(' ') },
+  { n: "Hond", r: ".n....n. nnnnnnnn nnnnnnnn n.nnnn.n .nnnnnn. .nnkknn. .nnkknn. ..nrrn..".split(' ') },
+  { n: "Cadeau", r: ".rr..rr. .r.rr.r. bbbrrbbb bbbrrbbb ........ bbbrrbbb bbbrrbbb bbbrrbbb".split(' ') },
+  { n: "Kerstboom", r: "...yy... ...gg... ..gggg.. .gggggg. ..gggg.. .gggggg. gggggggg ...nn...".split(' ') },
+  { n: "Slak", r: "..ooo... .o...o.s o.oo.o.s o.o..oss o.oooo.s .o....ss sssssss. ssssss..".split(' ') },
+  { n: "Robot", r: "...rr... .wwwwww. .w.ww.w. .wwwwww. ...ww... wbbbbbbw w.bbbb.w ..b..b..".split(' ') },
+  { n: "Smiley", r: "..yyyyyy.. .yyyyyyyy. yyyyyyyyyy yy.yyyy.yy yy.yyyy.yy yyyyyyyyyy y.yyyyyy.y yy......yy .yyy..yyy. ..yyyyyy..".split(' ') },
+  { n: "Theepot", r: "....rr.... ...rrrr... ..bbbbbb.. bbbbbbbbbb b.bbbbbb.b bbbbbbbb.b ..bbbbbbbb ..bbbbbb.. ..bbbbbb.. ...bbbb...".split(' ') },
+  { n: "Cactus", r: "....gg.... ....gg.gg. gg..gg.gg. gg..gg.gg. gg..gggggg gggggggg.. .ggggg.... ....gg.... ..nnnnnn.. ...nnnn...".split(' ') },
+  { n: "Uil", r: "nn......nn nnnnnnnnnn nn.nnnn.nn n...nn...n n...nn...n nn.noon.nn nnnnoonnnn .nnssssnn. .nnssssnn. ..oo..oo..".split(' ') },
+  { n: "Vuurtoren", r: "....rr.... yy.yyyy.yy y..yyyy..y ...rrrr... ...wwww... ...rrrr... ..wwwwww.. ..rrrrrr.. ..wwkkww.. gggggggggg".split(' ') },
+  { n: "Aardbei", r: "...gggg... .gggggggg. .rrrggrrr. rrrrrrrrrr rr.rrrr.rr rrrrr.rrrr .rrrrrrrr. .rr.rr.rr. ..rrrrrr.. ....rr....".split(' ') },
+  { n: "Olifant", r: "..wwwwww.. .wwwwwwwww wwwwwwww.w wwwwwwwwww wwwwwwww.w wwwwwwww.w wwwwwww..w ww..ww...w ww..ww..ww ww..ww....".split(' ') },
+  { n: "Konijn", r: "..pp..pp.. ..pp..pp.. ..pp..pp.. ..pppppp.. .pppppppp. .p.pppp.p. .pppppppp. .pppkkppp. ..pppppp.. ...pppp...".split(' ') },
+  { n: "Trein", r: "kk......bb kk.kk..bbb .k.kk..bll rrrrrrrbll rrrrrrrbbb rrrrrrrbbb rrrrrrrbbb kkkkkkkkkk .kk.kk.kk. .kk.kk.kk.".split(' ') },
+  { n: "Kasteel", r: "w.w....w.w www....www www.rr.www wwwwrrwwww wwwwwwwwww ww.wwww.ww wwwwwwwwww wwwwkkwwww wwwkkkkwww wwwkkkkwww".split(' ') },
+  { n: "Ananas", r: "..g.gg.g.. ..gggggg.. ...gggg... ..oooooo.. .oo.oo.oo. .oooooooo. .oo.oo.oo. .oooooooo. ..o.oo.o.. ...oooo...".split(' ') },
+  { n: "Schildpad", r: "...gggg... ..gggggg.. .gg.gg.gg. .ggggggggd ggg.gg.ggd gggggggddd dddddddddd .ddddddd.. .dd..dd... .dd..dd...".split(' ') },
+  { n: "Gitaar", r: ".......nn. ......nnn. ......nn.. .....nn... .ooonn.... oooonoo... ooo..oo... ooo..ooo.. oooooooo.. .oooooo...".split(' ') },
+  { n: "Walvis", r: ".l.l...... ..l....... ..l....bbb .bbbb...b. bbbbbbb.b. b.bbbbbbb. bbbbbbbbb. wwbbbbbb.. .wwwbbb... ..wwww....".split(' ') },
+  { n: "Ballon", r: "...rrrr... ..rryyrr.. .rrryyrrr. .rrryyrrr. .rrryyrrr. ..rryyrr.. ...ryyr... ...n..n... ...nnnn... ...nnnn...".split(' ') },
+  { n: "Kat met staart", r: "k..k......k. kkkk.......k k.k.k......k kkkkk......k .kkkk.....kk ..kkkkkkkkk. ..kkkkkkkkk. ..kkkkkkkkk. ..kkkkkkkkk. ..kk.k..kk.k ..kk.k..kk.k ..kk.k..kk.k".split(' ') },
+  { n: "Molen", r: "ww...ww...ww .ww..ww..ww. ..ww.ww.ww.. ...wwwwww... ....wkkw.... ...wwwwww... ..wwnnnnww.. .ww.nnnn.ww. ww..nnnn..ww ...nnnnnn... ...nnkknn... gggggkkggggg".split(' ') },
+  { n: "Zonnebloem", r: "....oooo.... ..oooooooo.. ..oonnnnoo.. .oonnnnnnoo. .oonnnnnnoo. ..oonnnnoo.. ..oooooooo.. ....oooo.... .....gg..... .gg..gg..gg. .ggggggggg.. ...gggggg...".split(' ') },
+  { n: "Vos", r: "oo........oo oo........oo ooo......ooo oooooooooooo oooooooooooo oo.oooooo.oo oo.oooooo.oo wwooooooooww .wwwoooowww. ..wwwoowww.. ...wwkkww... ....wkkw....".split(' ') },
+  { n: "Duikboot", r: "......k..... ....kkk..... ....k....... ....yyy..... ....yyy..... ..yyyyyyyy.k .yyyyyyyyyyk yy..yy..yyyy yy..yy..yyyy .yyyyyyyyyyk ..yyyyyyyy.k ............".split(' ') },
+  { n: "Pinguin", r: "....kkkk.... ...kkkkkk... ...k.kk.k... ...kkookk... ..kkwoowkk.. .kkwwwwwwkk. .kkwwwwwwkk. kk.wwwwww.kk k..wwwwww..k ...wwwwww... ....wwww.... ..ooo..ooo..".split(' ') },
+  { n: "Dinosaurus", r: ".......gggg. ......gg.ggg ......gggggg ......ggg... g.....gggg.. gg...gggg... ggg.gggggg.. .gggggggg.g. ..ggggggg... ...ggggg.... ...gg.gg.... ...gg.ggg...".split(' ') },
+  { n: "Taart", r: ".o...o...o.. .y...y...y.. .p...p...p.. pppppppppppp pwwppwwppwwp wwwwwwwwwwww nnnnnnnnnnnn nnnnnnnnnnnn wwwwwwwwwwww nnnnnnnnnnnn nnnnnnnnnnnn .bbbbbbbbbb.".split(' ') },
+  { n: "Kikker", r: ".ggg....ggg. gg.gg..gg.gg g...gggg...g gg.gg..gg.gg gggggggggggg gggggggggggg g.gggggggg.g gg........gg .gggggggggg. ..gggggggg.. .gg.gggg.gg. ggg..gg..ggg".split(' ') },
+  { n: "Vrachtauto", r: "............ yyyyyyy..... yyyyyyy.bbb. yyyyyyy.bllb yyyyyyy.bllb yyyyyyy.bbbb yyyyyyybbbbb yyyyyyybbbbb kkkkkkkkkkkk .kkk....kkk. .kwk....kwk. .kkk....kkk.".split(' ') },
+  { n: "Eenhoorn", r: ".....y...... ....y....... ...yww...... ..wwwwpp.... .ww.wwwpp... wwwwwwwwpp.. wwwwwwwwwpp. .ww..wwwwpp. .....wwwwwpp ....wwwwwwpp ....wwwwwwwp ...wwwwwwwww".split(' ') },
+  { n: "Krab", r: ".rr......rr. rr.r....r.rr r..r....r..r rrrr.rr.rrrr .rr.rrrr.rr. ..rrrrrrrr.. .rrr.rr.rrr. rrrrrrrrrrrr .rrrrrrrrrr. r.rrrrrrrr.r r..r....r..r ..rr....rr..".split(' ') },
+  { n: "Vliegtuig", r: ".....bb..... ....bbbb.... ....bllb.... ....bbbb.... ...bbbbbb... .bbbbbbbbbb. bbbbbbbbbbbb bbb.bbbb.bbb ....bbbb.... ....bbbb.... ...bbbbbb... ...bb..bb...".split(' ') },
+  { n: "Hijskraan", r: "yyyyyyyyyyyy .y.yy.....y. ..yyy.....k. ...yy.....k. ...yy....kk. ...yy...rrrr ...yy...rrrr ...yy...rrrr ...yy....... ..yyyy...... .yyyyyy..... kkkkkkkkkkkk".split(' ') },
+  { n: "Schatkist", r: "..nnnnnnnn.. .nnnnnnnnnn. nnnnnnnnnnnn nnnnnnnnnnnn ............ nnnnnyynnnnn nnnnnyynnnnn nnnnnkknnnnn nnnnnyynnnnn nnnnnnnnnnnn nnnnnnnnnnnn nn........nn".split(' ') },
+];
+/* ================================================================
+   CIJFERPUZZELS (games/cijfer, gebouwd door games/cijfer/build.py): Sommen invullen (si), Getallen wegstrepen (gw), Wolkenkrabbers (wo) en
+   Vakjes kleuren (vk) delen dit scherm. Elk spel is CijferSpel(id, naam). Puzzels: core.js, moeilijkheid: levels.js, plaatjes: pics.js.
+   ================================================================ */
+const CijferSpel = (T, NAME) => {
+  const C = CijferCore, LV = CIJFER[T], PER = CIJFER.per, TOTAL = LV.length * PER, BIN = T === 'gw' || T === 'vk', $i = n => $('#' + T + n);
+  const PAL = { r: '#e2574c', o: '#f08a3c', y: '#f2b632', g: '#58a94f', d: '#2f7a4d', b: '#3f7fd6', l: '#8cc6f2', n: '#94633c', k: '#2c3142', w: '#b9c2d3', p: '#ee8fb4', v: '#8d6fd8', s: '#ecc99b' };
+  const TXT = {
+    si: { rules: ['Zet in elk leeg vakje een cijfer van <b>1 tot en met 9</b>.', 'Elke rij en elke kolom telt op tot het <b>totaal aan de buitenkant</b>.', 'In een rij of kolom komt een cijfer maar <b>één keer</b> voor.'], more: ['Tik op een vakje en daarna op een cijfer. Met <b>Potlood</b> zet je kleine cijfers neer om te onthouden wat nog kan.'],
+      ex: { t: 'si', n: 3, sol: [4, 1, 7, 2, 5, 3, 6, 8, 9], given: { 0: 4, 4: 5, 8: 9 } }, start: 'Tik op een leeg vakje en kies een cijfer.' },
+    gw: { rules: ['Alle cijfers staan er al, maar het zijn er <b>te veel</b>.', 'Streep cijfers weg tot elke rij en kolom optelt tot het <b>totaal aan de buitenkant</b>.'], more: ['Onder het totaal staat hoeveel er nog af moet. Met <b>Houden</b> zet je een kring om een cijfer dat zeker blijft staan; een vakje lang ingedrukt houden doet hetzelfde.'],
+      ex: { t: 'gw', n: 3, num: [5, 3, 8, 2, 7, 4, 6, 1, 9], sol: [1, 0, 1, 0, 1, 1, 1, 1, 0] }, start: 'Tik op een cijfer om het weg te strepen.' },
+    wo: { rules: ['In elk vakje staat een toren. In een rij of kolom komt elke <b>hoogte</b> één keer voor.', 'Het cijfer aan de buitenkant zegt <b>hoeveel torens je ziet</b> vanaf die kant.', 'Een hoge toren verbergt alle <b>lagere torens erachter</b>.'], more: ['Tik op een vakje en daarna op een hoogte. Met <b>Potlood</b> zet je kleine cijfers neer. Staat er buiten niets, dan weet je dat aantal niet.'],
+      ex: { t: 'wo', n: 4, sol: [2, 1, 4, 3, 3, 4, 1, 2, 1, 3, 2, 4, 4, 2, 3, 1], given: {} }, start: 'Tik op een vakje en kies een hoogte.' },
+    vk: { rules: ['Kleur vakjes tot er een <b>plaatje</b> ontstaat.', 'De cijfers aan de buitenkant zeggen hoeveel vakjes je <b>achter elkaar</b> kleurt.', 'Staan er meer cijfers, dan zit er tussen de groepjes minstens <b>één leeg vakje</b>.'], more: ['Veeg om meer vakjes tegelijk te kleuren. Met <b>Kruisje</b> onthoud je welke vakjes leeg blijven; een vakje lang ingedrukt houden doet hetzelfde.'],
+      ex: { t: 'vk', n: 5, sol: [0, 1, 0, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 0, 0, 0, 1, 0, 0] }, start: 'Tik op een vakje om het te kleuren, of veeg.' },
+  }[T];
+  const MODES = { si: [['put', 'Cijfer'], ['note', '✎ Potlood']], wo: [['put', 'Hoogte'], ['note', '✎ Potlood']], gw: [['0', '✕ Wegstrepen'], ['1', '○ Houden']], vk: [['1', '■ Kleuren'], ['0', '✕ Kruisje']] }[T];
+  const OPTS = [['sound', 'Geluidseffecten'], ['music', 'Achtergrondmuziek'], T === 'vk' ? ['auto', 'Kruisjes in een volle rij'] : T === 'wo' ? ['mark', 'Goed en fout aan de rand tonen'] : ['mark', 'Tonen hoeveel er nog over is']];
+
+  /* ---------- instellingen en voortgang ---------- */
+  const opt = Object.assign({ sound: true, mark: true, auto: true, lv: 0 }, store.get(T + '.settings', {})); if (!LV[opt.lv]) opt.lv = 0;
+  if (opt.music === undefined) opt.music = opt.sound !== false; Sfx.gate(T, () => opt.music !== false);
+  const saveOpt = () => store.set(T + '.settings', opt), sfx = n => { if (opt.sound) Sfx.play(T + n); };
+  const stats = Object.assign({ solved: 0, clean: 0, expert: 0, done: {}, best: {}, daily: {}, dailyWon: 0, time: 0 }, store.get(T + '.stats', {}));
+  const dayStr = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const hash = s => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return h >>> 0; };
+  const fmtTime = s => { s = Math.max(0, Math.round(Number.isFinite(s) ? s : 0)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+  const starsHtml = k => [1, 2, 3].map(i => `<i class="${i <= k ? 'on' : ''}">★</i>`).join('');
+  const puzzleOf = no => { if (T === 'vk') return C.picture(PICS[no]); return C.generate(T, LV[Math.floor(no / PER)], hash(T) + no * 104723); };
+  const nextNo = lv => { for (let i = lv * PER; i < (lv + 1) * PER; i++) if (!stats.done[i]) return i; return -1; };
+
+  /* ---------- stand: P is de puzzel, G dit spel (v = waarde per vakje, -1 = open). Het beeld wordt altijd uit P en G opgebouwd. ---------- */
+  let P = null, G = null, sel = -1, mode = MODES[0][0], hint = null, endT = 0, okLines = 0;
+  const box = $i('Box'), stage = $i('Stage'), scr = $('#' + T);
+  const given = c => !!(P.given && P.given[c] !== undefined), live = () => !!(P && G && G.phase === 'play'), started = () => live() && G.undo.length > 0;
+  const newG = x => Object.assign({ v: P.sol.map((v, c) => given(c) ? v : -1), notes: {}, undo: [], hints: 0, time: 0, phase: 'play', lv: 0, no: -1, daily: null }, x);
+  const lineName = k => k < P.n ? `Rij ${k + 1}` : `Kolom ${k - P.n + 1}`, lijst = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' en ' + l[l.length - 1];
+
+  function lineState(P, v, k) {                                     // { ok, bad, left } van een rij of kolom
+    const cs = C.cellsOf(P.n, k), l = cs.map(c => v[c]), full = l.every(x => x >= 0), clue = P.clue[k];
+    if (P.t === 'si') { const s = C.sum(l.filter(x => x > 0)), left = clue - s; return { ok: full && !left, bad: left < 0 || (full && left > 0) || (!full && left <= 0), left }; }
+    if (P.t === 'gw') { const left = C.sum(cs.map(c => v[c] === 0 ? 0 : P.num[c])) - clue; return { ok: !left, bad: left < 0, left }; }
+    if (P.t === 'wo') { const a = C.seen(l), b = C.seen([...l].reverse()), e = [!full ? 0 : !clue[0] || a === clue[0] ? 1 : -1, !full ? 0 : !clue[1] || b === clue[1] ? 1 : -1]; return { ok: full && e[0] + e[1] === 2, bad: e.includes(-1), e }; }
+    const ok = JSON.stringify(C.runs(l.map(x => x === 1))) === JSON.stringify(clue); return { ok, bad: false };
+  }
+  /* ---------- tekenen; board() maakt ook het voorbeeld in de uitleg ---------- */
+  const sides = P => P.t === 'wo' ? [1, 1] : P.t === 'vk' ? [1, 0] : [0, 1];
+  function board(P, tag) {
+    const n = P.n, [a, b] = sides(P); let h = '';
+    for (let k = 0; k < 2 * n; k++) for (const e of a && b ? [0, 1] : [0]) {
+      const pos = k < n ? `grid-area:${k + 1 + a}/${a && !e ? 1 : n + 1 + a}` : `grid-area:${a && !e ? 1 : n + 1 + a}/${k - n + 1 + a}`; h += `<${tag} class="cz-k ${k < n ? 'rij' : 'kol'}" data-k="${k}" data-e="${e}" style="${pos}"></${tag}>`;
+    }
+    const st = n % 4 ? 5 : 4;
+    for (let c = 0; c < n * n; c++) { const y = Math.floor(c / n), x = c % n; h += `<${tag} class="cz-c${(x + 1) % st === 0 && x < n - 1 ? ' vr' : ''}${(y + 1) % st === 0 && y < n - 1 ? ' vb' : ''}" data-c="${c}" style="grid-area:${y + 1 + a}/${x + 1 + a}"></${tag}>`; }
+    return h;
+  }
+  function paint(el, P, v, x = {}) {
+    const n = P.n, set = (b, cls, html) => { const s = cls + '|' + html; if (b._s === s) return false; b._s = s; const keep = b.className.match(/ v[rb]\b/g); b.className = cls + (keep ? keep.join('') : ''); b.innerHTML = html; return true; };
+    const selL = x.sel >= 0 ? C.linesOf(n, x.sel) : [], hl = x.hint && x.hint.k !== undefined ? C.cellsOf(n, x.hint.k) : [], hc = x.hint ? x.hint.wrong !== undefined ? [x.hint.wrong] : x.hint.cells.map(q => q[0]) : [];
+    const dup = new Set(); if (!BIN) for (let k = 0; k < 2 * n; k++) { const cs = C.cellsOf(n, k); cs.forEach((c, i) => cs.forEach((d, j) => { if (i !== j && v[c] > 0 && v[c] === v[d]) dup.add(c); })); }
+    for (const b of el.children) {
+      if (b.dataset.k !== undefined) {
+        const k = +b.dataset.k, e = +b.dataset.e, clue = P.clue[k], s = x.st[k], g = P.t === 'wo' ? s.e[e] : s.ok ? 1 : s.bad ? -1 : 0, show = x.mark !== false;
+        const html = P.t === 'vk' ? (clue.length ? clue : [0]).map(r => `<i>${r}</i>`).join('') : P.t === 'wo' ? clue[e] || '' : `<b>${clue}</b>${show && !x.mini ? `<small>${s.ok ? '✓' : s.left > 0 ? 'nog ' + s.left : s.left < 0 ? '+' + -s.left : ''}</small>` : ''}`;
+        set(b, `cz-k ${k < n ? 'rij' : 'kol'}${show && g > 0 && !x.mini && (P.t !== 'wo' || clue[e]) ? ' ok' : show && g < 0 ? ' bad' : ''}${selL.includes(k) || x.hint && x.hint.k === k ? ' hl' : ''}`, html);
+        if (!x.mini) b.setAttribute('aria-label', `${k < n ? 'Rij' : 'Kolom'} ${k % n + 1}: ${P.t === 'wo' ? clue[e] ? clue[e] + ' torens te zien' : 'aantal onbekend' : P.t === 'vk' ? clue.join(', ') || 0 : 'totaal ' + clue}`); continue;
+      }
+      const c = +b.dataset.c, w = v[c], gv = !!(P.given && P.given[c] !== undefined), nt = w < 0 && x.notes && x.notes[c] || [];
+      const cls = ['cz-c', gv ? 'vast' : '', w >= 0 ? 'v' + w : '', c === x.sel ? 'sel' : '', selL.length && selL.some(k => C.cellsOf(n, k).includes(c)) || hl.includes(c) ? 'lijn' : '', dup.has(c) ? 'dup' : '', hc.includes(c) ? 'wijs' : '', !BIN && x.sel >= 0 && w > 0 && w === v[x.sel] ? 'gelijk' : ''].filter(Boolean).join(' ');
+      const html = P.t === 'vk' ? (w === 1 ? '<span class="in"></span>' : w === 0 && !x.mini ? '<span class="kr"></span>' : '') : `<span class="in">${P.t === 'gw' ? `<b>${P.num[c]}</b>` : w > 0 ? (P.t === 'wo' ? `<i class="tor" style="--h:${w / n}"></i>` : '') + `<b>${w}</b>` : nt.length ? `<span class="nt">${nt.map(q => `<i>${q}</i>`).join('')}</span>` : ''}</span>`;
+      const ch = set(b, cls, html); if (ch && !x.mini) b.setAttribute('aria-label', `Rij ${Math.floor(c / n) + 1}, kolom ${c % n + 1}: ${P.t === 'gw' ? P.num[c] + (w === 0 ? ', weg' : w === 1 ? ', houden' : '') : P.t === 'vk' ? ['kruisje', 'gekleurd'][w] || 'open' : w > 0 ? w : 'leeg'}`);
+    }
+  }
+  function size(el, P, W, H, max) {                                 // grootste vakjes die passen
+    const n = P.n, [a, b] = sides(P); let cs = max, kw = 0, kh = 0, fs = 0;
+    for (; cs > 12; cs -= .5) {
+      if (P.t === 'vk') { fs = Math.max(12, Math.min(17, cs * .5)); kw = Math.max(...P.clue.slice(0, n).map(c => c.length)) * fs * .92 + 10; kh = Math.max(...P.clue.slice(n).map(c => c.length)) * fs * 1.12 + 8; }
+      else { kw = kh = P.t === 'wo' ? Math.max(24, Math.min(38, cs * .6)) : Math.max(44, Math.min(64, cs)); fs = P.t === 'wo' ? 18 : Math.min(22, cs * .42); }
+      if (n * cs + (a + b) * kw <= W && n * cs + (a + b) * kh <= H) break;
+    }
+    const t = (h, k) => `${a ? k + 'px ' : ''}repeat(${n},${cs}px)${b ? ' ' + k + 'px' : ''}`; el.style.gridTemplateColumns = t(0, kw); el.style.gridTemplateRows = t(0, kh); el.style.setProperty('--cs', cs + 'px'); el.style.setProperty('--fs', fs + 'px');
+  }
+  function fit() {
+    if (current !== T || !P) return; const land = innerWidth > innerHeight * 1.1; scr.classList.toggle('land', land);
+    const r = stage.getBoundingClientRect(); if (r.width < 60 || r.height < 60) return; size(box, P, r.width - 16, r.height - 12, 84);
+  }
+  function build() { box.className = 'cz-box cz-' + T; box.innerHTML = board(P, 'button'); fit(); }
+  function render() {
+    if (!P || !G) return; const st = C.range(2 * P.n).map(k => lineState(P, G.v, k)); okLines = st.filter(s => s.ok).length;
+    paint(box, P, G.v, { sel, hint, notes: G.notes, st, mark: T === 'vk' || opt.mark !== false });
+    $i('Title').textContent = G.daily ? 'Puzzel van de dag' : G.no >= 0 ? `Puzzel ${G.no + 1}` : 'Losse puzzel'; $i('Sub').textContent = `${CIJFER.names[G.lv]} · ${P.n} bij ${P.n}`;
+    scr.querySelectorAll('[data-m]').forEach(b => { b.classList.toggle('on', b.dataset.m === mode); b.setAttribute('aria-pressed', b.dataset.m === mode); }); $i('Undo').disabled = !G.undo.length;
+    if (!BIN) { const used = sel >= 0 && !given(sel) ? new Set(C.linesOf(P.n, sel).flatMap(k => C.cellsOf(P.n, k)).filter(c => c !== sel).map(c => G.v[c])) : new Set(); $i('Keys').querySelectorAll('[data-d]').forEach(b => { const d = +b.dataset.d; b.classList.toggle('uit', used.has(d)); b.classList.toggle('on', sel >= 0 && d > 0 && (mode === 'note' ? (G.notes[sel] || []).includes(d) : G.v[sel] === d)); }); }
+    clockText();
+  }
+  function keys() { if (BIN) return; const m = T === 'wo' ? P.n : 9; $i('Keys').className = 'cz-keys' + (m > 7 ? ' twee' : ''); $i('Keys').innerHTML = C.range(m).map(i => `<button data-d="${i + 1}">${i + 1}</button>`).join('') + '<button data-d="0" aria-label="Vakje leegmaken">⌫</button>'; }
+  const clockText = () => { $i('Clock').textContent = fmtTime(G ? G.time : 0); };
+  let toastT = 0; function say(t, ms = 2600) { const el = $i('Toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms); }
+  const shake = el => { if (!el) return; el.classList.remove('cz-shake'); void el.offsetWidth; el.classList.add('cz-shake'); };
+
+  /* ---------- klok en bewaren ---------- */
+  let clockT = 0, last = 0, saveT = 0;
+  function tick() { const t = performance.now(), dt = (t - last) / 1000; last = t; if (current === T && live() && !document.hidden && !anyModal() && dt > 0 && dt < 5) G.time += dt; if (G) clockText(); }
+  function startClock() { last = performance.now(); clearInterval(clockT); clockT = setInterval(tick, 500); }
+  function stopClock() { if (clockT) tick(); clearInterval(clockT); clockT = 0; }
+  function saveNow() { clearTimeout(saveT); if (live()) store.set(T + '.save', { P, G: Object.assign({}, G, { undo: G.undo.slice(-20) }) }); }
+  const save = () => { clearTimeout(saveT); saveT = setTimeout(saveNow, 250); };
+  document.addEventListener('visibilitychange', () => { if (current !== T) return; if (document.hidden) { tick(); saveNow(); } else last = performance.now(); });
+  function restoreSaved(sv) {
+    if (!sv || !sv.P || !sv.G || sv.P.t !== T || C.verify(sv.P).length) return false;
+    P = sv.P; const N = P.n * P.n, top = T === 'si' ? 9 : P.n, okV = v => Number.isInteger(v) && (BIN ? v === 0 || v === 1 : v >= 1 && v <= top), okL = l => Array.isArray(l) && l.length === N, clean = l => l.map((v, c) => given(c) ? P.sol[c] : okV(v) ? v : -1), okN = o => o && typeof o === 'object' ? o : {};
+    G = newG(sv.G); if (!okL(G.v)) return false; G.v = clean(G.v); G.notes = okN(G.notes); for (const k in G.notes) if (!Array.isArray(G.notes[k])) delete G.notes[k];
+    G.undo = (Array.isArray(G.undo) ? G.undo : []).filter(s => { try { const u = JSON.parse(s); return okL(u[0]) && okN(u[1]) === u[1]; } catch (e) { return false; } });
+    if (!Number.isFinite(G.time) || G.time < 0) G.time = 0; if (!LV[G.lv]) G.lv = 0; if (!Number.isInteger(G.no) || G.no >= TOTAL) G.no = -1; G.phase = 'play'; sel = -1; mode = MODES[0][0]; clean0(); keys(); build(); return !won();
+  }
+
+  /* ---------- spelen ---------- */
+  function clean0() { hint = null; $i('Hintbox').classList.remove('show'); $i('Conf').innerHTML = ''; clearTimeout(toastT); $i('Toast').classList.remove('show'); scr.classList.remove('klaar'); }
+  function begin(p, x) {
+    if (!p) { say('Deze puzzel kon niet worden gemaakt. Probeer een andere.'); return; }
+    clearTimeout(endT); closeModals(); P = p; G = newG(x); sel = -1; mode = MODES[0][0]; clean0(); keys(); build(); render(); requestAnimationFrame(fit); startClock(); save();
+    if (!stats.solved && !opt.uitleg) { opt.uitleg = 1; saveOpt(); openModal(T + 'HelpModal'); } else if (stats.solved < 2) say(TXT.start, 3500);
+  }
+  const startNo = no => begin(puzzleOf(no), { no, lv: Math.floor(no / PER) });
+  const startFree = lv => begin(C.generate(T, LV[lv], (Math.random() * 4294967296) >>> 0), { lv });
+  const startDaily = () => { const d = dayStr(), s = hash(T + d), lv = 1 + s % 2; begin(C.generate(T, LV[lv], s), { lv, daily: d }); };
+  const snap = () => { G.undo.push(JSON.stringify([G.v, G.notes])); if (G.undo.length > 80) G.undo.shift(); };
+  function undo() { if (!live() || !G.undo.length) return; [G.v, G.notes] = JSON.parse(G.undo.pop()); hideHint(); sfx('Note'); render(); save(); }
+  const won = () => T === 'gw' ? G.v.every((v, c) => (v === 0) === (P.sol[c] === 0)) : T === 'vk' ? G.v.every((v, c) => (v === 1) === (P.sol[c] === 1)) : G.v.every((v, c) => v === P.sol[c]);
+  function after(snd) {                                             // na elke zet: beeld, geluid, klaar?
+    const was = okLines; hint = null; $i('Hintbox').classList.remove('show'); render(); if (won()) { finish(); return; } sfx(okLines > was && opt.mark !== false ? 'Line' : snd); save();
+    if (!BIN && G.v.every(v => v > 0)) { sfx('No'); say('Nog niet alles klopt. Met de hint zoek je de fout.', 4000); }
+  }
+  function digit(d) {
+    if (!live()) return; if (sel < 0) { say('Tik eerst op een vakje.'); return; } if (given(sel)) { say('Dit cijfer hoort bij de opgave en ligt vast.'); shake(cellEl(sel)); return; }
+    const c = sel; if (d === 0) { if (G.v[c] < 0 && !G.notes[c]) return; snap(); G.v[c] = -1; delete G.notes[c]; after('Note'); return; }
+    if (mode === 'note') { snap(); G.v[c] = -1; const l = G.notes[c] || []; G.notes[c] = l.includes(d) ? l.filter(q => q !== d) : [...l, d].sort(); if (!G.notes[c].length) delete G.notes[c]; after('Note'); return; }
+    snap(); if (G.v[c] === d) G.v[c] = -1; else { G.v[c] = d; delete G.notes[c]; for (const k of C.linesOf(P.n, c)) for (const q of C.cellsOf(P.n, k)) if (G.notes[q]) { G.notes[q] = G.notes[q].filter(x => x !== d); if (!G.notes[q].length) delete G.notes[q]; } }
+    vibrate(8); after('Put');
+  }
+  function crosses(c) { if (T !== 'vk' || opt.auto === false) return; for (const k of C.linesOf(P.n, c)) if (lineState(P, G.v, k).ok) for (const q of C.cellsOf(P.n, k)) if (G.v[q] < 0) G.v[q] = 0; }
+  const cellEl = c => box.querySelector(`[data-c="${c}"]`);
+  function mark(c, m) { if (!live()) return; snap(); G.v[c] = G.v[c] === m ? -1 : m; if (T === 'vk' && G.v[c] === 1) crosses(c); vibrate(8); after(G.v[c] < 0 ? 'Note' : 'Put'); }
+  function tapCell(c) { if (!live()) return; if (BIN) { mark(c, +mode); return; } hideHint(); sel = sel === c ? -1 : c; sfx('Pick'); render(); }
+  function tapClue(k, e) {
+    if (!live()) return; const s = lineState(P, G.v, k), q = P.clue[k], nm = lineName(k), kant = (k < P.n ? ['links', 'rechts'] : ['boven', 'onderen'])[e];
+    say(T === 'si' ? `${nm} telt op tot ${q}. ${s.ok ? 'Dat klopt.' : s.left < 0 ? `Dat is nu ${-s.left} te veel.` : `Nog ${s.left} te gaan.`}` : T === 'gw' ? `${nm} telt op tot ${q}. ${s.ok ? 'Dat klopt.' : s.left < 0 ? `Er is ${-s.left} te veel weggestreept.` : `Er moet nog ${s.left} af.`}`
+      : T === 'wo' ? (q[e] ? `${nm}: van ${kant} zie je ${q[e]} ${q[e] === 1 ? 'toren' : 'torens'}.` : `${nm}: het aantal van ${kant} weet je niet.`) : q.length ? `${nm}: ${q.length === 1 ? `${q[0]} achter elkaar` : `groepjes van ${lijst(q)}`}.` : `${nm} blijft leeg.`, 3200);
+  }
+  function finish() {
+    const g = G, t = Math.max(1, Math.round(G.time)), st = G.hints ? G.hints > 3 ? 1 : 2 : 3, prev = stats.best[G.lv];
+    G.phase = 'done'; stopClock(); clearTimeout(saveT); store.del(T + '.save'); stats.solved++; stats.time += t; if (st === 3) stats.clean++; if (G.lv === 3) stats.expert++; if (!prev || t < prev) stats.best[G.lv] = t;
+    if (G.no >= 0) { const o = stats.done[G.no]; stats.done[G.no] = { s: Math.max(st, o ? o.s : 0), t: Math.min(t, o ? o.t : t) }; }
+    if (G.daily && !stats.daily[G.daily]) { stats.daily[G.daily] = t; stats.dailyWon++; const l = Object.keys(stats.daily).sort(); while (l.length > 60) delete stats.daily[l.shift()]; }
+    store.set(T + '.stats', stats); G.res = { t, st, rec: !!prev && t < prev }; sel = -1; if (BIN) G.v = P.sol.slice(); render(); scr.classList.add('klaar');
+    box.querySelectorAll('.cz-c').forEach(b => { const c = +b.dataset.c, i = b.querySelector('.in'); if (!i) return; i.style.animationDelay = (Math.floor(c / P.n) + c % P.n) * 45 + 'ms'; if (P.pic) i.style.background = PAL[P.pic[c]]; });
+    $i('Toast').classList.remove('show'); sfx('Win'); vibrate(30); const cl = ['#f2b632', '#ee8fb4', '#8cc6f2', '#8d6fd8', '#58a94f'];
+    $i('Conf').innerHTML = C.range(36).map(i => `<i style="left:${(Math.random() * 100).toFixed(1)}%;background:${cl[i % 5]};animation-duration:${(2 + Math.random() * 1.4).toFixed(2)}s;animation-delay:${(Math.random() * .5).toFixed(2)}s;--dx:${((Math.random() - .5) * 80).toFixed(0)}px;--r:${(360 + Math.random() * 720).toFixed(0)}deg"></i>`).join('');
+    endT = setTimeout(() => { if (G === g && current === T) openEnd(); }, 2100);
+  }
+  const picSvg = (p, col) => { const r = p.r || C.range(P.n).map(y => P.sol.slice(y * P.n, y * P.n + P.n).map(v => v ? '#' : '.').join('')), n = r.length; return `<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" aria-hidden="true">${r.map((l, y) => [...l].map((q, x) => q === '.' ? '' : `<path fill="${PAL[q] || col}" d="M${x} ${y}h1v1h-1z"/>`).join('')).join('')}</svg>`; };
+  function openEnd() {
+    const { t, st, rec } = G.res, nx = G.no >= 0 ? nextNo(G.lv) : -1; $i('EndStars').innerHTML = starsHtml(st);
+    if (T === 'vk') $i('EndPic').innerHTML = picSvg(P.pic ? PICS[G.no] : {}, '#58a94f'); $i('EndPic').hidden = T !== 'vk';
+    $i('EndTitle').textContent = P.name || 'Opgelost!'; $i('EndText').textContent = st === 3 ? 'Helemaal zelf opgelost, zonder hint.' : `Opgelost met ${G.hints} ${G.hints === 1 ? 'hint' : 'hints'}.`;
+    $i('EndStats').innerHTML = [[fmtTime(t), rec ? 'Nieuw record' : 'Tijd'], [fmtTime(stats.best[G.lv]), 'Beste tijd'], [stats.solved, 'Opgelost']].map(([b, l]) => `<div><b>${b}</b><small>${l}</small></div>`).join('');
+    $i('EndNext').textContent = G.no >= 0 && nx >= 0 ? `Puzzel ${nx + 1} ▶` : G.no >= 0 ? 'Kies een puzzel ▶' : 'Nieuwe puzzel ▶'; openModal(T + 'EndModal');
+  }
+
+  /* ---------- hint: één rij of kolom waarin nu iets vastligt, en waarom ---------- */
+  function why(h) {
+    const k = h.k, q = P.clue[k], cs = C.cellsOf(P.n, k), nm = lineName(k), s = lineState(P, G.v, k), open = cs.filter(c => G.v[c] < 0).length, cross = k < P.n ? 'kolommen' : 'rijen', d = h.cells[0][1];
+    if (T === 'si') return [`${nm} telt op tot ${q}. ${open === P.n ? '' : `Er staat al ${q - s.left}. `}Dus nog ${s.left} over ${open} ${open === 1 ? 'vakje' : 'vakjes'}.`, h.deep ? `Kijk ook naar de ${cross}: die sluiten cijfers uit. Dan past hier alleen een ${d}.` : `Op dit vakje past dan alleen een ${d}.`];
+    if (T === 'wo') { const z = (k < P.n ? ['links', 'rechts'] : ['boven', 'onderen']).map((w, e) => q[e] ? `van ${w} ${q[e]}` : '').filter(Boolean); return [z.length ? `${nm}: je ziet ${z.join(' en ')}.` : `${nm}: elke hoogte komt één keer voor.`, h.deep ? `Kijk ook wat er in de ${cross} nog kan. Dan past hier alleen hoogte ${d}.` : `Op dit vakje past dan alleen hoogte ${d}.`]; }
+    const A = h.cells.filter(x => x[1]).map(x => x[0]), B = h.cells.filter(x => !x[1]).map(x => x[0]), deep = h.deep ? [`Kijk ook wat er in de ${cross} nog kan.`] : [];
+    if (T === 'gw') return [`${nm} telt op tot ${q}. ${s.left > 0 ? `Er moet nog ${s.left} af.` : 'Dat klopt al.'}`, ...deep, `Hoe je het ook uitrekent: ${[B.length ? `${lijst(B.map(c => P.num[c]))} ${B.length > 1 ? 'gaan' : 'gaat'} weg` : '', A.length ? `${lijst(A.map(c => P.num[c]))} ${A.length > 1 ? 'blijven' : 'blijft'} staan` : ''].filter(Boolean).join(' en ')}.`];
+    return [q.length ? `${nm} heeft ${q.length === 1 ? `één groepje van ${q[0]}` : `groepjes van ${lijst(q)}`}.` : `${nm} blijft helemaal leeg.`, ...deep, `Hoe je ze ook legt: ${[A.length ? `${A.length} ${A.length > 1 ? 'vakjes zijn' : 'vakje is'} zeker gekleurd` : '', B.length ? `${B.length} ${B.length > 1 ? 'vakjes blijven' : 'vakje blijft'} zeker leeg` : ''].filter(Boolean).join(' en ')}.`];
+  }
+  function useHint() {
+    if (!live() || anyModal() || hint) return; clearTimeout(toastT); $i('Toast').classList.remove('show'); const h = C.nextHint(P, G.v); if (!h) return;
+    G.hints++; hint = h; sel = -1; sfx('Hint'); render(); const w = h.wrong !== undefined;
+    $i('Hintbox').innerHTML = `<b>${w ? 'Dit vakje klopt niet' : 'Kijk naar ' + lineName(h.k).toLowerCase()}</b>${(w ? ['Hier loopt het spoor dood. Maak het vakje leeg en kijk opnieuw.'] : why(h)).map(t => `<p>${t}</p>`).join('')}<div class="cz-hb"><button data-h="no">${w ? 'Laat staan' : 'Zelf invullen'}</button><button data-h="go" class="primary">${w ? 'Maak leeg' : 'Vul in'}</button></div>`;
+    $i('Hintbox').classList.add('show'); save();
+  }
+  function hideHint() { hint = null; $i('Hintbox').classList.remove('show'); }
+  $i('Hintbox').addEventListener('click', e => {
+    const b = e.target.closest('[data-h]'); if (!b || !hint || !live()) return; const h = hint; hideHint(); if (b.dataset.h === 'no') { render(); return; }
+    snap(); if (h.wrong !== undefined) G.v[h.wrong] = -1; else for (const [c, v] of h.cells) { G.v[c] = v; delete G.notes[c]; } if (T === 'vk' && h.cells) h.cells.forEach(x => { if (x[1]) crosses(x[0]); }); after('Put');
+  });
+
+  /* ---------- bediening: tikken, vegen (vk) en lang indrukken ---------- */
+  let D = null, holdT = 0;
+  const cellAt = e => { const b = document.elementFromPoint(e.clientX, e.clientY), q = b && b.closest && b.closest('[data-c]'); return q && box.contains(q) ? +q.dataset.c : -1; };
+  box.addEventListener('pointerdown', e => {
+    clearTimeout(holdT); D = null; const b = e.target.closest('[data-c]'); if (!b || !live() || (e.pointerType === 'mouse' && e.button)) return; const c = +b.dataset.c; D = { c, x: e.clientX, y: e.clientY, id: e.pointerId, moved: false };
+    try { box.releasePointerCapture(e.pointerId); b.releasePointerCapture(e.pointerId); } catch (x) { /* niet vastgehouden */ }
+    if (BIN) holdT = setTimeout(() => { if (D && !D.moved) { D = null; mark(c, 1 - +mode); vibrate(12); } }, 420);
+  });
+  window.addEventListener('pointermove', e => {
+    if (!D || e.pointerId !== D.id || current !== T || !live()) return; if (!D.moved && Math.hypot(e.clientX - D.x, e.clientY - D.y) < 10) return; clearTimeout(holdT); if (T !== 'vk') { D.moved = true; return; }
+    const n = P.n; let c = cellAt(e); if (c < 0) return;
+    if (!D.moved) { if (c === D.c) return; D.moved = true; D.from = G.v[D.c]; D.to = D.from === +mode ? -1 : +mode; D.row = Math.abs(e.clientX - D.x) >= Math.abs(e.clientY - D.y); D.at = D.c; snap(); hideHint(); G.v[D.c] = D.to; }
+    c = D.row ? Math.floor(D.c / n) * n + c % n : Math.floor(c / n) * n + D.c % n; const step = D.row ? 1 : n; let ch = false;   // de streek blijft in één rij of kolom
+    for (let q = D.at; ; q += Math.sign(c - D.at) * step) { if (G.v[q] === D.from) { G.v[q] = D.to; ch = true; } if (q === c) break; } D.at = c; if (ch) sfx('Pick'); render();
+  });
+  const up = e => {
+    clearTimeout(holdT); const d = D; if (!d || e.pointerId !== d.id) return; D = null; if (current !== T || !live()) return; if (T === 'vk' && d.moved) { const n = P.n; if (d.to === 1) C.cellsOf(n, d.row ? Math.floor(d.c / n) : n + d.c % n).forEach(crosses); after('Put'); return; }
+    if (e.type === 'pointerup' && !d.moved) tapCell(d.c);
+  };
+  window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up); box.addEventListener('contextmenu', e => e.preventDefault());
+  box.addEventListener('click', e => { const k = e.target.closest('[data-k]'), b = e.target.closest('[data-c]'); if (k) tapClue(+k.dataset.k, +k.dataset.e); else if (b && e.detail === 0) tapCell(+b.dataset.c); });
+  $i('Side').addEventListener('click', e => { const m = e.target.closest('[data-m]'), d = e.target.closest('[data-d]'); if (m) { mode = m.dataset.m; sfx('Pick'); render(); } else if (d) digit(+d.dataset.d); });
+  document.addEventListener('keydown', e => { if (current !== T || !live() || anyModal() || BIN) return; if (/^[1-9]$/.test(e.key) && +e.key <= (T === 'wo' ? P.n : 9)) digit(+e.key); else if (e.key === 'Backspace' || e.key === 'Delete') digit(0); });
+  $i('Undo').addEventListener('click', undo); $i('Hint').addEventListener('click', useHint); $i('Back').addEventListener('click', () => leave());
+  $i('Menu').addEventListener('click', () => { if (!live()) return; hideHint(); render(); $i('PInfo').textContent = `${$i('Title').textContent} · ${CIJFER.names[G.lv].toLowerCase()}, ${P.n} bij ${P.n}`; renderOpts(); openModal(T + 'PauseModal'); });
+  window.addEventListener('resize', () => { if (current === T) setTimeout(fit, 60); });
+
+  /* ---------- vensters ---------- */
+  const renderOpts = () => { $i('Opts').innerHTML = $i('POpts').innerHTML = OPTS.map(([k, l]) => `<div class="opt"><div class="opt-label">${l}</div><div class="seg">${[[true, 'Aan'], [false, 'Uit']].map(([v, t]) => `<button data-k="${k}" data-v="${v}" class="${(opt[k] !== false) === v ? 'on' : ''}">${t}</button>`).join('')}</div></div>`).join(''); };
+  document.querySelectorAll(`[data-cz="${T}"]`).forEach(u => {
+    const X = Object.assign({}, TXT.ex), n = X.n; X.clue = C.range(2 * n).map(k => { const l = C.cellsOf(n, k).map(c => X.sol[c]); return T === 'si' ? C.sum(l) : T === 'gw' ? C.sum(C.cellsOf(n, k).map(c => X.sol[c] * X.num[c])) : T === 'vk' ? C.runs(l) : [C.seen(l), C.seen([...l].reverse())]; });
+    u.innerHTML = `<div class="cz-box cz-mini cz-${T}">${board(X, 'span')}</div><p class="cz-ex">Zo ziet een opgeloste puzzel eruit.</p><ul>${TXT.rules.concat(u.dataset.all ? TXT.more : []).map(t => `<li>${t}</li>`).join('')}</ul>`;
+    paint(u.firstChild, X, X.sol, { mini: true, st: C.range(2 * n).map(k => lineState(X, X.sol, k)) }); size(u.firstChild, X, 230, 190, 50);
+  });
+  function renderStart() {
+    const img = $i('HeroImg'); if (!img.src && typeof GameIcons !== 'undefined') img.src = GameIcons.url(T);
+    const lv = live(), go = '<em>Speel ▶</em>'; $i('Cont').hidden = !lv; if (lv) $i('Cont').innerHTML = `<span class="ic">🧩</span><span class="tx"><b>Verder puzzelen</b><small>${$i('Title').textContent} · ${P.n} bij ${P.n} · ${fmtTime(G.time)}</small></span><em>Verder ▶</em>`;
+    const done = stats.daily[dayStr()]; $i('Daily').innerHTML = `<span class="ic">📅</span><span class="tx"><b>Puzzel van de dag</b><small>${new Date().toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' })}</small></span>${done ? `<em>✓ ${fmtTime(done)}</em>` : go}`; $i('Daily').classList.toggle('done', !!done);
+    const n = LV[opt.lv].n, nx = nextNo(opt.lv), from = opt.lv * PER, dn = C.range(PER).filter(i => stats.done[from + i]).length;
+    $i('Lv').innerHTML = CIJFER.names.map((t, i) => `<button data-lv="${i}" class="${i === opt.lv ? 'on' : ''}">${t}</button>`).join(''); $i('Lbl').textContent = `${n} bij ${n} vakjes · ${dn} van ${PER} opgelost`;
+    $i('Nos').innerHTML = C.range(PER).map(i => { const no = from + i, r = stats.done[no]; return `<button data-no="${no}" class="${no === nx ? 'next' : ''}" aria-label="Puzzel ${no + 1}${r ? ', opgelost, ' + r.s + ' sterren' : ''}">${r && T === 'vk' ? picSvg(PICS[no]) : no + 1}<small>${r ? starsHtml(r.s) : ''}</small></button>`; }).join('');
+    $i('Free').innerHTML = `<span class="ic">🎲</span><span class="tx"><b>Losse puzzel</b><small>${CIJFER.names[opt.lv]}, elke keer een nieuwe${T === 'vk' ? ' figuur' : ''}</small></span>${go}`;
+    renderOpts(); $i('Stats').innerHTML = [['Opgelost', stats.solved], ['Zonder hint', stats.clean], ['Dagpuzzels', stats.dailyWon]].map(([l, v]) => `<div class="stat"><b>${v}</b><small>${l}</small></div>`).join(''); $i('Go').textContent = `Puzzel ${(nx < 0 ? from : nx) + 1} ▶`;
+  }
+  function openStart() { hideHint(); renderStart(); openModal(T + 'StartModal'); }
+  async function sure(fn) { if (started() && !(await askConfirm('Nieuwe puzzel?', 'Je stopt met de puzzel waar je nu aan werkt.', 'Nieuwe puzzel'))) { openStart(); return; } fn(); }
+  const onOpt = e => { const b = e.target.closest('[data-k]'); if (!b) return; opt[b.dataset.k] = b.dataset.v === 'true'; saveOpt(); renderOpts(); render(); Sfx.refresh && Sfx.refresh(); }, resume = () => { closeModals(); last = performance.now(); };
+  const on = (n, fn) => $i(n).addEventListener('click', fn), pick = (n, a, fn) => on(n, e => { const b = e.target.closest(`[data-${a}]`); if (b) fn(+b.dataset[a]); });
+  on('Opts', onOpt); on('POpts', onOpt); pick('Lv', 'lv', v => { opt.lv = v; saveOpt(); renderStart(); }); pick('Nos', 'no', no => sure(() => startNo(no)));
+  on('Free', () => sure(() => startFree(opt.lv))); on('Daily', () => { if (live() && G.daily === dayStr()) { resume(); return; } sure(startDaily); }); on('Go', () => { const nx = nextNo(opt.lv); sure(() => startNo(nx < 0 ? opt.lv * PER : nx)); });
+  on('Cont', resume); on('StartBack', () => leave()); on('HelpGo', () => { resume(); say(TXT.start, 3500); }); on('PResume', resume); on('PQuit', () => leave()); on('PList', () => { closeModals(); openStart(); });
+  on('PRestart', async () => { closeModals(); if (started() && !(await askConfirm('Opnieuw beginnen?', 'Alles wat je hebt ingevuld gaat weg.', 'Opnieuw'))) return; begin(P, { no: G.no, lv: G.lv, daily: G.daily }); });
+  on('EndMenu', () => { closeModals(); openStart(); }); on('EndNext', () => { if (G.no < 0) { startFree(G.lv); return; } const nx = nextNo(G.lv); if (nx >= 0) startNo(nx); else { closeModals(); openStart(); } });
+
+  function enter() {
+    show(T); if (!live()) { P = G = null; const sv = store.get(T + '.save', null); if (sv) { let ok = false; try { ok = restoreSaved(sv); } catch (e) { /* onleesbaar */ } if (!ok) { P = G = null; store.del(T + '.save'); } } }
+    if (live()) { fit(); render(); startClock(); requestAnimationFrame(fit); }
+    else { P = puzzleOf(Math.max(opt.lv * PER, nextNo(opt.lv))); G = newG({ lv: opt.lv, phase: 'done' }); clean0(); sel = -1; keys(); build(); render(); openStart(); }
+  }
+  function leave() { if (hint) { hideHint(); render(); return; } clearTimeout(holdT); D = null; stopClock(); saveNow(); clearTimeout(endT); closeModals(); clean0(); if (!live()) P = G = null; show('menu'); refreshMenu(); }
+
+  window['__' + T] = {                                              // voor de tests
+    get P() { return P; }, get G() { return G; }, get sel() { return sel; }, get hint() { return hint; }, get mode() { return mode; }, stats: () => stats, cur: () => current, clockOn: () => !!clockT, TOTAL, puzzleOf, startNo, startFree, startDaily, tapCell, mark, digit, undo, useHint, enter, leave, setMode: m => { mode = m; render(); },
+    check() {                                                       // het beeld moet precies bij de stand passen
+      const o = []; if (!P || !G) return o; const cs = [...box.querySelectorAll('.cz-c')]; if (cs.length !== P.n * P.n) o.push('vakjes'); if (!Number.isFinite(G.time)) o.push('tijd');
+      cs.forEach((b, c) => { const m = b.className.match(/ v(\d)/); if ((m ? +m[1] : -1) !== G.v[c]) o.push('vakje ' + c); if (given(c) && G.v[c] !== P.sol[c]) o.push('gegeven ' + c); if (!BIN && G.v[c] > 0 && b.querySelector('b').textContent !== String(G.v[c])) o.push('cijfer ' + c); }); return o;
+    },
+  };
+  return { enter, leave, hasSave: () => !!store.get(T + '.save', null) };
+};
+/* ---------- einde cijferpuzzels ---------- */
+/* ================ VAKJES KLEUREN (games/cijfer) ================ */
+const VakjesKleuren = CijferSpel('vk', 'Vakjes kleuren');
+$('#tileVk').addEventListener('click', () => VakjesKleuren.enter());
+
+/* ================ SOMMEN INVULLEN (games/cijfer) ================ */
+const SommenInvullen = CijferSpel('si', 'Sommen invullen');
+$('#tileSi').addEventListener('click', () => SommenInvullen.enter());
+
+/* ================ WOLKENKRABBERS (games/cijfer) ================ */
+const Wolkenkrabbers = CijferSpel('wo', 'Wolkenkrabbers');
+$('#tileWo').addEventListener('click', () => Wolkenkrabbers.enter());
+
+/* ================ GETALLEN WEGSTREPEN (games/cijfer) ================ */
+const GetallenWegstrepen = CijferSpel('gw', 'Getallen wegstrepen');
+$('#tileGw').addEventListener('click', () => GetallenWegstrepen.enter());
+
 /* ================ PLAATS DELICT (games/pdsrc, gebouwd door games/pdbuild.py) ================
    Moordmysteries op een plattegrond: één persoon per rij en kolom, aanwijzingen over ruimtes en voorwerpen, en de dader is wie
    alleen met het slachtoffer was. 80 vaste zaken, een zaak van de dag en losse zaken; alles is zonder gokken op te lossen. */
@@ -44691,6 +45584,14 @@ const GAMES = [
   { id: 'pf', label: 'Springvos', emoji: '🦊', bg: ['#7ec8f0', '#3f8fc4'], enter: () => Springvos.enter(), tile: 'tilePf' },
   { id: 'rs', label: 'Spoorsprinter', emoji: '🏃', bg: ['#e0583f', '#9e2a1d'], enter: () => Sprinter.enter(), tile: 'tileRs' },
   { id: 'zs', label: 'Zeeslag', emoji: '⚓', bg: ['#2a6fb5', '#123d6b'], enter: () => Zeeslag.enter(), tile: 'tileZs' },
+  { id: 'vk', label: 'Vakjes kleuren', emoji: '🎨', bg: ['#8ccf7a', '#24583a'], enter: () => VakjesKleuren.enter(), tile: 'tileVk', added: '2026-12-26' },
+
+  { id: 'si', label: 'Sommen invullen', emoji: '➕', bg: ['#6ea8f5', '#1f3f80'], enter: () => SommenInvullen.enter(), tile: 'tileSi', added: '2026-12-26' },
+
+  { id: 'wo', label: 'Wolkenkrabbers', emoji: '🏙️', bg: ['#8f86ea', '#2a2358'], enter: () => Wolkenkrabbers.enter(), tile: 'tileWo', added: '2026-12-26' },
+
+  { id: 'gw', label: 'Getallen wegstrepen', emoji: '✕', bg: ['#f08a80', '#7a2a3e'], enter: () => GetallenWegstrepen.enter(), tile: 'tileGw', added: '2026-12-26' },
+
   { id: 'pd', label: 'Plaats Delict', emoji: '🕵️', bg: ['#b98ad0', '#372a5c'], enter: () => PlaatsDelict.enter(), tile: 'tilePd', added: '2026-12-26' },
 
   { id: 'pn', label: 'Planetensmelt', emoji: '🪐', bg: ['#6a4be0', '#120d33'], enter: () => Planetensmelt.enter(), tile: 'tilePn', added: '2026-12-23' },
@@ -44737,7 +45638,7 @@ const GAMES = [
   { id: 'gg', label: 'Goudgraver', emoji: '⛏️', bg: ['#a0602e', '#4a2a1a'], enter: () => Goldmine.enter(), tile: 'tileGg' },
   { id: 'ms', label: 'Mijnenveger', emoji: '💣', bg: ['#8bcb4b', '#3f7d2a'], enter: () => Mines.enter(), tile: 'tileMs' },
 ];
-const SCREEN_GAME = { pd: 'pd', pn: 'pn', bk: 'bk', sw: 'sw', wz: 'wz', lg: 'lg', zr: 'zr', wk: 'wk', dr: 'dr', rk: 'rk', vd: 'vd', wq: 'wq', bs: 'bs', ls: 'ls', bh: 'bh', mj: 'mj', wb: 'wb', kp: 'kp', sm: 'sm', bv: 'bv', sd: 'sd', kb: 'kb', gg: 'gg', ms: 'ms', patience: 'patience', klaverjas: 'klaverjas', td: 'td', airhockey: 'airhockey', pf: 'pf', rs: 'rs', zs: 'zs' };
+const SCREEN_GAME = { vk: 'vk', si: 'si', wo: 'wo', gw: 'gw', pd: 'pd', pn: 'pn', bk: 'bk', sw: 'sw', wz: 'wz', lg: 'lg', zr: 'zr', wk: 'wk', dr: 'dr', rk: 'rk', vd: 'vd', wq: 'wq', bs: 'bs', ls: 'ls', bh: 'bh', mj: 'mj', wb: 'wb', kp: 'kp', sm: 'sm', bv: 'bv', sd: 'sd', kb: 'kb', gg: 'gg', ms: 'ms', patience: 'patience', klaverjas: 'klaverjas', td: 'td', airhockey: 'airhockey', pf: 'pf', rs: 'rs', zs: 'zs' };
 /* ================================================================
    GAME ICONS – one consistent, hand-drawn vector icon per game
    (used for the menu tiles, shortcuts, statistics and settings)
@@ -44900,6 +45801,10 @@ const GameIcons = (() => {
     pn: { bg: ['#6a4be0', '#120d33'], defs: '<radialGradient id="pnA" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#d8f6ff"/><stop offset=".5" stop-color="#3aa6f0"/><stop offset="1" stop-color="#153c94"/></radialGradient><radialGradient id="pnB" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff0b8"/><stop offset=".5" stop-color="#ff9d4a"/><stop offset="1" stop-color="#a8302c"/></radialGradient>', body: '<circle cx="256" cy="262" r="214" fill="none" stroke="#cbbcff" stroke-width="7" stroke-dasharray="4 26" stroke-linecap="round" opacity=".75"/><g filter="url(#sh)"><path d="M150 296C70 330 34 366 52 388 80 420 262 372 360 312" fill="none" stroke="#ffe0a8" stroke-width="20" stroke-linecap="round"/><circle cx="214" cy="286" r="118" fill="url(#pnB)"/><path d="M104 244C160 268 270 262 326 238M98 300C170 330 270 322 331 296" stroke="#fff" stroke-opacity=".3" stroke-width="13" fill="none"/><path d="M52 388C80 420 262 372 360 312 420 274 424 246 394 236" fill="none" stroke="#ffe0a8" stroke-width="20" stroke-linecap="round"/><ellipse cx="178" cy="276" rx="17" ry="21" fill="#fff"/><ellipse cx="250" cy="276" rx="17" ry="21" fill="#fff"/><circle cx="184" cy="270" r="10" fill="#1b1636"/><circle cx="256" cy="270" r="10" fill="#1b1636"/><path d="M192 316Q214 340 236 316Z" fill="#5a1530"/></g><g filter="url(#sh)"><circle cx="378" cy="150" r="64" fill="url(#pnA)"/><path d="M340 132Q366 116 388 134T432 128M328 170Q360 158 380 176T436 170" stroke="#8ff0b0" stroke-width="13" stroke-linecap="round" fill="none"/><ellipse cx="358" cy="150" rx="10" ry="12" fill="#fff"/><ellipse cx="394" cy="150" rx="10" ry="12" fill="#fff"/><circle cx="355" cy="154" r="6" fill="#1b1636"/><circle cx="391" cy="154" r="6" fill="#1b1636"/></g>' + spark(98, 130, 1.3, '#fff') + spark(440, 392, 1, '#ffe9a8') + spark(246, 92, .8, '#fff') + '' },
     pd: { bg: ['#b98ad0', '#372a5c'], defs: lg('pdA', '#c4e39a', '#94c26e') + lg('pdB', '#f0d3a6', '#d8a877') + lg('pdC', '#9db4e0', '#7189c4') + lg('pdD', '#8a5a30', '#4a2c16', 1, 0) + lg('pdE', '#f6d9ec', '#a86fa0', 1, 1),
       body: '<ellipse cx="256" cy="462" rx="190" ry="22" fill="#000" opacity=".22"/><g transform="rotate(-5 256 256)"><g filter="url(#sh)"><rect x="70" y="70" width="372" height="372" rx="34" fill="#2b2536"/></g><path d="M100 84h150v172H84V100a16 16 0 0 1 16-16z" fill="url(#pdA)"/><path d="M262 84h150a16 16 0 0 1 16 16v156H262z" fill="url(#pdB)"/><path d="M84 268h344v144a16 16 0 0 1-16 16H100a16 16 0 0 1-16-16z" fill="url(#pdC)"/><path d="M167 84v172M84 170h166M345 84v172M262 170h166M170 268v160M256 268v160M342 268v160M84 348h344" stroke="#2b2536" stroke-opacity=".22" stroke-width="5"/><g stroke="#2b2536" stroke-width="7" stroke-linejoin="round"><path d="M300 160V112M374 160V112" stroke="#6d4322" stroke-width="9"/><rect x="282" y="104" width="112" height="34" rx="9" fill="#e3ae78"/><path d="M108 236c-6-44 10-58 24-58s30 14 24 58z" fill="#6fb35c"/><path d="M112 226h40l-6 26h-28z" fill="#e58a55"/></g><g fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="20 13"><circle cx="146" cy="318" r="23"/><path d="M168 338l40-14 34-26M176 350l56 0 40 46M182 330l66 18 62-22M160 344l24 26-16 42"/></g></g><g transform="translate(352 330) rotate(-40)" filter="url(#sh2)"><rect x="-18" y="84" width="36" height="112" rx="16" fill="url(#pdD)"/><circle r="92" fill="#fff" fill-opacity=".3"/><circle cy="2" r="60" fill="#fbd9c0"/><g transform="rotate(40)"><path d="M-46 -16C-42 -74 42 -74 46 -16z" fill="#5a3a6e"/><rect x="-66" y="-24" width="132" height="17" rx="8" fill="#43284f"/><path d="M-43 -30h86" stroke="#e6b8d8" stroke-width="9"/><circle cx="-19" cy="12" r="7" fill="#2b2536"/><circle cx="19" cy="12" r="7" fill="#2b2536"/><path d="M0 32c-9-9-26-3-29 7 11 4 23 3 29-3 6 6 18 7 29 3-3-10-20-16-29-7z" fill="#43284f"/></g><circle r="92" fill="none" stroke="url(#pdE)" stroke-width="22"/><path d="M-58 -34A68 68 0 0 1 -12 -66" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" opacity=".85"/></g>' },
+    gw: { bg: ['#f08a80', '#7a2a3e'], defs: '', body: '<rect x="66" y="66" width="118" height="118" rx="26" fill="#ffffff"/><text x="125" y="157" font-family="system-ui,Roboto,sans-serif" font-size="88" font-weight="800" text-anchor="middle" fill="#3a1c26">5</text><circle cx="125" cy="125" r="49" fill="none" stroke="#c94f5c" stroke-width="8"/><rect x="196" y="66" width="118" height="118" rx="26" fill="#ffffff33"/><text x="255" y="157" font-family="system-ui,Roboto,sans-serif" font-size="88" font-weight="800" text-anchor="middle" fill="#ffd9d2">3</text><path d="M216 164L294 86" stroke="#ffb9ad" stroke-width="13" stroke-linecap="round"/><rect x="66" y="196" width="118" height="118" rx="26" fill="#ffffff33"/><text x="125" y="287" font-family="system-ui,Roboto,sans-serif" font-size="88" font-weight="800" text-anchor="middle" fill="#ffd9d2">2</text><path d="M86 294L164 216" stroke="#ffb9ad" stroke-width="13" stroke-linecap="round"/><rect x="196" y="196" width="118" height="118" rx="26" fill="#ffffff"/><text x="255" y="287" font-family="system-ui,Roboto,sans-serif" font-size="88" font-weight="800" text-anchor="middle" fill="#3a1c26">7</text><text x="394" y="152" font-family="system-ui,Roboto,sans-serif" font-size="84" font-weight="800" text-anchor="middle" fill="#fff">5</text><text x="394" y="284" font-family="system-ui,Roboto,sans-serif" font-size="84" font-weight="800" text-anchor="middle" fill="#fff">7</text><text x="125" y="420" font-family="system-ui,Roboto,sans-serif" font-size="84" font-weight="800" text-anchor="middle" fill="#fff">5</text><text x="255" y="420" font-family="system-ui,Roboto,sans-serif" font-size="84" font-weight="800" text-anchor="middle" fill="#fff">7</text>' },
+    wo: { bg: ['#8f86ea', '#2a2358'], defs: '', body: '<circle cx="386" cy="118" r="44" fill="#f4f1ff"/><circle cx="368" cy="106" r="40" fill="#5d55a8"/><g filter="url(#sh)"><path d="M74 412V316q0-12 12-12h30V412z" fill="#a49dee"/><path d="M116 412V304h30q12 0 12 12V412z" fill="#8b83dc"/><path d="M88 342h16M128 342h16" stroke="#ffe9a8" stroke-width="13"/><path d="M88 376h16M128 376h16" stroke="#ffe9a8" stroke-width="13"/><path d="M168 412V216q0-12 12-12h30V412z" fill="#c2bcff"/><path d="M210 412V204h30q12 0 12 12V412z" fill="#a59eee"/><path d="M182 242h16M222 242h16" stroke="#ffe9a8" stroke-width="13"/><path d="M182 276h16M222 276h16" stroke="#ffe9a8" stroke-width="13"/><path d="M182 310h16M222 310h16" stroke="#ffe9a8" stroke-width="13"/><path d="M182 344h16M222 344h16" stroke="#ffe9a8" stroke-width="13"/><path d="M182 378h16M222 378h16" stroke="#ffe9a8" stroke-width="13"/><path d="M262 412V272q0-12 12-12h30V412z" fill="#a49dee"/><path d="M304 412V260h30q12 0 12 12V412z" fill="#8b83dc"/><path d="M276 298h16M316 298h16" stroke="#ffe9a8" stroke-width="13"/><path d="M276 332h16M316 332h16" stroke="#ffe9a8" stroke-width="13"/><path d="M276 366h16M316 366h16" stroke="#ffe9a8" stroke-width="13"/><path d="M356 412V182q0-12 12-12h30V412z" fill="#c2bcff"/><path d="M398 412V170h30q12 0 12 12V412z" fill="#a59eee"/><path d="M370 208h16M410 208h16" stroke="#ffe9a8" stroke-width="13"/><path d="M370 242h16M410 242h16" stroke="#ffe9a8" stroke-width="13"/><path d="M370 276h16M410 276h16" stroke="#ffe9a8" stroke-width="13"/><path d="M370 310h16M410 310h16" stroke="#ffe9a8" stroke-width="13"/><path d="M370 344h16M410 344h16" stroke="#ffe9a8" stroke-width="13"/><path d="M370 378h16M410 378h16" stroke="#ffe9a8" stroke-width="13"/></g><path d="M44 414H468" stroke="#fff" stroke-width="13" stroke-linecap="round"/><path d="M62 462q34-30 68 0-34 30-68 0z" fill="#fff"/><circle cx="96" cy="462" r="10" fill="#463f86"/><path d="M156 462h118M252 444l22 18-22 18" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>' },
+    si: { bg: ['#6ea8f5', '#1f3f80'], defs: '', body: '<rect x="64" y="64" width="88" height="88" rx="20" fill="#cfe2ff"/><rect x="162" y="64" width="88" height="88" rx="20" fill="#f8f9fd"/><rect x="260" y="64" width="88" height="88" rx="20" fill="#f8f9fd"/><rect x="64" y="162" width="88" height="88" rx="20" fill="#f8f9fd"/><rect x="162" y="162" width="88" height="88" rx="20" fill="#cfe2ff"/><rect x="260" y="162" width="88" height="88" rx="20" fill="#f8f9fd"/><rect x="64" y="260" width="88" height="88" rx="20" fill="#f8f9fd"/><rect x="162" y="260" width="88" height="88" rx="20" fill="#f8f9fd"/><rect x="260" y="260" width="88" height="88" rx="20" fill="#f8f9fd"/><text x="108" y="134" font-family="system-ui,Roboto,sans-serif" font-size="74" font-weight="800" text-anchor="middle" fill="#1c2f57">4</text><text x="206" y="134" font-family="system-ui,Roboto,sans-serif" font-size="74" font-weight="800" text-anchor="middle" fill="#2f6fd0">1</text><text x="304" y="134" font-family="system-ui,Roboto,sans-serif" font-size="74" font-weight="800" text-anchor="middle" fill="#2f6fd0">7</text><text x="108" y="232" font-family="system-ui,Roboto,sans-serif" font-size="74" font-weight="800" text-anchor="middle" fill="#2f6fd0">2</text><text x="206" y="232" font-family="system-ui,Roboto,sans-serif" font-size="74" font-weight="800" text-anchor="middle" fill="#1c2f57">5</text><text x="108" y="330" font-family="system-ui,Roboto,sans-serif" font-size="74" font-weight="800" text-anchor="middle" fill="#2f6fd0">6</text><text x="206" y="330" font-family="system-ui,Roboto,sans-serif" font-size="74" font-weight="800" text-anchor="middle" fill="#2f6fd0">8</text><text x="410" y="132" font-family="system-ui,Roboto,sans-serif" font-size="62" font-weight="800" text-anchor="middle" fill="#fff">12</text><text x="410" y="230" font-family="system-ui,Roboto,sans-serif" font-size="62" font-weight="800" text-anchor="middle" fill="#fff">10</text><text x="108" y="432" font-family="system-ui,Roboto,sans-serif" font-size="62" font-weight="800" text-anchor="middle" fill="#fff">12</text><text x="206" y="432" font-family="system-ui,Roboto,sans-serif" font-size="62" font-weight="800" text-anchor="middle" fill="#fff">14</text><path d="M392 306h38M411 287v38M285 412h38M285 428h38" stroke="#a9cdfb" stroke-width="11" stroke-linecap="round"/>' },
+    vk: { bg: ['#8ccf7a', '#24583a'], defs: '', body: '<rect x="150" y="150" width="57" height="57" rx="10" fill="#f6f8f1"/><rect x="212" y="150" width="57" height="57" rx="10" fill="#ee6f7d"/><rect x="274" y="150" width="57" height="57" rx="10" fill="#f6f8f1"/><rect x="336" y="150" width="57" height="57" rx="10" fill="#ee6f7d"/><rect x="398" y="150" width="57" height="57" rx="10" fill="#f6f8f1"/><rect x="150" y="212" width="57" height="57" rx="10" fill="#ee6f7d"/><rect x="212" y="212" width="57" height="57" rx="10" fill="#ee6f7d"/><rect x="274" y="212" width="57" height="57" rx="10" fill="#ee6f7d"/><rect x="336" y="212" width="57" height="57" rx="10" fill="#ee6f7d"/><rect x="398" y="212" width="57" height="57" rx="10" fill="#ee6f7d"/><rect x="150" y="274" width="57" height="57" rx="10" fill="#ee6f7d"/><rect x="212" y="274" width="57" height="57" rx="10" fill="#ee6f7d"/><rect x="274" y="274" width="57" height="57" rx="10" fill="#ee6f7d"/><rect x="336" y="274" width="57" height="57" rx="10" fill="#ee6f7d"/><rect x="398" y="274" width="57" height="57" rx="10" fill="#ee6f7d"/><rect x="150" y="336" width="57" height="57" rx="10" fill="#f6f8f1"/><rect x="212" y="336" width="57" height="57" rx="10" fill="#ee6f7d"/><rect x="274" y="336" width="57" height="57" rx="10" fill="#ee6f7d"/><rect x="336" y="336" width="57" height="57" rx="10" fill="#ee6f7d"/><rect x="398" y="336" width="57" height="57" rx="10" fill="#f6f8f1"/><rect x="150" y="398" width="57" height="57" rx="10" fill="#f6f8f1"/><rect x="212" y="398" width="57" height="57" rx="10" fill="#f6f8f1"/><rect x="274" y="398" width="57" height="57" rx="10" fill="#ee6f7d"/><rect x="336" y="398" width="57" height="57" rx="10" fill="#f6f8f1"/><rect x="398" y="398" width="57" height="57" rx="10" fill="#f6f8f1"/><text x="178" y="126" font-family="system-ui,Roboto,sans-serif" font-size="50" font-weight="800" text-anchor="middle" fill="#fff">2</text><text x="240" y="126" font-family="system-ui,Roboto,sans-serif" font-size="50" font-weight="800" text-anchor="middle" fill="#fff">4</text><text x="302" y="126" font-family="system-ui,Roboto,sans-serif" font-size="50" font-weight="800" text-anchor="middle" fill="#fff">4</text><text x="364" y="126" font-family="system-ui,Roboto,sans-serif" font-size="50" font-weight="800" text-anchor="middle" fill="#fff">4</text><text x="426" y="126" font-family="system-ui,Roboto,sans-serif" font-size="50" font-weight="800" text-anchor="middle" fill="#fff">2</text><text x="104" y="196" font-family="system-ui,Roboto,sans-serif" font-size="50" font-weight="800" text-anchor="middle" fill="#fff">1 1</text><text x="118" y="258" font-family="system-ui,Roboto,sans-serif" font-size="50" font-weight="800" text-anchor="middle" fill="#fff">5</text><text x="118" y="320" font-family="system-ui,Roboto,sans-serif" font-size="50" font-weight="800" text-anchor="middle" fill="#fff">5</text><text x="118" y="382" font-family="system-ui,Roboto,sans-serif" font-size="50" font-weight="800" text-anchor="middle" fill="#fff">3</text><text x="118" y="444" font-family="system-ui,Roboto,sans-serif" font-size="50" font-weight="800" text-anchor="middle" fill="#fff">1</text>' },
     app: { bg: ['#2a1c6e', '#05040f'], fg: .6, defs: "<radialGradient id=\"bgA\" cx=\".5\" cy=\".42\" r=\".75\"><stop offset=\"0\" stop-color=\"#2a1c6e\"/><stop offset=\".6\" stop-color=\"#120c38\"/><stop offset=\"1\" stop-color=\"#05040f\"/></radialGradient><linearGradient id=\"padA\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ff3ec9\"/><stop offset=\".5\" stop-color=\"#8b5cff\"/><stop offset=\"1\" stop-color=\"#22d3ee\"/></linearGradient>\n      <filter id=\"glowA\" x=\"-40%\" y=\"-40%\" width=\"180%\" height=\"180%\"><feGaussianBlur stdDeviation=\"16\"/></filter>",
       bgSvg: "<rect width=\"512\" height=\"512\" fill=\"url(#bgA)\"/><g stroke=\"#7b5cff\" stroke-opacity=\".18\" stroke-width=\"2\"><path d=\"M0 330H512\"/><path d=\"M0 334H512\"/><path d=\"M0 346H512\"/><path d=\"M0 366H512\"/><path d=\"M0 394H512\"/><path d=\"M0 430H512\"/><path d=\"M0 474H512\"/><path d=\"M0 526H512\"/><path d=\"M0 586H512\"/><path d=\"M256 300L-400 512\"/><path d=\"M256 300L-290 512\"/><path d=\"M256 300L-180 512\"/><path d=\"M256 300L-70 512\"/><path d=\"M256 300L40 512\"/><path d=\"M256 300L150 512\"/><path d=\"M256 300L260 512\"/><path d=\"M256 300L370 512\"/><path d=\"M256 300L480 512\"/><path d=\"M256 300L590 512\"/><path d=\"M256 300L700 512\"/><path d=\"M256 300L810 512\"/><path d=\"M256 300L920 512\"/></g>",
       body: "<g transform=\"translate(256 270) scale(.86) translate(-256 -270) rotate(-8 256 290)\">\n        <g stroke-linecap=\"round\" opacity=\".9\"><path d=\"M30 200H120\" stroke=\"#22d3ee\" stroke-width=\"10\"/><path d=\"M10 250H95\" stroke=\"#ff3ec9\" stroke-width=\"10\"/><path d=\"M40 300H100\" stroke=\"#8b5cff\" stroke-width=\"8\"/></g>\n        <path d=\"M150 178H362C420 178 452 222 460 280L470 340C478 392 436 420 404 392L372 360C360 348 344 342 326 342H186C168 342 152 348 140 360L108 392C76 420 34 392 42 340L52 280C60 222 92 178 150 178Z\" fill=\"url(#padA)\" filter=\"url(#glowA)\" opacity=\".85\"/>\n        <path d=\"M150 178H362C420 178 452 222 460 280L470 340C478 392 436 420 404 392L372 360C360 348 344 342 326 342H186C168 342 152 348 140 360L108 392C76 420 34 392 42 340L52 280C60 222 92 178 150 178Z\" fill=\"url(#padA)\"/>\n        <path d=\"M150 178H362C420 178 452 222 460 280L470 340C478 392 436 420 404 392L372 360C360 348 344 342 326 342H186C168 342 152 348 140 360L108 392C76 420 34 392 42 340L52 280C60 222 92 178 150 178Z\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\".55\" stroke-width=\"5\"/>\n        <path d=\"M150 186H362C400 186 430 206 444 236 380 222 140 222 70 238 84 206 114 186 150 186Z\" fill=\"#fff\" opacity=\".22\"/>\n        <path d=\"M144 236H164V256H184V276H164V296H144V276H124V256H144Z\" fill=\"#0b0920\" opacity=\".85\" transform=\"translate(-6 0) scale(1.15) translate(-20 -40)\"/>\n        <g><circle cx=\"356\" cy=\"246\" r=\"15\" fill=\"#0b0920\"/><circle cx=\"388\" cy=\"272\" r=\"15\" fill=\"#0b0920\"/><circle cx=\"324\" cy=\"272\" r=\"15\" fill=\"#0b0920\"/><circle cx=\"356\" cy=\"298\" r=\"15\" fill=\"#0b0920\"/>\n        <circle cx=\"356\" cy=\"246\" r=\"9\" fill=\"#22d3ee\"/><circle cx=\"388\" cy=\"272\" r=\"9\" fill=\"#ff3ec9\"/><circle cx=\"324\" cy=\"272\" r=\"9\" fill=\"#ffd23f\"/><circle cx=\"356\" cy=\"298\" r=\"9\" fill=\"#7cff6b\"/></g>\n      </g>" },
@@ -45212,9 +46117,9 @@ const Shell = (() => {
 
   /* ---------- statistics ---------- */
   function readStats() {
-    const g = k => store.get(k, {}) || {}, ps = g('patience.stats'), ks = g('kj.stats'), as = g('air.stats'), ts = g('td.stats'), pp = g('pf.progress'), rd = g('rs.data'), zs = g('zs.stats'), pd = g('pd.stats'), pn = g('pn.stats'), bk = g('bk.stats'), sw = g('sw.stats'), wz = g('wz.stats'), lg = g('lg.stats'), zr = g('zr.stats'), wk = g('wk.stats'), dr = g('dr.stats'), rk = g('rk.stats'), vd = g('vd.stats'), wq = g('wq.stats'), bs = g('bs.stats'), ls = g('ls.stats'), bh = g('bh.stats'), mj = g('mj.stats'), wb = g('wb.stats'), kp = g('kp.progress'), sm = g('sm.progress'), bv = g('bv.stats'), sd = g('sd.stats'), kb = g('kb.progress'), gg = g('gg.progress'), ms = g('ms.stats');
+    const g = k => store.get(k, {}) || {}, ps = g('patience.stats'), ks = g('kj.stats'), as = g('air.stats'), ts = g('td.stats'), pp = g('pf.progress'), rd = g('rs.data'), zs = g('zs.stats'), vk = g('vk.stats'), si = g('si.stats'), wo = g('wo.stats'), gw = g('gw.stats'), pd = g('pd.stats'), pn = g('pn.stats'), bk = g('bk.stats'), sw = g('sw.stats'), wz = g('wz.stats'), lg = g('lg.stats'), zr = g('zr.stats'), wk = g('wk.stats'), dr = g('dr.stats'), rk = g('rk.stats'), vd = g('vd.stats'), wq = g('wq.stats'), bs = g('bs.stats'), ls = g('ls.stats'), bh = g('bh.stats'), mj = g('mj.stats'), wb = g('wb.stats'), kp = g('kp.progress'), sm = g('sm.progress'), bv = g('bv.stats'), sd = g('sd.stats'), kb = g('kb.progress'), gg = g('gg.progress'), ms = g('ms.stats');
     const tulips = Object.values(pp.best || {}).reduce((a, b) => a + (b.tulips || []).length, 0), stars = Object.values(ts.stars || {}).reduce((a, b) => a + b, 0);
-    return { ps, ks, as, ts, pp, rd, zs, pd, pn, bk, sw, wz, lg, zr, wk, dr, rk, vd, wq, bs, ls, bh, mj, wb, kp, sm, bv, sd, kb, gg, ms, tulips, stars, pfDone: Object.keys(pp.best || {}).length, chal: Object.keys(ts.challenges || {}).length, tdBest: Math.max(0, ...Object.values(ts.best || {})) };
+    return { ps, ks, as, ts, pp, rd, zs, vk, si, wo, gw, pd, pn, bk, sw, wz, lg, zr, wk, dr, rk, vd, wq, bs, ls, bh, mj, wb, kp, sm, bv, sd, kb, gg, ms, tulips, stars, pfDone: Object.keys(pp.best || {}).length, chal: Object.keys(ts.challenges || {}).length, tdBest: Math.max(0, ...Object.values(ts.best || {})) };
   }
   function renderStats() {
     const S = readStats(), pt = store.get('playtime', {}), max = Math.max(60, ...Object.values(pt)), total = Object.values(pt).reduce((a, b) => a + b, 0);
@@ -45250,6 +46155,10 @@ const Shell = (() => {
       ['bk', `${Object.keys(S.bk.stars || {}).length}/24 levels · ${Object.values(S.bk.stars || {}).reduce((a, b) => a + b, 0)} ★ · ${S.bk.parcels || 0} pakjes bezorgd${S.bk.best ? ' · record ' + S.bk.best + ' m' : ''}`],
       ['pn', `${Object.keys(S.pn.stars || {}).length}/24 levels · ${Object.values(S.pn.stars || {}).reduce((a, b) => a + b, 0)} ★${S.pn.best ? ' · record ' + Number(S.pn.best).toLocaleString('nl-NL') : ''}`],
       ['pd', `${S.pd.solved || 0} zaken opgelost · ${Object.keys(S.pd.cases || {}).length}/80 vaste zaken · ${S.pd.clean || 0} zonder hulp`],
+      ['gw', `${S.gw.solved || 0} opgelost · ${Object.keys(S.gw.done || {}).length}/60 vaste puzzels · ${S.gw.clean || 0} zonder hint`],
+      ['wo', `${S.wo.solved || 0} opgelost · ${Object.keys(S.wo.done || {}).length}/60 vaste puzzels · ${S.wo.clean || 0} zonder hint`],
+      ['si', `${S.si.solved || 0} opgelost · ${Object.keys(S.si.done || {}).length}/60 vaste puzzels · ${S.si.clean || 0} zonder hint`],
+      ['vk', `${S.vk.solved || 0} opgelost · ${Object.keys(S.vk.done || {}).length}/60 vaste plaatjes · ${S.vk.clean || 0} zonder hint`],
       /*STATROWS*/];
     $('#statBody').innerHTML = `<div class="stats"><div class="stat"><b>${fmtMin(total)}</b><small>Totale speeltijd</small></div><div class="stat"><b>${fmtMin((store.get('app.today', {}).date === today() ? store.get('app.today', {}).sec : 0) || 0)}</b><small>Vandaag</small></div><div class="stat"><b>${unlockedTrophies().length}/${TROPHIES.length}</b><small>Trofeeën</small></div></div>` +
       rows.map(([id, txt]) => { const g = GAMES.find(x => x.id === id), t = pt[id] || 0; return `<div class="st-row"><img src="${gameIcon(g)}" alt=""><div><b>${g.label}</b><small>${txt}</small><i style="width:${Math.round(t / max * 100)}%"></i></div><em>${fmtMin(t)}</em></div>`; }).join('');
@@ -45381,6 +46290,22 @@ const Shell = (() => {
     ['pd4', '🧠', 'Meesterbrein', 'Los een Expert-zaak op in Plaats Delict', S => (S.pd.expert || 0) >= 1],
     ['pd5', '📅', 'Vaste dienst', 'Los 7 dagzaken op in Plaats Delict', S => (S.pd.dailyWon || 0) >= 7],
     ['pd6', '🏆', 'Hoofdinspecteur', 'Los alle 80 vaste zaken op in Plaats Delict', S => Object.keys(S.pd.cases || {}).length >= 80],
+    ['gw1', '✕', 'Opgeruimd', 'Los je eerste puzzel op in Getallen wegstrepen', S => (S.gw.solved || 0) >= 1],
+    ['gw2', '🧠', 'Zuivere rekening', 'Los in Getallen wegstrepen 10 puzzels op zonder hint', S => (S.gw.clean || 0) >= 10],
+    ['gw3', '📅', 'Elke dag raak', 'Los 7 dagpuzzels op in Getallen wegstrepen', S => (S.gw.dailyWon || 0) >= 7],
+    ['gw4', '🏆', 'Meester van Getallen wegstrepen', 'Los alle 60 puzzels op in Getallen wegstrepen', S => Object.keys(S.gw.done || {}).length >= 60],
+    ['wo1', '🏙️', 'Eerste paal', 'Los je eerste puzzel op in Wolkenkrabbers', S => (S.wo.solved || 0) >= 1],
+    ['wo2', '🧠', 'Vrij uitzicht', 'Los in Wolkenkrabbers 10 puzzels op zonder hint', S => (S.wo.clean || 0) >= 10],
+    ['wo3', '📅', 'Dagelijkse bouw', 'Los 7 dagpuzzels op in Wolkenkrabbers', S => (S.wo.dailyWon || 0) >= 7],
+    ['wo4', '🏆', 'Meester van Wolkenkrabbers', 'Los alle 60 puzzels op in Wolkenkrabbers', S => Object.keys(S.wo.done || {}).length >= 60],
+    ['si1', '➕', 'Rekenwonder', 'Los je eerste puzzel op in Sommen invullen', S => (S.si.solved || 0) >= 1],
+    ['si2', '🧠', 'Zonder rekenmachine', 'Los in Sommen invullen 10 puzzels op zonder hint', S => (S.si.clean || 0) >= 10],
+    ['si3', '📅', 'Elke dag raak', 'Los 7 dagpuzzels op in Sommen invullen', S => (S.si.dailyWon || 0) >= 7],
+    ['si4', '🏆', 'Meester van Sommen invullen', 'Los alle 60 puzzels op in Sommen invullen', S => Object.keys(S.si.done || {}).length >= 60],
+    ['vk1', '🎨', 'Eerste plaatje', 'Los je eerste puzzel op in Vakjes kleuren', S => (S.vk.solved || 0) >= 1],
+    ['vk2', '🧠', 'Vaste hand', 'Los in Vakjes kleuren 10 puzzels op zonder hint', S => (S.vk.clean || 0) >= 10],
+    ['vk3', '📅', 'Elke dag raak', 'Los 7 dagpuzzels op in Vakjes kleuren', S => (S.vk.dailyWon || 0) >= 7],
+    ['vk4', '🏆', 'Meester van Vakjes kleuren', 'Los alle 60 plaatjes op in Vakjes kleuren', S => Object.keys(S.vk.done || {}).length >= 60],
     ['all', '🎮', 'Alleskunner', `Speel alle ${GAMES.length} spellen`, () => GAMES.every(g => (store.get('playtime', {})[g.id] || 0) > 0)],
     ['hr', '⏱️', 'Doorzetter', 'Speel in totaal een uur', () => Object.values(store.get('playtime', {})).reduce((a, b) => a + b, 0) >= 3600]];
   const unlockedTrophies = () => { const S = readStats(); return TROPHIES.filter(t => { try { return t[4](S); } catch (e) { return false; } }).map(t => t[0]); };
@@ -45490,7 +46415,7 @@ const Shell = (() => {
   let lastPage = null;
   const prevBackSet = window.appBack;
   window.appBack = () => { if (setPage && $('#setModal').classList.contains('show')) { lastPage = setPage; setGo(null); return true; } return prevBackSet(); };
-  const WIPE = { patience: ['patience.stats', 'patience.save'], klaverjas: ['kj.stats', 'kj.save'], td: ['td.stats', 'td.save'], airhockey: ['air.stats'], pf: ['pf.progress'], rs: ['rs.data'], zs: ['zs.stats', 'zs.save'], pd: ['pd.stats', 'pd.save', 'pd.settings'], pn: ['pn.stats', 'pn.save', 'pn.settings'], bk: ['bk.stats', 'bk.save', 'bk.settings'], sw: ['sw.stats', 'sw.save', 'sw.settings'], wz: ['wz.stats', 'wz.save', 'wz.settings'], lg: ['lg.stats', 'lg.save', 'lg.settings'], zr: ['zr.stats', 'zr.save', 'zr.settings'], wk: ['wk.stats', 'wk.save', 'wk.settings'], dr: ['dr.stats', 'dr.run', 'dr.settings', 'dr.ghost'], rk: ['rk.save', 'rk.stats', 'rk.settings'], vd: ['vd.stats', 'vd.run', 'vd.settings'], wq: ['wq.stats', 'wq.save', 'wq.settings'], bs: ['bs.stats', 'bs.save', 'bs.settings', 'bs.tips'], ls: ['ls.stats', 'ls.save', 'ls.settings'], bh: ['bh.stats', 'bh.save', 'bh.settings'], mj: ['mj.stats', 'mj.save', 'mj.settings'], wb: ['wb.stats', 'wb.save', 'wb.settings'], kp: ['kp.progress', 'kp.settings'], sm: ['sm.progress', 'sm.save', 'sm.settings'], bv: ['bv.stats', 'bv.save'], sd: ['sd.stats', 'sd.save'], kb: ['kb.progress'], gg: ['gg.progress'], ms: ['ms.stats', 'ms.save'] };
+  const WIPE = { patience: ['patience.stats', 'patience.save'], klaverjas: ['kj.stats', 'kj.save'], td: ['td.stats', 'td.save'], airhockey: ['air.stats'], pf: ['pf.progress'], rs: ['rs.data'], zs: ['zs.stats', 'zs.save'], vk: ['vk.stats', 'vk.save', 'vk.settings'], si: ['si.stats', 'si.save', 'si.settings'], wo: ['wo.stats', 'wo.save', 'wo.settings'], gw: ['gw.stats', 'gw.save', 'gw.settings'], pd: ['pd.stats', 'pd.save', 'pd.settings'], pn: ['pn.stats', 'pn.save', 'pn.settings'], bk: ['bk.stats', 'bk.save', 'bk.settings'], sw: ['sw.stats', 'sw.save', 'sw.settings'], wz: ['wz.stats', 'wz.save', 'wz.settings'], lg: ['lg.stats', 'lg.save', 'lg.settings'], zr: ['zr.stats', 'zr.save', 'zr.settings'], wk: ['wk.stats', 'wk.save', 'wk.settings'], dr: ['dr.stats', 'dr.run', 'dr.settings', 'dr.ghost'], rk: ['rk.save', 'rk.stats', 'rk.settings'], vd: ['vd.stats', 'vd.run', 'vd.settings'], wq: ['wq.stats', 'wq.save', 'wq.settings'], bs: ['bs.stats', 'bs.save', 'bs.settings', 'bs.tips'], ls: ['ls.stats', 'ls.save', 'ls.settings'], bh: ['bh.stats', 'bh.save', 'bh.settings'], mj: ['mj.stats', 'mj.save', 'mj.settings'], wb: ['wb.stats', 'wb.save', 'wb.settings'], kp: ['kp.progress', 'kp.settings'], sm: ['sm.progress', 'sm.save', 'sm.settings'], bv: ['bv.stats', 'bv.save'], sd: ['sd.stats', 'sd.save'], kb: ['kb.progress'], gg: ['gg.progress'], ms: ['ms.stats', 'ms.save'] };
   $('#setModal').addEventListener('click', async e => {
     const segB = e.target.closest('button[data-app]'), o = e.target.closest('button[data-o]'), sb = e.target.closest('button[data-s]'), w = e.target.closest('button[data-wipe]'), hb = e.target.closest('button[data-home]'), pgB = e.target.closest('button[data-page]');
     if (pgB) { lastPage = pgB.dataset.page; setGo(pgB.dataset.page); return; }
@@ -45698,7 +46623,7 @@ const Shell = (() => {
 })();
 
 Shell.init();
-function refreshMenu() { $('#tilePd').classList.toggle('has-save', PlaatsDelict.hasSave()); $('#tilePn').classList.toggle('has-save', Planetensmelt.hasSave()); $('#tileBk').classList.toggle('has-save', Bergkoerier.hasSave()); $('#tileSw').classList.toggle('has-save', Spinnezwaai.hasSave()); $('#tileWz').classList.toggle('has-save', Woordzoeker.hasSave()); $('#tileLg').classList.toggle('has-save', Logigram.hasSave()); $('#tileZr').classList.toggle('has-save', Zandrijk.hasSave()); $('#tileWk').classList.toggle('has-save', WoefKarel.hasSave()); $('#tileDr').classList.toggle('has-save', Dakrenner.hasSave()); $('#tileRk').classList.toggle('has-save', Wereldmacht.hasSave()); $('#tileVd').classList.toggle('has-save', Vuistduel.hasSave()); $('#tileWq').classList.toggle('has-save', Wereldquiz.hasSave()); $('#tileBs').classList.toggle('has-save', Bellenschieter.hasSave()); $('#tileLs').classList.toggle('has-save', Kleurbuisjes.hasSave()); $('#tileBh').classList.toggle('has-save', Bushalte.hasSave()); $('#tileMj').classList.toggle('has-save', Mahjong.hasSave()); $('#tileWb').classList.toggle('has-save', Woordbord.hasSave()); $('#tileKp').classList.toggle('has-save', Katapult.hasSave()); $('#tileSm').classList.toggle('has-save', Snoepmix.hasSave()); $('#tileBv').classList.toggle('has-save', Blokval.hasSave()); $('#tileSd').classList.toggle('has-save', Sudoku.hasSave()); $('#tileKb').classList.toggle('has-save', Gnomes.hasSave()); $('#tileGg').classList.toggle('has-save', Goldmine.hasSave()); $('#tilePatience').classList.toggle('has-save', Patience.hasSave()); $('#tileKj').classList.toggle('has-save', Klaverjas.hasSave()); $('#tileTd').classList.toggle('has-save', TowerDefense.hasSave()); $('#tileZs').classList.toggle('has-save', Zeeslag.hasSave()); $('#tileMs').classList.toggle('has-save', Mines.hasSave()); }
+function refreshMenu() { $('#tileVk').classList.toggle('has-save', VakjesKleuren.hasSave()); $('#tileSi').classList.toggle('has-save', SommenInvullen.hasSave()); $('#tileWo').classList.toggle('has-save', Wolkenkrabbers.hasSave()); $('#tileGw').classList.toggle('has-save', GetallenWegstrepen.hasSave()); $('#tilePd').classList.toggle('has-save', PlaatsDelict.hasSave()); $('#tilePn').classList.toggle('has-save', Planetensmelt.hasSave()); $('#tileBk').classList.toggle('has-save', Bergkoerier.hasSave()); $('#tileSw').classList.toggle('has-save', Spinnezwaai.hasSave()); $('#tileWz').classList.toggle('has-save', Woordzoeker.hasSave()); $('#tileLg').classList.toggle('has-save', Logigram.hasSave()); $('#tileZr').classList.toggle('has-save', Zandrijk.hasSave()); $('#tileWk').classList.toggle('has-save', WoefKarel.hasSave()); $('#tileDr').classList.toggle('has-save', Dakrenner.hasSave()); $('#tileRk').classList.toggle('has-save', Wereldmacht.hasSave()); $('#tileVd').classList.toggle('has-save', Vuistduel.hasSave()); $('#tileWq').classList.toggle('has-save', Wereldquiz.hasSave()); $('#tileBs').classList.toggle('has-save', Bellenschieter.hasSave()); $('#tileLs').classList.toggle('has-save', Kleurbuisjes.hasSave()); $('#tileBh').classList.toggle('has-save', Bushalte.hasSave()); $('#tileMj').classList.toggle('has-save', Mahjong.hasSave()); $('#tileWb').classList.toggle('has-save', Woordbord.hasSave()); $('#tileKp').classList.toggle('has-save', Katapult.hasSave()); $('#tileSm').classList.toggle('has-save', Snoepmix.hasSave()); $('#tileBv').classList.toggle('has-save', Blokval.hasSave()); $('#tileSd').classList.toggle('has-save', Sudoku.hasSave()); $('#tileKb').classList.toggle('has-save', Gnomes.hasSave()); $('#tileGg').classList.toggle('has-save', Goldmine.hasSave()); $('#tilePatience').classList.toggle('has-save', Patience.hasSave()); $('#tileKj').classList.toggle('has-save', Klaverjas.hasSave()); $('#tileTd').classList.toggle('has-save', TowerDefense.hasSave()); $('#tileZs').classList.toggle('has-save', Zeeslag.hasSave()); $('#tileMs').classList.toggle('has-save', Mines.hasSave()); }
 $('#tilePatience').addEventListener('click', () => Patience.enter());
 window.addEventListener('pagehide', () => { if (!window.__noSave) Patience.save(); });
 refreshMenu();
