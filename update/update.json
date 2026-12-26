@@ -1,13 +1,18 @@
 {
   "app": "Spelletjes",
-  "versionName": "1.119",
-  "versionCode": 120,
+  "versionName": "1.120",
+  "versionCode": 121,
   "nativeLevel": 20,
   "web": "index.html",
-  "webSha256": "6475b25eaa0ce53185f97de0af65292601234c88783e36484b658287ed07b931",
-  "apkSha256": "64084635d0551490f9a73559732e66ac3d89b53b29bcf2833648535dc43accb2",
-  "apkBytes": 2443035,
+  "webSha256": "f79fc5414396aac2c78d6439bc265c6f2fe63d5c153891ee83529b2f4865f17f",
+  "apkSha256": "fa5ff55002999051fca31e8194bd1f1c52194aa5cd7ab10a38aa48c13f8ceddd",
+  "apkBytes": 2479899,
   "changelog": [
+    {
+      "v": "1.120",
+      "date": "2026-12-26",
+      "notes": "Nieuw spel: Plaats Delict! Los moordmysteries op door iedereen met behulp van aanwijzingen op de juiste plek in de plattegrond te zetten en ontmasker daarna de dader. Met 80 zaken op 8 locaties, een zaak van de dag, losse zaken van Makkelijk tot Expert en hints die uitleggen waarom."
+    },
     {
       "v": "1.119",
       "date": "2026-12-25",
@@ -102,13 +107,8 @@
       "v": "1.101",
       "date": "2026-12-01",
       "notes": "Terug naar het hoofdscherm werkt nu in elk spel hetzelfde. Bovenaan elk startvenster staat \"‹ Hoofdscherm\", en de knop onderaan heet \"🏠 Hoofdscherm\" in plaats van \"Menu\". Knoppen die naar het menu van het spel zelf gaan, heten nu \"☰ Spelmenu\". De ‹ linksboven in een spel en de terugknop van je telefoon brengen je naar het hoofdscherm."
-    },
-    {
-      "v": "1.100",
-      "date": "2026-12-01",
-      "notes": "Op het hoofdscherm staat nu een knop 🎨 naast het geluid. Daarmee kies je snel een stijl (Klassiek, Luchtig, Speels of Kleurrijk) en licht, donker of nacht, zonder naar de instellingen te gaan. De knop kun je verbergen bij Instellingen → Hoofdscherm."
     }
   ],
-  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-120-64084635d055.apk",
-  "webSig2": "ic/Oqwv158wLkoBpmtsgCivFRzCxWNDUcQh3+pFomyDUu+0BUCOsNMRVz+2Gv7zLHEcB5u/0pCgGFrt5ZtJdIc8GZyAWDmz/FrKjeswDAPY5z/jQR7Keuyo9xISjw+rvafYv7Y6vDVUfL79BBF92o3oLVNXWMO3VRESB34s+jnZVpo2w0izo8+fA72eTRhK9RlKG/4KLDxZQ4VN6AGPTjjJ1NlduwJRlCeCnBpV6iGNJcc55yz9syuFIhGNN+pifihC24+rI5lZCHeziefYaKs7N2Q+uH3q4d7JUjyXjHpS9U6pPSdgvKcWdRPuWImoGnJtFYr8JTY3+zrw3D7ukqg=="
+  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-121-fa5ff5500299.apk",
+  "webSig2": "Gi2Y9BM4M4II/+x3zZTHJP7zKTgaAD8fJ9XypJnwomt+pLp6/sq9RUXXCD1psu+W8v5bnEKEM2tTged6OL13tsrnp6Q5psA27nTGfWya+g8bU6zPRQV73FWCJNZOxpF2q8d+4ORJBDYQyaVhW24X4vFIXeboESjyk9lf13hxS06/kqbvfCTB6zBQv8QiDvb2IWrE+7iUttQfQrZJdj0U8+80v0wS0vWIpOa250lJ3NmtHhEolIe6cVnsZ5tZEZkyAozEDyg3q8IC15oiR0Fgf5LiNM4es1KV1qPqnADTC3hx1DPBAyC8u2GamvcZnyqXEBLveDCeIfmsF0XyIYlL+g=="
 }

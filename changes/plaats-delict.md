@@ -1,1 +1,0 @@
-Nieuw spel: Plaats Delict! Los moordmysteries op door iedereen met behulp van aanwijzingen op de juiste plek in de plattegrond te zetten en ontmasker daarna de dader. Met 80 zaken op 8 locaties, een zaak van de dag, losse zaken van Makkelijk tot Expert en hints die uitleggen waarom.
