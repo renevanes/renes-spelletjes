@@ -116,6 +116,11 @@ Plaats Delict (`pd`, moordmysteriepuzzels): edit `games/pdsrc/`, then `python3 g
 The generator only accepts puzzles that its own step-by-step solver solves without guessing; hints use the same solver. The 80 fixed cases are seeds
 in `pdsrc/cases.json`: rerun `node games/pdgen.mjs` when `core.js` or the rooms/objects in `data.js` change. Tests: `node games/pdcore.test.mjs`, `node games/pd1.mjs`.
 
+Sommen invullen (`si`), Getallen wegstrepen (`gw`), Wolkenkrabbers (`wo`) and Vakjes kleuren (`vk`) share everything in `games/cijfer/`: `core.js` (generator,
+line solver, hints), `levels.js`, `pics.js` (the 60 pictures of `vk`), `kit.js`/`kit.css` (screen). Run `python3 games/cijfer/build.py install` after a change (also
+replaces an installed version). The 60 fixed puzzles per game are made on the phone from their number: changing `core.js` or `levels.js` changes them. Every puzzle must be
+solvable line by line without guessing. Tests: `node games/cijfer/cijfer.test.mjs`, `node games/cijfer/cijfer1.mjs`.
+
 ## Never
 - Commit keys, passwords or tokens (signing keys live only encrypted in `secrets/` and as a GitHub secret).
 - Hand-edit the published files or force-push `main`.
