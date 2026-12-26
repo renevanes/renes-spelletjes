@@ -1,13 +1,18 @@
 {
   "app": "Spelletjes",
-  "versionName": "1.120",
-  "versionCode": 121,
+  "versionName": "1.121",
+  "versionCode": 122,
   "nativeLevel": 20,
   "web": "index.html",
-  "webSha256": "f79fc5414396aac2c78d6439bc265c6f2fe63d5c153891ee83529b2f4865f17f",
-  "apkSha256": "fa5ff55002999051fca31e8194bd1f1c52194aa5cd7ab10a38aa48c13f8ceddd",
+  "webSha256": "5e285111bda4f04929ed1382211c050b0418ba218c90878f02d5c13830205605",
+  "apkSha256": "3bb4c33ed22e88761f83ba85ef80b5ede4b5ec24bd3f0d17974d5254a3eb443e",
   "apkBytes": 2479899,
   "changelog": [
+    {
+      "v": "1.121",
+      "date": "2026-12-26",
+      "notes": "De back-up bewaart nu ook je voortgang in Woordzoeker, Logigram, Zandrijk, Woef tegen Karel, Dakrenner, Planetensmelt, Bergkoerier en Spinnezwaai. Maak een nieuwe back-up om ze mee te nemen. Zet je een oudere back-up terug, dan blijft je voortgang in deze spellen staan."
+    },
     {
       "v": "1.120",
       "date": "2026-12-26",
@@ -102,13 +107,8 @@
       "v": "1.102",
       "date": "2026-12-01",
       "notes": "Het hoofdscherm is een eigen speelhub: links een menu, een grote speeltegel en een rooster met covers. Knoppen gebruiken eigen tekeningetjes in plaats van emoji."
-    },
-    {
-      "v": "1.101",
-      "date": "2026-12-01",
-      "notes": "Terug naar het hoofdscherm werkt nu in elk spel hetzelfde. Bovenaan elk startvenster staat \"‹ Hoofdscherm\", en de knop onderaan heet \"🏠 Hoofdscherm\" in plaats van \"Menu\". Knoppen die naar het menu van het spel zelf gaan, heten nu \"☰ Spelmenu\". De ‹ linksboven in een spel en de terugknop van je telefoon brengen je naar het hoofdscherm."
     }
   ],
-  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-121-fa5ff5500299.apk",
-  "webSig2": "Gi2Y9BM4M4II/+x3zZTHJP7zKTgaAD8fJ9XypJnwomt+pLp6/sq9RUXXCD1psu+W8v5bnEKEM2tTged6OL13tsrnp6Q5psA27nTGfWya+g8bU6zPRQV73FWCJNZOxpF2q8d+4ORJBDYQyaVhW24X4vFIXeboESjyk9lf13hxS06/kqbvfCTB6zBQv8QiDvb2IWrE+7iUttQfQrZJdj0U8+80v0wS0vWIpOa250lJ3NmtHhEolIe6cVnsZ5tZEZkyAozEDyg3q8IC15oiR0Fgf5LiNM4es1KV1qPqnADTC3hx1DPBAyC8u2GamvcZnyqXEBLveDCeIfmsF0XyIYlL+g=="
+  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-122-3bb4c33ed22e.apk",
+  "webSig2": "X0KJaL67x48LkPCJscL/poQf1uHJqHeybPquJIIiTIA6qqT0I+UhYGq3nTD92DhQYdM1k2aHRmpEzZOCv67IHnYZTBEthZGxLlBhPKZR9w/c+CB0JzCNo5uSpMW3XtZx5o+b5h1ztgLlBO+kFi3Y3gNGNMzYYvnBTM52ZjhTKcplmhOrH8PAkrxRu+IhI2sXfO9y85vz7p7cIPop07SaBiSNaX/VhoBtKNQmBXEgaqtj00Jr+X8j8xIN06N2l7Iz8P90YyysZpPTB0TnLnFUjs429sebbiM4BICGYK/kDhExFVTTxQTQTdHkt721FsJZjLMAk268XNVWYJG0hn2Z0w=="
 }

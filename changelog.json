@@ -603,5 +603,10 @@
   "v": "1.120",
   "date": "2026-12-26",
   "notes": "Nieuw spel: Plaats Delict! Los moordmysteries op door iedereen met behulp van aanwijzingen op de juiste plek in de plattegrond te zetten en ontmasker daarna de dader. Met 80 zaken op 8 locaties, een zaak van de dag, losse zaken van Makkelijk tot Expert en hints die uitleggen waarom."
+ },
+ {
+  "v": "1.121",
+  "date": "2026-12-26",
+  "notes": "De back-up bewaart nu ook je voortgang in Woordzoeker, Logigram, Zandrijk, Woef tegen Karel, Dakrenner, Planetensmelt, Bergkoerier en Spinnezwaai. Maak een nieuwe back-up om ze mee te nemen. Zet je een oudere back-up terug, dan blijft je voortgang in deze spellen staan."
  }
 ]
