@@ -91,6 +91,28 @@ async function pauze(w, h) {
   const zonder = [...src.matchAll(/font-family:("Inter"|system-ui)[^;}]*/g)].map(m => src.slice(Math.max(0, m.index - 60), m.index + 40));
   ok('elke stijl gebruikt het eigen pictogrammen-lettertype', !zonder.length, zonder.join(' | '));
 }
+// meldingen en tips: één vorm, teken in een vakje, binnen beeld, ook met een lange tekst
+async function meldingen(w, h) {
+  const p = await (await b.newContext({ viewport: { width: w, height: h }, isMobile: true, hasTouch: true })).newPage();
+  p.on('pageerror', e => errs.push(e.message));
+  await p.addInitScript(() => localStorage.setItem('app.cfg', '{"seen":"9.99","mute":true}'));
+  await p.goto(target); await p.waitForTimeout(600);
+  const r = await p.evaluate(() => {
+    const fout = [], ids = [...document.querySelectorAll('.screen [id$="Toast"],.screen .ark-tip')];
+    for (const e of ids) {
+      const s = e.closest('.screen'); document.querySelectorAll('.screen').forEach(x => x.classList.toggle('active', x === s));
+      Meld(e, 'Tip: dubbeltik op de tafel of knijp met twee vingers om in te zoomen. Met één vinger schuif je het bord.'); e.classList.add('show');
+      const q = e.getBoundingClientRect(), i = e.querySelector('.meld-i');
+      if (!i || i.textContent !== '💡' || !e.textContent.includes('Dubbeltik') || q.left < 4 || q.right > innerWidth - 4 || q.height > 150 || q.width < 200) fout.push(e.id + ' ' + [q.left, q.right, q.height].map(Math.round));
+      e.classList.remove('show');
+    }
+    const d = document.createElement('div'); Meld(d, '2 fouten <b>'); const kaal = d.textContent === '2 fouten <b>' && !d.querySelector('.meld-i');
+    Meld(d, '✓ Alle 3 kloppen'); return { n: ids.length, fout, kaal, teken: d.querySelector('.meld-i')?.textContent };
+  });
+  ok(`${w}x${h}: ${r.n} meldingen passen en hebben hun pictogram`, r.n > 20 && !r.fout.length && r.kaal && r.teken === '✓', JSON.stringify(r));
+  await p.close();
+}
+await Promise.all([meldingen(360, 740), meldingen(740, 360)]);
 await Promise.all([pauze(360, 740), pauze(412, 915)]);
 await Promise.all([dialogs(360, 740), dialogs(360, 740, 'DejaVu Sans'), dialogs(740, 360)]);
 await Promise.all([run(360, 740), run(412, 915)]);

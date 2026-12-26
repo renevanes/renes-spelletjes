@@ -3827,7 +3827,39 @@ html.big-text .cz-head b{font-size:18px}html.big-text .cz-head small{font-size:1
 /* ---------- Vakjes kleuren (games/cijfer) ---------- */
 #vk,.modal[id^="vk"]{--accent:#c4ecb2;--accent-rgb:196,236,178;--c1:#3b7048;--c2:#182f20;--c3:#dff0d3;--c4:#dff0d3;--c5:#2f7a43}
 .modal[id^="vk"]{--s1:#315f3d;--s2:#193122;--muted:color-mix(in srgb,#c4ecb2 72%,#8a93a5)}
-
+/* ---------- meldingen en tips: één vorm voor alle spellen, in een donkere tint van de spelkleur (--accent) ---------- */
+:is(#_,#pcToast,#kjToast,#tdToast,#pfBanner,#rsSay,#zsMsg,#msToast,#ggBanner,#kbBanner,#sdToast,#kpBanner,#wbToast,#mjToast,#bhToast,#lsToast,#bsToast,#wqToast,#vdToast,#drToast,#wkToast,#lgToast,#wzToast,#pdToast,.ark-tip,.cz-toast,#menuToast,.zr-t,#bhTip,#lsTip,#bsTip,#drHint,#wkMsg,#lgTip,#sdHint,#pdHintBox,.cz-hint),#toast.toast,#undo.undo{background:#1b2130;color:#f4f6fb;border:0;
+  box-shadow:0 0 0 1px rgba(var(--accent-rgb),.2),0 10px 28px -6px rgba(0,0,0,.55);font-weight:550;letter-spacing:-.005em;text-align:left;text-shadow:none}
+:is(#_,#pcToast,#kjToast,#tdToast,#pfBanner,#rsSay,#zsMsg,#msToast,#ggBanner,#kbBanner,#sdToast,#kpBanner,#wbToast,#mjToast,#bhToast,#lsToast,#bsToast,#wqToast,#vdToast,#drToast,#wkToast,#lgToast,#wzToast,#pdToast,.ark-tip,.cz-toast,#menuToast),#toast.toast,#undo.undo{display:flex;align-items:center;gap:11px;box-sizing:border-box;width:max-content;max-width:min(calc(100% - 24px),400px);min-height:44px;padding:9px 18px;border-radius:22px;font-size:15px;line-height:1.35;white-space:normal;overflow:visible;text-wrap:pretty}
+#undo.undo:not(.on){display:none}
+:is(#_,#pcToast,#kjToast,#tdToast,#pfBanner,#rsSay,#zsMsg,#msToast,#ggBanner,#kbBanner,#sdToast,#kpBanner,#wbToast,#mjToast,#bhToast,#lsToast,#bsToast,#wqToast,#vdToast,#drToast,#wkToast,#lgToast,#wzToast,#pdToast,.ark-tip,.cz-toast,#menuToast):has(> .meld-i){padding-left:9px}
+:is(#_,#pcToast,#kjToast,#tdToast,#pfBanner,#rsSay,#zsMsg,#msToast,#ggBanner,#kbBanner,#sdToast,#kpBanner,#wbToast,#mjToast,#bhToast,#lsToast,#bsToast,#wqToast,#vdToast,#drToast,#wkToast,#lgToast,#wzToast,#pdToast,.ark-tip,.cz-toast,#menuToast) > span{min-width:0}
+:is(.meld-i,#bhTip > b,#lsTip > b,#bsTip > b,#wkMsg .wk-bulb){flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:13px;background:rgba(var(--accent-rgb),.17);color:var(--accent);font-style:normal;font-size:20px;line-height:1}
+/* tijdens een actiespel: klein en bovenaan, zodat het speelveld vrij blijft */
+:is(#_,#tdToast,#pfBanner,#rsSay,#zsMsg,#msToast,#ggBanner){min-height:34px;padding:6px 14px;border-radius:17px;font-size:13.5px;gap:7px}
+:is(#_,#tdToast,#pfBanner,#rsSay,#zsMsg,#msToast,#ggBanner):has(> .meld-i){padding-left:10px}
+:is(#tdToast,#pfBanner,#rsSay,#zsMsg,#msToast,#ggBanner) > .meld-i{width:20px;height:20px;background:none;font-size:18px}
+#tdToast br{display:none}
+/* uitleg bij een level */
+:is(#_,#bhTip,#lsTip,#bsTip){align-items:center;gap:12px;max-width:440px;margin:0 auto;padding:11px 16px 11px 11px;border-radius:22px;font-size:15px;line-height:1.4;text-wrap:pretty}
+:is(#_,#drHint,#wkMsg){border-radius:22px;font-weight:600}
+#drHint i{border-radius:13px}
+#wkMsg img{background:rgba(var(--accent-rgb),.17)}#wkMsg .wk-bulb{width:46px;height:46px;border-radius:18px;font-size:26px}
+:is(#_,.zr-t){display:flex;align-items:center;gap:9px;padding:7px 14px;border-radius:17px;font-size:14px}
+.zr-t::before{content:'';flex:none;width:8px;height:8px;border-radius:50%;background:var(--accent)}.zr-t.bad::before{background:#ff7a6b}.zr-t.good::before{background:#7fe08a}.zr-t.info::before{background:#7fc0ff}
+#wbToast.err{--accent:#ffa79b;--accent-rgb:255,167,155}
+/* hint met knoppen */
+:is(#_,#lgTip,#sdHint,#pdHintBox,.cz-hint){border-radius:24px;padding:16px;font-weight:450;font-size:15px;line-height:1.42}
+:is(#_,#lgTip,#sdHint,#pdHintBox,.cz-hint) :is(p,li){color:#dde3ee}
+:is(#_,#lgTip,#sdHint,#pdHintBox,.cz-hint) :is(.lg-tipname,.sd-hh b,.pd-hh,b){color:#fff}
+:is(#_,#sdHint) .sd-hstep{background:rgba(var(--accent-rgb),.17);color:var(--accent);padding:3px 10px}
+:is(#_,.lg-tipb,.sd-hb,.pd-hb,.cz-hb) button{min-height:44px;padding:0 16px;border-radius:15px;background:rgba(255,255,255,.1);color:#f4f6fb;font-weight:700;font-size:15px}
+:is(#_,.lg-tipb,.sd-hb,.pd-hb,.cz-hb) button:is(.go,.primary){background:var(--accent);color:var(--on-accent)}
+html.big-text :is(#_,#pcToast,#kjToast,#tdToast,#pfBanner,#rsSay,#zsMsg,#msToast,#ggBanner,#kbBanner,#sdToast,#kpBanner,#wbToast,#mjToast,#bhToast,#lsToast,#bsToast,#wqToast,#vdToast,#drToast,#wkToast,#lgToast,#wzToast,#pdToast,.ark-tip,.cz-toast,#menuToast,.zr-t,#bhTip,#lsTip,#bsTip,#lgTip,#sdHint,#pdHintBox,.cz-hint,#sdHint p,#lgTip p){font-size:17px}
+html.big-text :is(#_,#tdToast,#pfBanner,#rsSay,#zsMsg,#msToast,#ggBanner){font-size:15.5px}
+@media (orientation:landscape) and (max-height:600px){:is(#_,#sdHint){padding:9px 12px;font-size:13.5px;line-height:1.35}#sdHint p{max-height:calc(100vh - 298px)}:is(#_,#sdHint .sd-hb) button{min-height:36px;font-size:14px}#sdHint .sd-hh b{font-size:15px}}
+@supports (color:oklch(from red l c h)){:is(#_,#pcToast,#kjToast,#tdToast,#pfBanner,#rsSay,#zsMsg,#msToast,#ggBanner,#kbBanner,#sdToast,#kpBanner,#wbToast,#mjToast,#bhToast,#lsToast,#bsToast,#wqToast,#vdToast,#drToast,#wkToast,#lgToast,#wzToast,#pdToast,.ark-tip,.cz-toast,#menuToast,.zr-t,#bhTip,#lsTip,#bsTip,#drHint,#wkMsg,#lgTip,#sdHint,#pdHintBox,.cz-hint),#toast.toast,#undo.undo{background:oklch(from var(--accent) .285 calc(c*.46) h)}}
+/* ---------- einde meldingen en tips ---------- */
 </style>
 </head>
 <body>
@@ -7379,6 +7411,15 @@ html.big-text .cz-head b{font-size:18px}html.big-text .cz-head small{font-size:1
     if (cfg.sfxVol === "uit") return "music";
     return "sound";
   }
+  // Korte melding of tip in een spel: teken voorop (of 'Tip:') wordt een pictogram in een vakje, de tekst staat ernaast. Uiterlijk: blok "meldingen en tips".
+  const MELD_TEKEN = /^\s*((?:\p{Extended_Pictographic}|[✓✔✗✕★☆♠♣♦♥♡])\uFE0F?)(?!\s*(?:\p{Extended_Pictographic}|[★☆]))\s*/u, MELD_TIP = /^\s*(?:💡\s*)?Tip:\s*(\p{L}?)/u;
+  window.Meld = (el, tekst, html) => {
+    let t = String(tekst ?? ''), teken = '';
+    if (MELD_TIP.test(t)) { teken = '💡'; t = t.replace(MELD_TIP, (_, c) => c.toUpperCase()); }
+    else { const m = MELD_TEKEN.exec(t); if (m && t.length > m[0].length) { teken = m[1]; t = t.slice(m[0].length); } }
+    const vak = document.createElement('span'); if (html) vak.innerHTML = t; else vak.textContent = t;
+    if (teken) { const i = document.createElement('i'); i.className = 'meld-i'; i.textContent = teken; el.replaceChildren(i, ' ', vak); } else el.replaceChildren(vak);
+  };
   window.ReneGlyphs = { icon, label, button, soundFor, all: Glyphs };
 })();
 
@@ -9902,7 +9943,7 @@ const Patience = (() => {
 
   let toastT;
   function toast(html) {
-    const t = $("#pcToast"); t.innerHTML = html; t.classList.add('show');
+    const t = $("#pcToast"); Meld(t, html, true); t.classList.add('show');
     clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2000);
   }
 
@@ -11792,7 +11833,7 @@ const Klaverjas = (() => {
     });
     el.innerHTML = `<p>${head}</p><ol>${rows.join('')}</ol>`; el.classList.add('show');
   }
-  function toast(t, ms) { const e = $('#kjToast'); e.textContent = t; e.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('show'), ms || 1200); }
+  function toast(t, ms) { const e = $('#kjToast'); Meld(e, t); e.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('show'), ms || 1200); }
 
   function showBid(forced) {
     const b = $('#kjBid');
@@ -12984,7 +13025,7 @@ const TowerDefense = (() => {
   });
 
   let toastT;
-  function toast(t, ms) { const e = $('#tdToast'); e.innerHTML = t; e.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('show'), ms || 1300); }
+  function toast(t, ms) { const e = $('#tdToast'); Meld(e, t, true); e.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('show'), ms || 1300); }
   const sfx = (n, a) => { if (opt.sound) Sfx.play(n, a); };
 
   /* ---------- start screen & options ---------- */
@@ -14333,7 +14374,7 @@ const Springvos = (() => {
     $('#pfLevel').textContent = L ? levelN : '–';
   }
   let banT;
-  function banner(t, ms) { const e = $('#pfBanner'); e.textContent = t; e.classList.add('show'); clearTimeout(banT); banT = setTimeout(() => e.classList.remove('show'), ms || 1200); }
+  function banner(t, ms) { const e = $('#pfBanner'); Meld(e, t); e.classList.add('show'); clearTimeout(banT); banT = setTimeout(() => e.classList.remove('show'), ms || 1200); }
   function showWin() {
     const got = tulipsGot.length, b = prog.best[levelN];
     $('#pfEndEmoji').textContent = isBoss(levelN) ? '🏆' : '🏁'; $('#pfEndTitle').textContent = `Level ${levelN} gehaald!`;
@@ -15082,7 +15123,7 @@ const Sprinter = (() => {
   function scoreHud() { const s = Math.floor(score); if (s !== lastScore) { lastScore = s; $('#rsScore').textContent = s; } }
   function hud() { if (P) $('#rsHearts').innerHTML = '❤'.repeat(Math.max(0, P.hearts || 0)) + '<span>' + '♡'.repeat(Math.max(0, 3 - (P.hearts || 0))) + '</span>'; $('#rsCoins').textContent = runCoins; $('#rsMult').textContent = '×' + (1 + Math.floor(time / 30) * .5); scoreHud(); }
   let sayT;
-  function say(t, ms) { const e = $('#rsSay'); e.textContent = t; e.classList.add('show'); clearTimeout(sayT); sayT = setTimeout(() => e.classList.remove('show'), ms || 1200); }
+  function say(t, ms) { const e = $('#rsSay'); Meld(e, t); e.classList.add('show'); clearTimeout(sayT); sayT = setTimeout(() => e.classList.remove('show'), ms || 1200); }
   function showEnd() {
     const s = Math.floor(score), rec = s > data.best;
     data.bank += runCoins; if (rec) data.best = s; save();
@@ -15602,7 +15643,7 @@ const Zeeslag = (() => {
     setTimeout(done, 380);
   }
   let msgT;
-  function msg(t, ms) { const e = $('#zsMsg'); e.innerHTML = t; e.classList.add('show'); clearTimeout(msgT); msgT = setTimeout(() => e.classList.remove('show'), ms || 1300); }
+  function msg(t, ms) { const e = $('#zsMsg'); Meld(e, t, true); e.classList.add('show'); clearTimeout(msgT); msgT = setTimeout(() => e.classList.remove('show'), ms || 1300); }
   function cover(title, sub) { $('#zsCoverTitle').innerHTML = title; $('#zsCoverSub').textContent = sub || ''; $('#zsCover').classList.add('show'); }
   $('#zsCover').addEventListener('click', () => $('#zsCover').classList.remove('show'));
 
@@ -15982,7 +16023,7 @@ const CijferSpel = (T, NAME) => {
   }
   function keys() { if (BIN) return; const m = T === 'wo' ? P.n : 9; $i('Keys').className = 'cz-keys' + (m > 7 ? ' twee' : ''); $i('Keys').innerHTML = C.range(m).map(i => `<button data-d="${i + 1}">${i + 1}</button>`).join('') + '<button data-d="0" aria-label="Vakje leegmaken">⌫</button>'; }
   const clockText = () => { $i('Clock').textContent = fmtTime(G ? G.time : 0); };
-  let toastT = 0; function say(t, ms = 2600) { const el = $i('Toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms); }
+  let toastT = 0; function say(t, ms = 2600) { const el = $i('Toast'); Meld(el, t); el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms); }
   const shake = el => { if (!el) return; el.classList.remove('cz-shake'); void el.offsetWidth; el.classList.add('cz-shake'); };
 
   /* ---------- klok en bewaren ---------- */
@@ -16716,7 +16757,7 @@ const PlaatsDelict = (() => {
     clockText();
   }
   const clockText = () => { $('#pdClock').textContent = fmtTime(G ? G.time : 0); };
-  let toastT = 0; function toast(t, ms = 2600) { const el = $('#pdToast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms); }
+  let toastT = 0; function toast(t, ms = 2600) { const el = $('#pdToast'); Meld(el, t); el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms); }
   const shake = el => { if (!el) return; el.classList.remove('pd-shake'); void el.offsetWidth; el.classList.add('pd-shake'); };
 
   /* ================= klok ================= */
@@ -17250,7 +17291,7 @@ const Planetensmelt = (() => {
   const rows = () => [[fmtNum(S.score), 'punten'], [S.shots, 'planeten'], [S.best + '×', 'op rij']];
   const goalText = () => `${LV.n === 1 ? 'een' : LV.n + '×'} ${NAMES[LV.k]}`;
   function stat() { const s = K.stats; s.merges += Object.values(S.made).reduce((a, b) => a + b, 0); for (const k in S.made) s.top = Math.max(s.top, +k); s.nova += S.nova; s.combo = Math.max(s.combo, S.best); }
-  let tt = 0; function tip(t, ms = 3200) { const e = $('#pnTip'); e.textContent = t; e.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('show'), ms); }
+  let tt = 0; function tip(t, ms = 3200) { const e = $('#pnTip'); Meld(e, t); e.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('show'), ms); }
   let hudK = '';
   function hud() {
     const k = [S.score, S.shots, S.hole, S.wave, blackT, mode, LV && LV.k, S.made[LV && LV.k]].join(); if (k === hudK) return; hudK = k;
@@ -17511,7 +17552,7 @@ const Bergkoerier = (() => {
   }
 
   /* ---------- what happens ---------- */
-  let tt = 0; function tip(t, ms = 3200) { const e = $('#bkTip'); e.textContent = t; e.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('show'), ms); }
+  let tt = 0; function tip(t, ms = 3200) { const e = $('#bkTip'); Meld(e, t); e.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('show'), ms); }
   function step() {
     if (mode === 'demo') return; if (wait > 0 && !S.gas) wait -= 1 / 120;
     let L = 0, R = 0; for (const v of ptr.values()) if (v < 0) L = 1; else R = 1; if (!S.done && !S.dead) S.gas = drive ? drive(S) : L && !R ? -1 : R && !L ? 1 : 0;
@@ -17709,7 +17750,7 @@ const Spinnezwaai = (() => {
   }
 
   /* ---------- what happens ---------- */
-  let tt = 0; function tip(t, ms = 3200) { const e = $('#swTip'); e.textContent = t; e.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('show'), ms); }
+  let tt = 0; function tip(t, ms = 3200) { const e = $('#swTip'); Meld(e, t); e.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('show'), ms); }
   const metres = () => Math.max(0, Math.floor(S.max));
   function step(dt) {
     if (mode === 'demo') return; if (S.done) { S.x += (WL.end + 1.6 - S.x) * .05; S.y += (6.6 - S.y) * .05; S.vx *= .95; S.vy *= .95; cheer *= .994; } Core.step(S, drive ? drive(S) : holdN.size ? 1 : 0); const fx = K.fx;
@@ -18206,7 +18247,7 @@ const Woordzoeker = (() => {
   }
   function showClock() { $('#wzClock').textContent = fmtTime(G ? G.time : 0); }
   let toastT = 0;
-  function toast(t, ms = 2400) { const el = $('#wzToast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms); }
+  function toast(t, ms = 2400) { const el = $('#wzToast'); Meld(el, t); el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms); }
 
   /* ================= the clock: runs only while you can play ================= */
   let clockT = 0, lastTick = 0;
@@ -19712,7 +19753,7 @@ const Logigram = (() => {
       sfx('lgTap'); need();
     }
   }
-  function toast(html, ms = 1600) { const t = $('#lgToast'); t.innerHTML = html; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms); }
+  function toast(html, ms = 1600) { const t = $('#lgToast'); Meld(t, html, true); t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms); }
 
   /* ---------- playing ---------- */
   function doMark(a, b, v) {
@@ -24752,7 +24793,7 @@ const WoefKarel = (() => {
     clearTimeout(msgT); msgT = setTimeout(() => { H.msg.classList.remove('show'); }, Math.min(7000, 2600 + text.length * 55) * (who === 'h' ? 1.5 : 1));
     if (pri || who === 'h') msgPri = now() + 2200;
   }
-  function toast(t) { H.toast.textContent = t; H.toast.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => H.toast.classList.remove('show'), 2200); }
+  function toast(t) { Meld(H.toast, t); H.toast.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => H.toast.classList.remove('show'), 2200); }
 
   /* ---------- close-ups: panels with big buttons, pictures to look at ---------- */
   function hideCu() { H.cu.classList.remove('show'); H.cu.dataset.id = ''; }
@@ -26808,7 +26849,7 @@ const Dakrenner = (() => {
     H.hint.classList.add('show'); clearTimeout(hintT); hintT = setTimeout(() => H.hint.classList.remove('show'), 5200);
   }
   let toastT = 0;
-  function toast(t) { const el = $('#drToast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2200); }
+  function toast(t) { const el = $('#drToast'); Meld(el, t); el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2200); }
 
   /* ---------- starting a level ---------- */
   const lvCache = {};
@@ -32324,7 +32365,7 @@ const Vuistduel = (() => {
   $('#vdStartBack').addEventListener('click', () => { closeModals(); quit(); });
   $('#vdRotBack').addEventListener('click', () => { closeModals(); quit(); });
   let toastT = 0;
-  function toast(t) { const el = $('#vdToast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2200); }
+  function toast(t) { const el = $('#vdToast'); Meld(el, t); el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2200); }
 
   /* ---------- entering and leaving ---------- */
   function enter() {
@@ -33354,7 +33395,7 @@ const Wereldquiz = (() => {
   }
   const glans = () => WinGlans($('#wqConf'), { y: .2, dim: 0 });
   let toastT = 0;
-  function toast(t, ms = 2400) { const el = $('#wqToast'); el.innerHTML = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms); }
+  function toast(t, ms = 2400) { const el = $('#wqToast'); Meld(el, t, true); el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms); }
 
   /* ================= save / resume ================= */
   let saveTm = 0;
@@ -34597,7 +34638,7 @@ const Bellenschieter = (() => {
     return false;
   }
   let toastT = 0;
-  function toast(t, ms = 2400) { const el = $('#bsToast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms); }
+  function toast(t, ms = 2400) { const el = $('#bsToast'); Meld(el, t); el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms); }
   function renderTools() {
     if (!G) return;
     document.querySelectorAll('#bsTools button[data-b]').forEach(b => {
@@ -35627,7 +35668,7 @@ const Kleurbuisjes = (() => {
     openModal('lsStuckModal');
   }
   let toastT = 0;
-  function toast(t, ms = 2600) { const el = $('#lsToast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms); }
+  function toast(t, ms = 2600) { const el = $('#lsToast'); Meld(el, t); el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms); }
   function renderTools() {
     if (!G) return;
     const n = { undo: G.undoLeft + stats.inv.undo, tube: G.xtube ? 0 : stats.inv.tube, hint: Math.max(0, TIP_FREE - G.tips) };
@@ -36787,7 +36828,7 @@ const Bushalte = (() => {
     openModal('bhLoseEndModal');
   }
   let toastT = 0;
-  function toast(t, ms = 2400) { const el = $('#bhToast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms); }
+  function toast(t, ms = 2400) { const el = $('#bhToast'); Meld(el, t); el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms); }
   function renderTools() {
     document.querySelectorAll('#bhTools button[data-b]').forEach(b => {
       const k = b.dataset.b, n = stats.inv[k];
@@ -37743,7 +37784,7 @@ const Mahjong = (() => {
     }, 1700);
   }
   let toastT = 0;
-  function toast(t, ms = 2200) { const el = $('#mjToast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms); }
+  function toast(t, ms = 2200) { const el = $('#mjToast'); Meld(el, t); el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms); }
   function setPause(on) {
     paused = !!on && !!S && !S.over; $('#mjPause').classList.toggle('show', paused);
     if (paused && sel >= 0) { markTiles([sel]); sel = -1; }
@@ -38339,7 +38380,7 @@ const Woordbord = (() => {
     });
   }
   function toast(msg, ms = 2400, kind = '') {
-    const el = $('#wbToast'); el.innerHTML = msg; el.className = 'show' + (kind ? ' ' + kind : '');
+    const el = $('#wbToast'); Meld(el, msg, true); el.className = 'show' + (kind ? ' ' + kind : '');
     clearTimeout(toast.t); toast.t = setTimeout(() => { el.className = ''; }, ms);
   }
   function floatScore(cells, pts, bingo) {
@@ -40112,7 +40153,7 @@ var PL=(()=>{var Ji=Object.defineProperty;var $s=Object.getOwnPropertyDescriptor
     shownScore = shownRac = -1; hudScore();
   }
   let banT = 0;
-  function banner(t, ms) { const e = $('#kpBanner'); e.textContent = t; e.classList.add('show'); clearTimeout(banT); banT = setTimeout(() => e.classList.remove('show'), ms || 1500); }
+  function banner(t, ms) { const e = $('#kpBanner'); Meld(e, t); e.classList.add('show'); clearTimeout(banT); banT = setTimeout(() => e.classList.remove('show'), ms || 1500); }
   let icons = null;
   function iconURL(fn, w, h) { const c = cnv(w * 2, h * 2), x = c.getContext('2d'); x.scale(2, 2); fn(x); return c.toDataURL(); }
   function makeIcons() {
@@ -42392,7 +42433,7 @@ const Sudoku = (() => {
   function erase() { if (!S || S.over || sel < 0 || fixed(sel)) return; if (!S.val[sel] && !S.notes[sel]) return; undo.push({ i: sel, val: S.val[sel], notes: S.notes[sel] }); S.val[sel] = 0; S.notes[sel] = 0; sfx('tap'); save(); render(); }
   /* Controle: compare the filled-in numbers with the solution; wrong ones flash red stripes for a moment (not the pencil notes) */
   let toastT = 0, chkT = 0;
-  function toast(t, ms = 2600) { const el = $('#sdToast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms); }
+  function toast(t, ms = 2600) { const el = $('#sdToast'); Meld(el, t); el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms); }
   const CHK_MS = 3000;
   function clearCheck() { clearTimeout(chkT); if (chkMarks) { chkMarks = null; render(); } }
   let chkMarks = null;
@@ -44493,7 +44534,7 @@ const Gnomes = (() => {
   }
   function onSelect() { hud(); look.x = look.y = 0; look.on = false; $('#kbLook').hidden = true; }
   let banT = 0;
-  function banner(t, ms) { const el = $('#kbBanner'); el.innerHTML = t; el.classList.add('show'); clearTimeout(banT); banT = setTimeout(() => el.classList.remove('show'), ms || 1200); }
+  function banner(t, ms) { const el = $('#kbBanner'); Meld(el, t, true); el.classList.add('show'); clearTimeout(banT); banT = setTimeout(() => el.classList.remove('show'), ms || 1200); }
   function onLoad(quiet) {
     exits = [];
     for (let r = 0; r < Ht; r++) for (let c = 0; c < Wd; c++) if (tile[r * Wd + c] === EX && tAt(c - 1, r) !== EX) { let n2 = 0; while (tAt(c + n2, r) === EX) n2++; exits.push({ c, r, n: n2 }); }
@@ -45004,7 +45045,7 @@ const Goldmine = (() => {
   function hudTime() { const s = Math.floor(time); if (s !== lastSec) { lastSec = s; $('#ggTime').textContent = fmt(time); } }
   function hud() { $('#ggGold').textContent = goldLeft; $('#ggLevel').textContent = lv + 1; $('#ggLives').textContent = Math.max(0, lives); }
   let banT = 0;
-  function banner(t, ms) { const e = $('#ggBanner'); e.textContent = t; e.classList.add('show'); clearTimeout(banT); banT = setTimeout(() => e.classList.remove('show'), ms || 1200); }
+  function banner(t, ms) { const e = $('#ggBanner'); Meld(e, t); e.classList.add('show'); clearTimeout(banT); banT = setTimeout(() => e.classList.remove('show'), ms || 1200); }
   function showWin() {
     $('#ggEndTitle').textContent = `Level ${lv + 1} gehaald!`;
     $('#ggEndText').innerHTML = `Tijd <b>${fmt(time)}</b>${L_newRec ? ' · 🎉 nieuw record' : ''}`;
@@ -45092,7 +45133,7 @@ const Mines = (() => {
   }
   const odds = G => G.p ? Math.round(G.w / G.p * 100) : null;
   let toastT = 0;
-  function toast(t) { const e = $('#msToast'); e.textContent = t; e.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('show'), 1800); }
+  function toast(t) { const e = $('#msToast'); Meld(e, t); e.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('show'), 1800); }
   Sfx.gate('ms', () => opt.music !== false); if (opt.music === undefined) opt.music = opt.sound !== false;
   const sfx = (n, a, p) => { if (opt.sound) Sfx.play(n, a, p); };
   const wrap = $('#msWrap'), cv = $('#msCanvas'), ctx = cv.getContext('2d');
@@ -45512,7 +45553,7 @@ $('#tileMs').addEventListener('click', () => Mines.enter());
 const APP_VERSION = '__VERSION__';
 let menuToastT;
 function menuToast(t, ms) {
-  const e = $('#menuToast'); e.textContent = t; e.classList.add('show');
+  const e = $('#menuToast'); Meld(e, t); e.classList.add('show');
   clearTimeout(menuToastT); menuToastT = setTimeout(() => e.classList.remove('show'), ms || 2600);
 }
 /* Bijwerken via de kern (kern/web/script/bijwerken.js, kern 2.7.0): de kern beslist wat de balk zegt en wanneer de knop

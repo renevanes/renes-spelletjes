@@ -94,6 +94,8 @@ Spelletjes is moving onto the shared base framework of Rene's apps, the *kern*, 
   the game's own `--accent` with `--on-accent` text; `--goud` is only for coins, stars and medals.
 - **Win effect** (Rene, 26-12-2026: confetti is too simple and childish): no confetti. Every game calls the shared `WinGlans(host)` in `index.html`, two ribbons of
   light in the game's `--accent-rgb`; open the end dialog about 1.9 s later. `tests/winglans.mjs` checks every game that uses it.
+- **Messages and tips** (Rene, 27-12-2026): show them with `Meld(el, text, html?)`; a leading symbol or "Tip:" becomes the icon. All looks live in
+  the block "meldingen en tips" at the end of the main `<style>`; add a new message element to its lists instead of styling it per game.
 - Performance target: smooth on a mid-range Android phone (test with Playwright CPU throttling 6×, ≥ 50 fps, after ~30 s
   warm-up because the app pre-renders its sound bank after the first tap). Stop render loops when nothing moves.
 - Robustness: after undo/restart/resume rebuild the view from the logic state; animation timers must stay finite and
