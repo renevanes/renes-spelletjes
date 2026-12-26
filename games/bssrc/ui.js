@@ -427,7 +427,7 @@
     return false;
   }
   let toastT = 0;
-  function toast(t, ms = 2400) { const el = $('#bsToast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms); }
+  function toast(t, ms = 2400) { const el = $('#bsToast'); Meld(el, t); el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms); }
   function renderTools() {
     if (!G) return;
     document.querySelectorAll('#bsTools button[data-b]').forEach(b => {

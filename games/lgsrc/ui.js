@@ -442,7 +442,7 @@
       sfx('lgTap'); need();
     }
   }
-  function toast(html, ms = 1600) { const t = $('#lgToast'); t.innerHTML = html; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms); }
+  function toast(html, ms = 1600) { const t = $('#lgToast'); Meld(t, html, true); t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), ms); }
 
   /* ---------- playing ---------- */
   function doMark(a, b, v) {

@@ -96,7 +96,7 @@ const CijferSpel = (T, NAME) => {
   }
   function keys() { if (BIN) return; const m = T === 'wo' ? P.n : 9; $i('Keys').className = 'cz-keys' + (m > 7 ? ' twee' : ''); $i('Keys').innerHTML = C.range(m).map(i => `<button data-d="${i + 1}">${i + 1}</button>`).join('') + '<button data-d="0" aria-label="Vakje leegmaken">⌫</button>'; }
   const clockText = () => { $i('Clock').textContent = fmtTime(G ? G.time : 0); };
-  let toastT = 0; function say(t, ms = 2600) { const el = $i('Toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms); }
+  let toastT = 0; function say(t, ms = 2600) { const el = $i('Toast'); Meld(el, t); el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms); }
   const shake = el => { if (!el) return; el.classList.remove('cz-shake'); void el.offsetWidth; el.classList.add('cz-shake'); };
 
   /* ---------- klok en bewaren ---------- */

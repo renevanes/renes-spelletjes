@@ -509,7 +509,7 @@
     openModal('lsStuckModal');
   }
   let toastT = 0;
-  function toast(t, ms = 2600) { const el = $('#lsToast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms); }
+  function toast(t, ms = 2600) { const el = $('#lsToast'); Meld(el, t); el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), ms); }
   function renderTools() {
     if (!G) return;
     const n = { undo: G.undoLeft + stats.inv.undo, tube: G.xtube ? 0 : stats.inv.tube, hint: Math.max(0, TIP_FREE - G.tips) };

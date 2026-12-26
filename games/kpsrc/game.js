@@ -518,7 +518,7 @@
     shownScore = shownRac = -1; hudScore();
   }
   let banT = 0;
-  function banner(t, ms) { const e = $('#kpBanner'); e.textContent = t; e.classList.add('show'); clearTimeout(banT); banT = setTimeout(() => e.classList.remove('show'), ms || 1500); }
+  function banner(t, ms) { const e = $('#kpBanner'); Meld(e, t); e.classList.add('show'); clearTimeout(banT); banT = setTimeout(() => e.classList.remove('show'), ms || 1500); }
   let icons = null;
   function iconURL(fn, w, h) { const c = cnv(w * 2, h * 2), x = c.getContext('2d'); x.scale(2, 2); fn(x); return c.toDataURL(); }
   function makeIcons() {

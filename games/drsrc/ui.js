@@ -244,7 +244,7 @@
     H.hint.classList.add('show'); clearTimeout(hintT); hintT = setTimeout(() => H.hint.classList.remove('show'), 5200);
   }
   let toastT = 0;
-  function toast(t) { const el = $('#drToast'); el.textContent = t; el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2200); }
+  function toast(t) { const el = $('#drToast'); Meld(el, t); el.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 2200); }
 
   /* ---------- starting a level ---------- */
   const lvCache = {};

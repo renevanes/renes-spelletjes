@@ -181,7 +181,7 @@
     clearTimeout(msgT); msgT = setTimeout(() => { H.msg.classList.remove('show'); }, Math.min(7000, 2600 + text.length * 55) * (who === 'h' ? 1.5 : 1));
     if (pri || who === 'h') msgPri = now() + 2200;
   }
-  function toast(t) { H.toast.textContent = t; H.toast.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => H.toast.classList.remove('show'), 2200); }
+  function toast(t) { Meld(H.toast, t); H.toast.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => H.toast.classList.remove('show'), 2200); }
 
   /* ---------- close-ups: panels with big buttons, pictures to look at ---------- */
   function hideCu() { H.cu.classList.remove('show'); H.cu.dataset.id = ''; }

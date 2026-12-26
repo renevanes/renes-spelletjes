@@ -116,7 +116,7 @@
   const rows = () => [[fmtNum(S.score), 'punten'], [S.shots, 'planeten'], [S.best + '×', 'op rij']];
   const goalText = () => `${LV.n === 1 ? 'een' : LV.n + '×'} ${NAMES[LV.k]}`;
   function stat() { const s = K.stats; s.merges += Object.values(S.made).reduce((a, b) => a + b, 0); for (const k in S.made) s.top = Math.max(s.top, +k); s.nova += S.nova; s.combo = Math.max(s.combo, S.best); }
-  let tt = 0; function tip(t, ms = 3200) { const e = $('#pnTip'); e.textContent = t; e.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('show'), ms); }
+  let tt = 0; function tip(t, ms = 3200) { const e = $('#pnTip'); Meld(e, t); e.classList.add('show'); clearTimeout(tt); tt = setTimeout(() => e.classList.remove('show'), ms); }
   let hudK = '';
   function hud() {
     const k = [S.score, S.shots, S.hole, S.wave, blackT, mode, LV && LV.k, S.made[LV && LV.k]].join(); if (k === hudK) return; hudK = k;
