@@ -186,6 +186,37 @@ test("new Worldquiz saves and Vuistduel profile data remain compatible", () => {
   P.validateBackup(backup(data), "1.58");
   assert.throws(() => P.validateBackup(backup({ "wq.save": '{"bad":true}' }), "1.58"));
 });
+test("saves of the eight games that used to be left out are accepted, broken ones are rejected", () => {
+  const data = {
+    "wz.save": '{"v":1,"P":{"grid":"abc","words":[]},"G":{}}',
+    "lg.save": '{"v":1,"P":{"ent":[],"cats":[],"clues":[]},"lvl":"normaal"}',
+    "zr.save": '{"v":3,"meta":{},"core":"{}"}',
+    "wk.save": '{"lv":4,"S":{}}',
+    "dr.run": '{"lv":2,"cp":1,"f":300}',
+    "pn.save": '{"mode":"level","lv":2,"d":{}}',
+    "bk.save": '{"mode":"endless","lv":0,"d":{}}',
+    "p_pabc.sw.save": '{"mode":"level","lv":0,"d":{}}',
+  };
+  P.validateBackup(backup({ ...data, "dr.ghost": "{}", "pn.stats": "{}" }), "1.54");
+  for (const key of Object.keys(data))
+    assert.throws(() => P.validateBackup(backup({ [key]: '{"bad":true}' }), "1.54"), /ongeldig/);
+});
+test("restoring an older backup keeps progress of games it did not contain", () => {
+  const start = { "pn.stats": '{"best":9}', "p_pabc.dr.stats": "{}", "pd.stats": '{"n":1}', "sd.stats": '{"won":1}' };
+  let s = new Storage(start);
+  P.restore(s, { "app.cfg": "{}", "pd.settings": "{}" });
+  assert.deepEqual(s.data, { "app.cfg": "{}", "pd.settings": "{}", "pn.stats": '{"best":9}', "p_pabc.dr.stats": "{}" });
+  // a new backup names its games: what it lacks is really gone
+  const full = JSON.parse(P.createBackup(new Storage({ "app.cfg": "{}" }), "1.121"));
+  s = new Storage(start);
+  P.restore(s, full.data, P.validateBackup(JSON.stringify(full), "1.121").games);
+  assert.deepEqual(s.data, { "app.cfg": "{}" });
+});
+test("the copy in index.html equals tools/lib/persistence.js", () => {
+  const fs = require("node:fs"), path = require("node:path"), root = path.join(__dirname, "..");
+  const html = fs.readFileSync(path.join(root, "app/src/main/assets/index.html"), "utf8");
+  assert.ok(html.includes(fs.readFileSync(path.join(root, "tools/lib/persistence.js"), "utf8")));
+});
 test("shared colorblind settings preserve each profile’s other preferences", () => {
   const s = new Storage({
       "app.profiles": '[{"id":"p0"},{"id":"pabc"}]',

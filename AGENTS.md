@@ -105,6 +105,8 @@ Games are installed into `index.html` as JSON packages: see `games/addgame.py` a
 Give the `gamesEntry` of a new game `added: 'YYYY-MM-DD'` (release day): the main screen marks it as "Nieuw" for 30 days
 (`NEW_DAYS`) and lists it under the filter "Nieuw". Leave the date alone in later updates of that game.
 Also add its id to `categories` in `index.html` (`tests/nieuw.mjs` fails when a game is in no category).
+Add the id (and any extra storage keys) to `tools/lib/persistence.js` **and** its copy in `index.html`, plus a check for its `.save` in `validLegacySave`:
+only then is the game part of the back-up. `tests/backup.mjs` fails when a storage key is missing.
 
 Planetensmelt (`pn`), Bergkoerier (`bk`) and Spinnezwaai (`sw`) share `games/arcade/kit.js`/`kit.css` (loop, particles, dialogs, options, save).
 Edit `games/<id>src/` or the kit and run `python3 games/arcade/build.py install` (also replaces an installed version); levels come from
