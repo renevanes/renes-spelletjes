@@ -1,13 +1,18 @@
 {
   "app": "Spelletjes",
-  "versionName": "1.124",
-  "versionCode": 125,
+  "versionName": "1.125",
+  "versionCode": 126,
   "nativeLevel": 20,
   "web": "index.html",
-  "webSha256": "8fb834b08b5421baa3547b1f50650fb641ca2b18de0b48546d2b76e0be5e1ce5",
-  "apkSha256": "0d0f9934300ce8f4c3dfdcd8b4f527ddcf0332ac352b46a3abbd010fcb3b1e85",
+  "webSha256": "9683eb3a1b3f8fa55c15569b1d7688b57d03f0fbb83954ccb08d4af93d6b0e72",
+  "apkSha256": "211f29c1ef9a8b9cce392fba3e94b7da32dda0a466c6648f790d70be41991e5a",
   "apkBytes": 2500379,
   "changelog": [
+    {
+      "v": "1.125",
+      "date": "2026-12-26",
+      "notes": "Tips en meldingen zijn in alle spellen vernieuwd: compact, in de kleur van het spel en met een eigen pictogram. Ook de hintvensters van Sudoku, Logigram en de andere puzzels horen nu bij die stijl."
+    },
     {
       "v": "1.124",
       "date": "2026-12-26",
@@ -102,13 +107,8 @@
       "v": "1.106",
       "date": "2026-12-21",
       "notes": "Het scherm Feedback is weg: het versturen werkte niet meer. Problemen of ideeën kun je gewoon rechtstreeks aan Rene vertellen."
-    },
-    {
-      "v": "1.105",
-      "date": "2026-12-20",
-      "notes": "Achter de schermen opgeruimd: bijwerken loopt nu alleen nog via het nieuwe updatekanaal. De app vraagt hiervoor nog één keer om een nieuwe versie te installeren.\nAchter de schermen gebruikt Games nu ook de gedeelde onderdelen van het basisframework voor vensters, meldingen en datums; het uiterlijk blijft hetzelfde.\nWereldquiz: als je de dagquiz opent en meteen teruggaat, start er niet meer stiekem een quiz op de achtergrond."
     }
   ],
-  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-125-0d0f9934300c.apk",
-  "webSig2": "JO1Kp1z4nQPaT0alLYtPoRUJyWDDhXftZIpfs76YpOAe6RYR+A96X3YLMkBasBfP6IEcaBH2sB+BKEhGSMbiNFInTvv0eXmZeqRXBTCuSHKv8UDYtl3KThmmlJRog9p8svwx1BoGpB76OAA3H12RD4qXuDhzhhlqe9A4i6sorNMHRkZqaCiKUcjbCcwJDdM+hoUQBDz+HRjXwiILkQtHWXpNj6R32vJa9Vg/sVBZirfBMqeTi0iS9bpD3q2aW+8pkcPHHcpUsxV46+4ZqzKSLf6eJVt4h3PlX7Tg1n8UEC2ovyUt2+qnZnB3SKxire9RffP1ULoXcfBoc+4z7pDalg=="
+  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-126-211f29c1ef9a.apk",
+  "webSig2": "AZum0nK9E4e70cDRNkah8SwiKeM6wG5yyL/6wpukW/EEtuFExSEqdhu3PX17hZYSzECE35nQ3zZXsWtOSCRauQU4S8XDClojORPPMO22a3CZ+4k2hOGrHKrs6qi0KE2fvQOHgeRat9s5oQoBdedonhcxpb85rtrO/TPLYS9hgqZx5Hey3tVaFYeYxTt1kgeRI9RmxF5G/vodgRUoxnJm/UgN/RNOxR3j8vnO9sX0Zhn1LhoVBT6V3p/QOxPu/VsHOpvjYO5PkXINt0ntpbXLaG04iVnsgyANeQPpFudTsQ++1SnjHjGMHDlrC6X85vUqJzvMYoLQgFedIafxSOmbQA=="
 }

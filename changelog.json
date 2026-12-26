@@ -623,5 +623,10 @@
   "v": "1.124",
   "date": "2026-12-26",
   "notes": "Een level gehaald? De confetti is vervangen door een stijlvoller effect: twee dunne linten van licht in de kleur van het spel kruisen elkaar en laten fijn, fonkelend stof achter. Het eindvenster wacht even, zodat je het effect rustig ziet."
+ },
+ {
+  "v": "1.125",
+  "date": "2026-12-26",
+  "notes": "Tips en meldingen zijn in alle spellen vernieuwd: compact, in de kleur van het spel en met een eigen pictogram. Ook de hintvensters van Sudoku, Logigram en de andere puzzels horen nu bij die stijl."
  }
 ]
