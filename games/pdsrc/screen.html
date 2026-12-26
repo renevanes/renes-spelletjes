@@ -1,0 +1,24 @@
+<!-- ============ PLAATS DELICT ============ -->
+<section id="pd" class="screen">
+  <div class="topbar">
+    <button class="iconbtn" id="pdBack" aria-label="Terug">‹</button>
+    <div class="pd-head"><b id="pdTitle">Plaats Delict</b><small id="pdSub"></small></div>
+    <span class="pd-pill" id="pdClock" aria-label="Tijd">0:00</span>
+    <button class="iconbtn" id="pdHint" aria-label="Hint">💡</button>
+    <button class="iconbtn" id="pdMenu" aria-label="Menu">☰</button>
+  </div>
+  <div id="pdMain">
+    <div id="pdStage"><div id="pdBox"><div id="pdBase"></div><div id="pdGrid" role="grid" aria-label="Plattegrond"></div><div id="pdLabels"></div><div id="pdSpot"></div></div></div>
+    <div id="pdSide">
+      <div id="pdTools">
+        <div class="pd-modes" role="group" aria-label="Wat een tik doet"><button data-m="put">📍 Plaats</button><button data-m="note">✎ Potlood</button><button data-m="x">✕ Kruisje</button></div>
+        <button id="pdUndo" aria-label="Ongedaan maken">↶</button>
+      </div>
+      <div id="pdList"></div>
+      <div id="pdAsk" hidden></div>
+    </div>
+    <div id="pdHintBox" role="status"></div>
+    <div id="pdConf"></div>
+    <div id="pdToast" role="status"></div>
+  </div>
+</section>

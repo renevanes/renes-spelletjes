@@ -1,0 +1,45 @@
+<div class="modal" id="pdStartModal">
+  <div class="sheet">
+    <div class="wz-hero"><img id="pdHeroImg" alt=""><div><h3>Plaats Delict</h3><small>Zet iedereen op de juiste plek en ontmasker de dader</small></div></div>
+    <button id="pdCont" class="wz-cont" hidden></button>
+    <button id="pdDaily" class="wz-daily"></button>
+    <div class="opt-label">Locatie</div>
+    <div id="pdScenes"></div>
+    <div class="opt-label" id="pdCasesLbl">Zaken</div>
+    <div class="pd-levels" id="pdCases"></div>
+    <div class="opt-label">Losse zaak</div>
+    <div class="wz-levels" id="pdFree"></div>
+    <details class="wz-help"><summary>Hoe speel je?</summary><ul class="pd-rules"></ul></details>
+    <div id="pdOpts"></div>
+    <div class="stats" id="pdStats"></div>
+    <div class="row sticky-actions"><button class="btn" id="pdStartBack">Menu</button><button class="btn primary" id="pdGo">Spelen ▶</button></div>
+  </div>
+</div>
+<div class="modal center" id="pdCaseModal">
+  <div class="sheet">
+    <div class="pd-file"><small id="pdCaseNo"></small><h3 id="pdCaseTitle"></h3><div id="pdCaseVic"></div><p id="pdCaseText"></p></div>
+    <ul class="pd-rules pd-rules-s" id="pdCaseRules"></ul>
+    <div class="row"><button class="btn primary" id="pdCaseGo">Onderzoek starten ▶</button><button class="btn" id="pdCaseBack">Andere zaak</button></div>
+  </div>
+</div>
+<div class="modal center" id="pdPauseModal">
+  <div class="sheet">
+    <div class="pz-kop"><img data-gi="pd" alt=""><div><h3>Pauze</h3><p id="pdPInfo"></p></div></div>
+    <div class="col">
+      <button class="btn primary" id="pdPResume">▶ Verder</button>
+      <div class="row"><button class="btn" id="pdPRestart">↻ Opnieuw</button><button class="btn" id="pdPCases">Zaken</button><button class="btn" id="pdPQuit">Stoppen</button></div>
+      <details class="wz-help"><summary>Spelregels</summary><ul class="pd-rules"></ul></details>
+      <div id="pdPOpts"></div>
+    </div>
+  </div>
+</div>
+<div class="modal center" id="pdEndModal">
+  <div class="sheet">
+    <div id="pdEndFace"></div>
+    <h3 id="pdEndTitle">Zaak opgelost!</h3>
+    <div class="pd-stars" id="pdEndStars"></div>
+    <p id="pdEndText"></p>
+    <div class="pd-endstats" id="pdEndStats"></div>
+    <div class="row"><button class="btn primary" id="pdEndNext">Volgende zaak ▶</button><button class="btn" id="pdEndMenu">Zaken</button></div>
+  </div>
+</div>

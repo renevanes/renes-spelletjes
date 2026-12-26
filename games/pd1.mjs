@@ -1,0 +1,65 @@
+// Plaats Delict in de browser, met echte tikken.   node games/pd1.mjs [index.html]   (standaard build/web/index.html, of APP_HTML)
+import { existsSync } from 'node:fs'; import { chromium } from 'playwright';
+const target = 'file://' + (process.argv[2] || process.env.APP_HTML || new URL('../build/web/index.html', import.meta.url).pathname), SHOT = process.env.SHOT;
+const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) }), errs = [], res = [];
+const ok = (n, c, x = '') => { res.push(!!c); console.log(`${c ? 'PASS' : 'FAIL'} ${n}${x !== '' ? ' ' + x : ''}`); };
+async function page(w, h, cfg = '{"seen":"9.99","mute":true}', opslag = null) {
+  const p = await (await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, isMobile: true, hasTouch: true })).newPage();
+  p.on('pageerror', e => errs.push(e.stack || e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
+  await p.addInitScript(c => { if (!localStorage.getItem('app.cfg')) localStorage.setItem('app.cfg', c); }, cfg);
+  if (opslag) await p.addInitScript(o => { if (!localStorage.getItem('pd.test')) for (const [k, v] of Object.entries(o)) localStorage.setItem(k, v); localStorage.setItem('pd.test', '1'); }, opslag);
+  await p.goto(target); await p.waitForFunction(() => window.__pd); await p.waitForTimeout(500);
+  p.shot = n => SHOT ? p.screenshot({ path: `${SHOT}/${n}.png` }) : 0; return p;
+}
+const ev = (p, f, a) => p.evaluate(f, a), shown = (p, id) => ev(p, id => document.getElementById(id).classList.contains('show'), id);
+const cell = (p, c) => p.tap(`#pdGrid [data-c="${c}"]`), person = (p, q) => p.tap(`#pdList [data-p="${q}"]`);
+async function spelen() {
+  let p = await page(412, 915); await ev(p, () => document.getElementById('tilePd').click()); await p.waitForTimeout(400);
+  ok('startvenster', await shown(p, 'pdStartModal')); await p.shot('start');
+  await ev(p, () => document.getElementById('pdGo').click()); await p.waitForTimeout(500);
+  ok('dossier met spelregels', await shown(p, 'pdCaseModal') && await ev(p, () => __pd.P.no === 0 && __pd.P.sc === 0 && !document.getElementById('pdCaseRules').hidden)); await p.shot('dossier');
+  await p.tap('#pdCaseGo'); await p.waitForTimeout(300);
+  const { sol, n, block, killer } = await ev(p, () => ({ sol: __pd.P.sol, n: __pd.P.n, block: __pd.P.objs.find(o => !['stoel', 'bank', 'bed', 'kleed', 'ligstoel', 'troon', 'plas', 'kussen'].includes(o.t)).c[0], killer: __pd.killerOf(__pd.P) }));
+  await person(p, 0); await cell(p, block); ok('voorwerp houdt een vakje bezet', await ev(p, () => __pd.G.at[0] === -1 && document.getElementById('pdToast').classList.contains('show')));
+  await cell(p, sol[0]); ok('persoon geplaatst', await ev(p, () => __pd.G.at[0] === __pd.P.sol[0] && __pd.sel === -1));
+  await person(p, 1); const same = await ev(p, () => { const P = __pd.P, r = Math.floor(P.sol[0] / P.n); for (let c = r * P.n; c < r * P.n + P.n; c++) if (c !== P.sol[0] && !P.objs.some(o => o.c.includes(c))) return c; });
+  await cell(p, same); ok('tweede in dezelfde rij wordt geweigerd', await ev(p, () => __pd.G.at[1] === -1));
+  await p.tap('#pdTools [data-m="note"]'); await cell(p, sol[1]); ok('potlood zet een letter', await ev(p, () => (__pd.G.notes[__pd.P.sol[1]] || []).includes(1) && document.querySelectorAll('.pd-notes i').length === 1));
+  await p.tap('#pdTools [data-m="x"]'); await cell(p, sol[2]); ok('kruisje', await ev(p, () => !!__pd.G.x[__pd.P.sol[2]]));
+  await p.tap('#pdUndo'); ok('ongedaan maken', await ev(p, () => !__pd.G.x[__pd.P.sol[2]])); await p.tap('#pdTools [data-m="put"]');
+  await p.tap('#pdHint'); await p.waitForTimeout(400); ok('hint met uitleg', await ev(p, () => __pd.hint && document.querySelectorAll('#pdHintBox li').length > 1)); await p.shot('hint');
+  await p.tap('#pdHintBox [data-h="go"]'); await p.waitForTimeout(100); ok('hint plaatst goed', await ev(p, () => __pd.G.at.filter((c, i) => c === __pd.P.sol[i]).length === 2));
+  ok('beeld klopt', !(await ev(p, () => __pd.check())).length); await p.waitForTimeout(300);
+  await ev(p, () => window.appBack()); ok('terug naar het menu, tegel Doorgaan', await ev(p, () => __pd.cur() === 'menu' && document.getElementById('tilePd').classList.contains('has-save') && !__pd.clockOn()));
+  // de app opnieuw starten met wat er bewaard is (herladen in dezelfde testbrowser raakt soms localStorage kwijt, nog voor de app start)
+  const opslag = await ev(p, () => Object.assign({}, localStorage)); await p.context().close(); p = await page(412, 915, undefined, opslag); await ev(p, () => document.getElementById('tilePd').click()); await p.waitForTimeout(400);
+  ok('verder na opnieuw starten', await ev(p, () => __pd.G.at.filter(c => c >= 0).length === 2 && __pd.G.hints === 1 && !document.querySelector('.modal.show')));
+  for (let q = 0; q < n; q++) if (await ev(p, q => __pd.G.at[q] < 0, q)) { await person(p, q); await cell(p, sol[q]); }
+  ok('alles goed: wie is de dader?', await ev(p, () => __pd.G.phase === 'ask')); await p.waitForTimeout(400); await p.shot('dader');
+  await p.tap(`#pdAsk [data-p="${(killer + 1) % (n - 1)}"]`); ok('verkeerd beschuldigd', await ev(p, () => __pd.G.miss === 1 && __pd.G.phase === 'ask'));
+  await p.tap(`#pdAsk [data-p="${killer}"]`); await p.waitForTimeout(1200); await p.shot('ontmaskerd'); await p.waitForTimeout(1700);
+  ok('zaak opgelost', await shown(p, 'pdEndModal') && await ev(p, () => __pd.stats().cases['0-0'].s === 2 && !localStorage.getItem('pd.save') && !Object.keys(localStorage).some(k => k.endsWith('pd.save')))); await p.shot('einde');
+  await p.tap('#pdEndNext'); await p.waitForTimeout(500); ok('volgende zaak', await ev(p, () => __pd.P.no === 1)); await p.context().close();
+}
+async function maten() {                                            // elke maat: niets buiten beeld, vakjes groot genoeg
+  for (const [w, h, big] of [[360, 640], [412, 915], [915, 412], [740, 360], [412, 915, 1], [820, 1180]]) {
+    const p = await page(w, h, big ? '{"seen":"9.99","mute":true,"big":true,"bigText":true}' : undefined); if (big) await ev(p, () => document.documentElement.classList.add('big-text'));
+    await ev(p, () => { document.getElementById('tilePd').click(); __pd.begin(3, 77); }); await p.waitForTimeout(500);
+    await ev(p, () => { const P = __pd.P; [0, 3, 5].forEach(q => { __pd.pick(q); __pd.tapCell(P.sol[q]); }); __pd.setMode('note'); __pd.pick(1); __pd.tapCell(P.sol[1]); __pd.pick(2); __pd.tapCell(P.sol[1]); __pd.setMode('x'); __pd.tapCell(P.sol[2]); }); await p.waitForTimeout(500); await p.shot(`spel-${w}x${h}${big ? '-groot' : ''}`);
+    const r = await ev(p, () => { const g = document.getElementById('pdBox').getBoundingClientRect(), l = document.getElementById('pdList').getBoundingClientRect(), c = document.querySelector('#pdGrid button').getBoundingClientRect(), t = [...document.querySelectorAll('.pd-modes button')]; return { in: g.left >= 0 && g.right <= innerWidth && g.bottom <= innerHeight && l.right <= innerWidth, cel: Math.round(c.width), lijst: Math.round(l.height), knop: t.every(x => x.scrollWidth <= x.clientWidth + 1), zij: document.getElementById('pdList').scrollWidth <= document.getElementById('pdList').clientWidth + 1, check: __pd.check() }; });
+    ok(`${w}x${h}${big ? ' grote tekst' : ''}: past`, r.in && r.cel >= 30 && r.lijst > 90 && r.knop && r.zij && !r.check.length, JSON.stringify(r)); await p.context().close();
+  }
+}
+async function fuzz() {                                             // willekeurig tikken, ongedaan maken, hints, weg en terug
+  const p = await page(412, 915); await ev(p, () => document.getElementById('tilePd').click());
+  const r = await ev(p, async () => {
+    const bad = [], R = k => Math.floor(Math.random() * k);
+    for (let g = 0; g < 8; g++) { __pd.begin(g % 4, 100 + g); for (let i = 0; i < 160 && __pd.G && __pd.G.phase !== 'done'; i++) {
+      const k = R(12), P = __pd.P; if (k < 6) __pd.tapCell(R(P.n * P.n), k === 0); else if (k < 9) __pd.pick(R(P.n)); else if (k === 9) __pd.undo(); else if (k === 10) { __pd.useHint(); const b = document.querySelector(`#pdHintBox [data-h="${R(3) ? 'go' : 'no'}"]`); if (__pd.hint) b.click(); } else if (R(3)) __pd.setMode(['put', 'note', 'x'][R(3)]); else { __pd.leave(); if (__pd.cur() !== 'pd') __pd.enter(); }
+      if (__pd.G && __pd.G.phase === 'ask' && R(2)) __pd.accuse(R(P.n - 1)); const c = __pd.check(); if (c.length) bad.push(g + ':' + i + ' ' + c); }
+      if (__pd.G && __pd.G.phase === 'play') { for (let i = 0; i < 40 && __pd.G.phase === 'play'; i++) { if (!__pd.hint) __pd.useHint(); if (!__pd.hint) break; document.querySelector('#pdHintBox [data-h="go"]').click(); } if (__pd.G.phase !== 'ask') bad.push(g + ': niet af te maken met hints'); }
+    } return bad; });
+  ok('fuzz: beeld en stand blijven gelijk, elk spel is af te maken', !r.length, r.slice(0, 5).join(' | ')); await p.context().close();
+}
+await Promise.all([spelen(), maten(), fuzz()]); await b.close();
+if (errs.length) console.log('fouten: ' + errs.join(' | ')); console.log(`${res.filter(Boolean).length} geslaagd, ${res.filter(x => !x).length} mislukt`); process.exit(res.every(Boolean) && !errs.length ? 0 : 1);

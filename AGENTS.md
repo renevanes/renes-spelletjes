@@ -107,6 +107,10 @@ Planetensmelt (`pn`), Bergkoerier (`bk`) and Spinnezwaai (`sw`) share `games/arc
 Edit `games/<id>src/` or the kit and run `python3 games/arcade/build.py install` (also replaces an installed version); levels come from
 `games/<id>gen.mjs`; tests: `node games/arcade/core.test.mjs` and `node games/arcade/ui.test.mjs [id]` (`PERF=1` measures frame times).
 
+Plaats Delict (`pd`, moordmysteriepuzzels): edit `games/pdsrc/`, then `python3 games/pdbuild.py install` (also replaces an installed version).
+The generator only accepts puzzles that its own step-by-step solver solves without guessing; hints use the same solver. The 80 fixed cases are seeds
+in `pdsrc/cases.json`: rerun `node games/pdgen.mjs` when `core.js` or the rooms/objects in `data.js` change. Tests: `node games/pdcore.test.mjs`, `node games/pd1.mjs`.
+
 ## Never
 - Commit keys, passwords or tokens (signing keys live only encrypted in `secrets/` and as a GitHub secret).
 - Hand-edit the published files or force-push `main`.
