@@ -1,1 +1,0 @@
-Vier nieuwe puzzelspellen: Sommen invullen, Getallen wegstrepen, Wolkenkrabbers en Vakjes kleuren. Elk spel heeft 60 vaste puzzels in vier niveaus, een puzzel van de dag en eindeloos veel losse puzzels. Kom je er niet uit, dan legt de hint uit waar je moet kijken en waarom.

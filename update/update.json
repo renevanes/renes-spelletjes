@@ -1,13 +1,18 @@
 {
   "app": "Spelletjes",
-  "versionName": "1.122",
-  "versionCode": 123,
+  "versionName": "1.123",
+  "versionCode": 124,
   "nativeLevel": 20,
   "web": "index.html",
-  "webSha256": "06e54f63b1f1fba3dc4aa2034999e8532ce79b36557bca6bbf6cfb984a56f9a7",
-  "apkSha256": "83e4227922cb88b1f0b12be2b42a1245101af3b0de20e94306339c399e89e745",
-  "apkBytes": 2479899,
+  "webSha256": "71ce08eca5cd0a9927e89ad8e2b2eea5a4391b0c7dc6fd2cf7210d7a864c6a33",
+  "apkSha256": "d023a43bfd2bacb97956c347bd2362f1a3456e3241b1e42f5f3664324ee0b269",
+  "apkBytes": 2500379,
   "changelog": [
+    {
+      "v": "1.123",
+      "date": "2026-12-26",
+      "notes": "Vier nieuwe puzzelspellen: Sommen invullen, Getallen wegstrepen, Wolkenkrabbers en Vakjes kleuren. Elk spel heeft 60 vaste puzzels in vier niveaus, een puzzel van de dag en eindeloos veel losse puzzels. Kom je er niet uit, dan legt de hint uit waar je moet kijken en waarom."
+    },
     {
       "v": "1.122",
       "date": "2026-12-26",
@@ -102,13 +107,8 @@
       "v": "1.104",
       "date": "2026-12-20",
       "notes": "Games werkt zich voortaan bij via hetzelfde basisframework als de andere apps: veiliger controleren, en een nieuwe versie die niet goed start wordt vanzelf teruggedraaid. Hiervoor is één keer een nieuwe app nodig; tik op Installeren als dat gevraagd wordt.\nDe tabbladen Recent, Favorieten en Vandaag op het startscherm passen nu ook op heel smalle schermen, zonder dat het scherm opzij gaat schuiven."
-    },
-    {
-      "v": "1.103",
-      "date": "2026-12-02",
-      "notes": "Logigram: twee nieuwe moeilijkheden, Beginner (3 × 3, voor wie net begint) en Meester (5 soorten × 6). Kies nu ook \"Met een straat\": de personen wonen in een rij huizen, met aanwijzingen als links, rechts en naast. Nieuwe aanwijzingen zijn \"naast\" en \"als … dan …\", en er zijn nieuwe onderwerpen: vakantie, verkleedfeest, ijsjes, cadeaus, de dierentuin, boeken en taarten. Ook zijn er twee nieuwe trofeeën."
     }
   ],
-  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-123-83e4227922cb.apk",
-  "webSig2": "LNEsbekjuTmLgc73MiCkf6k66LjG0I2rCs9nFlPoaGS8A61UdSGXh95BIZSMDzyLnmdrdOWloIZhFcSy/HmUja7hnicmLwxN8XCkm5FC8IAtXVsCyl6gAYPLab44dUl5O8yH0Mk6/dltLswuCLB/u27DQlywY2mbLLLzbODSeET2h1DC8OwXC02Z3EgjnBYDZODl/pMkXzfWaFOfdpJbYO4Upzv8z8jLGyg+HdTEkGH9lJI1zK8VEDX12SbfnVj5dSWkPtaUxhxsk7e3ZRa3qHcGsF4Fw5NZz5xV9DtOIp+hmwSjAwZefapJ4Lrs06MDbMkicG4+lC3HwLBodsmq0w=="
+  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-124-d023a43bfd2b.apk",
+  "webSig2": "NoTuu36WaJjFSmSUgdBlTSMnjkC2uLruOeWDchUsJYj7yQuWkFP+pdEGXHDoSmyAA1Jo9pXdwWOWI1/Tq0+qP5Hy+IsiM6vQY2fjnAqTz0RiOK5EoBAIIDSjR6rrkATwNOYf417WJyaEAK0LplHZyjPSXiBpoJbfBxQ+mZrmADGq1HBpnwmICfeqBrKorKKX1wEkDSaZsC0d6m4vBKVGMBug7qb3EzC/d3B+TvbTEzUE/70muJwZtbixXdyAZ89shlb95zL5ijTvYXiNIexRSOxQStdh1/5JpPIlSyKm8eSrkz+aUc6bxUr9TOkk+zb7XUZRrwZtEJr8ps5VFGjjjQ=="
 }

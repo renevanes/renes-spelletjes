@@ -613,5 +613,10 @@
   "v": "1.122",
   "date": "2026-12-26",
   "notes": "Nieuwe spellen herken je nu aan het label \"Nieuw\" op het hoofdscherm. Het label blijft 30 dagen staan, en met de knop Nieuw boven de spellen zie je alleen de nieuwste.\nAlle spellen staan nu ook onder hun eigen soort, zoals Puzzels, Actie en Strategie. Acht spellen ontbraken daar nog."
+ },
+ {
+  "v": "1.123",
+  "date": "2026-12-26",
+  "notes": "Vier nieuwe puzzelspellen: Sommen invullen, Getallen wegstrepen, Wolkenkrabbers en Vakjes kleuren. Elk spel heeft 60 vaste puzzels in vier niveaus, een puzzel van de dag en eindeloos veel losse puzzels. Kom je er niet uit, dan legt de hint uit waar je moet kijken en waarom."
  }
 ]
