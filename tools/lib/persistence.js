@@ -14,6 +14,7 @@
     "bv",
     "dr",
     "gg",
+    "gw",
     "kb",
     "kj",
     "kp",
@@ -28,19 +29,22 @@
     "rk",
     "rs",
     "sd",
+    "si",
     "sm",
     "sw",
     "td",
     "vd",
+    "vk",
     "wb",
     "wk",
+    "wo",
     "wq",
     "wz",
     "zr",
     "zs",
   ];
   // Backups without a "games" list (before 1.121) never held these games: restoring one must not erase their progress.
-  const missingBefore = ["bk", "dr", "lg", "pd", "pn", "sw", "wk", "wz", "zr"];
+  const missingBefore = ["bk", "dr", "gw", "lg", "pd", "pn", "si", "sw", "vk", "wk", "wo", "wz", "zr"];
   const allowed = new Set(
     games
       .flatMap((g) =>
@@ -226,6 +230,18 @@
           numbers(v.val, 81, 0, 9) &&
           numbers(v.notes, 81, 0, 1023) &&
           num(v.time)
+        );
+      case "si.save":
+      case "gw.save":
+      case "wo.save":
+      case "vk.save":
+        return (
+          object(v.P) &&
+          v.P.t === name.slice(0, 2) &&
+          array(v.P.sol) &&
+          array(v.P.clue) &&
+          object(v.G) &&
+          array(v.G.v)
         );
       case "pd.save":
         return object(v.P) && object(v.G) && array(v.P.sol) && array(v.G.at);
