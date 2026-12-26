@@ -122,7 +122,7 @@
     G.phase = 'done'; stopClock(); stats.solved++; stats.time += t; if (st === 3) stats.clean++; if (P.lv === 3) stats.expert++;
     if (!prev || t < prev) stats.best[lv] = t; if (P.no >= 0) { const id = P.sc + '-' + P.no, o = stats.cases[id]; stats.cases[id] = { s: Math.max(st, o ? o.s : 0), t: Math.min(t, o ? o.t : t) }; }
     if (G.daily && !stats.daily[G.daily]) { stats.daily[G.daily] = t; stats.dailyWon++; const l = Object.keys(stats.daily).sort(); while (l.length > 60) delete stats.daily[l.shift()]; }
-    saveStats(); store.del('pd.save'); G.res = { t, st, k, rec: !!prev && t < prev };
+    saveStats(); clearTimeout(saveT); store.del('pd.save'); G.res = { t, st, k, rec: !!prev && t < prev };
     const n = P.n, r = P.rooms[P.sol[n - 1]]; let d = ''; for (let c = 0; c < n * n; c++) if (P.rooms[c] !== r) d += `M${col(c) * 100} ${row(c) * 100}h100v100h-100z`;
     $('#pdSpot').innerHTML = `<svg viewBox="0 0 ${n * 100} ${n * 100}"><path d="${d}" fill="#140d24" fill-opacity=".72"/></svg>`; requestAnimationFrame(() => { $('#pdSpot').className = 'on'; });
     $('#pdAsk').innerHTML = `<h4>${nameOf(P, k)} is de dader!</h4><p>${cap1(roomOf(P, r).l)} waren alleen ${nameOf(P, k)} en ${nameOf(P, n - 1)}.</p>`;
@@ -168,8 +168,10 @@
   window.addEventListener('resize', () => { if (current === 'pd') setTimeout(fit, 60); });
 
   /* ================= bewaren ================= */
-  function save() { if (live()) store.set('pd.save', { P, G }); }
-  document.addEventListener('visibilitychange', () => { if (current !== 'pd') return; if (document.hidden) { tick(); save(); } else last = performance.now(); });
+  let saveT = 0;
+  function saveNow() { clearTimeout(saveT); if (live()) store.set('pd.save', { P, G: Object.assign({}, G, { undo: G.undo.slice(-20) }) }); }
+  const save = () => { clearTimeout(saveT); saveT = setTimeout(saveNow, 250); };   // snel achter elkaar tikken is één keer schrijven
+  document.addEventListener('visibilitychange', () => { if (current !== 'pd') return; if (document.hidden) { tick(); saveNow(); } else last = performance.now(); });
   function restoreSaved(sv) {
     if (!sv || !sv.P || !sv.G || verify(sv.P).length) return false;
     P = sv.P; X = ctx(P); G = Object.assign(newG(), sv.G); const N = P.n * P.n, okC = c => Number.isInteger(c) && c >= 0 && c < N && !X.block[c];
@@ -220,7 +222,7 @@
   }
   function leave() {
     if (hint) { hideHint(); render(); return; }
-    stopClock(); save(); clearTimeout(endT); closeModals(); clean(); if (!live()) P = G = null; show('menu'); refreshMenu();
+    stopClock(); saveNow(); clearTimeout(endT); closeModals(); clean(); if (!live()) P = G = null; show('menu'); refreshMenu();
   }
 
   /* ================= voor de tests ================= */

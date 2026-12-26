@@ -3,17 +3,18 @@ import { existsSync } from 'node:fs'; import { chromium } from 'playwright';
 const target = 'file://' + (process.argv[2] || process.env.APP_HTML || new URL('../build/web/index.html', import.meta.url).pathname), SHOT = process.env.SHOT;
 const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) }), errs = [], res = [];
 const ok = (n, c, x = '') => { res.push(!!c); console.log(`${c ? 'PASS' : 'FAIL'} ${n}${x !== '' ? ' ' + x : ''}`); };
-async function page(w, h, cfg = '{"seen":"9.99","mute":true}') {
+async function page(w, h, cfg = '{"seen":"9.99","mute":true}', opslag = null) {
   const p = await (await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, isMobile: true, hasTouch: true })).newPage();
   p.on('pageerror', e => errs.push(e.stack || e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
   await p.addInitScript(c => { if (!localStorage.getItem('app.cfg')) localStorage.setItem('app.cfg', c); }, cfg);
+  if (opslag) await p.addInitScript(o => { if (!localStorage.getItem('pd.test')) for (const [k, v] of Object.entries(o)) localStorage.setItem(k, v); localStorage.setItem('pd.test', '1'); }, opslag);
   await p.goto(target); await p.waitForFunction(() => window.__pd); await p.waitForTimeout(500);
   p.shot = n => SHOT ? p.screenshot({ path: `${SHOT}/${n}.png` }) : 0; return p;
 }
 const ev = (p, f, a) => p.evaluate(f, a), shown = (p, id) => ev(p, id => document.getElementById(id).classList.contains('show'), id);
 const cell = (p, c) => p.tap(`#pdGrid [data-c="${c}"]`), person = (p, q) => p.tap(`#pdList [data-p="${q}"]`);
 async function spelen() {
-  const p = await page(412, 915); await ev(p, () => document.getElementById('tilePd').click()); await p.waitForTimeout(400);
+  let p = await page(412, 915); await ev(p, () => document.getElementById('tilePd').click()); await p.waitForTimeout(400);
   ok('startvenster', await shown(p, 'pdStartModal')); await p.shot('start');
   await ev(p, () => document.getElementById('pdGo').click()); await p.waitForTimeout(500);
   ok('dossier met spelregels', await shown(p, 'pdCaseModal') && await ev(p, () => __pd.P.no === 0 && __pd.P.sc === 0 && !document.getElementById('pdCaseRules').hidden)); await p.shot('dossier');
@@ -30,8 +31,9 @@ async function spelen() {
   await p.tap('#pdHintBox [data-h="go"]'); await p.waitForTimeout(100); ok('hint plaatst goed', await ev(p, () => __pd.G.at.filter((c, i) => c === __pd.P.sol[i]).length === 2));
   ok('beeld klopt', !(await ev(p, () => __pd.check())).length); await p.waitForTimeout(300);
   await ev(p, () => window.appBack()); ok('terug naar het menu, tegel Doorgaan', await ev(p, () => __pd.cur() === 'menu' && document.getElementById('tilePd').classList.contains('has-save') && !__pd.clockOn()));
-  await p.waitForTimeout(1500); await p.reload(); await p.waitForFunction(() => window.__pd); await p.waitForTimeout(400); await ev(p, () => document.getElementById('tilePd').click()); await p.waitForTimeout(400);
-  ok('verder na herladen', await ev(p, () => __pd.G.at.filter(c => c >= 0).length === 2 && __pd.G.hints === 1 && !document.querySelector('.modal.show')));
+  // de app opnieuw starten met wat er bewaard is (herladen in dezelfde testbrowser raakt soms localStorage kwijt, nog voor de app start)
+  const opslag = await ev(p, () => Object.assign({}, localStorage)); await p.context().close(); p = await page(412, 915, undefined, opslag); await ev(p, () => document.getElementById('tilePd').click()); await p.waitForTimeout(400);
+  ok('verder na opnieuw starten', await ev(p, () => __pd.G.at.filter(c => c >= 0).length === 2 && __pd.G.hints === 1 && !document.querySelector('.modal.show')));
   for (let q = 0; q < n; q++) if (await ev(p, q => __pd.G.at[q] < 0, q)) { await person(p, q); await cell(p, sol[q]); }
   ok('alles goed: wie is de dader?', await ev(p, () => __pd.G.phase === 'ask')); await p.waitForTimeout(400); await p.shot('dader');
   await p.tap(`#pdAsk [data-p="${(killer + 1) % (n - 1)}"]`); ok('verkeerd beschuldigd', await ev(p, () => __pd.G.miss === 1 && __pd.G.phase === 'ask'));
