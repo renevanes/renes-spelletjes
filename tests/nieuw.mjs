@@ -26,6 +26,10 @@ ok('de nieuwe spellen hebben het label', ['tileBk', 'tilePd', 'tilePn', 'tileSw'
 ok('label valt binnen de tegel en niet over de favorietenster', await p.evaluate(() => { const t = document.getElementById('tilePd'), r = x => x.getBoundingClientRect(), n = r(t.querySelector('.new-badge')), s = r(t.querySelector('.fav-star')), q = r(t); return n.width > 0 && s.width > 0 && n.left >= q.left && n.right <= s.left && n.top >= q.top; }));
 if (process.env.SHOTS) await p.screenshot({ path: process.env.SHOTS + '/menu.png' });
 const ids = await p.evaluate(() => Object.fromEntries(GAMES.map(g => [g.tile, g.id])));
+const inSoort = new Set();
+for (const c of ['cards', 'puzzles', 'action', 'strategy', 'multiplayer']) { await p.evaluate(c => document.querySelector(`[data-category="${c}"]`).click(), c); (await shown(p)).split(',').forEach(t => inSoort.add(t)); }
+const los = Object.keys(ids).filter(t => !inSoort.has(t));
+ok('elk spel staat onder minstens één soort', !los.length, los.join());
 await p.tap('[data-category="new"]');
 ok('filter Nieuw toont alleen de nieuwe spellen', await shown(p) === now, await shown(p));
 if (process.env.SHOTS) await p.screenshot({ path: process.env.SHOTS + '/filter.png' });

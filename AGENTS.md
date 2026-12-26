@@ -104,6 +104,7 @@ Games are installed into `index.html` as JSON packages: see `games/addgame.py` a
 `app/src/main/assets/index.html`. Pick an unused 2-letter id (see `MODAL_GAME` in `index.html`).
 Give the `gamesEntry` of a new game `added: 'YYYY-MM-DD'` (release day): the main screen marks it as "Nieuw" for 30 days
 (`NEW_DAYS`) and lists it under the filter "Nieuw". Leave the date alone in later updates of that game.
+Also add its id to `categories` in `index.html` (`tests/nieuw.mjs` fails when a game is in no category).
 
 Planetensmelt (`pn`), Bergkoerier (`bk`) and Spinnezwaai (`sw`) share `games/arcade/kit.js`/`kit.css` (loop, particles, dialogs, options, save).
 Edit `games/<id>src/` or the kit and run `python3 games/arcade/build.py install` (also replaces an installed version); levels come from
