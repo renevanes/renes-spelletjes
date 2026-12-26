@@ -9,27 +9,38 @@
   const games = [
     "air",
     "bh",
+    "bk",
     "bs",
     "bv",
+    "dr",
     "gg",
     "kb",
     "kj",
     "kp",
+    "lg",
     "ls",
     "mj",
     "ms",
     "patience",
+    "pd",
     "pf",
+    "pn",
     "rk",
     "rs",
     "sd",
     "sm",
+    "sw",
     "td",
-    "wb",
-    "wq",
     "vd",
+    "wb",
+    "wk",
+    "wq",
+    "wz",
+    "zr",
     "zs",
   ];
+  // Backups without a "games" list (before 1.121) never held these games: restoring one must not erase their progress.
+  const missingBefore = ["bk", "dr", "lg", "pd", "pn", "sw", "wk", "wz", "zr"];
   const allowed = new Set(
     games
       .flatMap((g) =>
@@ -44,6 +55,8 @@
         "app.today",
         "app.updatedTo",
         "bs.tips",
+        "dr.ghost",
+        "dr.run",
         "patience.v14",
         "playtime",
         "recent",
@@ -214,6 +227,36 @@
           numbers(v.notes, 81, 0, 1023) &&
           num(v.time)
         );
+      case "pd.save":
+        return object(v.P) && object(v.G) && array(v.P.sol) && array(v.G.at);
+      case "wz.save":
+        return (
+          object(v.P) &&
+          typeof v.P.grid === "string" &&
+          array(v.P.words) &&
+          object(v.G)
+        );
+      case "lg.save":
+        return (
+          v.v === 1 &&
+          object(v.P) &&
+          array(v.P.ent) &&
+          array(v.P.cats) &&
+          array(v.P.clues) &&
+          typeof v.lvl === "string"
+        );
+      case "zr.save":
+        return num(v.v) && object(v.meta) && typeof v.core === "string";
+      case "wk.save":
+        return Number.isInteger(v.lv) && v.lv >= 0 && object(v.S);
+      case "pn.save":
+      case "bk.save":
+      case "sw.save":
+        return (
+          ["level", "endless"].includes(v.mode) &&
+          (v.mode === "endless" || (Number.isInteger(v.lv) && v.lv >= 0)) &&
+          object(v.d)
+        );
       case "ms.save":
         return (
           Number.isInteger(v.rows) &&
@@ -330,6 +373,7 @@
         Number.isFinite(value.sec) &&
         value.sec >= 0
       );
+    if (name === "dr.run") return Number.isInteger(value.lv) && value.lv >= 0;
     if (name === "rk.settings")
       return (
         (!("players" in value) ||
@@ -400,6 +444,14 @@
       !Number.isFinite(Date.parse(backup.date))
     )
       throw new Error("De datum in deze back-up is ongeldig.");
+    if (
+      backup.games != null &&
+      !(
+        Array.isArray(backup.games) &&
+        backup.games.every((g) => typeof g === "string")
+      )
+    )
+      throw new Error("Dit is geen geldige back-up van Games.");
     for (const [key, rawValue] of Object.entries(backup.data)) {
       const info = keyInfo(key);
       if (!info.valid || typeof rawValue !== "string")
@@ -434,17 +486,27 @@
       schemaVersion: 1,
       version,
       date: new Date().toISOString(),
+      games,
       data: snapshot(storage),
     });
   }
-  function restore(storage, data) {
+  // `covered`: the games the backup knows about (backup.games). Progress of other games stays as it is.
+  function restore(storage, data, covered) {
     const before = snapshot(storage);
+    const gameOf = (key) => keyInfo(key).name.split(".")[0];
+    const inData = new Set(Object.keys(data).map(gameOf));
+    const keep = new Set(
+      (covered
+        ? games.filter((g) => !covered.includes(g))
+        : missingBefore
+      ).filter((g) => !inData.has(g)),
+    );
     try {
       // Write before deleting: if a write fails, old entries are still available for rollback.
       for (const [key, value] of Object.entries(data))
         storage.setItem(key, value);
       for (const key of Object.keys(before))
-        if (!(key in data)) storage.removeItem(key);
+        if (!(key in data) && !keep.has(gameOf(key))) storage.removeItem(key);
     } catch (cause) {
       let rolledBack = true;
       for (const key of Object.keys(data))

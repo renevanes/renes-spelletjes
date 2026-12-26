@@ -1,0 +1,1 @@
+De back-up bewaart nu ook je voortgang in Woordzoeker, Logigram, Zandrijk, Woef tegen Karel, Dakrenner, Planetensmelt, Bergkoerier en Spinnezwaai. Maak een nieuwe back-up om ze mee te nemen. Zet je een oudere back-up terug, dan blijft je voortgang in deze spellen staan.
