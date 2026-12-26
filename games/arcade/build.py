@@ -14,7 +14,7 @@ COMMON = {  # soft sine tones and filtered pink noise only
 S_WASH = "wash(d, 0, .7, 900, 450, .55, .01, .2, 1, 'bp'); wash(d, 0, .45, 3400, 2000, .14, .02, .1, .8, 'bp'); tone(d, 0, 460, 165, .08, .05, .3, .003, .2);"
 GAMESET = {
  'pn': dict(
-  name='Planetensmelt', emoji='🪐', bg=['#6a4be0', '#120d33'], bar='#0d0b26', accent='#c3b1ff', s1='#30256b', s2='#17113c', sub='Schiet gelijke planeten tegen elkaar',
+  name='Planetensmelt', added='2026-12-23', emoji='🪐', bg=['#6a4be0', '#120d33'], bar='#0d0b26', accent='#c3b1ff', s1='#30256b', s2='#17113c', sub='Schiet gelijke planeten tegen elkaar',
   note='Alles valt naar het midden. Draai met je vinger om de ring en laat los om een planeet te schieten. Raken twee gelijke planeten elkaar, dan smelten ze samen tot een grotere. Blijf binnen de stippelring! Met het zwarte gat haal je een planeet weg, de golf schudt alles door elkaar.',
   stage='<div class="ark-hud"><span class="ark-chip" id="pnScore"></span><span class="ark-chip" id="pnGoal" hidden></span><span class="ark-chip" id="pnShots" hidden></span></div><div id="pnTools"><button id="pnHole" aria-label="Zwart gat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="3.6" fill="currentColor"/><path d="M4 13.5C4.6 7 11 4 16 6.4M20 10.5C19.4 17 13 20 8 17.6"/></svg><small>Zwart gat</small><i></i></button><button id="pnWave" aria-label="Golf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="1.9" fill="currentColor"/><path d="M8.3 8.3a5.2 5.2 0 0 0 0 7.4M15.7 8.3a5.2 5.2 0 0 1 0 7.4M5.3 5.3a9.5 9.5 0 0 0 0 13.4M18.7 5.3a9.5 9.5 0 0 1 0 13.4"/></svg><small>Golf</small><i></i></button></div>',
   css='''#pnTools{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);display:none;gap:10px}
@@ -50,7 +50,7 @@ html.big-text #pnTools small{font-size:14px}html.big-text #pnTools button{width:
   stat="`${Object.keys(S.pn.stars || {}).length}/24 levels · ${Object.values(S.pn.stars || {}).reduce((a, b) => a + b, 0)} ★${S.pn.best ? ' · record ' + Number(S.pn.best).toLocaleString('nl-NL') : ''}`",
   troph=[('🪐', 'Eerste smelt', 'Haal het eerste level van Planetensmelt', "Object.keys(S.pn.stars || {}).length >= 1"), ('☀️', 'Zonnemaker', 'Maak een zon in Planetensmelt', "(S.pn.top || 0) >= 10"), ('💥', 'Supernova', 'Smelt twee zonnen samen in Planetensmelt', "(S.pn.nova || 0) >= 1"), ('🎯', 'Kettingreactie', 'Smelt in Planetensmelt 6 keer op rij', "(S.pn.combo || 0) >= 6"), ('🏆', 'Meester van de ruimte', 'Haal alle 24 levels van Planetensmelt', "Object.keys(S.pn.stars || {}).length >= 24")]),
  'bk': dict(
-  name='Bergkoerier', emoji='📦', bg=['#62d3c4', '#2a5f9e'], bar='#24506e', accent='#9fe3d4', s1='#1d5560', s2='#0f3039', sub='Breng de pakjes heel over de heuvels',
+  name='Bergkoerier', added='2026-12-23', emoji='📦', bg=['#62d3c4', '#2a5f9e'], bar='#24506e', accent='#9fe3d4', s1='#1d5560', s2='#0f3039', sub='Breng de pakjes heel over de heuvels',
   note='Bezorg de pakjes aan de andere kant van de heuvels. Rechts op het scherm is gas, links is remmen. In de lucht kantel je de bus met dezelfde knoppen. Rijd je te wild, dan stuiteren de pakjes uit de laadbak. Alle vijf heel over is drie sterren.',
   stage='<div class="ark-hud"><span class="ark-chip" id="bkN"></span><span class="ark-chip" id="bkC"></span><span class="ark-chip" id="bkD"></span></div>',
   css='''.bk-bar{display:block;width:64px;height:9px;border-radius:9px;background:rgba(255,255,255,.25);overflow:hidden}
@@ -78,7 +78,7 @@ html.big-text #pnTools small{font-size:14px}html.big-text #pnTools button{width:
   stat="`${Object.keys(S.bk.stars || {}).length}/24 levels · ${Object.values(S.bk.stars || {}).reduce((a, b) => a + b, 0)} ★ · ${S.bk.parcels || 0} pakjes bezorgd${S.bk.best ? ' · record ' + S.bk.best + ' m' : ''}`",
   troph=[('📦', 'Eerste bezorging', 'Haal het eerste level van Bergkoerier', "Object.keys(S.bk.stars || {}).length >= 1"), ('⭐', 'Heel overgekomen', 'Breng in Bergkoerier 10 keer alle pakjes heel over', "(S.bk.full || 0) >= 10"), ('🤸', 'Vliegende bus', 'Maak een salto met de bus in Bergkoerier', "(S.bk.flips || 0) >= 1"), ('🏔️', 'Lange rit', 'Rijd 1000 meter in de eindeloze rit van Bergkoerier', "(S.bk.best || 0) >= 1000"), ('🏆', 'Koerier van het jaar', 'Haal alle 24 levels van Bergkoerier', "Object.keys(S.bk.stars || {}).length >= 24")]),
  'sw': dict(
-  name='Spinnezwaai', emoji='🏮', bg=['#ff9a7a', '#33205f'], bar='#251d4b', accent='#ffbfa6', s1='#4a2c63', s2='#241539', sub='Slinger van lantaarn naar lantaarn',
+  name='Spinnezwaai', added='2026-12-23', emoji='🏮', bg=['#ff9a7a', '#33205f'], bar='#251d4b', accent='#ffbfa6', s1='#4a2c63', s2='#241539', sub='Slinger van lantaarn naar lantaarn',
   note='Houd je vinger op het scherm: de spin schiet een draad naar de lantaarn met de ring en slingert. Laat los om te vliegen, het liefst als je omhoog gaat. Vang de dauwdruppels, ontwijk de stekels en blijf boven het water. Op een paddenstoel stuiter je hoog.',
   stage='<div class="ark-hud"><span class="ark-chip" id="swDew"></span><span class="ark-chip" id="swDist"></span></div>', css='',
   sfx={
@@ -146,7 +146,7 @@ def package(i):
   </div>
 </div>
 ''',
-     'gamesEntry': f"  {{ id: '{i}', label: '{n}', emoji: '{g['emoji']}', bg: {json.dumps(g['bg'])}, enter: () => {n}.enter(), tile: 'tile{T}' }},\n".replace('"', "'"),
+     'gamesEntry': f"  {{ id: '{i}', label: '{n}', emoji: '{g['emoji']}', bg: {json.dumps(g['bg'])}, enter: () => {n}.enter(), tile: 'tile{T}', added: '{g['added']}' }},\n".replace('"', "'"),
      'statRow': f"['{i}', {g['stat']}]", 'wipe': [i + '.stats', i + '.save', i + '.settings'],
      'trophies': '\n'.join(f"    ['{i}{k + 1}', '{e}', '{t}', '{d}', S => {c}]," for k, (e, t, d, c) in enumerate(g['troph'])),
      'sfx': {i + k: v for k, v in {**COMMON, **g['sfx']}.items()},

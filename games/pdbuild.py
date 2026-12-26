@@ -65,7 +65,7 @@ g = {
     </button>
 ''',
  'screenHtml': src('screen.html'), 'modalHtml': src('modals.html'), 'css': src('style.css'), 'js': js,
- 'gamesEntry': "  { id: 'pd', label: 'Plaats Delict', emoji: '🕵️', bg: ['#b98ad0', '#372a5c'], enter: () => PlaatsDelict.enter(), tile: 'tilePd' },\n",
+ 'gamesEntry': "  { id: 'pd', label: 'Plaats Delict', emoji: '🕵️', bg: ['#b98ad0', '#372a5c'], enter: () => PlaatsDelict.enter(), tile: 'tilePd', added: '2026-12-26' },\n",
  'statRow': "['pd', `${S.pd.solved || 0} zaken opgelost · ${Object.keys(S.pd.cases || {}).length}/80 vaste zaken · ${S.pd.clean || 0} zonder hulp`]",
  'wipe': ['pd.stats', 'pd.save', 'pd.settings'],
  'trophies': ("    ['pd1', '🕵️', 'Speurneus', 'Los je eerste zaak op in Plaats Delict', S => (S.pd.solved || 0) >= 1],\n"

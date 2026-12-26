@@ -2423,6 +2423,8 @@ html.light #menu.dash-ready .tile{background:#fff;border-color:rgba(0,0,0,.08);b
 .fav-star .glyph{width:16px;height:16px}
 #menu .tile > .fav-star{position:absolute;display:none}
 #menu .tile.pinned > .fav-star{display:grid}
+#menu .tile > .new-badge{position:absolute;top:6px;left:6px;z-index:2;padding:3px 8px;border-radius:99px;background:var(--accent);color:var(--on-accent);font-size:11px;font-weight:800;line-height:1.2;box-shadow:0 1px 4px rgba(0,0,0,.3);pointer-events:none}
+.category-filters button[hidden]{display:none}
 #menu.dash-ready .tile.hero{
   grid-column:1 / -1;display:grid;grid-template-columns:1.15fr .85fr;align-items:stretch
 }
@@ -6501,10 +6503,10 @@ html.big-text #pd .pd-row{font-size:17.5px}html.big-text .pd-head b{font-size:18
         })[c],
     );
   const categories = {
-    cards: ["patience", "klaverjas", "wb"],
-    puzzles: ["pd", "sd", "ms", "mj", "ls", "bh", "sm", "kb", "wq"],
-    action: ["td", "airhockey", "pf", "rs", "bs", "kp", "bv", "gg", "vd"],
-    strategy: ["rk", "td", "zs", "klaverjas", "wb"],
+    cards: ["patience", "klaverjas", "wb", "wz"],
+    puzzles: ["pd", "sd", "ms", "mj", "ls", "bh", "sm", "kb", "wq", "lg", "wz", "pn", "wk"],
+    action: ["td", "airhockey", "pf", "rs", "bs", "kp", "bv", "gg", "vd", "pn", "bk", "sw", "dr"],
+    strategy: ["rk", "td", "zs", "klaverjas", "wb", "zr"],
     multiplayer: ["rk", "airhockey", "zs", "wb", "vd"],
   };
   function announce(text) {
@@ -6691,6 +6693,7 @@ html.big-text #pd .pd-row{font-size:17.5px}html.big-text .pd-head b{font-size:18
       <div class="game-search"><span aria-hidden="true" class="glyph-slot"></span><label class="visually-hidden" for="gameSearch">Zoek een spel</label><input id="gameSearch" type="search" placeholder="Zoek een spel…" autocomplete="off"><button id="clearGameSearch" aria-label="Zoekopdracht wissen" hidden>×</button></div>
       <nav class="category-filters" aria-label="Soort spel">${[
         ["all", "Alle spellen"],
+        ["new", "Nieuw"],
         ["cards", "Kaarten & woorden"],
         ["puzzles", "Puzzels"],
         ["action", "Actie"],
@@ -6741,12 +6744,17 @@ html.big-text #pd .pd-row{font-size:17.5px}html.big-text .pd-head b{font-size:18
       $("#" + g.tile).insertAdjacentHTML("beforeend", `<span class="fav-star" role="img" aria-label="Favoriet">${starIcon(true)}</span>`);
     function render() {
       const needle = normal(query.trim());
+      const anyNew = games.some((g) => api.isNew(g) && !config.hidden.includes(g.id));
+      block.querySelector('[data-category="new"]').hidden = !anyNew;
+      if (category === "new" && !anyNew) category = "all";
       let total = 0;
       for (const g of games) {
-        const tile = $("#" + g.tile);
+        const tile = $("#" + g.tile), fresh = api.isNew(g), mark = tile.querySelector(".new-badge");
+        if (fresh && !mark) tile.insertAdjacentHTML("beforeend", '<span class="new-badge">Nieuw</span>');
+        else if (!fresh) mark?.remove();
         const match =
           !config.hidden.includes(g.id) &&
-          (category === "all" || categories[category].includes(g.id)) &&
+          (category === "all" || (category === "new" ? fresh : categories[category].includes(g.id))) &&
           (!needle ||
             normal(`${g.label} ${tile.textContent}`).includes(needle));
         tile.hidden = !match;
@@ -44672,6 +44680,9 @@ $('#aboutUpd').addEventListener('click', () => { closeModals(); $('#checkUpd').c
 /* ================================================================
    HOME-SCREEN SHORTCUTS (open one game directly)
    ================================================================ */
+// added: the day a game was released; the main screen marks it as "Nieuw" for NEW_DAYS days from then on
+const NEW_DAYS = 30;
+const isNewGame = g => !!g.added && Date.now() - Date.parse(g.added) < NEW_DAYS * 864e5;
 const GAMES = [
   { id: 'patience', label: 'Patience', emoji: '🃏', bg: ['#2a8a5c', '#155c3b'], enter: () => Patience.enter(), tile: 'tilePatience' },
   { id: 'klaverjas', label: 'Klaverjassen', emoji: '♣️', bg: ['#f6f3ea', '#d7cfbd'], enter: () => Klaverjas.enter(), tile: 'tileKj' },
@@ -44680,13 +44691,13 @@ const GAMES = [
   { id: 'pf', label: 'Springvos', emoji: '🦊', bg: ['#7ec8f0', '#3f8fc4'], enter: () => Springvos.enter(), tile: 'tilePf' },
   { id: 'rs', label: 'Spoorsprinter', emoji: '🏃', bg: ['#e0583f', '#9e2a1d'], enter: () => Sprinter.enter(), tile: 'tileRs' },
   { id: 'zs', label: 'Zeeslag', emoji: '⚓', bg: ['#2a6fb5', '#123d6b'], enter: () => Zeeslag.enter(), tile: 'tileZs' },
-  { id: 'pd', label: 'Plaats Delict', emoji: '🕵️', bg: ['#b98ad0', '#372a5c'], enter: () => PlaatsDelict.enter(), tile: 'tilePd' },
+  { id: 'pd', label: 'Plaats Delict', emoji: '🕵️', bg: ['#b98ad0', '#372a5c'], enter: () => PlaatsDelict.enter(), tile: 'tilePd', added: '2026-12-26' },
 
-  { id: 'pn', label: 'Planetensmelt', emoji: '🪐', bg: ['#6a4be0', '#120d33'], enter: () => Planetensmelt.enter(), tile: 'tilePn' },
+  { id: 'pn', label: 'Planetensmelt', emoji: '🪐', bg: ['#6a4be0', '#120d33'], enter: () => Planetensmelt.enter(), tile: 'tilePn', added: '2026-12-23' },
 
-  { id: 'bk', label: 'Bergkoerier', emoji: '📦', bg: ['#62d3c4', '#2a5f9e'], enter: () => Bergkoerier.enter(), tile: 'tileBk' },
+  { id: 'bk', label: 'Bergkoerier', emoji: '📦', bg: ['#62d3c4', '#2a5f9e'], enter: () => Bergkoerier.enter(), tile: 'tileBk', added: '2026-12-23' },
 
-  { id: 'sw', label: 'Spinnezwaai', emoji: '🏮', bg: ['#ff9a7a', '#33205f'], enter: () => Spinnezwaai.enter(), tile: 'tileSw' },
+  { id: 'sw', label: 'Spinnezwaai', emoji: '🏮', bg: ['#ff9a7a', '#33205f'], enter: () => Spinnezwaai.enter(), tile: 'tileSw', added: '2026-12-23' },
 
   { id: 'wz', label: 'Woordzoeker', emoji: '🔍', bg: ['#4fb6e0', '#163a5c'], enter: () => Woordzoeker.enter(), tile: 'tileWz' },
 
@@ -45675,7 +45686,7 @@ const Shell = (() => {
 
   function init() {
     native('setUpdateMode', appCfg.update);
-    discovery = ReneEnhancements.createDiscovery({games: GAMES, config: appCfg, storage: store, icon: gameIcon, open: window.openGame, modal: openModal, saveConfig: saveApp, refreshMenu: applyMenu, homeOn: k => window.__homeOn ? window.__homeOn(k) : true});
+    discovery = ReneEnhancements.createDiscovery({games: GAMES, isNew: isNewGame, config: appCfg, storage: store, icon: gameIcon, open: window.openGame, modal: openModal, saveConfig: saveApp, refreshMenu: applyMenu, homeOn: k => window.__homeOn ? window.__homeOn(k) : true});
     ReneEnhancements.initAccessibility(GAMES);
     if (window.ReneDashboard) ReneDashboard.refresh(appCfg);
     matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => ReneEnhancements.applyMotion(appCfg));

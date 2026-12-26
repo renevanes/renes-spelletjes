@@ -102,6 +102,9 @@ Games are installed into `index.html` as JSON packages: see `games/addgame.py` a
 `games/bs*`, `games/wq*`, `games/vd*`: `<id>build.py` builds `<id>.json` from `<id>src/`, `<id>1.mjs` is its test).
 `INDEX=path/to/copy.html python3 games/addgame.py games/<id>.json` installs into a copy; without `INDEX` it edits
 `app/src/main/assets/index.html`. Pick an unused 2-letter id (see `MODAL_GAME` in `index.html`).
+Give the `gamesEntry` of a new game `added: 'YYYY-MM-DD'` (release day): the main screen marks it as "Nieuw" for 30 days
+(`NEW_DAYS`) and lists it under the filter "Nieuw". Leave the date alone in later updates of that game.
+Also add its id to `categories` in `index.html` (`tests/nieuw.mjs` fails when a game is in no category).
 Add the id (and any extra storage keys) to `tools/lib/persistence.js` **and** its copy in `index.html`, plus a check for its `.save` in `validLegacySave`:
 only then is the game part of the back-up. `tests/backup.mjs` fails when a storage key is missing.
 
