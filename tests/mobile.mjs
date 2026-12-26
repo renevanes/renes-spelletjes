@@ -103,7 +103,7 @@ async function meldingen(w, h) {
       const s = e.closest('.screen'); document.querySelectorAll('.screen').forEach(x => x.classList.toggle('active', x === s));
       Meld(e, 'Tip: dubbeltik op de tafel of knijp met twee vingers om in te zoomen. Met één vinger schuif je het bord.'); e.classList.add('show');
       const q = e.getBoundingClientRect(), i = e.querySelector('.meld-i');
-      if (!i || i.textContent !== '💡' || !e.textContent.includes('Dubbeltik') || q.left < 4 || q.right > innerWidth - 4 || q.height > 150 || q.width < 200) fout.push(e.id + ' ' + [q.left, q.right, q.height].map(Math.round));
+      if (!i || i.textContent !== '💡' || !e.textContent.includes('Dubbeltik') || q.left < 4 || q.right > innerWidth - 4 || q.top < 0 || q.bottom > innerHeight || q.height > (q.width < 250 ? 170 : 110) || q.width < 200) fout.push(e.id + ' ' + [q.left, q.right, q.height].map(Math.round));
       e.classList.remove('show');
     }
     const d = document.createElement('div'); Meld(d, '2 fouten <b>'); const kaal = d.textContent === '2 fouten <b>' && !d.querySelector('.meld-i');
