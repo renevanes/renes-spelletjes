@@ -13,13 +13,14 @@ try {
   await p.locator('[data-category="multiplayer"]').click();
   assert.equal(await p.locator('#menu .tile:visible').count(), 5);
   await p.locator('#resetGameFilters').click();
+  await p.tap('.dash-nav-mobile [data-dash="home"]');
   await p.locator('#chooseFavorites').click();
   await p.locator('[data-favorite="rk"]').click();
   await p.keyboard.press('Escape');
   await p.waitForFunction(() => document.activeElement.id === 'chooseFavorites');
   assert.match(await p.locator('#favoritesRow').innerText(), /Wereldmacht/);
   assert.equal(await p.locator('#dailyRow [data-daily]').count(), 4);
-  await p.locator('.hm-tabs [data-tab="daily"]').click();
+  await p.locator('#allGames').click(); await p.locator('[data-category="daily"]').click();
   await p.locator('#dailyRow [data-daily="wq"]').click();
   assert.equal(await p.locator('.screen.active').getAttribute('id'), 'wq');
   await p.evaluate(() => window.appBack());

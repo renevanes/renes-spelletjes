@@ -154,14 +154,17 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .continue i{font-style:normal;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-size:16px}
 .tile[hidden]{display:none}
 .menu-links{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:0 16px}
-#menu.hm-no-sub header>p,#menu.hm-no-cont #continueBtn,#menu.hm-no-recent #recentSection,#menu.hm-no-fav #favoritesSection,#menu.hm-no-daily #dailySection,#menu.hm-no-search .game-search,#menu.hm-no-cats .category-filters,#menu.hm-no-count #gameCount,#menu.hm-no-games .games,#menu.hm-no-games #noGames,#menu.hm-no-games .game-search,#menu.hm-no-games .category-filters,#menu.hm-no-games .game-results,#menu.hm-no-links .menu-links,#menu.hm-no-theme #themeBtn,#menu.hm-no-version .version{display:none!important}
-.hm-tabs{display:flex;gap:4px;margin:4px 0 8px;padding:4px;border-radius:14px;background:rgba(0,0,0,.18)}
-html.light .hm-tabs{background:rgba(0,0,0,.06)}
-.hm-tabs[hidden],.hm-tabs button[hidden]{display:none}
-.hm-tabs button{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;min-height:38px;padding:6px 4px;border-radius:10px;font-size:14px;font-weight:700;color:var(--muted);white-space:nowrap}
-.hm-tabs button.on{background:var(--accent);color:var(--on-accent)}
-.discovery .hm-off{display:none!important}
-.hm-tabbed :is(#recentSection,#favoritesSection) .discovery-head,.hm-tabbed #dailySection h2{display:none}
+#menu.hm-no-sub header>p,#menu.hm-no-cont #continueBtn,#menu.hm-no-recent #recentSection,#menu.hm-no-fav #favoritesSection,#menu.hm-no-new #newSection,#menu.hm-no-daily [data-category="daily"],#menu.hm-no-search .game-search,#menu.hm-no-cats .category-filters,#menu.hm-no-count #gameCount,#menu.hm-no-links .menu-links,#menu.hm-no-theme #themeBtn,#menu.hm-no-version .version{display:none!important}
+/* the main screen has two pages: the start (last played, favourites, new) and all games (search, kinds, tiles) */
+#menu.vw-start :is(.game-search,.category-filters,.game-results,.games,#noGames,#dailySection),
+#menu.vw-all :is(#recentSection,#favoritesSection,#newSection,#allGames,.menu-links,.version),#menu.vw-all #continueBtn,#menu.vw-all>header>p,
+#menu:not(.cat-daily) #dailySection,#menu.cat-daily :is(.games,#noGames,.game-results){display:none!important}
+.all-games{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;margin:14px 0 16px;padding:12px 16px;border-radius:16px;background:var(--accent);color:var(--on-accent);font-size:16px;font-weight:700}
+.all-games .glyph{width:22px;height:22px}
+#dailyRow{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+#dailyRow .discovery-card{max-width:none}
+.discovery-head h2,.discovery h2{display:flex;align-items:center;gap:7px}
+.discovery h2 .glyph{width:18px;height:18px}
 #favoritesRow{display:contents}
 #favoritesEmpty{grid-column:span 3;align-self:center;margin:0;padding:0 4px;line-height:1.35}
 #menu .fav-add .glyph{width:44px;height:44px;padding:10px;border-radius:11px;background:rgba(var(--accent-rgb),.14);color:var(--accent)}
@@ -192,17 +195,15 @@ html.compact .tile .badge{left:50%;right:auto;transform:translateX(-50%)}
   html.compact .games{grid-template-columns:repeat(auto-fill,minmax(165px,1fr))}
   .games{grid-template-columns:repeat(auto-fill,minmax(330px,1fr))}
   .recent-row{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))!important}
-  .hm-tabs{max-width:620px}
   .game-search{max-width:620px}
   .continue{max-width:620px}
 }
-/* wide or short (landscape) screens: quick picks on the left, search and kinds on the right */
+/* wide or short (landscape) screens: last played on the left, favourites on the right */
 @media (min-width:1000px), (min-width:700px) and (max-height:520px){
-  .discovery{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;align-items:start}
-  .discovery>.hm-tabs{grid-column:1;grid-row:1;max-width:none}
-  .discovery>#recentSection,.discovery>#favoritesSection,.discovery>#dailySection{grid-column:1;grid-row:2}
-  .discovery>.game-search{grid-column:2;grid-row:1;max-width:none;margin-top:4px}
-  .discovery>.category-filters{grid-column:2;grid-row:2;flex-wrap:wrap;padding-top:8px}
+  .vw-start .discovery{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;align-items:start}
+  .vw-start .discovery>:is(#newSection,#allGames),.vw-start #recentSection[hidden]+#favoritesSection{grid-column:1 / -1}
+  .category-filters{flex-wrap:wrap}
+  .all-games{max-width:620px;justify-self:center}
   .recent-row{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))!important}
 }
 @media (min-width:700px) and (max-height:520px){
@@ -212,7 +213,7 @@ html.compact .tile .badge{left:50%;right:auto;transform:translateX(-50%)}
 }
 @media (hover:hover) and (pointer:fine){
   button:not(:disabled){cursor:pointer}
-  .tile:hover,.discovery-card:hover,.set-row:hover,.hm-tabs button:not(.on):hover,.category-filters button:hover{filter:brightness(1.07)}
+  .tile:hover,.discovery-card:hover,.set-row:hover,.category-filters button:hover{filter:brightness(1.07)}
   .tile:hover{transform:translateY(-1px)}
 }
 html.big-text #menu,html.big-text .modal .sheet,html.big-text .topbar,html.big-text .bottombar{zoom:1.15}
@@ -2355,7 +2356,7 @@ html.light #favoritesModal .sheet {
 .glyph{width:1.15em;height:1.15em;display:block;flex:none}
 .iconbtn .glyph{width:22px;height:22px}
 .glyph-label{margin-left:.35em}
-.iconbtn.glyph-btn,.menu-links button.glyph-btn,.dash-nav button,.hm-tabs button.glyph-tab{
+.iconbtn.glyph-btn,.menu-links button.glyph-btn,.dash-nav button{
   display:inline-flex;align-items:center;justify-content:center;gap:6px
 }
 .menu-links button.glyph-btn .glyph{width:16px;height:16px}
@@ -2438,7 +2439,6 @@ html.light #menu.dash-ready .tile.hero .hero-actions .btn.ghost{background:rgba(
 #menu.dash-ready .continue i{
   background:var(--dash-accent);border-radius:12px;width:42px;height:42px
 }
-#menu.dash-ready .hm-tabs button.on{background:var(--dash-accent);color:var(--on-accent)}
 #menu.dash-ready .discovery-card img{border-radius:10px}
 #menu.dash-ready .menu-links{padding-bottom:8px}
 #menu.dash-ready .menu-links button{border-radius:12px}
@@ -3184,9 +3184,6 @@ html:is(.st-luchtig,.st-speels,.st-kleur) #menu h1{font-weight:800;letter-spacin
 html:is(.st-luchtig,.st-speels,.st-kleur) #menu :is(.prof-chip,.menu-links button){background:var(--m-card)!important;border:1px solid var(--m-bd);box-shadow:var(--m-shadow);color:var(--m-ink)}
 html:is(.st-luchtig,.st-speels,.st-kleur) #menu :is(#muteBtn,#setBtn){color:var(--m-ink)}
 html:is(.st-luchtig,.st-speels,.st-kleur) #menu :is(.version,.version button){color:var(--m-muted)}
-html:is(.st-luchtig,.st-speels,.st-kleur) .hm-tabs{background:var(--m-tabs)!important;border-radius:16px}
-html:is(.st-luchtig,.st-speels,.st-kleur) .hm-tabs button{color:var(--m-muted)}
-html:is(.st-luchtig,.st-speels,.st-kleur) .hm-tabs button.on{background:var(--m-tab-on)!important;color:var(--m-tab-on-ink)!important;box-shadow:var(--m-shadow)}
 html:is(.st-luchtig,.st-speels,.st-kleur) #menu .discovery-card{background:var(--m-card)!important;border:1px solid var(--m-bd)!important;box-shadow:var(--m-shadow);border-radius:18px;color:var(--m-ink)}
 html:is(.st-luchtig,.st-speels,.st-kleur) #menu .game-search{background:var(--m-field)!important;border:1px solid var(--m-bd)!important;box-shadow:var(--m-shadow);border-radius:16px}
 html:is(.st-luchtig,.st-speels,.st-kleur) #menu .game-search input{color:var(--m-ink)}
@@ -3215,8 +3212,6 @@ html.st-kleur #menu .tile,html.st-kleur #menu .discovery-card:is([data-open],[da
 html.st-kleur #menu .tile h2,html.st-kleur #menu .discovery-card:is([data-open],[data-daily]) b{color:hsl(var(--hue,40) var(--m-ink-s) var(--m-ink-l))!important;font-weight:800}
 html.st-kleur #menu .tile p,html.st-kleur #menu .discovery-card:is([data-open],[data-daily]) small{color:hsl(var(--hue,40) var(--m-ink-s) var(--m-ink-l))!important;opacity:.75}
 html.st-kleur #menu .tile .tile-img{border-radius:19px;box-shadow:0 6px 0 rgba(0,0,0,.1)}
-html.st-kleur .hm-tabs{gap:8px!important;padding:0!important}
-html.st-kleur .hm-tabs button{background:var(--m-row);border-radius:99px}
 html.st-kleur #menu .game-search{border-radius:99px}
 html.st-kleur #menu .continue{background:linear-gradient(135deg,#ff8a5b,#ff5f8f)!important;border:0;color:#fff;box-shadow:0 12px 28px rgba(255,95,143,.3)}
 html.st-kleur #menu .continue small{color:rgba(255,255,255,.9)}html.st-kleur #menu .continue i{background:#fff;color:#ff5f8f}
@@ -3309,8 +3304,6 @@ html.light .nav-top{background:rgba(70,80,90,.55)}
   #menu.dash-ready .prof-chip{order:9;flex:none;width:44px;height:44px;max-width:none;padding:0;justify-content:center;gap:0;font-size:0;background:none!important;border:0;box-shadow:none}
   #menu.dash-ready .prof-chip span{width:36px;height:36px;font-size:20px}
   #menu .discovery{padding-left:12px;padding-right:12px}
-  .hm-tabs button{min-height:44px}
-  .hm-tabbed #favoritesSection{margin-bottom:8px}
   .category-filters{margin:0 -12px;padding:10px 12px 6px;scrollbar-width:none}
   .category-filters::-webkit-scrollbar{display:none}
   .game-results{padding:0 16px}
@@ -6469,14 +6462,15 @@ html.big-text :is(#_,#tdToast,#pfBanner,#rsSay,#zsMsg,#msToast,#ggBanner){font-s
       category = "all";
     const block = document.createElement("div");
     block.className = "discovery";
-    block.innerHTML = `<div class="hm-tabs" role="tablist" aria-label="Snel naar een spel"><button role="tab" data-tab="recent">Recent</button><button role="tab" data-tab="fav">Favorieten</button><button role="tab" data-tab="daily">Vandaag</button></div>
-      <section id="recentSection" aria-labelledby="recentHeading"><div class="discovery-head"><h2 id="recentHeading">Laatst gespeeld</h2></div><div id="recentRow" class="recent-row"></div></section>
-      <section id="favoritesSection" aria-labelledby="favoritesHeading"><div class="discovery-head"><h2 id="favoritesHeading">Favorieten</h2></div><div class="recent-row"><div id="favoritesRow"></div><p id="favoritesEmpty" class="favorites-empty">Nog geen favorieten. Tik op Kiezen, of houd hieronder een spel ingedrukt.</p><button id="chooseFavorites" class="discovery-card recent-card fav-add" aria-label="Favorieten kiezen">${window.ReneGlyphs ? ReneGlyphs.icon("star") : ""}<span><b>Kiezen</b></span></button></div></section>
-      <section id="dailySection" aria-labelledby="dailyHeading"><h2 id="dailyHeading">Vandaag</h2><div id="dailyRow" class="discovery-row"></div></section>
+    block.innerHTML = `<section id="recentSection" aria-labelledby="recentHeading"><div class="discovery-head"><h2 id="recentHeading">Laatst gespeeld</h2></div><div id="recentRow" class="recent-row"></div></section>
+      <section id="favoritesSection" aria-labelledby="favoritesHeading"><div class="discovery-head"><h2 id="favoritesHeading">Favorieten</h2></div><div class="recent-row"><div id="favoritesRow"></div><p id="favoritesEmpty" class="favorites-empty">Nog geen favorieten. Tik op Kiezen, of houd een spel ingedrukt.</p><button id="chooseFavorites" class="discovery-card recent-card fav-add" aria-label="Favorieten kiezen">${window.ReneGlyphs ? ReneGlyphs.icon("star") : ""}<span><b>Kiezen</b></span></button></div></section>
+      <section id="newSection" aria-labelledby="newHeading"><div class="discovery-head"><h2 id="newHeading">Nieuw</h2></div><div id="newRow" class="recent-row"></div></section>
+      <button id="allGames" class="all-games"></button>
       <div class="game-search"><span aria-hidden="true" class="glyph-slot"></span><label class="visually-hidden" for="gameSearch">Zoek een spel</label><input id="gameSearch" type="search" placeholder="Zoek een spel…" autocomplete="off"><button id="clearGameSearch" aria-label="Zoekopdracht wissen" hidden>×</button></div>
       <nav class="category-filters" aria-label="Soort spel">${[
         ["all", "Alle spellen"],
         ["new", "Nieuw"],
+        ["daily", "Vandaag"],
         ["cards", "Kaarten & woorden"],
         ["puzzles", "Puzzels"],
         ["action", "Actie"],
@@ -6488,6 +6482,7 @@ html.big-text :is(#_,#tdToast,#pfBanner,#rsSay,#zsMsg,#msToast,#ggBanner){font-s
             `<button data-category="${id}" aria-pressed="${id === "all"}">${label}</button>`,
         )
         .join("")}</nav>
+      <section id="dailySection" aria-labelledby="dailyHeading"><h2 id="dailyHeading">Vandaag</h2><div id="dailyRow" class="discovery-row"></div></section>
 `;
     $("#menu .games").before(block);
     const count = document.createElement("div");
@@ -6537,7 +6532,7 @@ html.big-text :is(#_,#tdToast,#pfBanner,#rsSay,#zsMsg,#msToast,#ggBanner){font-s
         else if (!fresh) mark?.remove();
         const match =
           !config.hidden.includes(g.id) &&
-          (category === "all" || (category === "new" ? fresh : categories[category].includes(g.id))) &&
+          (category === "all" || category === "daily" || (category === "new" ? fresh : categories[category].includes(g.id))) &&
           (!needle ||
             normal(`${g.label} ${tile.textContent}`).includes(needle));
         tile.hidden = !match;
@@ -6562,7 +6557,15 @@ html.big-text :is(#_,#tdToast,#pfBanner,#rsSay,#zsMsg,#msToast,#ggBanner){font-s
         .map((id) => smallCard(games.find((x) => x.id === id)))
         .join("");
       $("#recentSection").hidden = !$("#recentRow").children.length;
-      tabs();
+      // the newest games (newest first), two rows on a phone
+      $("#newRow").innerHTML = games
+        .filter((g) => api.isNew(g) && !config.hidden.includes(g.id))
+        .sort((a, b) => (a.added < b.added ? 1 : a.added > b.added ? -1 : 0))
+        .slice(0, 8)
+        .map(smallCard)
+        .join("");
+      $("#newSection").hidden = !$("#newRow").children.length;
+      $("#allGames").innerHTML = `${window.ReneGlyphs ? ReneGlyphs.icon("games") : ""}<span>Alle ${games.filter((g) => !config.hidden.includes(g.id)).length} spellen</span>`;
       const today = new Date();
       const date = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
       $("#dailyRow").innerHTML = ["mj", "bh", "ls", "wq"]
@@ -6586,8 +6589,7 @@ html.big-text :is(#_,#tdToast,#pfBanner,#rsSay,#zsMsg,#msToast,#ggBanner){font-s
           );
         })
         .join("");
-      $("#dailySection").hidden = !$("#dailyRow").children.length;
-      tabs();
+      $("#menu").classList.toggle("cat-daily", category === "daily");
       block
         .querySelectorAll("[data-category]")
         .forEach((el) =>
@@ -6598,32 +6600,28 @@ html.big-text :is(#_,#tdToast,#pfBanner,#rsSay,#zsMsg,#msToast,#ggBanner){font-s
         );
       if (window.ReneDashboard) ReneDashboard.markHero(document.getElementById("menu"));
     }
-    // Recent, Favorieten and Vandaag share one place: a row of tabs, one of them shown (the choice is remembered)
-    const PANELS = { recent: "#recentSection", fav: "#favoritesSection", daily: "#dailySection" };
-    function tabs() {
-      const on = (k) => (api.homeOn ? api.homeOn(k) : true);
-      const avail = Object.keys(PANELS).filter((k) => on(k) && !(k !== "fav" && $(PANELS[k]).hidden));
-      const home = config.home || {};
-      const tab = avail.includes(home.tab) ? home.tab : avail[0];
-      block.classList.toggle("hm-tabbed", avail.length > 1);
-      block.querySelector(".hm-tabs").hidden = avail.length < 2;
-      for (const [k, sel] of Object.entries(PANELS)) $(sel).classList.toggle("hm-off", k !== tab);
-      block.querySelectorAll("[data-tab]").forEach((b) => {
-        b.hidden = !avail.includes(b.dataset.tab);
-        b.setAttribute("aria-selected", String(b.dataset.tab === tab));
-        b.classList.toggle("on", b.dataset.tab === tab);
-      });
+    // The two pages of the main screen. The app always opens on the start page; after a game you are back where you came from.
+    let view = "";
+    function setView(next, cat = "all") {
+      if (next === "all") {
+        query = $("#gameSearch").value = "";
+        category = cat;
+        render();
+      }
+      const menu = $("#menu");
+      if (view === next) return menu.scrollTo({ top: 0, behavior: "smooth" });
+      view = next;
+      menu.classList.toggle("vw-start", next === "start");
+      menu.classList.toggle("vw-all", next === "all");
+      menu.scrollTop = 0;
+      window.ReneDashboard?.markNav(next === "all" ? (cat === "daily" ? "daily" : "games") : "home");
     }
-    block.querySelector(".hm-tabs").addEventListener("click", (event) => {
-      const b = event.target.closest("[data-tab]");
-      if (!b) return;
-      if (!config.home || typeof config.home !== "object") config.home = {};
-      config.home.tab = b.dataset.tab;
-      api.saveConfig();
-      tabs();
-    });
+    window.__menuView = setView;
+    window.__menuBack = () => view === "all" && (setView("start"), true);
+    $("#allGames").addEventListener("click", () => setView("all"));
     $("#gameSearch").addEventListener("input", (event) => {
       query = event.target.value;
+      if (category === "daily") category = "all";
       render();
     });
     $("#clearGameSearch").addEventListener("click", () => {
@@ -6676,6 +6674,7 @@ html.big-text :is(#_,#tdToast,#pfBanner,#rsSay,#zsMsg,#msToast,#ggBanner){font-s
       button.querySelector(".fav-star").innerHTML = starIcon(on);
     });
     render();
+    setView("start");
     return { render, isFavorite, toggleFavorite };
   }
   function applyMotion(config) {
@@ -6814,8 +6813,8 @@ html.big-text :is(#_,#tdToast,#pfBanner,#rsSay,#zsMsg,#msToast,#ggBanner){font-s
     nav.className = "dash-nav";
     nav.setAttribute("aria-label", "Hoofdmenu");
     nav.innerHTML = [
+      ["home", "home", "Start"],
       ["games", "games", "Spellen"],
-      ["star", "fav", "Favorieten"],
       ["calendar", "daily", "Vandaag"],
       ["settings", "settings", "Instellingen"],
     ]
@@ -6829,8 +6828,8 @@ html.big-text :is(#_,#tdToast,#pfBanner,#rsSay,#zsMsg,#msToast,#ggBanner){font-s
     const mobile = document.createElement("nav");
     mobile.className = "dash-nav-mobile";
     mobile.setAttribute("aria-label", "Snelmenu");
-    // phone: favourites and today are tabs at the top already, so the bar holds what was only at the very end of the page
     mobile.innerHTML = [
+      ["home", "home", "Start"],
       ["games", "games", "Spellen"],
       ["stats", "stats", "Statistieken"],
       ["trophy", "trophy", "Trofeeën"],
@@ -6842,32 +6841,32 @@ html.big-text :is(#_,#tdToast,#pfBanner,#rsSay,#zsMsg,#msToast,#ggBanner){font-s
       .join("");
     menu.appendChild(mobile);
 
-    const mark = (id) =>
-      $$(".dash-nav button, .dash-nav-mobile button", menu).forEach((b) =>
-        b.classList.toggle("on", b.dataset.dash === id),
-      );
     const DIALOG = { settings: "#setBtn", stats: "#statBtn", trophy: "#trophyBtn" };
     const go = (id) => {
       if (DIALOG[id]) {
         $(DIALOG[id])?.click();
         return;
       }
-      mark(id);
-      if (id === "games") {
-        menu.scrollTo({ top: 0, behavior: "smooth" });
-        return;
-      }
-      if (id === "fav") $("#menu .hm-tabs [data-tab='fav']")?.click();
-      else $("#menu .hm-tabs [data-tab='daily']")?.click();
-      const target = id === "fav" ? $("#favoritesSection") : $("#dailySection");
-      target?.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (id === "home") window.__menuView("start");
+      else window.__menuView("all", id === "daily" ? "daily" : "all");
     };
     menu.addEventListener("click", (e) => {
       const b = e.target.closest("[data-dash]");
       if (!b || !menu.contains(b)) return;
       go(b.dataset.dash);
     });
-    mark("games"); // only the highlight: scrolling here made the app open halfway down the page
+  }
+  // which page of the main screen is open; the discovery block may set it before the bars exist
+  let navOn = "home";
+  function markNav(id = navOn) {
+    navOn = id;
+    const shown = (bar) => ($(`[data-dash="${id}"]`, bar) ? id : "games");
+    for (const bar of $$(".dash-nav, .dash-nav-mobile"))
+      $$("button", bar).forEach((b) => {
+        const on = b.dataset.dash === shown(bar);
+        b.classList.toggle("on", on);
+        on ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current");
+      });
   }
 
   function paintChrome(cfg) {
@@ -6963,13 +6962,8 @@ html.big-text :is(#_,#tdToast,#pfBanner,#rsSay,#zsMsg,#msToast,#ggBanner){font-s
     if (daily) daily.innerHTML = `${G.icon("calendar")} Vandaag`;
     const recent = $("#recentHeading");
     if (recent) recent.innerHTML = `${G.icon("recent")} Laatst gespeeld`;
-    for (const b of $$(".hm-tabs button")) {
-      const tab = b.dataset.tab;
-      b.classList.add("glyph-tab");
-      if (tab === "recent") b.innerHTML = `${G.icon("recent")}<span>Recent</span>`;
-      if (tab === "fav") b.innerHTML = `${G.icon("star")}<span>Favorieten</span>`;
-      if (tab === "daily") b.innerHTML = `${G.icon("calendar")}<span>Vandaag</span>`;
-    }
+    const fresh = $("#newHeading");
+    if (fresh) fresh.innerHTML = `${G.icon("gem")} Nieuw`;
     for (const [sel, glyph, text] of [
       ["#favoritesTitle", "star", "Kies je favorieten"],
       ["#themeModal h3", "theme", "Thema"],
@@ -6989,6 +6983,7 @@ html.big-text :is(#_,#tdToast,#pfBanner,#rsSay,#zsMsg,#msToast,#ggBanner){font-s
     if (!menu) return;
     menu.classList.add("dash-ready");
     ensureNav(menu);
+    markNav();
     paintChrome(cfg);
     decorateDiscovery();
     markHero(menu);
@@ -6997,7 +6992,7 @@ html.big-text :is(#_,#tdToast,#pfBanner,#rsSay,#zsMsg,#msToast,#ggBanner){font-s
     if (cont && window.ReneGlyphs) cont.innerHTML = window.ReneGlyphs.icon("play");
   }
 
-  window.ReneDashboard = { refresh, paintChrome, markHero, relabelNav };
+  window.ReneDashboard = { refresh, paintChrome, markHero, markNav, relabelNav };
 })();
 
 /* APP_SUPPORT_JS_END */
@@ -8773,6 +8768,7 @@ window.appBack = () => {
   if (current === 'gg') { Goldmine.leave(); return true; }
   if (current === 'ms') { Mines.leave(); return true; }
   if (LEAVE[current]) { LEAVE[current](); return true; }   // games added later
+  if (current === 'menu' && window.__menuBack && window.__menuBack()) return true;   // all games -> start
   return false;
 };
 
@@ -45458,8 +45454,8 @@ const Shell = (() => {
   }
   $('#continueBtn').addEventListener('click', () => openGame($('#continueBtn').dataset.game));
   /* ---------- the main screen: which parts are shown (Instellingen → Hoofdscherm) ---------- */
-  const HOME_PARTS = [['cont', 'Verder waar je was', 'Grote knop naar het spel dat je het laatst speelde'], ['recent', 'Laatst gespeeld', ''], ['fav', 'Favorieten', 'Tabblad met je favoriete spellen'], ['daily', 'Vandaag', 'Tabblad met de puzzels en ritten van de dag'],
-    ['search', 'Zoeken', 'Zoekveld boven de spellen'], ['cats', 'Soorten spellen', 'Knoppen Puzzels, Actie, Strategie …'], ['count', 'Aantal spellen', 'Regel met het aantal spellen'], ['games', 'Alle spellen', 'De tegels met alle spellen'],
+  const HOME_PARTS = [['cont', 'Verder waar je was', 'Grote knop naar het spel dat je het laatst speelde'], ['recent', 'Laatst gespeeld', ''], ['fav', 'Favorieten', ''], ['new', 'Nieuw', 'Spellen die de laatste 30 dagen zijn uitgekomen'],
+    ['search', 'Zoeken', 'Bij Spellen: het zoekveld'], ['cats', 'Soorten spellen', 'Bij Spellen: knoppen Puzzels, Actie, Strategie …'], ['daily', 'Vandaag', 'Bij Spellen: knop met de puzzels en ritten van de dag'], ['count', 'Aantal spellen', 'Bij Spellen: regel met het aantal spellen'],
     ['theme', 'Themaknop', 'Knop bovenaan om snel stijl en licht, donker of nacht te kiezen'], ['links', 'Knoppen onderaan', 'Statistieken, Trofeeën en Snelkoppelingen'], ['version', 'Versie en updates', 'Regel met de versie onderaan'], ['sub', 'Tekst onder de titel', '„Kies een spel om te spelen”']];
   const RECENT_N = [0, 2, 3, 4, 6, 8];
   const homeCfg = () => { if (!appCfg.home || typeof appCfg.home !== 'object' || Array.isArray(appCfg.home)) appCfg.home = {}; return appCfg.home; };
@@ -45831,10 +45827,10 @@ const Shell = (() => {
       <div class="opt"><div class="opt-label">Kleurenhulp in alle kleurpuzzels</div>${seg('colorblind', [[false, 'Uit'], [true, 'Aan']])}<div class="hint">Symbolen in Bushalte, Kleurbuisjes en Bellenschieter. Na wijzigen wordt het menu opnieuw geopend.</div></div>
       <div class="opt"><div class="opt-label">Menu</div>${seg('layout', [['raster', '▦ Raster'], ['lijst', '☰ Lijst']])}</div>`;
       case 'hoofd': return `
-      <p class="set-intro">Wat je ziet als de app opent.</p>
+      <p class="set-intro">Wat je ziet op de startpagina en bij Spellen.</p>
       <div id="setHome">${HOME_PARTS.map(([k, l, d]) => k === 'recent'
-        ? `<div class="opt"><div class="opt-label">${l}</div><div class="seg">${RECENT_N.map(n => `<button data-home="recentN" data-val="${n}" class="${recentN() === n ? 'on' : ''}">${n ? n : 'Uit'}</button>`).join('')}</div><div class="hint">Tabblad Recent: zoveel spellen die je het laatst speelde, nieuwste eerst.</div></div>`
-        : `<button class="hm-row${homeOn(k) ? ' on' : ''}" role="switch" aria-checked="${homeOn(k)}" data-home="${k}" data-val="${!homeOn(k)}"><span><b>${l}</b>${d ? `<small>${d}${k === 'games' ? ' (zonder tegels ook geen zoeken en soorten)' : ''}</small>` : ''}</span><i></i></button>`).join('')}
+        ? `<div class="opt"><div class="opt-label">${l}</div><div class="seg">${RECENT_N.map(n => `<button data-home="recentN" data-val="${n}" class="${recentN() === n ? 'on' : ''}">${n ? n : 'Uit'}</button>`).join('')}</div><div class="hint">Zoveel spellen die je het laatst speelde, nieuwste eerst.</div></div>`
+        : `<button class="hm-row${homeOn(k) ? ' on' : ''}" role="switch" aria-checked="${homeOn(k)}" data-home="${k}" data-val="${!homeOn(k)}"><span><b>${l}</b>${d ? `<small>${d}</small>` : ''}</span><i></i></button>`).join('')}
       <div class="row"><button class="btn small" data-s="homeAll">Alles weer tonen</button></div></div>`;
       case 'spellen': {
         const ord = (appCfg.order.length ? appCfg.order : GAMES.map(g => g.id)).filter(id => GAMES.some(g => g.id === id)); GAMES.forEach(g => { if (!ord.includes(g.id)) ord.push(g.id); });
@@ -45902,7 +45898,7 @@ const Shell = (() => {
     if (a === 'back') { setGo(null); return; }
     if (a === 'players') { closeModals(); $('#profBtn').click(); return; }
     if (a === 'pin') { closeModals(); const ok = await setNewPin(); renderSettings(); openModal('setModal'); if (ok) menuToast('🔒 Pincode ingesteld', 1500); }
-    else if (a === 'homeAll') { const tab = homeCfg().tab; appCfg.home = { tab }; for (const [k] of HOME_PARTS) if (k !== 'recent') appCfg.home[k] = true; saveApp(); applyMenu(); renderSettings(); menuToast('Alles op het hoofdscherm staat weer aan', 1500); }
+    else if (a === 'homeAll') { appCfg.home = {}; for (const [k] of HOME_PARTS) if (k !== 'recent') appCfg.home[k] = true; saveApp(); applyMenu(); renderSettings(); menuToast('Alles op het hoofdscherm staat weer aan', 1500); }
     else if (a === 'nopin') { appCfg.pin = null; saveApp(); renderSettings(); menuToast('Pincode uitgezet', 1500); }
     else if (a === 'check') { closeModals(); $('#checkUpd').click(); }
     else if (a === 'backup') backup();
