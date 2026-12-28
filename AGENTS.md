@@ -85,7 +85,8 @@ Spelletjes is moving onto the shared base framework of Rene's apps, the *kern*, 
 - Every game has separate options **Geluidseffecten** (`opt.sound`) and **Achtergrondmuziek** (`opt.music`, gated with
   `Sfx.gate('<id>', () => opt.music !== false)`), save/resume with a tile badge, stats, trophies, back-button handling
   via `LEAVE`, portrait + landscape, and the big-text mode.
-- **Sound** is procedural (the `G` table in `Sfx`). Rene dislikes crackly/tinny sound: only smooth sounds — sine /
+- **Sound** is procedural (the `G` table in `Sfx`). A game's sounds are made in a Worker when that game opens: start their names with the game's id
+  (`gwPick`), or list borrowed ones in `ALSO` in `Sfx`. `synth()` may use nothing from outside itself (`tests/geluid.mjs`). Rene dislikes crackly/tinny sound: only smooth sounds — sine /
   polyBLEP tones and filtered pink noise, attacks ≥ 1–2 ms, no white-noise click bursts, no `tanh` overdrive, no random
   impulses. The master chain already limits loudness.
 - **Icons and colour** (Rene, 22-12-2026): no stock emoji or icon sets and no yellow buttons. Every emoji/symbol is drawn by us in
@@ -97,8 +98,8 @@ Spelletjes is moving onto the shared base framework of Rene's apps, the *kern*, 
   light in the game's `--accent-rgb`; open the end dialog about 1.9 s later. `tests/winglans.mjs` checks every game that uses it.
 - **Messages and tips** (Rene, 27-12-2026): show them with `Meld(el, text, html?)`; a leading symbol or "Tip:" becomes the icon. All looks live in
   the block "meldingen en tips" at the end of the main `<style>`; add a new message element to its lists instead of styling it per game.
-- Performance target: smooth on a mid-range Android phone (test with Playwright CPU throttling 6×, ≥ 50 fps, after ~30 s
-  warm-up because the app pre-renders its sound bank after the first tap). Stop render loops when nothing moves.
+- Performance target: smooth on a mid-range Android phone (test with Playwright CPU throttling 6×, ≥ 50 fps, after a few
+  seconds, when the sounds of the opened game are made). Stop render loops when nothing moves.
 - Robustness: after undo/restart/resume rebuild the view from the logic state; animation timers must stay finite and
   can never block input (a past NaN-timer bug froze Bushalte after "Terug"). New games ship with a fuzz test.
 
