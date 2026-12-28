@@ -15,10 +15,12 @@ try {
     await p.mouse.move(x, y); await p.mouse.down(); if (move) await p.mouse.move(x, y + move);
     await p.waitForTimeout(700); await p.mouse.up(); await p.waitForTimeout(150);
   };
-  const tab = p.locator('.hm-tabs [data-tab="fav"]'); if (await tab.isVisible()) await tab.click();
+  const page = to => p.evaluate(t => document.querySelector(`#menu [data-dash="${t}"]`).click(), to);     // home = start, games = all games
+  await page('home');
   assert.ok(await p.locator('#favoritesEmpty').isVisible());
   await shot('leeg');
 
+  await page('games');
   // hold a tile: the menu opens (the game does not), one tap adds it
   await hold('#tileSd');
   assert.ok(await p.locator('#tileModal.show').isVisible());
@@ -30,7 +32,7 @@ try {
   assert.match(await p.locator('#menuToast').innerText(), /Sudoku/);
   assert.ok(await p.locator('#tileSd .fav-star').isVisible());
   assert.equal(await p.locator('#favoritesRow [data-open="sd"]').count(), 1);
-  assert.equal(await p.locator('#favoritesEmpty').isVisible(), false);
+  await page('home'); assert.equal(await p.locator('#favoritesEmpty').isVisible(), false); await page('games');
 
   // moving the finger (scrolling) is not holding
   await hold('#tileLg', 30);
@@ -38,7 +40,7 @@ try {
   if (await screen() !== 'menu') { await p.evaluate(() => { window.appBack(); window.appBack(); }); }
 
   // the Kiezen window: several taps in a row, the list keeps its place
-  await p.locator('#chooseFavorites').click();
+  await page('home'); await p.locator('#chooseFavorites').click();
   await shot('kiezen');
   const last = p.locator('#favoriteChoices button').last(); await last.scrollIntoViewIfNeeded();
   const top = await p.locator('#favoritesModal .sheet').evaluate(e => e.scrollTop);
