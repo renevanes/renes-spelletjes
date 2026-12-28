@@ -638,5 +638,10 @@
   "v": "1.127",
   "date": "2026-12-28",
   "notes": "Het hoofdscherm scrolt nu vloeiend, ook vlak na het openen van de app. De geluiden van een spel worden pas gemaakt als je dat spel opent, zodat de app minder geheugen en batterij gebruikt."
+ },
+ {
+  "v": "1.128",
+  "date": "2026-12-28",
+  "notes": "De app opent nu met een korte startpagina: laatst gespeeld, favorieten en nieuwe spellen. Alle spellen staan bij Spellen, met zoeken, soorten en de puzzels van vandaag."
  }
 ]

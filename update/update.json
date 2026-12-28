@@ -1,13 +1,18 @@
 {
   "app": "Spelletjes",
-  "versionName": "1.127",
-  "versionCode": 128,
+  "versionName": "1.128",
+  "versionCode": 129,
   "nativeLevel": 20,
   "web": "index.html",
-  "webSha256": "fbb226a69d46f4d240df4294757f4db23088cde0bfca1bb2f65e5bad19ac8ba5",
-  "apkSha256": "82dc27d0249dd20376317778cd0915c3382fbf7c79090b914e5d0ef0828f90e5",
+  "webSha256": "5438e9c387dbefdfd655a3e667e8f3eea8fbbe5b300b56efb074b36cb84225ba",
+  "apkSha256": "c5196d6921399ecfba928cecb759db8c473a3b8cd14e6811529894f26a0a13fb",
   "apkBytes": 2504475,
   "changelog": [
+    {
+      "v": "1.128",
+      "date": "2026-12-28",
+      "notes": "De app opent nu met een korte startpagina: laatst gespeeld, favorieten en nieuwe spellen. Alle spellen staan bij Spellen, met zoeken, soorten en de puzzels van vandaag."
+    },
     {
       "v": "1.127",
       "date": "2026-12-28",
@@ -102,13 +107,8 @@
       "v": "1.109",
       "date": "2026-12-21",
       "notes": "De app start sneller en laat bij het openen niet meer eerst het oude groene menu zien: je ziet meteen de kleuren van je eigen stijl en licht/donker."
-    },
-    {
-      "v": "1.108",
-      "date": "2026-12-21",
-      "notes": "Kleine verbeteringen en reparaties."
     }
   ],
-  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-128-82dc27d0249d.apk",
-  "webSig2": "OIv9Ay/QusJ3PFvKuslpPaD2rnA5F/yWwcTISWe0y+BBawBXdXcsNldx57Ki+2RRmVX3VX6zhb0bE1MJYBqEuTZUkMYEo3zzT8x3wpxb/2zWPkX+jRQsrOyjZWLumC614K/0yFMdcX2BBSxF35qrYl2uMFdwMg8h8t19aJ1kgKwwTIGezuZgIiwxzTB/tBc0LAPYanZWi7FDTqjXKTG2KybymCUhZbmQl/GbccVYg9ZLDQUnXArRtnNA61fPdOtjmZzhLLAJV+LQtR8Uq7gBzL5wYbINZtoRJn+MH1tvIvziem+ROPKMqapMmDVX9f+PQNzvAty9KyOKzZxNXnMNLA=="
+  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-129-c5196d692139.apk",
+  "webSig2": "nRoACo4Kk2JL/RRAfN2a8gNxnj6wJyKnS0mZwvLkaim+KaqsGoLiiTVbcx/XfOvNBIjpn8Iytzvi79K9U4eCzxt7faMf1gU/HXO0yexj0O0BXEIvT0ldqJDMv1Xx/Mc3yXcKq4MvI+t0JSk/hE6Jp9GDyuoIkkuZVHE1I7uQp77SmBVDuvKVssnCgYmQE2LJX++O5kwMda5TnVZg7iHHwUYmF384v00VZtVJKDP6rIf+/8HVVgsD548VefHC5D8Py2IJ1bBK4KJxiK0vp59bjNb9c4bzOfaJZ0ycFFnjLqctI00EkVCNXNdslQrtX+nqkX5i9KLRfWduraqPLtBr1g=="
 }
