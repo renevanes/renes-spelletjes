@@ -520,7 +520,7 @@
     LV.forEach((L, i) => {
       if (i % 10 === 0) h += `<div class="bs-world">${WORLDS[L.w][1]} ${WORLDS[L.w][0]}</div>`;
       const n = i + 1, st = stats.stars[n] || 0, lock = n > un;
-      h += `<button data-n="${n}" class="${lock ? 'lock' : ''}${n === un && !st ? ' next' : ''}"${lock ? ' aria-disabled="true"' : ''}>${lock ? '<b>🔒</b>' : `<b>${n}</b><span>${[1, 2, 3].map(k => `<i class="${k <= st ? 'on' : ''}">★</i>`).join('')}</span>`}</button>`;
+      h += `<button data-n="${n}" class="${lock ? 'lock' : ''}${n === un && !st ? ' next' : ''}"${lock ? ' aria-disabled="true"' : ''}>${lock ? `<b class="lk">${n}</b>` : `<b>${n}</b><span>${[1, 2, 3].map(k => `<i class="${k <= st ? 'on' : ''}">★</i>`).join('')}</span>`}</button>`;
     });
     $('#bsLevels').innerHTML = h;
     $('#bsEndless').innerHTML = `<span class="bs-eico">♾️</span><span class="bs-etx"><b>Eindeloos</b><small>Hoe lang hou jij het vol? Record: ${fmt(stats.endBest || 0)}</small></span><em>Speel ▶</em>`;

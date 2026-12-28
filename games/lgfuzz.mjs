@@ -1,17 +1,16 @@
-import { existsSync } from 'node:fs';
 // Logigram fuzz test: random taps, long presses, drags, pinches, tool buttons, hints, clue taps, tabs, options,
 // back/resume, rotation, reloads and restarts on the real UI (touch input). After every step the game state must be
 // consistent (marks valid and symmetric, the undo list replays to the grid, clock and view finite) and nothing may throw.
 //   node games/lgfuzz.mjs [index.html]     STEPS=700 SEED=1
-import { chromium } from 'playwright';
+import { appBrowser } from '../tests/browser-util.mjs';
 import path from 'path'; import { fileURLToPath } from 'url';
 const here = path.dirname(fileURLToPath(import.meta.url));
-const target = 'file://' + path.resolve(process.argv[2] || process.env.APP_HTML || path.join(here, '..', 'build', 'work', 'lgtest', 'index.html'));
+const target = 'file://' + path.resolve(process.argv[2] || process.env.APP_HTML || path.join(here, '..', 'build', 'web', 'index.html'));
 const STEPS = +(process.env.STEPS || 700);
 let seed = +(process.env.SEED || 1);
 const R = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
 const pick = a => a[Math.floor(R() * a.length)];
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
+const b = await appBrowser();
 const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
 const p = await ctx.newPage(); const errs = [];
 p.on('pageerror', e => errs.push(e.stack || e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });

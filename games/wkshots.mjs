@@ -1,12 +1,11 @@
-import { existsSync } from 'node:fs';
 // Woef tegen Karel: screenshots for review -> build/gfx/wk_*.png   (then: python3 games/wksheet.py -> build/gfx/wk_sheet.png)
 //   node games/wkshots.mjs [path-to-index.html]
-import { chromium } from 'playwright';
+import { appBrowser } from '../tests/browser-util.mjs';
 import path from 'path'; import { fileURLToPath } from 'url';
 const here = path.dirname(fileURLToPath(import.meta.url));
-const target = 'file://' + path.resolve(process.argv[2] || process.env.APP_HTML || path.join(here, '..', 'build', 'work', 'wktest', 'index.html'));
+const target = 'file://' + path.resolve(process.argv[2] || process.env.APP_HTML || path.join(here, '..', 'build', 'web', 'index.html'));
 const GFX = path.join(here, '..', 'build', 'gfx');
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
+const b = await appBrowser();
 const errs = [];
 const some = JSON.stringify({ lv: Object.fromEntries(Array.from({ length: 12 }, (_, i) => [i, { s: [3, 2, 3, 3, 1, 3, 2, 3, 3, 2, 3, 2][i], h: 0, k: 0 }])) });
 async function page(vp) {

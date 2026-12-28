@@ -1,5 +1,6 @@
-import json, os, urllib.parse
-# Builds mj.js (the complete Mahjong solitaire module) from mjsrc/ and the package mj.json for addgame.py
+import os, urllib.parse
+import pakket
+# Builds the package of Mahjong solitaire (mj) from mjsrc/. Install with: python3 games/pakket.py install mj
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 src = lambda f: open('mjsrc/' + f).read()
 
@@ -12,7 +13,6 @@ const Mahjong = (() => {
 ''' + src('core.js') + '\n' + src('art.js') + '\n' + src('ui.js') + '''})();
 $('#tileMj').addEventListener('click', () => Mahjong.enter());
 ''')
-open('mj.js', 'w').write(js)
 
 # ---------- vector icon (512x512): three stacked mahjong tiles ----------
 def tile(x, y, rot, inner):
@@ -96,17 +96,17 @@ html.big-text #mjTools button small{font-size:13px}html.big-text #mjTools button
 #mjToast.show{opacity:1;transform:translate(-50%,0)}
 #mjStartModal .sheet,#mjEndModal .sheet,#mjStuckModal .sheet{background:linear-gradient(180deg,#1d3a2f,#13281f)}
 #mjStartModal .sticky-actions{background:#13281f}
-#mjDaily{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:10px 12px;border-radius:16px;margin:4px 0 12px;background:linear-gradient(135deg,rgba(242,193,78,.26),rgba(242,193,78,.08));border:1px solid rgba(242,193,78,.55);color:var(--ink)}
+#mjDaily{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:10px 12px;border-radius:16px;margin:4px 0 12px;background:rgba(var(--accent-rgb),.16);border:1px solid rgba(var(--accent-rgb),.55);color:var(--ink)}
 #mjDaily img{width:76px;height:50px;object-fit:contain;flex:0 0 76px}
 #mjDaily span{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}#mjDaily b{font-size:16px}#mjDaily small{color:var(--muted);font-size:12.5px}
-#mjDaily em{font-style:normal;font-weight:800;background:var(--accent);color:#2b2100;border-radius:99px;padding:6px 11px;font-size:14px;white-space:nowrap}
+#mjDaily em{font-style:normal;font-weight:800;background:var(--accent);color:var(--on-accent);border-radius:99px;padding:6px 11px;font-size:14px;white-space:nowrap}
 #mjDaily.done em{background:rgba(255,255,255,.12);color:#bff0c4}
 #mjLays{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}
 #mjLays button{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto auto;text-align:left;background:rgba(0,0,0,.24);border:2px solid transparent;border-radius:14px;padding:8px 10px;color:var(--ink);gap:0 6px}
 #mjLays button img{grid-column:1/3;width:100%;height:58px;object-fit:contain;margin-bottom:5px}
 #mjLays button b{font-size:15px}#mjLays button small{color:var(--muted);font-size:12px;grid-column:1}
 #mjLays button span{grid-column:2;grid-row:2/4;align-self:center;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-#mjLays button.on{border-color:var(--accent);background:rgba(242,193,78,.14)}
+#mjLays button.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.14)}
 @media (orientation:landscape){#mjLays{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .mj-endt{margin:2px 0 8px}.mj-endt b{display:block;font-size:42px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.1}.mj-endt small{color:var(--muted);font-size:14px}
 #mjEndText p{margin:6px 0 16px}#mjEndText p b{color:var(--ink)}
@@ -205,5 +205,4 @@ g = {
  'sfx': sfx,
  'icon': icon,
 }
-json.dump(g, open('mj.json', 'w'), ensure_ascii=False)
-print('ok js', len(js), 'json', os.path.getsize('mj.json'))
+pakket.schrijf(g)

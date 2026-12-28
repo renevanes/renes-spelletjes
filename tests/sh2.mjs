@@ -1,6 +1,6 @@
-import { existsSync as require_exists } from 'node:fs';
-import { chromium, devices } from 'playwright';
-const b = await chromium.launch({executablePath: process.env.PW_CHROMIUM || (require_exists('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined)});
+import { devices } from 'playwright';
+import { appBrowser } from './browser-util.mjs';
+const b = await appBrowser();
 const ctx = await b.newContext({...devices['Pixel 7']});
 const p = await ctx.newPage();
 const errs=[]; p.on('pageerror',e=>errs.push(e.message));
@@ -39,4 +39,4 @@ await p.click('#limitMenu'); await p.waitForTimeout(400);
 await p.evaluate(()=>openGame('rs')); await p.waitForTimeout(500);
 console.log('blocked ->', await p.evaluate(()=>document.querySelector('.screen.active').id), await p.evaluate(()=>document.querySelector('#limitOverlay').classList.contains('show')));
 console.log('errs', errs);
-await b.close();
+await b.close(); process.exitCode = errs.length ? 1 : 0;

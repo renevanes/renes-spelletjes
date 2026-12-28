@@ -1,9 +1,8 @@
 // Main screen: "Laatst gespeeld" and the choice which parts are shown (Instellingen → Hoofdscherm).
 //   node tests/home.mjs        (default build/web/index.html, or APP_HTML)
-import { existsSync } from 'node:fs';
-import { chromium } from 'playwright';
+import { appBrowser } from './browser-util.mjs';
 const target = 'file://' + (process.env.APP_HTML || new URL('../build/web/index.html', import.meta.url).pathname);
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
+const b = await appBrowser();
 const errs = [], res = [];
 const ok = (name, cond, extra = '') => { res.push(!!cond); console.log(`${cond ? 'PASS' : 'FAIL'} ${name}${extra !== '' ? ' ' + extra : ''}`); };
 const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, isMobile: true, hasTouch: true });

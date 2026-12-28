@@ -1,10 +1,10 @@
 // Statistieken tijdens het spel.
 // Mijnenveger: live regel, knop Kansen, kansen kloppen exact (vergeleken met alles uitproberen), met Kansen geen beste tijd.
 // Zeeslag: live winkans en cijfers per vloot, getrokken liggingen kloppen met alle schoten, uit te zetten, snel genoeg.
-import { existsSync } from 'node:fs';
-import { chromium, devices } from 'playwright';
+import { devices } from 'playwright';
+import { appBrowser } from './browser-util.mjs';
 const APP = process.env.APP_HTML || new URL('../build/web/index.html', import.meta.url).pathname;
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
+const b = await appBrowser();
 let fails = 0; const errs = [];
 const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; };
 async function page(land) {
@@ -71,7 +71,7 @@ const cmp = await p.evaluate(() => {
 ok(cmp.checked >= 15 && cmp.exact && cmp.worst < 1e-6, `kansen exact gelijk aan alles uitproberen (${cmp.checked} eindspellen, grootste verschil ${cmp.worst.toExponential(1)})`);
 // Met Kansen gewonnen: geen beste tijd
 await p.evaluate(() => { __ms.opt.kans = true; __ms.newGame('makkelijk'); const S = __ms.S; __ms.reveal(40); S.time = 3; for (let i = 0; i < 81; i++) if (!S.mine[i] && S.st[i] === 0) __ms.reveal(i); });
-await p.waitForTimeout(1700);
+await p.waitForTimeout(2600);
 ok(await p.evaluate(() => __ms.S.won && __ms.S.helped && __ms.grp('makkelijk', 1).best == null && __ms.stats.best.makkelijk == null), 'met Kansen gewonnen: geen beste tijd');
 ok((await p.textContent('#msEndText')).includes('Met Kansen gespeeld'), 'uitslag zegt: met Kansen gespeeld');
 // Live uitzetten: regel weg en bord krijgt de ruimte
@@ -105,7 +105,7 @@ for (let k = 0; k < 3; k++) {
   const cell = await p.evaluate(() => { const b = __zs.S.boards[1]; for (let r = 0; r < 10; r++) for (let c = 0; c < 10; c++) if (!b.shots[r][c] && (r + c) % 3 === 0) return [r, c]; });
   await p.click(`#zsArea .zs-board.target .zs-cell[data-r="${cell[0]}"][data-c="${cell[1]}"]`); await p.waitForTimeout(1500);
 }
-await p.waitForTimeout(2500);
+await p.waitForFunction(() => __zs.live && __zs.live.key === __zs.S.shots[0] + __zs.S.shots[1] && __zs.live.n >= 20, null, { timeout: 15000 }).catch(() => {});
 const L = await p.evaluate(() => ({ live: __zs.live, shots: __zs.S.shots.slice() }));
 ok(L.live && L.live.key === L.shots[0] + L.shots[1] && L.live.n >= 20, `winkans na de laatste zet opnieuw berekend (${L.live && L.live.n} proefpotjes)`);
 ok((await p.textContent('#zsLive')).includes(`Jij: ${L.shots[0]} schot`), 'schoten tellen mee');

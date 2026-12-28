@@ -1,14 +1,13 @@
-import { existsSync } from 'node:fs';
 // Woef tegen Karel fuzz test: random real taps on the room, the backpack, hint, bark and close-up buttons, the back button,
 // pause, restart, reload, turning the phone, the map and quick wins. Asserts: no errors, no hang, all numbers and timers
 // finite, the render loop stops whenever nothing moves (start, map, pause, results).
 //   node games/wkfuzz.mjs [path-to-index.html]   (ROUNDS=n, default 60)
-import { chromium } from 'playwright';
+import { appBrowser } from '../tests/browser-util.mjs';
 import path from 'path'; import { fileURLToPath } from 'url';
 const here = path.dirname(fileURLToPath(import.meta.url));
-const target = 'file://' + path.resolve(process.argv[2] || process.env.APP_HTML || path.join(here, '..', 'build', 'work', 'wktest', 'index.html'));
+const target = 'file://' + path.resolve(process.argv[2] || process.env.APP_HTML || path.join(here, '..', 'build', 'web', 'index.html'));
 const ROUNDS = +(process.env.ROUNDS || 60);
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
+const b = await appBrowser();
 const ctx = await b.newContext({ viewport: { width: 915, height: 412 }, deviceScaleFactor: 1.5, isMobile: true, hasTouch: true });
 const p = await ctx.newPage(); const errs = [];
 p.on('pageerror', e => errs.push(e.stack || e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });

@@ -16,11 +16,11 @@ node games/rkfuzz.mjs
 
 Wereldmacht (`rk`) heeft een eigen kaart met 42 landen, twee tot zes spelers, drie computerniveaus, kaarten, dobbelsteengevechten en doorspelen per profiel. Spelers kunnen samen op één toestel spelen. Startlanden en legers worden automatisch verdeeld; bij twee spelers zijn er geen neutrale legers. De opgeslagen toestand bevat de toevalsgenerator, zodat herladen een gevecht niet opnieuw gooit.
 
-Bewerk het spel in `games/rksrc/` en bouw het pakket met `python games/rkbuild.py`. Installeer een nieuw pakket met `python games/addgame.py games/rk.json`; dat hulpmiddel weigert een tweede installatie. Bij een bestaande installatie werkt `rkbuild.py` alleen de gemarkeerde spelcode, stijl en opmaak bij.
+Bewerk het spel in `games/rksrc/` en zet het in de app met `python3 games/pakket.py install rk`. `python3 games/pakket.py check` controleert of alle spelbronnen gelijk zijn aan `index.html`; dat gebeurt ook in de Checks op GitHub.
 
-De geografische kaart staat in `games/rksrc/map.json`; de kaartbediening staat in `map.js`. De 42 spelgebieden behouden hun vaste ids, waardoor bestaande opgeslagen spellen compatibel blijven. De kaart gebruikt de bestaande Natural Earth-kustlijnen van Wereldquiz (publiek domein) met eigen gebiedsgrenzen. Alleen bij aanpassen van de geografie: installeer Shapely 2.x en draai `python games/rkmap.py` om de kaart opnieuw te genereren. De normale appbouw heeft Shapely niet nodig.
+De geografische kaart staat in `games/rksrc/map.json`; de kaartbediening staat in `map.js`. De 42 spelgebieden behouden hun vaste ids, waardoor bestaande opgeslagen spellen compatibel blijven. De kaart gebruikt de bestaande Natural Earth-kustlijnen van Wereldquiz (publiek domein) met eigen gebiedsgrenzen. Alleen bij aanpassen van de geografie: installeer Shapely 2.x en draai `python3 games/rkmap.py` om de kaart opnieuw te genereren. De normale appbouw heeft Shapely niet nodig.
 
-De gedeelde opslag-, menu- en toegankelijkheidshulpen staan in `tools/lib/`. Na een wijziging daar werkt `python tools/install_app_improvements.py` alleen de gemarkeerde kopieën in de appbron bij. Voor nieuwe spellen moeten de back-upsleutels en opgeslagen-spelschema's ook worden toegevoegd aan `persistence.js`.
+De opslag en back-up staan in `tools/lib/persistence.js`; `tools/build_web.py` zet dat bestand bij het bouwen in de app. De menu- en toegankelijkheidshulpen staan in `index.html` zelf, tussen de merktekens `APP_SUPPORT_…`. Voor nieuwe spellen moeten de back-upsleutels en opgeslagen-spelschema's worden toegevoegd aan `persistence.js`.
 
 De build behoudt de bestaande Content Security Policy en maakt één offline HTML-bestand. De CI bouwt en test branches en PR's. Na samenvoegen op `main` regelt de Release-workflow versies, ondertekening, webbundel en APK; bewerk de gepubliceerde bestanden nooit met de hand. Native zoomgedrag moet aanvullend op een Android-toestel worden beoordeeld.
 

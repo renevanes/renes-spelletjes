@@ -1,14 +1,14 @@
-import { existsSync as require_exists } from 'node:fs';
-// Wereldquiz test: node wq1.mjs [path-to-index.html]   (default: ../wqtest/index.html)
+// Wereldquiz test: node wq1.mjs [path-to-index.html]   (default: APP_HTML or build/web/index.html)
 // env: PART=ui|map|perf|shots (default: all), WARM=ms (warm-up before the perf run, default 30000)
-import { chromium, devices } from 'playwright';
+import { devices } from 'playwright';
+import { appBrowser } from '../tests/browser-util.mjs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(here, '..', 'gfx');
-const target = 'file://' + path.resolve(process.argv[2] || path.join(here, '..', 'wqtest', 'index.html'));
+const target = 'file://' + path.resolve(process.argv[2] || process.env.APP_HTML || path.join(here, '..', 'build', 'web', 'index.html'));
 const PART = process.env.PART || 'all', run = k => PART === 'all' || PART.split(',').includes(k);
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (require_exists('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
+const b = await appBrowser();
 const errs = [], res = [];
 const ok = (name, cond, extra = '') => { res.push(`${cond ? 'PASS' : 'FAIL'} ${name} ${extra}`); console.log(`${cond ? 'PASS' : 'FAIL'} ${name} ${extra}`); };
 async function page(opts = {}, cfg) {

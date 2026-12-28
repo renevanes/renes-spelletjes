@@ -3,7 +3,7 @@
      the timer) comes from a small sprite cache; effects live in a fixed pool, so a frame allocates next to nothing. */
   const Draw = (() => {
     const TAU = Math.PI * 2, VIEW_H = 440, FLOOR_PAD = 52, TOP = 480, BOT = -100;
-    const FONT = 'system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
+    const FONT = '"Games Iconen",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
     /* ---------- text sprites ---------- */
     const TXT = new Map();
     function text(str, px, fill, o = {}) {

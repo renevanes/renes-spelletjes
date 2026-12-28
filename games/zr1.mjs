@@ -1,13 +1,12 @@
-import { existsSync } from 'node:fs';
 // Zandrijk browser test on the real UI with real touch input (Playwright + CDP touch events).
-//   node games/zr1.mjs [path-to-index.html]      (default build/work/zrtest/index.html, or APP_HTML)
+//   node games/zr1.mjs [path-to-index.html]      (default build/web/index.html, or APP_HTML)
 //   PART = all | main | portrait | save | camp | sound | perf | info   (comma separated)
-import { chromium } from 'playwright';
+import { appBrowser } from '../tests/browser-util.mjs';
 import path from 'path'; import { fileURLToPath } from 'url';
 const here = path.dirname(fileURLToPath(import.meta.url));
-const target = 'file://' + path.resolve(process.argv[2] || process.env.APP_HTML || path.join(here, '..', 'build', 'work', 'zrtest', 'index.html'));
+const target = 'file://' + path.resolve(process.argv[2] || process.env.APP_HTML || path.join(here, '..', 'build', 'web', 'index.html'));
 const PARTS = (process.env.PART || 'all').split(','), want = p => PARTS.includes('all') || PARTS.includes(p);
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
+const b = await appBrowser();
 const errs = [], res = [];
 const ok = (name, cond, extra = '') => { res.push(cond); console.log(`${cond ? 'PASS' : 'FAIL'} ${name}${extra !== '' ? ' ' + extra : ''}`); };
 const LAND = { viewport: { width: 915, height: 412 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };

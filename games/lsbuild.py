@@ -1,5 +1,6 @@
 import json, os
-# Builds ls.js (the complete Kleurbuisjes module) from lssrc/ (+ lssrc/levels.json from lsgen.mjs) and the package ls.json for addgame.py
+import pakket
+# Builds the package of Kleurbuisjes (ls) from lssrc/ (+ lssrc/levels.json from lsgen.mjs). Install with: python3 games/pakket.py install ls
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 src = lambda f: open('lssrc/' + f).read()
 levels = json.load(open('lssrc/levels.json'))
@@ -15,7 +16,6 @@ const Kleurbuisjes = (() => {
 ''' + src('core.js') + '\n' + src('art.js') + '\n' + src('ui.js') + '''})();
 $('#tileLs').addEventListener('click', () => Kleurbuisjes.enter());
 ''')
-open('ls.js', 'w').write(js)
 
 # ---------- vector menu icon (512x512): three glass tubes, one pouring into another ----------
 TP = 'M-46 0V140a46 46 0 0 0 92 0V0Z'            # an upright tube, mouth centre at (0, 0)
@@ -89,7 +89,7 @@ css = '''#ls{background:#1c1540}
 .ls-ice.on{display:flex}.ls-ice.thaw{display:flex;animation:lsThaw .7s ease-in both}
 @keyframes lsThaw{to{opacity:0;transform:scale(1.15);filter:brightness(1.6)}}
 .ls-s{transform-origin:0 0;height:100px;border-radius:99px;z-index:25;will-change:transform;box-shadow:0 0 4px rgba(255,255,255,.25)}
-.ls-hint{z-index:40;width:34px;height:34px;margin:-34px 0 0 -17px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#ffd84a;color:#3a2a00;font-style:normal;font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.4);animation:lsHintB 1s ease-in-out infinite}
+.ls-hint{z-index:40;width:34px;height:34px;margin:-34px 0 0 -17px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--accent);color:var(--on-accent);font-style:normal;font-weight:900;font-size:16px;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.4);animation:lsHintB 1s ease-in-out infinite}
 .ls-hint.to{background:#7fe0ff;color:#06324a}
 @keyframes lsHintB{0%,100%{translate:0 0}50%{translate:0 -8px}}
 .ls-fx{position:absolute;display:block;transform:translate(-50%,-50%);animation-fill-mode:both;animation-timing-function:ease-out;pointer-events:none;z-index:45;font-style:normal}
@@ -101,7 +101,7 @@ css = '''#ls{background:#1c1540}
 #lsTools button{position:relative;background:rgba(255,255,255,.12);border-radius:16px;color:#fff;padding:7px 0 5px;display:flex;flex-direction:column;align-items:center;gap:1px;-webkit-tap-highlight-color:transparent;touch-action:manipulation;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 0 rgba(0,0,0,.25)}
 #lsTools button:active{transform:translateY(1px);background:rgba(255,255,255,.2)}
 #lsTools button b{font-size:22px;line-height:1.15;font-weight:600}#lsTools button small{font-size:11.5px;color:rgba(255,255,255,.82)}
-#lsTools button i{position:absolute;top:-5px;right:6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#ffd84a;color:#2b2100;font-style:normal;font-weight:800;font-size:12px;line-height:20px;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+#lsTools button i{position:absolute;top:-5px;right:6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--accent);color:var(--on-accent);font-style:normal;font-weight:800;font-size:12px;line-height:20px;box-shadow:0 1px 3px rgba(0,0,0,.35)}
 #lsTools button.out{opacity:.55}#lsTools button.out i{background:rgba(255,255,255,.25);color:#fff}
 html.big-text #lsTools button small{font-size:13px}html.big-text #lsTools button b{font-size:25px}
 #ls.land #lsMain{flex-direction:row}
@@ -127,7 +127,7 @@ html.big-text #lsTip{font-size:16.5px}
 .ls-levels button{position:relative;aspect-ratio:1/1.12;border-radius:12px;padding:0;background:linear-gradient(160deg,#b7a4ff,#7a5cf0 70%,#6447d8);box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(30,10,90,.2),0 3px 0 #3d2a99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#fff;-webkit-tap-highlight-color:transparent}
 .ls-levels button:active{transform:translateY(2px);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 1px 0 #3d2a99}
 .ls-levels button b{font-size:17px;font-weight:900;line-height:1.1;text-shadow:0 1px 0 rgba(40,20,110,.5)}
-.ls-levels button span{font-size:10px;letter-spacing:-1px;line-height:1}.ls-levels button i{font-style:normal;color:rgba(40,20,110,.4)}.ls-levels button i.on{color:#ffe066;text-shadow:0 0 4px rgba(255,220,90,.8),0 1px 0 rgba(90,50,0,.6)}
+.ls-levels button span{font-size:10px;letter-spacing:-1px;line-height:1}.ls-levels button i{font-style:normal;color:rgba(40,20,110,.4)}.ls-levels button i.on{color:#ffe066;text-shadow:0 0 4px rgba(var(--accent-rgb),.8),0 1px 0 rgba(90,50,0,.6)}
 .ls-levels button.lock{background:rgba(255,255,255,.08);box-shadow:none;color:#fff;opacity:.6}
 .ls-levels button.lock b{font-size:13px}
 .ls-levels button.next{animation:lsGlow 1.4s ease-in-out infinite}
@@ -136,18 +136,18 @@ html.big-text #lsTip{font-size:16.5px}
 #lsDaily{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:10px 12px;border-radius:16px;margin:4px 0 10px;background:linear-gradient(115deg,rgba(170,140,255,.34),rgba(170,140,255,.1));border:1px solid rgba(200,180,255,.55);color:var(--ink)}
 #lsDaily .ls-dico{font-size:30px;line-height:1}
 #lsDaily .ls-dtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}#lsDaily b{font-size:16px}#lsDaily small{color:var(--muted);font-size:12.5px}
-#lsDaily em{font-style:normal;font-weight:800;background:var(--accent);color:#2b2100;border-radius:99px;padding:6px 11px;font-size:14px;white-space:nowrap}
+#lsDaily em{font-style:normal;font-weight:800;background:var(--accent);color:var(--on-accent);border-radius:99px;padding:6px 11px;font-size:14px;white-space:nowrap}
 #lsDaily.lock{opacity:.55}#lsDaily.lock em{background:rgba(255,255,255,.14);color:var(--ink)}
-#lsDaily.done em{background:rgba(255,255,255,.14);color:#ffe27a}
+#lsDaily.done em{background:rgba(255,255,255,.14);color:var(--accent)}
 #lsInv{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:center;margin:0 0 12px;padding:8px 10px;border-radius:14px;background:rgba(0,0,0,.2);font-size:14px}
-#lsInv b{color:#ffe27a}#lsInv small{flex-basis:100%;text-align:center;color:var(--muted);font-size:12px}
+#lsInv b{color:var(--accent)}#lsInv small{flex-basis:100%;text-align:center;color:var(--muted);font-size:12px}
 .ls-stars{display:flex;justify-content:center;align-items:flex-end;gap:4px;margin:-4px 0 8px;min-height:62px}
-.ls-stars span{font-size:46px;color:rgba(255,255,255,.16);line-height:1}
+.ls-stars span{font-size:46px;color:rgba(255,255,255,.26);line-height:1}
 .ls-stars span:nth-child(2){font-size:60px;margin-bottom:8px}
-.ls-stars span.on{color:#ffd84a;text-shadow:0 0 16px rgba(255,200,40,.7),0 3px 0 #b8780a;animation:lsStar .55s cubic-bezier(.3,1.7,.5,1) both}
+.ls-stars span.on{color:var(--goud);animation:lsStar .55s cubic-bezier(.3,1.7,.5,1) both}
 @keyframes lsStar{0%{transform:scale(0) rotate(-40deg);opacity:0}100%{transform:scale(1);opacity:1}}
 #lsEndText{margin:4px 0 16px;line-height:1.55}#lsEndText b{color:var(--ink)}#lsEndText small{color:var(--muted)}
-.ls-gift{display:inline-block;margin-top:6px;background:rgba(255,216,74,.18);border:1px solid rgba(255,216,74,.55);border-radius:99px;padding:2px 12px;font-weight:800;color:#ffe27a}
+.ls-gift{display:inline-block;margin-top:6px;background:rgba(var(--accent-rgb),.18);border:1px solid rgba(var(--accent-rgb),.55);border-radius:99px;padding:2px 12px;font-weight:800;color:var(--accent)}
 #lsEndModal .row .btn,#lsStuckModal .row .btn{padding:14px 6px;white-space:nowrap;font-size:15px}
 #lsStuckModal .ls-lrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
 #lsStuckModal .ls-lrow .btn{font-size:14.5px;padding:12px 4px}#lsStuckModal .btn small{color:var(--muted);font-weight:600}
@@ -235,5 +235,4 @@ g = {
  'sfx': sfx,
  'icon': icon,
 }
-json.dump(g, open('ls.json', 'w'), ensure_ascii=False)
-print('ok js', len(js), 'json', os.path.getsize('ls.json'))
+pakket.schrijf(g)

@@ -22,6 +22,8 @@ jobs:
           if [ -n "$daar" ] && [ "$daar" != "$hier" ]; then
             echo "::warning::De kern in renes-tools is $daar, deze kopie is $hier. De workflow Kern bijwerken doet dit dagelijks (of start hem via Actions)."
           else echo "Kern-kopie $hier is de nieuwste"; fi
+      - name: Spelbronnen gelijk aan index.html (games/pakket.py)
+        run: python3 games/pakket.py check
       - name: Java compileert (app + kern) en tests van de kern
         run: bash tools/java_check.sh
       - run: npm ci

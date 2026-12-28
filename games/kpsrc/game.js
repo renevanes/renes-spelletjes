@@ -5,7 +5,7 @@
   const saveOpt = () => store.set('kp.settings', opt);
   let prog = Object.assign({ unlocked: 1, stars: {}, best: {}, ko: 0, shots: 0, wins: 0, seen: '' }, store.get('kp.progress', {}));
   const saveProg = () => store.set('kp.progress', prog);
-  Sfx.gate('kp', () => opt.sound);
+  Sfx.gate('kp', () => opt.music !== false); if (opt.music === undefined) opt.music = opt.sound !== false;
   const wrap = $('#kpWrap'), cv = $('#kpCanvas'), ctx = cv.getContext('2d');
   const XL = -6.5;   // left camera bound (metres)
   let GF = .86;      // the ground line sits at this fraction of the screen height (lower in landscape)
@@ -369,7 +369,7 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     for (const q of pops) {
       const [x, y] = toScreen(q.x, q.y - q.t * 1.2), k = q.t < .15 ? q.t / .15 : 1, al = q.t > .9 ? 1 - (q.t - .9) / .4 : 1;
-      ctx.globalAlpha = Math.max(0, al); ctx.font = `800 ${(q.big ? 26 : 17) * (.6 + .4 * k)}px system-ui,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.globalAlpha = Math.max(0, al); ctx.font = `800 ${(q.big ? 26 : 17) * (.6 + .4 * k)}px "Games Iconen",system-ui,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(40,20,10,.75)'; ctx.strokeText(q.txt, x, y); ctx.fillStyle = q.col; ctx.fillText(q.txt, x, y);
     }
     ctx.globalAlpha = 1;
@@ -378,7 +378,7 @@
       let x = 12; const y = 14;
       ctx.fillStyle = 'rgba(0,0,0,.22)'; rrect(ctx, 6, 6, 10 + Math.max(1, S.queue.length) * 30, 36, 18); ctx.fill();
       S.queue.forEach((t, i) => { if ((state === 'bonus' || state === 'done') && i < bonusI) return; const sp = critSpr(t, 'n'), k = 22 / (2 * CRIT[t].r * 1.15) * (i === 0 && (state === 'aim' || state === 'load') ? 1.15 : .95); ctx.drawImage(sp.c, x + 12 - sp.ox * k, y + 12 - sp.oy * k + 2, sp.w * k, sp.h * k); x += 30; });
-      if (!S.queue.length) { ctx.font = '600 13px system-ui,sans-serif'; ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.fillText('—', 20, 26); }
+      if (!S.queue.length) { ctx.font = '600 13px "Games Iconen",system-ui,sans-serif'; ctx.fillStyle = '#fff'; ctx.textAlign = 'left'; ctx.fillText('—', 20, 26); }
     }
     // first-time help: drag back from the slingshot
     if (state === 'aim' && !pull && prog.shots < 2 && lv === 0) {
@@ -386,11 +386,11 @@
       ctx.globalAlpha = k2 < .85 ? 1 : 1 - (k2 - .85) / .15;
       ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 3; ctx.setLineDash([6, 6]); ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(hx, hy); ctx.stroke(); ctx.setLineDash([]);
       ell(ctx, hx, hy, 15, 15); ctx.fillStyle = 'rgba(255,255,255,.5)'; ctx.fill(); ctx.strokeStyle = '#fff'; ctx.stroke();
-      ctx.font = '700 14px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.lineWidth = 3; ctx.strokeText('Trek naar achteren en laat los', ax, ay - 64); ctx.fillText('Trek naar achteren en laat los', ax, ay - 64);
+      ctx.font = '700 14px "Games Iconen",system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#fff'; ctx.strokeStyle = 'rgba(0,0,0,.5)'; ctx.lineWidth = 3; ctx.strokeText('Trek naar achteren en laat los', ax, ay - 64); ctx.fillText('Trek naar achteren en laat los', ax, ay - 64);
       ctx.globalAlpha = 1;
     }
     if (state === 'fly' && S.canAbility() && S.active.type !== 'b' && prog.shots < 40) {
-      const [x, y] = toScreen(...pose(S.active)); ctx.font = '800 15px system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.45)'; ctx.fillStyle = '#fff';
+      const [x, y] = toScreen(...pose(S.active)); ctx.font = '800 15px "Games Iconen",system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(0,0,0,.45)'; ctx.fillStyle = '#fff';
       const ty = Math.max(20, y - S.active.r * cam.s - 26); ctx.strokeText('Tik!', x, ty); ctx.fillText('Tik!', x, ty);
     }
   }
@@ -536,11 +536,11 @@
     LEVELS.forEach((L, i) => {
       if (i === 0 || LEVELS[i - 1].th !== L.th) html += `<div class="kp-th">${['🌳', '⚓', '🏰'][L.th]} ${THEMES[L.th].n}</div>`;
       const lock = i + 1 > prog.unlocked, st = prog.stars[i] || 0, next = !lock && !st;
-      html += `<button data-n="${i}" class="t${L.th}${lock ? ' lock' : ''}${next ? ' next' : ''}" ${lock ? 'disabled' : ''}><b>${lock ? '🔒' : i + 1}</b><span>${[0, 1, 2].map(k => `<i class="${k < st ? 'on' : ''}">★</i>`).join('')}</span></button>`;
+      html += `<button data-n="${i}" class="t${L.th}${lock ? ' lock' : ''}${next ? ' next' : ''}" ${lock ? 'disabled' : ''}><b${lock ? ' class="lk"' : ''}>${i + 1}</b><span>${[0, 1, 2].map(k => `<i class="${k < st ? 'on' : ''}">★</i>`).join('')}</span></button>`;
     });
     $('#kpLevels').innerHTML = html;
     $('#kpStarSum').textContent = `${totalStars} / ${LEVELS.length * 3} ★`;
-    $('#kpOptList').innerHTML = [['guide', 'Mikhulp (stippellijn)', [[true, 'Aan'], [false, 'Uit']]], ['sound', 'Geluid en muziek', [[true, 'Aan'], [false, 'Uit']]]].map(([k, l, ch]) => `<div class="opt"><div class="opt-label">${l}</div><div class="seg">${ch.map(([v, t]) => `<button data-k="${k}" data-v='${JSON.stringify(v)}' class="${opt[k] === v ? 'on' : ''}">${t}</button>`).join('')}</div></div>`).join('');
+    $('#kpOptList').innerHTML = [['guide', 'Mikhulp (stippellijn)', [[true, 'Aan'], [false, 'Uit']]], ['sound', 'Geluidseffecten', [[true, 'Aan'], [false, 'Uit']]], ['music', 'Achtergrondmuziek', [[true, 'Aan'], [false, 'Uit']]]].map(([k, l, ch]) => `<div class="opt"><div class="opt-label">${l}</div><div class="seg">${ch.map(([v, t]) => `<button data-k="${k}" data-v='${JSON.stringify(v)}' class="${opt[k] === v ? 'on' : ''}">${t}</button>`).join('')}</div></div>`).join('');
     $('#kpResume').hidden = !(S && ['aim', 'load', 'fly', 'intro'].includes(state));
   }
   $('#kpLevels').addEventListener('click', e => { const b = e.target.closest('button[data-n]'); if (b && !b.disabled) load(+b.dataset.n); });

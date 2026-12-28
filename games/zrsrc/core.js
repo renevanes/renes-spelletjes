@@ -4,7 +4,6 @@
   const turnTo = (a, b, r) => { const d = wrapA(b - a); return Math.abs(d) <= r ? b : wrapA(a + Math.sign(d) * r); };
   function rnd(S) { let s = S.rs; s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; S.rs = s; return s / 4294967296; }
   const isB = e => e && e.k === 'b';
-  const COMBAT = t => !!UT[t].wt;
 
   /* ---------- creating a match ---------- */
   // cfg: { map: {seed,w,h,n,rich,rock,cliffs,dunes}, players: [{fac, ai (difficulty index or null), start, cry, raid, aggro}],

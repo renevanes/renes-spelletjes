@@ -1,5 +1,6 @@
-import base64, gzip, json, os
-# Builds wq.js (the complete Wereldquiz module) from wqsrc/ and the package wq.json for addgame.py.
+import base64, gzip, json, os, re
+import pakket
+# Builds the package of Wereldquiz (wq) from wqsrc/. Install with: python3 games/pakket.py install wq
 # Data (made by wqprep.sh): wqsrc/countries.json (country table), wqsrc/flags.json (optimised SVG flags),
 # wqsrc/map.bin + wqsrc/mapinfo.json (packed Natural Earth outlines). Flags and map are stored gzip + base64 and
 # unpacked (DecompressionStream) the first time the game is opened.
@@ -8,9 +9,13 @@ src = lambda f: open('wqsrc/' + f).read()
 data = json.load(open('wqsrc/countries.json'))
 mapinfo = json.load(open('wqsrc/mapinfo.json'))
 flags = json.load(open('wqsrc/flags.json'))
-gz = lambda b: base64.b64encode(gzip.compress(b, 9, mtime=0)).decode()
-FLAGS = gz(json.dumps(flags, separators=(',', ':'), ensure_ascii=False).encode())
-MAPBIN = gz(open('wqsrc/map.bin', 'rb').read())
+def gz(b, name):
+    """gzip + base64. The bytes differ per zlib version, so keep the text that is already in the app while the data is the same."""
+    m = re.search("const %s = '([^']+)'" % name, (pakket.geinstalleerd('wq') or {}).get('js', ''))
+    if m and gzip.decompress(base64.b64decode(m[1])) == b: return m[1]
+    return base64.b64encode(gzip.compress(b, 9, mtime=0)).decode()
+FLAGS = gz(json.dumps(flags, separators=(',', ':'), ensure_ascii=False).encode(), 'FLAGS')
+MAPBIN = gz(open('wqsrc/map.bin', 'rb').read(), 'MAPBIN')
 NC = sum(1 for r in data['c'] if not r[8])
 
 LICENCE = '''  /* Data sources and licences (see also the line in the start dialog)
@@ -50,7 +55,6 @@ const Wereldquiz = (() => {
 ''' + src('core.js') + '\n' + src('map.js') + '\n' + src('ui.js') + '''})();
 $('#tileWq').addEventListener('click', () => Wereldquiz.enter());
 ''')
-open('wq.js', 'w').write(js)
 
 # ---------- vector menu icon (512x512): a glossy globe with a little flag on a pin ----------
 icon_body = (
@@ -197,5 +201,4 @@ g = {
  'sfx': sfx,
  'icon': icon,
 }
-json.dump(g, open('wq.json', 'w'), ensure_ascii=False)
-print('ok js', len(js), 'json', os.path.getsize('wq.json'), 'flags b64', len(FLAGS), 'map b64', len(MAPBIN))
+pakket.schrijf(g)

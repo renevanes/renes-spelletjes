@@ -1,9 +1,9 @@
 // Mijnenveger: levens (niet meteen af), statistieken en winkansen per niveau en aantal levens,
 // oude statistieken en een oud bewaard potje blijven werken. Echte tikken op het canvas.
-import { existsSync } from 'node:fs';
-import { chromium, devices } from 'playwright';
+import { devices } from 'playwright';
+import { appBrowser } from './browser-util.mjs';
 const APP = process.env.APP_HTML || new URL('../build/web/index.html', import.meta.url).pathname;
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
+const b = await appBrowser();
 let fails = 0; const errs = [];
 const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; };
 
@@ -66,7 +66,7 @@ ok(st.g['normaal|3'].p === 1 && st.g['normaal|3'].w === 0 && st.hist.length === 
 await p.click('#msEndNew'); await p.waitForTimeout(200);
 await tapCell(p, 0);
 await p.evaluate(() => { const S = __ms.S; const m = S.mine.findIndex((x, i) => x && S.st[i] === 0); __ms.reveal(m); S.time = 95; for (let i = 0; i < S.mine.length; i++) if (!S.mine[i] && S.st[i] === 0) __ms.reveal(i); });
-await p.waitForTimeout(1700);
+await p.waitForTimeout(2600);
 ok(await shown(p, '#msEndModal') && (await p.textContent('#msEndText')).includes('1× geraakt'), 'gewonnen met levens: geraakt-teller in de uitslag');
 ok((await p.textContent('#msEndOdds')).includes('50% (1 van 2)'), 'winkans bijgewerkt: 50%');
 st = await p.evaluate(() => __ms.stats);

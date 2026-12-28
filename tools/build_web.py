@@ -19,6 +19,7 @@ def manifest_version():
 
 
 KERN_PLEK = '<!--KERN: de vensters en scripts van de kern (tools/build_web.py)-->'
+LIB_PLEK = '/*LIB: tools/lib/persistence.js (door tools/build_web.py)*/'
 CONTRACT = os.path.join(ROOT, 'app', 'src', 'main', 'web', 'kern-app.js')
 
 
@@ -61,6 +62,9 @@ def main():
     if html.count(KERN_PLEK) != 1:
         sys.exit('build_web: de plek voor de kern (' + KERN_PLEK + ') moet precies één keer in index.html staan')
     html = html.replace(KERN_PLEK, kern_blok())
+    if html.count(LIB_PLEK) != 1:
+        sys.exit('build_web: de plek voor persistence.js (' + LIB_PLEK + ') moet precies één keer in index.html staan')
+    html = html.replace(LIB_PLEK, open(os.path.join(ROOT, 'tools', 'lib', 'persistence.js'), encoding='utf-8').read().rstrip('\n'))
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
     tmp = a.out + '.tmp.html'
     open(tmp, 'w', encoding='utf-8').write(html)

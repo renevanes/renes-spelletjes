@@ -1,10 +1,10 @@
-"""Bouwt de vier cijferpuzzels: Sommen invullen (si), Getallen wegstrepen (gw), Wolkenkrabbers (wo) en Vakjes kleuren (vk) -> games/<id>.json.
-   python3 games/cijfer/build.py            schrijf de pakketten
-   python3 games/cijfer/build.py install    zet ze ook in index.html (of INDEX=kopie.html), nieuw of over de vorige versie heen
+"""Bouwt de vier cijferpuzzels: Sommen invullen (si), Getallen wegstrepen (gw), Wolkenkrabbers (wo) en Vakjes kleuren (vk) -> pakketten.
+   In de app zetten: python3 games/pakket.py install gw wo si vk
 Alles is gedeeld: core.js (puzzels maken, oplossen, hints), levels.js, pics.js (plaatjes vk), kit.js (scherm), kit.css. Dat deel reist mee met vk,
 dat als laatste wordt geplaatst: een later spel komt hoger in index.html te staan, dus het gedeelde deel is er eerst."""
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); GAMES = os.path.dirname(HERE); sys.path.insert(0, GAMES)
+import pakket
 rd = lambda f: open(os.path.join(HERE, f), encoding='utf-8').read()
 
 SFX = {  # zachte sinustonen en gefilterde ruis; f = grondtoon van het spel
@@ -150,12 +150,5 @@ def package(i):
      'icon': f"{{ bg: {json.dumps(g['bg'])}, defs: '', body: '".replace('"', "'") + icon(i) + "' }",
     }
 
-ORDER = ['gw', 'wo', 'si', 'vk']
 if __name__ == '__main__':
-    P = {i: package(i) for i in ORDER}; path = lambda i: os.path.join(GAMES, i + '.json')
-    old = {i: json.load(open(path(i), encoding='utf-8')) for i in ORDER if os.path.exists(path(i))}
-    if 'install' in sys.argv:
-        import addgame, updategame
-        there = 'id="tileVk"' in open(addgame.F, encoding='utf-8').read()
-        for i in ORDER: updategame.update(old[i], P[i]) if there else addgame.add(P[i])
-    for i in ORDER: json.dump(P[i], open(path(i), 'w', encoding='utf-8'), ensure_ascii=False); print(i, 'js', len(P[i]['js']) // 1024, 'KB')
+    for i in pakket.SAMEN['cijfer/build.py']: pakket.schrijf(package(i))

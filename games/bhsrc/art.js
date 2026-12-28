@@ -11,7 +11,7 @@
     { n: 'turquoise', b: '#1fc2c8', d: '#0e858b', l: '#93ecee' },
   ];
   const GREY = { n: 'onbekend', b: '#9aa3ad', d: '#6b737d', l: '#cfd5db' };
-  const FONT = 'system-ui,Roboto,"Segoe UI",sans-serif';
+  const FONT = '"Games Iconen",system-ui,Roboto,"Segoe UI",sans-serif';
   function rr(g, x, y, w, h, r) { r = Math.min(r, w / 2, h / 2); g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
   // sprites are drawn into a canvas and then swapped for an ImageBitmap: copying those is much cheaper on phones
   function toBitmap(s) { s.cv = s.c; return s; }
@@ -153,17 +153,6 @@
     g.fillStyle = '#2a2420'; g.beginPath(); g.arc(-.045, hy + .015, .017, 0, 7); g.arc(.045, hy + .015, .017, 0, 7); g.fill();
     g.fillStyle = 'rgba(255,120,120,.35)'; g.beginPath(); g.arc(-.08, hy + .055, .022, 0, 7); g.arc(.08, hy + .055, .022, 0, 7); g.fill();
   }
-  // a small head seen from above, for the seats on a parked bus
-  const HEADS = new Map();
-  function headSprite(vr, k) {
-    const key = vr + '|' + k.toFixed(2); let s = HEADS.get(key); if (s) return s;
-    if (HEADS.size > 80) HEADS.clear();
-    const R = .12, c = mkCanvas(R * 2.4 * k, R * 2.4 * k), g = c.getContext('2d'); g.scale(k, k); g.translate(R * 1.2, R * 1.2);
-    g.fillStyle = 'rgba(0,0,0,.25)'; g.beginPath(); g.arc(.01, .015, R, 0, 7); g.fill();
-    g.fillStyle = SKIN[vr % SKIN.length]; g.beginPath(); g.arc(0, 0, R, 0, 7); g.fill();
-    g.fillStyle = HAIR[(vr >> 2) % HAIR.length]; g.beginPath(); g.arc(0, -.015, R * .92, Math.PI * .85, Math.PI * 2.15); g.closePath(); g.fill();
-    s = toBitmap({ c, r: R * 1.2 }); HEADS.set(key, s); return s;
-  }
 
   /* ---------- scenery (drawn once per layout into the background canvas) ---------- */
   let GRASS = null;
@@ -177,14 +166,6 @@
     return g.createPattern(GRASS, 'repeat');
   }
   function rngA(seed) { let s = seed >>> 0 || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
-  function roadBand(g, pts, RW, closed) {
-    const path = () => { g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); if (closed) g.closePath(); };
-    g.lineJoin = 'round'; g.lineCap = 'butt';
-    path(); g.strokeStyle = '#c9d0d6'; g.lineWidth = RW + .2; g.stroke();
-    path(); g.strokeStyle = '#4a515b'; g.lineWidth = RW; g.stroke();
-    path(); g.strokeStyle = 'rgba(255,255,255,.04)'; g.lineWidth = RW * .8; g.stroke();
-    path(); g.setLineDash([.32, .32]); g.strokeStyle = 'rgba(255,255,255,.55)'; g.lineWidth = .05; g.stroke(); g.setLineDash([]);
-  }
   function tree(g, x, y, s, r) {
     g.fillStyle = 'rgba(20,60,20,.28)'; g.beginPath(); g.ellipse(x + .12 * s, y + .14 * s, .5 * s, .44 * s, 0, 0, 7); g.fill();
     const tones = [['#3e9a3e', '#2b7a30'], ['#4fae45', '#2f8634'], ['#5aa84a', '#3a7d33']][Math.floor(r() * 3)];

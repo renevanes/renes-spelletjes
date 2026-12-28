@@ -1,15 +1,14 @@
-import { existsSync } from 'node:fs';
-// Dakrenner browser test: node games/dr1.mjs [path-to-index.html]   (default: APP_HTML or build/work/drtest/index.html)
+// Dakrenner browser test: node games/dr1.mjs [path-to-index.html]   (default: APP_HTML or build/web/index.html)
 // env PART = all | main | finish | resume | opts | portrait | small | perf    (comma separated)
-import { chromium } from 'playwright';
+import { appBrowser } from '../tests/browser-util.mjs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 const here = path.dirname(fileURLToPath(import.meta.url));
-const target = 'file://' + path.resolve(process.argv[2] || process.env.APP_HTML || path.join(here, '..', 'build', 'work', 'drtest', 'index.html'));
+const target = 'file://' + path.resolve(process.argv[2] || process.env.APP_HTML || path.join(here, '..', 'build', 'web', 'index.html'));
 const GFX = path.join(here, '..', 'build', 'gfx');
 const PARTS = (process.env.PART || 'all').split(',');
 const want = p => PARTS.includes('all') || PARTS.includes(p);
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
+const b = await appBrowser();
 const errs = [], res = [];
 const ok = (name, cond, extra = '') => { res.push(`${cond ? 'PASS' : 'FAIL'} ${name} ${extra}`); console.log(`${cond ? 'PASS' : 'FAIL'} ${name} ${extra}`); };
 const LAND = { viewport: { width: 915, height: 412 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };

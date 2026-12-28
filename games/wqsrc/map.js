@@ -278,7 +278,7 @@
       for (const L of M.labels) {
         const g = vg.P[L.id]; if (!g) continue;
         let [x, y] = M.toScreen(g.a[0], g.a[1]); y -= tiny(g) ? 14 : 0;
-        ctx.font = '700 13px system-ui,Roboto,sans-serif'; const tw = ctx.measureText(L.t).width + 14;
+        ctx.font = '700 13px "Games Iconen",system-ui,Roboto,sans-serif'; const tw = ctx.measureText(L.t).width + 14;
         x = Math.max(tw / 2 + 4, Math.min(W - tw / 2 - 4, x)); y = Math.max(16, Math.min(H - 16, y - 16));
         ctx.fillStyle = (HL[L.st] || HL.info)[0]; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x - tw / 2, y - 11, tw, 22, 11) : ctx.rect(x - tw / 2, y - 11, tw, 22); ctx.fill();
         ctx.lineWidth = 1.5; ctx.strokeStyle = '#fff'; ctx.stroke();

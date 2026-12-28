@@ -1,6 +1,6 @@
-import { existsSync as require_exists } from 'node:fs';
-import { chromium, devices } from 'playwright';
-const b = await chromium.launch({executablePath: process.env.PW_CHROMIUM || (require_exists('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined)});
+import { devices } from 'playwright';
+import { appBrowser } from './browser-util.mjs';
+const b = await appBrowser();
 const p = await (await b.newContext({...devices['Pixel 7']})).newPage();
 const errs=[]; p.on('pageerror',e=>errs.push(e.message)); p.on('dialog', d => { errs.push('native dialog: ' + d.message()); d.dismiss(); });
 await p.addInitScript(()=>{ localStorage.setItem('app.cfg','{"seen":"9.99"}'); });
@@ -48,4 +48,4 @@ console.log('sudoku moeilijk clues:', await p.evaluate(() => { const o = []; for
 // 6. Kabouters: plate pit is walkable
 await p.evaluate(() => appBack()); await p.waitForTimeout(300); await p.tap('#tileKb'); await p.waitForTimeout(500);
 console.log('errs', errs);
-await b.close();
+await b.close(); process.exitCode = errs.length ? 1 : 0;

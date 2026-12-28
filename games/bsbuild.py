@@ -1,5 +1,6 @@
 import json, os
-# Builds bs.js (the complete Bellenschieter module) from bssrc/ (+ bssrc/levels.json from bsgen.mjs) and the package bs.json for addgame.py
+import pakket
+# Builds the package of Bellenschieter (bs) from bssrc/ (+ bssrc/levels.json from bsgen.mjs). Install with: python3 games/pakket.py install bs
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 src = lambda f: open('bssrc/' + f).read()
 levels = json.load(open('bssrc/levels.json'))
@@ -16,7 +17,6 @@ const Bellenschieter = (() => {
 ''' + src('art.js') + '\n' + src('ui.js') + '''})();
 $('#tileBs').addEventListener('click', () => Bellenschieter.enter());
 ''')
-open('bs.js', 'w').write(js)
 
 # ---------- vector menu icon (512x512): a cluster of glossy bubbles, one flying up from a little bubble-blower ----------
 def bub(x, y, r, g):
@@ -104,10 +104,10 @@ html.big-text .bs-chip em{font-size:15.5px}html.big-text .bs-chip small{font-siz
 #bsTools{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;padding:8px 10px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#1f3f8a,#182f6a)}
 #bsTools button{position:relative;background:rgba(255,255,255,.12);border-radius:16px;color:#fff;padding:7px 0 5px;display:flex;flex-direction:column;align-items:center;gap:1px;-webkit-tap-highlight-color:transparent;touch-action:manipulation;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 0 rgba(0,0,0,.25);overflow:visible}
 #bsTools button:active{transform:translateY(1px);background:rgba(255,255,255,.2)}
-#bsTools button.on{background:#ffcf3a;color:#2b2100;box-shadow:0 0 0 3px rgba(255,220,90,.5)}
+#bsTools button.on{background:var(--accent);color:var(--on-accent);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.5)}
 #bsTools button b{font-size:22px;line-height:1.15;font-weight:600}#bsTools button small{font-size:11.5px;color:rgba(255,255,255,.82);white-space:nowrap}
-#bsTools button.on small{color:#2b2100}
-#bsTools button i{position:absolute;top:-5px;right:2px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#ffcf3a;color:#2b2100;font-style:normal;font-weight:800;font-size:12px;line-height:20px;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+#bsTools button.on small{color:var(--on-accent)}
+#bsTools button i{position:absolute;top:-5px;right:2px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--accent);color:var(--on-accent);font-style:normal;font-weight:800;font-size:12px;line-height:20px;box-shadow:0 1px 3px rgba(0,0,0,.35)}
 #bsTools button i.buy{background:#fff;color:#7a5600;font-size:10.5px}
 #bsTools .bs-fire::after{content:'';position:absolute;left:10px;right:10px;bottom:3px;height:4px;border-radius:2px;background:linear-gradient(90deg,#ff7a1a calc(var(--p,0)*100%),rgba(255,255,255,.18) 0)}
 #bsTools .bs-fire i{background:rgba(0,0,0,.35);color:#fff}
@@ -145,23 +145,23 @@ html.big-text .bs-levels button b{font-size:16px}
 #bsEndless{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:10px 12px;border-radius:16px;margin:4px 0 6px;background:linear-gradient(115deg,rgba(111,216,255,.32),rgba(111,216,255,.1));border:1px solid rgba(160,225,255,.55);color:var(--ink)}
 #bsEndless .bs-eico{font-size:30px;line-height:1}
 #bsEndless .bs-etx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}#bsEndless b{font-size:16px}#bsEndless small{color:var(--muted);font-size:12.5px}
-#bsEndless em{font-style:normal;font-weight:800;background:var(--accent);color:#2b2100;border-radius:99px;padding:6px 11px;font-size:14px;white-space:nowrap}
+#bsEndless em{font-style:normal;font-weight:800;background:var(--accent);color:var(--on-accent);border-radius:99px;padding:6px 11px;font-size:14px;white-space:nowrap}
 #bsShop{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:6px;align-items:stretch;margin:0 0 12px}
 .bs-purse{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 8px;border-radius:14px;background:rgba(255,207,58,.16);border:1px solid rgba(255,207,58,.5);font-size:15px}
 .bs-purse b{font-size:19px;line-height:1.1}.bs-purse small{color:var(--muted);font-size:11px}
 #bsShop button{display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 2px;border-radius:14px;background:rgba(0,0,0,.22);color:var(--ink);min-width:0}
 #bsShop button b{font-size:20px;line-height:1.2}#bsShop button span{font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-#bsShop button small{font-size:11px;color:var(--muted)}#bsShop button em{font-style:normal;font-size:10.5px;color:#ffe27a;white-space:nowrap}
+#bsShop button small{font-size:11px;color:var(--muted)}#bsShop button em{font-style:normal;font-size:10.5px;color:var(--accent);white-space:nowrap}
 #bsShop button.no{animation:bsNo .4s}
 @keyframes bsNo{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .bs-stars{display:flex;justify-content:center;align-items:flex-end;gap:4px;margin:-4px 0 8px;min-height:62px}
-.bs-stars span{font-size:46px;color:rgba(255,255,255,.16);line-height:1}
+.bs-stars span{font-size:46px;color:rgba(255,255,255,.26);line-height:1}
 .bs-stars span:nth-child(2){font-size:60px;margin-bottom:8px}
-.bs-stars span.on{color:#ffd84a;text-shadow:0 0 16px rgba(255,200,40,.7),0 3px 0 #b8780a;animation:bsStar .55s cubic-bezier(.3,1.7,.5,1) both}
+.bs-stars span.on{color:var(--goud);animation:bsStar .55s cubic-bezier(.3,1.7,.5,1) both}
 .bs-trophy{font-size:56px;line-height:1;animation:bsStar .55s cubic-bezier(.3,1.7,.5,1) both}
 @keyframes bsStar{0%{transform:scale(0) rotate(-40deg);opacity:0}100%{transform:scale(1);opacity:1}}
 #bsEndText,#bsLoseText{margin:4px 0 16px;line-height:1.55}#bsEndText b{color:var(--ink)}#bsEndText small,#bsLoseText small{color:var(--muted)}
-.bs-coin{display:inline-block;margin-top:6px;background:rgba(255,207,58,.2);border:1px solid rgba(255,207,58,.55);border-radius:99px;padding:2px 12px;font-weight:800;color:#ffe27a}
+.bs-coin{display:inline-block;margin-top:6px;background:rgba(var(--accent-rgb),.2);border:1px solid rgba(var(--accent-rgb),.55);border-radius:99px;padding:2px 12px;font-weight:800;color:var(--accent)}
 #bsEndModal .row .btn,#bsLoseEndModal .row .btn{padding:14px 6px;white-space:nowrap;font-size:15px}
 #bsLosePlus{width:100%;margin-bottom:8px}#bsLosePlus:disabled{opacity:.45}
 html.big-text .bs-coins{display:none}
@@ -251,5 +251,4 @@ g = {
  'sfx': sfx,
  'icon': icon,
 }
-json.dump(g, open('bs.json', 'w'), ensure_ascii=False)
-print('ok js', len(js), 'json', os.path.getsize('bs.json'))
+pakket.schrijf(g)

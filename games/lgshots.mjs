@@ -1,10 +1,10 @@
-import { existsSync, mkdirSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 // Logigram screenshots -> build/gfx/lg_*.png, then: python3 games/lgsheet.py  (contact sheet build/gfx/lg_sheet.png)
-import { chromium } from 'playwright';
+import { appBrowser } from '../tests/browser-util.mjs';
 import path from 'path'; import { fileURLToPath } from 'url';
 const here = path.dirname(fileURLToPath(import.meta.url)), G = path.join(here, '..', 'build', 'gfx'); mkdirSync(G, { recursive: true });
-const target = 'file://' + path.resolve(process.argv[2] || process.env.APP_HTML || path.join(here, '..', 'build', 'work', 'lgtest', 'index.html'));
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
+const target = 'file://' + path.resolve(process.argv[2] || process.env.APP_HTML || path.join(here, '..', 'build', 'web', 'index.html'));
+const b = await appBrowser();
 const errs = [];
 async function page(port, cfg = '{"seen":"9.99","mute":true}') {
   const ctx = await b.newContext({ viewport: port ? { width: 412, height: 915 } : { width: 915, height: 412 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });

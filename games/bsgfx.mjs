@@ -1,10 +1,10 @@
-import { existsSync as require_exists } from 'node:fs';
 // Bellenschieter screenshots -> scratchpad/gfx/bs_*.png + contact sheet bs_sheet.png   (node bsgfx.mjs [index.html])
-import { chromium, devices } from 'playwright';
+import { devices } from 'playwright';
+import { appBrowser } from '../tests/browser-util.mjs';
 import path from 'path'; import { fileURLToPath } from 'url'; import { execSync } from 'child_process';
 const here = path.dirname(fileURLToPath(import.meta.url)), OUT = path.join(here, '..', 'gfx');
-const target = 'file://' + path.resolve(process.argv[2] || path.join(here, '..', 'bstest', 'index.html'));
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (require_exists('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
+const target = 'file://' + path.resolve(process.argv[2] || process.env.APP_HTML || path.join(here, '..', 'build', 'web', 'index.html'));
+const b = await appBrowser();
 const errs = [], shots = [];
 async function page(dev, cfg) {
   const p = await (await b.newContext({ ...devices[dev] })).newPage();

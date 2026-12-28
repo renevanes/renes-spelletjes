@@ -1,12 +1,12 @@
-import { existsSync as require_exists } from 'node:fs';
 // Blokval test: node bv1.mjs [path-to-index.html]
-import { chromium, devices } from 'playwright';
+import { devices } from 'playwright';
+import { appBrowser } from '../tests/browser-util.mjs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(here, '..', 'gfx');
 const target = process.argv[2] ? 'file://' + path.resolve(process.argv[2]) : 'file://' + (process.env.APP_HTML || new URL('../build/web/index.html', import.meta.url).pathname);
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (require_exists('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
+const b = await appBrowser();
 const errs = [], res = [];
 const ok = (name, cond, extra = '') => { res.push(`${cond ? 'PASS' : 'FAIL'} ${name} ${extra}`); };
 async function page(opts = {}) {
@@ -191,4 +191,4 @@ await p.close();
 } catch (e) { res.push('FAIL exception ' + e.message.split('\n')[0]); }
 console.log(res.join('\n'));
 console.log('errors:', errs.length ? errs : 'none');
-await b.close();
+await b.close(); process.exitCode = errs.length ? 1 : 0;

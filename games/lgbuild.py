@@ -1,5 +1,6 @@
-import json, os
-# Builds lg.js (the complete Logigram module) from lgsrc/ and the package lg.json for addgame.py.
+import os
+import pakket
+# Builds the package of Logigram (lg) from lgsrc/. Install with: python3 games/pakket.py install lg
 #   lgsrc/data.js    theme sets: names, categories with Dutch phrase templates, ordered categories (ages, times, ...)
 #   lgsrc/core.js    puzzle model, logical solver (no guessing), generator, clue sentences, hints, marks     } also run in Node
 #   lgsrc/ui.js      the grid on a canvas (pan, pinch-zoom), clue list, summary, hints, timer, save/resume      (lgsrc/load.mjs)
@@ -16,7 +17,6 @@ const Logigram = (() => {
 ''' + ''.join(src(f) + '\n' for f in ['data.js', 'core.js', 'ui.js']) + '''})();
 $('#tileLg').addEventListener('click', () => Logigram.enter());
 ''')
-open('lg.js', 'w', encoding='utf-8').write(js)
 
 # ---------- menu icon (512x512): a paper logic grid with ✓ and ✗, and a magnifying glass ----------
 X0, Y0, CS = 150, 168, 44          # grid origin and cell size: blocks of 3x3, staircase of three blocks
@@ -109,5 +109,4 @@ g = {
  'sfx': sfx,
  'icon': icon,
 }
-json.dump(g, open('lg.json', 'w', encoding='utf-8'), ensure_ascii=False)
-print('ok js', len(js), 'json', os.path.getsize('lg.json'))
+pakket.schrijf(g)

@@ -1,5 +1,6 @@
-import json, os, subprocess, sys
-# Builds wb.js (the complete Woordbord module) from wbsrc/ + the packed word list, and the package wb.json for addgame.py
+import os, subprocess, sys
+import pakket
+# Builds the package of Woordbord (wb) from wbsrc/ + the packed word list. Install with: python3 games/pakket.py install wb
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 if not os.path.exists('wbdict.b64'):
     subprocess.check_call([sys.executable, 'wbwords.py'])
@@ -18,7 +19,6 @@ const Woordbord = (() => {
 ''' + src('core.js') + '\n' + src('ui.js') + '''})();
 $('#tileWb').addEventListener('click', () => Woordbord.enter());
 ''')
-open('wb.js', 'w').write(js)
 
 # ---------- vector icon (512x512): a corner of the board with letter tiles ----------
 def tile(x, y, L, v, rot=0, s=1):
@@ -152,20 +152,20 @@ g = {
 .wb-pl .nm{display:flex;flex-direction:column;min-width:0;line-height:1.1}
 .wb-pl small{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wb-pl b{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
-.wb-pl.on{border-color:#e9b949;background:rgba(233,185,73,.13)}
+.wb-pl.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.13)}
 .wb-pl.think .av{animation:wbBob .9s ease-in-out infinite}
 @keyframes wbBob{50%{transform:translateY(-3px) rotate(-8deg)}}
 .wb-bag{display:flex;flex-direction:column;align-items:center;line-height:1.05;min-width:38px}
 .wb-bag b{font-size:16px;font-variant-numeric:tabular-nums}.wb-bag small{font-size:10px;color:var(--muted);white-space:nowrap}
 #wbMain{flex:1;display:flex;flex-direction:column;min-height:0;padding:2px 6px 8px;gap:6px;position:relative}
 #wbStatus{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;color:#c5d0d6;padding:2px 6px;min-height:22px;white-space:nowrap}
-#wbStatus .ls{overflow:hidden;text-overflow:ellipsis;min-width:0}#wbStatus .ls b{color:#fff;letter-spacing:.03em}#wbStatus em{color:#ffd877;font-style:normal;font-weight:800}#wbStatus .tr{color:#e9b949;font-weight:700}
+#wbStatus .ls{overflow:hidden;text-overflow:ellipsis;min-width:0}#wbStatus .ls b{color:#fff;letter-spacing:.03em}#wbStatus em{color:#ffd877;font-style:normal;font-weight:800}#wbStatus .tr{color:var(--accent);font-weight:700}
 .wb-dots::after{content:'';display:inline-block;width:1.2em;text-align:left;animation:wbDots 1.2s steps(4) infinite}
 @keyframes wbDots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
 #wbStage{flex:0 0 auto;min-height:0;display:flex;align-items:center;justify-content:center}
 #wbLog{flex:1;min-height:0;overflow:hidden;padding:2px 8px;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
 #wbLog ul{list-style:none;margin:0;padding:0}#wbLog li{display:flex;align-items:center;gap:8px;padding:4px 2px;font-size:13px;color:#c5d0d6;border-bottom:1px solid rgba(255,255,255,.05)}
-#wbLog li i{width:8px;height:8px;border-radius:50%;flex:0 0 8px;background:#e9b949}#wbLog li.p1 i{background:#6fb3e0}#wbLog li span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em}#wbLog li span b{color:#fff;font-weight:700;letter-spacing:0;margin-right:3px}
+#wbLog li i{width:8px;height:8px;border-radius:50%;flex:0 0 8px;background:var(--accent)}#wbLog li.p1 i{background:#6fb3e0}#wbLog li span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em}#wbLog li span b{color:#fff;font-weight:700;letter-spacing:0;margin-right:3px}
 #wbLog li>em{font-style:normal;font-weight:800;color:#ffd877;font-variant-numeric:tabular-nums}#wbLog .bg{font-style:normal;color:#ff9a6a;font-size:11px;font-weight:800}#wbLog p{margin:6px 4px;font-size:13px;color:var(--muted);line-height:1.45;text-align:center}
 #wbBoardWrap{position:relative;overflow:hidden;border-radius:12px;touch-action:none;box-shadow:0 14px 34px rgba(0,0,0,.55),0 0 0 1px rgba(0,0,0,.4)}
 #wbBoard{position:absolute;left:0;top:0;transform-origin:0 0;border-radius:12px;background:linear-gradient(135deg,#8a5a30 0%,#5e3a1c 38%,#7a4e2a 62%,#4a2c16 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -2px 0 rgba(0,0,0,.35)}
@@ -183,7 +183,7 @@ g = {
 @keyframes wbBadW{0%,60%{opacity:1}100%{opacity:0}}
 .wb-t{position:absolute;inset:4%;z-index:1;border-radius:15%;display:flex;align-items:center;justify-content:center;color:#3b2814;
   background:linear-gradient(165deg,#fffbf2 0%,#f7e9c9 52%,#ebd3a1 100%);box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 rgba(150,105,45,.42),0 1px 1.5px rgba(0,0,0,.55)}
-.wb-t span{font-weight:800;font-size:calc(var(--cs) * .6);line-height:1;margin:-8% 6% 0 0;font-family:system-ui,Roboto,"Segoe UI",sans-serif}
+.wb-t span{font-weight:800;font-size:calc(var(--cs) * .6);line-height:1;margin:-8% 6% 0 0;font-family:"Games Iconen",system-ui,Roboto,"Segoe UI",sans-serif}
 .wb-t sub{position:absolute;right:9%;bottom:6%;font-size:calc(var(--cs) * .25);font-weight:700;line-height:1;color:#7a5a32}
 .wb-t.bl span{color:#b4513a;margin-right:0}
 .wb-t.last{background:linear-gradient(165deg,#fff4c9 0%,#ffe08e 55%,#f0c35a 100%)}
@@ -214,14 +214,14 @@ g = {
 #wbActs button b{font-size:18px;line-height:1.2;font-weight:600}#wbActs button small{font-size:11px;color:var(--muted)}
 #wbActs button:active{background:rgba(255,255,255,.16)}
 #wbActs button:disabled{opacity:.38}
-#wbActs #wbPlay{background:rgba(233,185,73,.32);color:#2b2100;flex-direction:row;gap:6px}
-#wbActs #wbPlay b{font-size:17px;font-weight:800;color:#fff3cf}#wbActs #wbPlay small{font-size:15px;font-weight:900;color:#2b2100}
-#wbActs #wbPlay.ready{background:linear-gradient(180deg,#f3c95a,#dca634);box-shadow:0 3px 0 #9a6e14}#wbActs #wbPlay.ready b{color:#2b2100}
+#wbActs #wbPlay{background:rgba(var(--accent-rgb),.32);color:var(--on-accent);flex-direction:row;gap:6px}
+#wbActs #wbPlay b{font-size:17px;font-weight:800;color:#fff3cf}#wbActs #wbPlay small{font-size:15px;font-weight:900;color:var(--on-accent)}
+#wbActs #wbPlay.ready{background:var(--accent)}#wbActs #wbPlay.ready b{color:var(--on-accent)}
 #wbCover{position:absolute;inset:0;z-index:40;background:linear-gradient(#26333d,#11181d);display:none;align-items:center;justify-content:center;text-align:center;padding:24px}
 #wbCover.show{display:flex}#wbCover h3{font-size:22px;margin:8px 0}#wbCover p{color:var(--muted);margin:0 0 18px;line-height:1.5}#wbCover p b{color:#fff}#wbCover p em{color:#ffd877;font-style:normal;font-weight:800}
 #wbLoad{position:absolute;inset:0;z-index:30;display:none;align-items:center;justify-content:center;background:rgba(14,20,24,.6);text-align:center}
 #wbLoad.show{display:flex}#wbLoad b{display:block;margin-top:12px;font-size:16px}
-.wb-spin{width:42px;height:42px;margin:0 auto;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:#e9b949;animation:wbSpin .8s linear infinite}
+.wb-spin{width:42px;height:42px;margin:0 auto;border-radius:50%;border:4px solid rgba(255,255,255,.18);border-top-color:var(--accent);animation:wbSpin .8s linear infinite}
 @keyframes wbSpin{to{transform:rotate(360deg)}}
 #wbToast{position:absolute;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));z-index:35;transform:translate(-50%,12px);opacity:0;pointer-events:none;background:rgba(20,28,34,.94);color:#fff;padding:10px 16px;border-radius:14px;font-size:14.5px;line-height:1.35;max-width:88%;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.45);transition:opacity .2s,transform .2s;border:1px solid rgba(255,255,255,.1)}
 #wbToast.show{opacity:1;transform:translate(-50%,0)}#wbToast.err{background:rgba(120,30,24,.95);border-color:rgba(255,120,100,.4)}#wbToast b{letter-spacing:.04em}
@@ -238,7 +238,7 @@ g = {
 #wbBlankGrid button:active{transform:scale(.92)}
 #wbHistList{list-style:none;margin:0;padding:0}
 #wbHistList li{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid rgba(255,255,255,.07);font-size:14.5px}
-#wbHistList li i{width:10px;height:10px;border-radius:50%;flex:0 0 10px;background:#e9b949}#wbHistList li.p1 i{background:#6fb3e0}
+#wbHistList li i{width:10px;height:10px;border-radius:50%;flex:0 0 10px;background:var(--accent)}#wbHistList li.p1 i{background:#6fb3e0}
 #wbHistList li span{flex:1;min-width:0;letter-spacing:.02em}#wbHistList li span b{font-weight:700;letter-spacing:0;margin-right:4px}
 #wbHistList li>em{font-style:normal;font-weight:800;color:#ffd877;font-variant-numeric:tabular-nums}#wbHistList .bg{font-style:normal;color:#ff9a6a;font-size:12px;font-weight:800}
 #wbHistList li.none{color:var(--muted);justify-content:center}
@@ -269,5 +269,4 @@ g = {
  'sfx': sfx,
  'icon': icon,
 }
-json.dump(g, open('wb.json', 'w'), ensure_ascii=False)
-print('ok js', len(js), 'json', os.path.getsize('wb.json'))
+pakket.schrijf(g)

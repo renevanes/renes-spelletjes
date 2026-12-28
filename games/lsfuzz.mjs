@@ -1,15 +1,15 @@
-import { existsSync as require_exists } from 'node:fs';
 // Kleurbuisjes undo / restore fuzz test: node lsfuzz.mjs [path-to-index.html] [actions-per-level]
 // Random taps (often while pours are still animating) mixed with Terug, Extra buisje, Tip, Opnieuw and reload + resume.
 // After every action: all scheduled times finite; at regular checkpoints (when the animations had time to finish):
 // picture == rules state, timeline empty, render loop stopped, and the game still accepts a move.
-import { chromium, devices } from 'playwright';
+import { devices } from 'playwright';
+import { appBrowser } from '../tests/browser-util.mjs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 const here = path.dirname(fileURLToPath(import.meta.url));
-const target = 'file://' + path.resolve(process.argv[2] || path.join(here, '..', 'lstest', 'index.html'));
+const target = 'file://' + path.resolve(process.argv[2] || process.env.APP_HTML || path.join(here, '..', 'build', 'web', 'index.html'));
 const PER = +(process.argv[3] || 45);
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (require_exists('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
+const b = await appBrowser();
 const ctx = await b.newContext({ ...devices['Pixel 7'] });
 const p = await ctx.newPage();
 const errs = []; p.on('pageerror', e => errs.push(e.stack || e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
@@ -102,4 +102,4 @@ for (const lv of LEVELS) {
 console.log(JSON.stringify({ actions, checks, taps, midTaps, undos, tubes, hints, restarts, reloads, wins, stucks, issues: issues.length }));
 console.log('errors', errs.slice(0, 5));
 console.log(!issues.length && !errs.length ? 'FUZZ PASS' : 'FUZZ FAIL');
-await b.close();
+await b.close(); process.exitCode = issues.length || errs.length ? 1 : 0;

@@ -1,14 +1,13 @@
-import { existsSync } from 'node:fs';
 // Woordzoeker fuzz test: random swipes, taps and button presses with real touch input; after every round the view must agree
 // with the rules state, the clock and animation times must be finite, and nothing may throw.
 //   node games/wzfuzz.mjs [path-to-index.html]   (ROUNDS=n, SEED=n)
-import { chromium } from 'playwright';
+import { appBrowser } from '../tests/browser-util.mjs';
 import path from 'path'; import { fileURLToPath } from 'url';
 const here = path.dirname(fileURLToPath(import.meta.url));
-const target = 'file://' + path.resolve(process.argv[2] || process.env.APP_HTML || path.join(here, '..', 'build', 'work', 'wztest', 'index.html'));
+const target = 'file://' + path.resolve(process.argv[2] || process.env.APP_HTML || path.join(here, '..', 'build', 'web', 'index.html'));
 const ROUNDS = +(process.env.ROUNDS || 80);
 let seed = +(process.env.SEED || 20261116); const R = () => { seed = (seed * 1103515245 + 12345) >>> 0; return seed / 4294967296; }, pick = a => a[Math.floor(R() * a.length)];
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
+const b = await appBrowser();
 const ctx = await b.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }), p = await ctx.newPage();
 const errs = []; p.on('pageerror', e => errs.push(e.stack || e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
 await p.addInitScript(() => { if (!localStorage.getItem('wz.test.init')) { localStorage.clear(); localStorage.setItem('app.cfg', '{"seen":"9.99","mute":true}'); localStorage.setItem('wz.test.init', '1'); } });

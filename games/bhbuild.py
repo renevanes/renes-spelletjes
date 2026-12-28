@@ -1,5 +1,6 @@
 import json, os
-# Builds bh.js (the complete Bushalte module) from bhsrc/ (+ bhsrc/levels.json from bhgen.mjs) and the package bh.json for addgame.py
+import pakket
+# Builds the package of Bushalte (bh) from bhsrc/ (+ bhsrc/levels.json from bhgen.mjs). Install with: python3 games/pakket.py install bh
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 src = lambda f: open('bhsrc/' + f).read()
 levels = json.load(open('bhsrc/levels.json'))
@@ -14,7 +15,6 @@ const Bushalte = (() => {
 ''' + src('core.js') + '\n' + src('art.js') + '\n' + src('ui.js') + '''})();
 $('#tileBh').addEventListener('click', () => Bushalte.enter());
 ''')
-open('bh.js', 'w').write(js)
 
 # ---------- vector menu icon (512x512): a friendly yellow bus at its stop ----------
 icon_body = (
@@ -109,18 +109,16 @@ css = '''#bh{background:#2b6e4a}
 .bh-boom{border-radius:6px;background:repeating-linear-gradient(90deg,#e23b2e 0 14%,#fff 14% 28%);box-shadow:0 2px 3px rgba(0,0,0,.35),inset 0 0 0 1px rgba(0,0,0,.25);transform-origin:0 50%;transition:transform .6s cubic-bezier(.3,1.4,.5,1);z-index:30}
 .bh-lbc{border-radius:50%;background:#2b3038;border:2px solid #ffd34d;box-sizing:border-box;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;font-weight:800;z-index:2;transition:opacity .5s}
 .bh-lbc small{font-size:.36em;color:#ffd34d;margin-top:1px;font-weight:700;letter-spacing:-.02em}.bh-lbc.open{opacity:0}
-.bh-glow{border-radius:50%;background:radial-gradient(closest-side,rgba(255,240,150,.85),rgba(255,240,150,.5) 60%,rgba(255,240,150,0));z-index:100}
-.bh-more{position:absolute;left:0;top:0;background:rgba(30,40,55,.88);color:#fff;font-weight:800;font-size:13px;line-height:1;padding:5px 9px;border-radius:99px;z-index:850;box-shadow:0 2px 5px rgba(0,0,0,.3)}
 #bh.intro #bhStage>canvas,#bh.intro #bhBgImg,#bh.intro #bhWorld{animation:bhIn .45s ease-out}
 @keyframes bhIn{from{opacity:.25;transform:scale(1.03)}to{opacity:1;transform:none}}
 #bh.crane #bhCv{cursor:crosshair}
 #bhTools{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px 10px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,#1d5a78,#164a63)}
 #bhTools button{position:relative;background:rgba(255,255,255,.12);border-radius:16px;color:#fff;padding:7px 0 5px;display:flex;flex-direction:column;align-items:center;gap:1px;-webkit-tap-highlight-color:transparent;touch-action:manipulation;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 2px 0 rgba(0,0,0,.25)}
 #bhTools button:active{transform:translateY(1px);background:rgba(255,255,255,.2)}
-#bhTools button.on{background:#ffcf3a;color:#2b2100;box-shadow:0 0 0 3px rgba(255,220,90,.5)}
+#bhTools button.on{background:var(--accent);color:var(--on-accent);box-shadow:0 0 0 3px rgba(var(--accent-rgb),.5)}
 #bhTools button b{font-size:22px;line-height:1.15;font-weight:600}#bhTools button small{font-size:11.5px;color:rgba(255,255,255,.82)}
-#bhTools button.on small{color:#2b2100}
-#bhTools button i{position:absolute;top:-5px;right:4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#ffcf3a;color:#2b2100;font-style:normal;font-weight:800;font-size:12px;line-height:20px;box-shadow:0 1px 3px rgba(0,0,0,.35)}
+#bhTools button.on small{color:var(--on-accent)}
+#bhTools button i{position:absolute;top:-5px;right:4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--accent);color:var(--on-accent);font-style:normal;font-weight:800;font-size:12px;line-height:20px;box-shadow:0 1px 3px rgba(0,0,0,.35)}
 #bhTools button i.buy{background:#fff;color:#7a5600;font-size:10.5px}
 html.big-text #bhTools button small{font-size:13px}html.big-text #bhTools button b{font-size:25px}
 #bh.land #bhMain{flex-direction:row}
@@ -143,7 +141,7 @@ html.big-text #bhTip{font-size:16.5px}
 #bhStartModal .sheet,#bhEndModal .sheet,#bhLoseEndModal .sheet{background:linear-gradient(180deg,#235f7d,#173f55)}
 #bhStartModal .sticky-actions{background:#173f55}
 .bh-levels{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:10px 0 12px}
-.bh-levels button{position:relative;aspect-ratio:1/1.12;border-radius:12px;padding:0;background:linear-gradient(160deg,#ffd75a,#f2a516 75%,#e08e0a);box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(120,60,0,.18),0 3px 0 #9a5a00;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#3a2200;-webkit-tap-highlight-color:transparent}
+.bh-levels button{position:relative;aspect-ratio:1/1.12;border-radius:12px;padding:0;background:var(--accent);box-shadow:inset 0 2px 0 rgba(255,255,255,.45),inset 0 -3px 0 rgba(120,60,0,.18),0 3px 0 #9a5a00;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#3a2200;-webkit-tap-highlight-color:transparent}
 .bh-levels button:active{transform:translateY(2px);box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 1px 0 #9a5a00}
 .bh-levels button b{font-size:17px;font-weight:900;line-height:1.1}
 .bh-levels button span{font-size:10px;letter-spacing:-1px;line-height:1}.bh-levels button i{font-style:normal;color:rgba(90,45,0,.3)}.bh-levels button i.on{color:#fff;text-shadow:0 0 4px rgba(255,255,255,.8),0 1px 0 rgba(140,70,0,.7)}
@@ -155,24 +153,24 @@ html.big-text #bhTip{font-size:16.5px}
 #bhDaily{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:10px 12px;border-radius:16px;margin:4px 0 10px;background:linear-gradient(115deg,rgba(98,208,255,.32),rgba(98,208,255,.1));border:1px solid rgba(140,220,255,.55);color:var(--ink)}
 #bhDaily .bh-dico{font-size:30px;line-height:1}
 #bhDaily .bh-dtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}#bhDaily b{font-size:16px}#bhDaily small{color:var(--muted);font-size:12.5px}
-#bhDaily em{font-style:normal;font-weight:800;background:var(--accent);color:#2b2100;border-radius:99px;padding:6px 11px;font-size:14px;white-space:nowrap}
+#bhDaily em{font-style:normal;font-weight:800;background:var(--accent);color:var(--on-accent);border-radius:99px;padding:6px 11px;font-size:14px;white-space:nowrap}
 #bhDaily.lock{opacity:.55}#bhDaily.lock em{background:rgba(255,255,255,.14);color:var(--ink)}
-#bhDaily.done em{background:rgba(255,255,255,.14);color:#ffe27a}
+#bhDaily.done em{background:rgba(255,255,255,.14);color:var(--accent)}
 #bhShop{display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:6px;align-items:stretch;margin:0 0 12px}
 .bh-purse{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 8px;border-radius:14px;background:rgba(255,207,58,.16);border:1px solid rgba(255,207,58,.5);font-size:15px}
 .bh-purse b{font-size:19px;line-height:1.1}.bh-purse small{color:var(--muted);font-size:11px}
 #bhShop button{display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 2px;border-radius:14px;background:rgba(0,0,0,.22);color:var(--ink);min-width:0}
 #bhShop button b{font-size:20px;line-height:1.2}#bhShop button span{font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-#bhShop button small{font-size:11px;color:var(--muted)}#bhShop button em{font-style:normal;font-size:10.5px;color:#ffe27a;white-space:nowrap}
+#bhShop button small{font-size:11px;color:var(--muted)}#bhShop button em{font-style:normal;font-size:10.5px;color:var(--accent);white-space:nowrap}
 #bhShop button.no{animation:bhNo .4s}
 @keyframes bhNo{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .bh-stars{display:flex;justify-content:center;align-items:flex-end;gap:4px;margin:-4px 0 8px;min-height:62px}
-.bh-stars span{font-size:46px;color:rgba(255,255,255,.16);line-height:1}
+.bh-stars span{font-size:46px;color:rgba(255,255,255,.26);line-height:1}
 .bh-stars span:nth-child(2){font-size:60px;margin-bottom:8px}
-.bh-stars span.on{color:#ffd84a;text-shadow:0 0 16px rgba(255,200,40,.7),0 3px 0 #b8780a;animation:bhStar .55s cubic-bezier(.3,1.7,.5,1) both}
+.bh-stars span.on{color:var(--goud);animation:bhStar .55s cubic-bezier(.3,1.7,.5,1) both}
 @keyframes bhStar{0%{transform:scale(0) rotate(-40deg);opacity:0}100%{transform:scale(1);opacity:1}}
 #bhEndText{margin:4px 0 16px;line-height:1.55}#bhEndText b{color:var(--ink)}#bhEndText small{color:var(--muted)}
-.bh-coin{display:inline-block;margin-top:6px;background:rgba(255,207,58,.2);border:1px solid rgba(255,207,58,.55);border-radius:99px;padding:2px 12px;font-weight:800;color:#ffe27a}
+.bh-coin{display:inline-block;margin-top:6px;background:rgba(var(--accent-rgb),.2);border:1px solid rgba(var(--accent-rgb),.55);border-radius:99px;padding:2px 12px;font-weight:800;color:var(--accent)}
 #bhEndModal .row .btn,#bhLoseEndModal .row .btn{padding:14px 6px;white-space:nowrap;font-size:15px}
 #bhLoseEndModal .bh-lrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
 #bhLoseEndModal .bh-lrow .btn{font-size:14.5px;padding:12px 4px}
@@ -263,5 +261,4 @@ g = {
  'sfx': sfx,
  'icon': icon,
 }
-json.dump(g, open('bh.json', 'w'), ensure_ascii=False)
-print('ok js', len(js), 'json', os.path.getsize('bh.json'))
+pakket.schrijf(g)

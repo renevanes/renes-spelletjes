@@ -1,10 +1,10 @@
-import json, os
-# Builds wz.js (the complete Woordzoeker module) from wzsrc/ and the package wz.json for addgame.py.
+import os
+import pakket
+# Builds the package of Woordzoeker (wz) from wzsrc/. Install with: python3 games/pakket.py install wz
 #   wzsrc/words.js   the themes: curated, family-friendly Dutch word lists          } these two also run in Node
 #   wzsrc/core.js    the seeded puzzle generator, checks, selection helpers         } (wzsrc/load.mjs, games/wzcore.test.mjs)
 #   wzsrc/ui.js      screen, drawing, drag/tap input, hints, geheim woord, clock, save/resume, start/end dialogs
 #   wzsrc/style.css, screen.html, modals.html, release-note.md
-# Usage: python3 games/wzbuild.py   (then install into a test copy: see games/rebuild_wz.sh)
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 src = lambda f: open('wzsrc/' + f, encoding='utf-8').read()
 body = ''.join(src(f) + '\n' for f in ['words.js', 'core.js', 'ui.js'])
@@ -17,7 +17,6 @@ const Woordzoeker = (() => {
 ''' + body + '''})();
 $('#tileWz').addEventListener('click', () => Woordzoeker.enter());
 ''')
-open('wz.js', 'w', encoding='utf-8').write(js)
 
 # ---------- menu icon (512x512): a sheet of letters with two found words and a magnifying glass ----------
 GRID = ['ZOEK', 'AWIT', 'POES', 'RDLM']
@@ -100,5 +99,4 @@ g = {
  'sfx': sfx,
  'icon': icon,
 }
-json.dump(g, open('wz.json', 'w', encoding='utf-8'), ensure_ascii=False)
-print('ok js', len(js), 'json', os.path.getsize('wz.json'))
+pakket.schrijf(g)

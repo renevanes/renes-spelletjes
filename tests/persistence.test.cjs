@@ -212,11 +212,6 @@ test("restoring an older backup keeps progress of games it did not contain", () 
   P.restore(s, full.data, P.validateBackup(JSON.stringify(full), "1.121").games);
   assert.deepEqual(s.data, { "app.cfg": "{}" });
 });
-test("the copy in index.html equals tools/lib/persistence.js", () => {
-  const fs = require("node:fs"), path = require("node:path"), root = path.join(__dirname, "..");
-  const html = fs.readFileSync(path.join(root, "app/src/main/assets/index.html"), "utf8");
-  assert.ok(html.includes(fs.readFileSync(path.join(root, "tools/lib/persistence.js"), "utf8")));
-});
 test("shared colorblind settings preserve each profile’s other preferences", () => {
   const s = new Storage({
       "app.profiles": '[{"id":"p0"},{"id":"pabc"}]',

@@ -224,10 +224,6 @@
     if (tapAt) { tapLat.push(performance.now() - tapAt); if (tapLat.length > 80) tapLat.shift(); tapAt = 0; }
     if (busy(t)) requestDraw(); else lastT = 0;
   }
-  function setW(x, y, rot = 0, sc = 1) {                       // world -> device transform at (x, y)
-    const cs = Math.cos(rot) * sc * K, sn = Math.sin(rot) * sc * K;
-    ctx.setTransform(cs, sn, -sn, cs, (LY.ox + x * LY.c) * dpr, (LY.oy + y * LY.c) * dpr);
-  }
   function poseOf(id, t) {                                       // [x, y, rot (sprite), scale, z]
     const v = S.V[id], R = VIS[id];
     if (R.m === 'lot') {
@@ -631,7 +627,7 @@
     const un = unlocked();
     $('#bhLevels').innerHTML = LV.map((_, i) => {
       const n = i + 1, st = stats.stars[n] || 0, lock = n > un;
-      return `<button data-n="${n}" class="${lock ? 'lock' : ''}${n === un && !st ? ' next' : ''}"${lock ? ' aria-disabled="true"' : ''}>${lock ? '<b>🔒</b>' : `<b>${n}</b><span>${[1, 2, 3].map(k => `<i class="${k <= st ? 'on' : ''}">★</i>`).join('')}</span>`}</button>`;
+      return `<button data-n="${n}" class="${lock ? 'lock' : ''}${n === un && !st ? ' next' : ''}"${lock ? ' aria-disabled="true"' : ''}>${lock ? `<b class="lk">${n}</b>` : `<b>${n}</b><span>${[1, 2, 3].map(k => `<i class="${k <= st ? 'on' : ''}">★</i>`).join('')}</span>`}</button>`;
     }).join('');
     const d = dayStr(), dn = new Date().toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' }), done = stats.daily[d];
     const dlock = !dailyOpen();

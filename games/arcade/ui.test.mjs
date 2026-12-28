@@ -1,7 +1,7 @@
 // Browser test of the arcade games with real touches: node games/arcade/ui.test.mjs [pn|bk|sw]   (APP_HTML or build/web/index.html)
-import { existsSync } from 'node:fs'; import { chromium } from 'playwright';
+import { appBrowser } from '../../tests/browser-util.mjs';
 const target = 'file://' + (process.env.APP_HTML || new URL('../../build/web/index.html', import.meta.url).pathname), ids = process.argv[2] ? [process.argv[2]] : ['pn', 'bk', 'sw'];
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) }); const errs = []; let bad = 0;
+const b = await appBrowser(); const errs = []; let bad = 0;
 const ok = (n, c, x = '') => { console.log(`${c ? 'PASS' : 'FAIL'} ${n} ${x}`); if (!c) bad++; };
 async function game(id) {
   const ctx = await b.newContext({ viewport: { width: 412, height: 860 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }), p = await ctx.newPage(), cdp = await ctx.newCDPSession(p); p.on('pageerror', e => errs.push(id + ' ' + e.stack)); p.on('console', m => m.type() === 'error' && errs.push(m.text()));

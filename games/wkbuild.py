@@ -1,5 +1,6 @@
-import json, os
-# Builds wk.js (the complete "Woef tegen Karel" module) from wksrc/ and the package wk.json for addgame.py.
+import os
+import pakket
+# Builds the package of "Woef tegen Karel" (wk) from wksrc/. Install with: python3 games/pakket.py install wk
 #   wksrc/levels.js  worlds, items and the 16 machine rooms (their puzzle logic)    } these two also run in Node
 #   wksrc/core.js    deterministic room logic: walking, ladders, items, hazards     } (wksrc/load.mjs: tests and the solver)
 #   wksrc/art.js     everything on the canvas: Woef, Karel, the machines, the rooms, particles
@@ -17,7 +18,6 @@ const WoefKarel = (() => {
 ''' + body + '''})();
 $('#tileWk').addEventListener('click', () => WoefKarel.enter());
 ''')
-open('wk.js', 'w', encoding='utf-8').write(js)
 n_levels = src('levels.js').count(", mk: '")
 
 # ---------- menu icon (512x512): Woef, brave and happy, with a bolt, a spring and a gear flying off a machine ----------
@@ -160,5 +160,4 @@ g = {
  'sfx': sfx,
  'icon': icon,
 }
-json.dump(g, open('wk.json', 'w', encoding='utf-8'), ensure_ascii=False)
-print('ok js', len(js), 'json', os.path.getsize('wk.json'), 'levels', n_levels)
+pakket.schrijf(g)

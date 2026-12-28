@@ -1,6 +1,5 @@
-import { existsSync as require_exists } from 'node:fs';
-import { chromium } from 'playwright';
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (require_exists('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
+import { appBrowser } from '../tests/browser-util.mjs';
+const b = await appBrowser();
 const p = await b.newPage({ viewport: { width: 1100, height: 560 } });
 await p.addInitScript(() => localStorage.setItem('app.cfg', '{"seen":"9.99"}'));
 await p.goto('file://' + process.argv[2]); await p.waitForTimeout(300);

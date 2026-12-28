@@ -1,13 +1,13 @@
-import { existsSync as require_exists } from 'node:fs';
-// Mahjong test: node mj1.mjs [path-to-index.html]   (default: ../mjtest/index.html)
-import { chromium, devices } from 'playwright';
+// Mahjong test: node mj1.mjs [path-to-index.html]   (default: APP_HTML or build/web/index.html)
+import { devices } from 'playwright';
+import { appBrowser } from '../tests/browser-util.mjs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(here, '..', 'gfx');
-const target = 'file://' + path.resolve(process.argv[2] || path.join(here, '..', 'mjtest', 'index.html'));
+const target = 'file://' + path.resolve(process.argv[2] || process.env.APP_HTML || path.join(here, '..', 'build', 'web', 'index.html'));
 const SEEDS = +(process.env.SEEDS || 5);
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (require_exists('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
+const b = await appBrowser();
 const errs = [], res = [];
 const ok = (name, cond, extra = '') => { res.push(`${cond ? 'PASS' : 'FAIL'} ${name} ${extra}`); console.log(`${cond ? 'PASS' : 'FAIL'} ${name} ${extra}`); };
 async function page(opts = {}, init) {
@@ -325,4 +325,4 @@ for (const audio of [false, true]) {
 ok('no console errors', errs.length === 0, errs.slice(0, 5).join(' | '));
 console.log('\n' + res.filter(r => r.startsWith('FAIL')).join('\n'));
 console.log(res.filter(r => r.startsWith('FAIL')).length ? 'SOME FAILED' : 'ALL PASS', `(${res.length} checks)`);
-await b.close();
+await b.close(); process.exitCode = res.some(r => r.startsWith('FAIL')) ? 1 : 0;

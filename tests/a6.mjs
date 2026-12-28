@@ -1,6 +1,6 @@
-import { existsSync as require_exists } from 'node:fs';
-import { chromium, devices } from 'playwright';
-const b = await chromium.launch({executablePath: process.env.PW_CHROMIUM || (require_exists('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined)});
+import { devices } from 'playwright';
+import { appBrowser } from './browser-util.mjs';
+const b = await appBrowser();
 const p = await (await b.newContext({...devices['Pixel 7']})).newPage();
 const errs=[]; p.on('pageerror',e=>errs.push(e.message));
 await p.goto('file://' + (process.env.APP_HTML || new URL('../build/web/index.html', import.meta.url).pathname));
@@ -20,4 +20,4 @@ for (const [name, cx, cy, press] of [['onder-links + speler drukt', 0, 1, true],
 }
 function __dummy(x){return x}
 console.log(errs);
-await b.close();
+await b.close(); process.exitCode = errs.length ? 1 : 0;

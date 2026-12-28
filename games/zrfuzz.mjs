@@ -1,14 +1,13 @@
-import { existsSync } from 'node:fs';
 // Zandrijk fuzz test: random real touches on the map (taps, double taps, drags, pinches), the build bar, the command
 // buttons, the minimap, the back button, pause, turning the phone, reloads and fast-forwarded play. Asserts: no errors,
 // no hang, all numbers finite, units never inside walls for long, the render loop stops in menus, the pause and results.
 //   node games/zrfuzz.mjs [path-to-index.html]   (ROUNDS=n, default 40)
-import { chromium } from 'playwright';
+import { appBrowser } from '../tests/browser-util.mjs';
 import path from 'path'; import { fileURLToPath } from 'url';
 const here = path.dirname(fileURLToPath(import.meta.url));
-const target = 'file://' + path.resolve(process.argv[2] || process.env.APP_HTML || path.join(here, '..', 'build', 'work', 'zrtest', 'index.html'));
+const target = 'file://' + path.resolve(process.argv[2] || process.env.APP_HTML || path.join(here, '..', 'build', 'web', 'index.html'));
 const ROUNDS = +(process.env.ROUNDS || 40);
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
+const b = await appBrowser();
 const ctx = await b.newContext({ viewport: { width: 915, height: 412 }, deviceScaleFactor: 1.5, isMobile: true, hasTouch: true });
 const p = await ctx.newPage(); const errs = [];
 p.on('pageerror', e => errs.push(e.stack || e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });

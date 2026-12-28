@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
-"""Build the original Wereldmacht package for games/addgame.py."""
+"""Builds the package of Wereldmacht (rk) from rksrc/. Install with: python3 games/pakket.py install rk"""
 import json
-import os
-import re
 from pathlib import Path
+import pakket
 ROOT=Path(__file__).resolve().parent
 src=ROOT/'rksrc'
 read=lambda name:(src/name).read_text()
@@ -46,23 +45,8 @@ package={
  'trophies':"    ['rk1','🌍','Wereldveroveraar','Win een spel Wereldmacht',S=>(S.rk.won||0)>=1],\n    ['rk2','🏆','Groot strateeg','Win vijf spellen Wereldmacht',S=>(S.rk.won||0)>=5],",
  'icon':icon,'track':track,'sfx':sfx,
 }
-# Keep only this game's marked blocks in sync when it is already installed.
-target=Path(os.environ.get('INDEX', ROOT.parent/'app/src/main/assets/index.html'))
-html=target.read_text() if target.exists() else ''
+# The markers around this game's blocks in index.html.
 for field, tag, is_html in [('css','CSS',False),('js','JS',False),('screenHtml','SCREEN',True),('modalHtml','MODALS',True)]:
-    start=f'<!-- RK_{tag}_BEGIN -->' if is_html else f'/* RK_{tag}_BEGIN */'
-    end=f'<!-- RK_{tag}_END -->' if is_html else f'/* RK_{tag}_END */'
-    content=package[field]
-    block=f'{start}\n{content.rstrip()}\n{end}\n'
-    if 'id="tileRk"' in html:
-        if start in html:
-            html=re.sub(re.escape(start)+r'.*?'+re.escape(end)+r'\n?',lambda _:block,html,count=1,flags=re.S)
-        else:
-            assert html.count(content)==1, f'Missing Wereldmacht block {field}'
-            html=html.replace(content,block,1)
-    package[field]=block
-if 'id="tileRk"' in html:
-    target.write_text(html)
-(ROOT/'rk.js').write_text(package['js'])
-(ROOT/'rk.json').write_text(json.dumps(package,ensure_ascii=False))
-print('Built Wereldmacht package')
+    mark=(lambda end: f'<!-- RK_{tag}_{end} -->') if is_html else (lambda end: f'/* RK_{tag}_{end} */')
+    package[field]=f"{mark('BEGIN')}\n{package[field].rstrip()}\n{mark('END')}\n"
+pakket.schrijf(package)

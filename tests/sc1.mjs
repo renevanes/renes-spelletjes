@@ -1,23 +1,30 @@
-import { existsSync as require_exists } from 'node:fs';
-import { chromium, devices } from 'playwright';
-const b = await chromium.launch({executablePath: process.env.PW_CHROMIUM || (require_exists('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined)});
-const p = await (await b.newContext({...devices['Pixel 7']})).newPage();
-const errs=[]; p.on('pageerror',e=>errs.push(e.message));
-await p.addInitScript(()=>{ window.__calls=[]; window.Android={ setShortcuts:j=>__calls.push(['set',JSON.parse(j).map(x=>x.id)]), canPinShortcut:()=>true, pinShortcut:(id,l,png)=>{__calls.push(['pin',id,l,png.length]); return true;}, setBarColor(){}, keepScreenOn(){}, vibrate(){} }; });
-await p.goto('file://' + (process.env.APP_HTML || new URL('../build/web/index.html', import.meta.url).pathname));
-await p.waitForTimeout(1200);
-// long-press Zeeslag tile
-const t = await p.locator('#tileZs').boundingBox();
-await p.mouse.move(t.x+40,t.y+30); await p.mouse.down(); await p.waitForTimeout(800); await p.mouse.up(); await p.waitForTimeout(300);
-console.log('modal open', await p.evaluate(()=>document.querySelector('#scModal').classList.contains('show')), 'current', await p.evaluate(()=>document.querySelector('.screen.active').id));
-await p.screenshot({path:'sc_modal.png'});
-await p.click('#scList button[data-pin="zs"]');
-await p.click('#scModal [data-close]');
-// simulate shortcut launch
-await p.evaluate(()=>openGame('rs')); await p.waitForTimeout(500);
-console.log('after openGame rs', await p.evaluate(()=>document.querySelector('.screen.active').id));
-await p.evaluate(()=>openGame('patience')); await p.waitForTimeout(500);
-console.log('after openGame patience', await p.evaluate(()=>document.querySelector('.screen.active').id));
-await p.waitForTimeout(1200);
-console.log(JSON.stringify(await p.evaluate(()=>__calls)), errs);
-await b.close();
+// Shortcuts on the home screen (Android bridge mocked): from the long-press menu of a game, from the list, and opening the app through one.
+import assert from 'node:assert/strict';
+import { appBrowser, appPage } from './browser-util.mjs';
+const b = await appBrowser();
+try {
+  const { context, errors } = await appPage(b);
+  await context.addInitScript(() => {
+    window.__calls = [];
+    window.Android = { setShortcuts: j => __calls.push(['set', JSON.parse(j).map(x => x.id)]), canPinShortcut: () => true, pinShortcut: (id, label, png) => { __calls.push(['pin', id, label, png.length]); return true; }, setBarColor() {}, keepScreenOn() {}, vibrate() {} };
+  });
+  const p = context.pages()[0]; await p.reload(); await p.waitForTimeout(1200);
+  const screen = () => p.evaluate(() => document.querySelector('.screen.active').id), pins = () => p.evaluate(() => __calls.filter(c => c[0] === 'pin'));
+  // long-press a game
+  await p.locator('#tileZs').scrollIntoViewIfNeeded();
+  const t = await p.locator('#tileZs').boundingBox();
+  await p.mouse.move(t.x + 40, t.y + 30); await p.mouse.down(); await p.waitForTimeout(800); await p.mouse.up(); await p.waitForTimeout(300);
+  assert.ok(await p.isVisible('#tileModal') && await screen() === 'menu', 'lang drukken opent het menu van het spel, niet het spel');
+  await p.click('#tilePin'); await p.waitForTimeout(200);
+  let made = await pins();
+  assert.deepEqual(made.map(c => c.slice(0, 3)), [['pin', 'zs', 'Zeeslag']]); assert.ok(made[0][3] > 1000, 'met pictogram');
+  // the list of all games
+  await p.click('#scBtn'); await p.click('#scList button[data-pin="lg"]');
+  assert.equal((await pins())[1][1], 'lg'); await p.click('#scModal [data-close]');
+  // opening through a shortcut; the games played last become the shortcuts of the app icon
+  for (const [id, scr] of [['rs', 'rs'], ['patience', 'patience']]) { await p.evaluate(i => openGame(i), id); await p.waitForTimeout(600); assert.equal(await screen(), scr); }
+  await p.waitForTimeout(1200);
+  assert.deepEqual((await p.evaluate(() => __calls.filter(c => c[0] === 'set').pop()[1])).slice(0, 2), ['patience', 'rs']);
+  assert.deepEqual(errors, []);
+  console.log('PASS snelkoppelingen');
+} finally { await b.close(); }

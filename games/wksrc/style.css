@@ -13,16 +13,16 @@
 #wkSide button:active{transform:translateY(2px) scale(.96)}
 #wkSide button b{font-size:24px}
 #wkSide button small{font-size:11px;font-weight:800;margin-top:3px}
-#wkHintBtn{background:linear-gradient(#ffd86a,#f0a020);color:#3a2400!important}
+#wkHintBtn{background:var(--accent);color:var(--on-accent)!important}
 #wkBark{background:linear-gradient(#ff8a6a,#e8453c)}
 #wkBark[hidden]{display:none!important}
 #wkInv{display:flex;gap:6px}
 #wkInv button{background:rgba(255,248,232,.92);border-color:#c98f52!important;position:relative}
 #wkInv button.empty{background:rgba(255,255,255,.12);border-style:dashed!important;border-color:rgba(255,255,255,.35)!important;box-shadow:none}
 #wkInv button img{width:44px;height:44px}
-#wkInv button.sel{background:#fff3a0;border-color:#ffd23a!important;transform:translateY(-3px);box-shadow:0 0 0 4px rgba(255,210,58,.55),0 4px 0 rgba(0,0,0,.3)}
+#wkInv button.sel{background:#fff3a0;border-color:var(--accent)!important;transform:translateY(-3px);box-shadow:0 0 0 4px rgba(var(--accent-rgb),.55),0 4px 0 rgba(0,0,0,.3)}
 #wkInv button.pulse{animation:wkPulse 1s ease-in-out infinite}
-@keyframes wkPulse{50%{box-shadow:0 0 0 7px rgba(255,210,58,.75)}}
+@keyframes wkPulse{50%{box-shadow:0 0 0 7px rgba(var(--accent-rgb),.75)}}
 /* landscape: the controls in a column on the right */
 #wk.land #wkPause{right:calc(10px + env(safe-area-inset-right));top:8px}
 #wk.land #wkStars{right:calc(60px + env(safe-area-inset-right));top:15px;padding:2px 6px}
@@ -49,9 +49,9 @@
   font-weight:800;font-size:15px;line-height:1.25;pointer-events:none;opacity:0;transform:translateY(-4px);transition:opacity .25s,transform .25s;border:3px solid #e9a65a}
 #wkMsg.show{opacity:1;transform:none}
 #wkMsg.k{border-color:#8a8aa0;background:rgba(240,238,255,.96)}
-#wkMsg.h{border-color:#ffd23a;background:rgba(255,250,220,.97)}
+#wkMsg.h{border-color:var(--accent);background:rgba(255,250,220,.97)}
 #wkMsg img{width:46px;height:46px;flex:none;border-radius:50%;background:rgba(0,0,0,.06)}
-#wkMsg .wk-bulb{width:46px;height:46px;flex:none;border-radius:50%;background:#ffd23a;display:flex;align-items:center;justify-content:center;font-size:26px}
+#wkMsg .wk-bulb{width:46px;height:46px;flex:none;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:26px}
 html.big-text #wkMsg{font-size:18px}
 html.big-text #wkSide button small{font-size:13px}
 html.big-text #wkTitle{font-size:15px}
@@ -73,7 +73,7 @@ html.big-text #wkTitle{font-size:15px}
 .wk-opts button{--c:#5a6a8a;background:var(--c);color:#fff;border-radius:16px;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;border:3px solid rgba(0,0,0,.15);box-shadow:0 3px 0 rgba(0,0,0,.25);text-shadow:0 1px 2px rgba(0,0,0,.4)}
 .wk-opts button b{font-size:28px;line-height:1}.wk-opts button small{font-size:11px;font-weight:800;margin-top:2px}
 .wk-opts.clock button{min-height:48px}.wk-opts.clock button b{font-size:20px}
-.wk-opts button.sel{outline:4px solid #ffd23a}
+.wk-opts button.sel{outline:4px solid var(--accent)}
 .wk-opts button:active{transform:translateY(2px)}
 html.big-text .wk-opts button small{font-size:13px}html.big-text #wkCu p{font-size:16px}
 /* the intro with Karel */
@@ -98,7 +98,7 @@ html.big-text .wk-bubble{font-size:18px}html.big-text .wk-tip{font-size:16px}
 .wk-x{width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.14);font-size:26px;flex:none;color:#fff}
 .wk-worlds{display:flex;gap:6px;margin:4px 0 8px;overflow-x:auto}
 .wk-worlds button{flex:1;padding:9px 8px;border-radius:14px;background:rgba(255,255,255,.1);font-weight:800;font-size:14px;white-space:nowrap;color:#fff}
-.wk-worlds button.on{background:#ffd23a;color:#3a2400}
+.wk-worlds button.on{background:var(--accent);color:var(--on-accent)}
 .wk-worlds button.lock{opacity:.6}
 #wkMapBox{flex:1;position:relative;border-radius:22px;background:radial-gradient(120% 90% at 30% 20%,var(--c1),var(--c2));overflow:hidden;min-height:220px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.18)}
 #wkMapBox svg{position:absolute;inset:0;width:100%;height:100%}
@@ -110,8 +110,8 @@ html.big-text .wk-bubble{font-size:18px}html.big-text .wk-tip{font-size:16px}
 .wk-node small{font-weight:800;font-size:12px;line-height:1.1;max-width:110px;text-align:center}
 .wk-node i{font-style:normal;font-size:15px;letter-spacing:1px}.wk-node u{text-decoration:none;color:rgba(255,255,255,.35)}.wk-node u.on{color:#ffd23a}
 .wk-node.next .wk-th{animation:wkPulse2 1.2s ease-in-out infinite}
-.wk-node.final .wk-th{border-color:#ffd23a;width:110px;height:70px}
-@keyframes wkPulse2{50%{box-shadow:0 0 0 7px rgba(255,210,58,.7)}}
+.wk-node.final .wk-th{border-color:var(--accent);width:110px;height:70px}
+@keyframes wkPulse2{50%{box-shadow:0 0 0 7px rgba(var(--accent-rgb),.7)}}
 .wk-wlock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;font-weight:700;line-height:1.5}
 .wk-wlock b{font-size:22px;margin-bottom:8px}
 #wk.port .wk-node{width:96px}#wk.port .wk-th{width:84px;height:54px}
@@ -120,11 +120,11 @@ html.big-text .wk-node small{font-size:14px}html.big-text .wk-worlds button{font
 #wkToast.show{opacity:1}
 /* start, pause, results */
 .wk-hero{display:flex;align-items:flex-end;justify-content:center;gap:4px;margin:-6px 0 6px}
-.wk-hero img{width:120px;height:135px}.wk-hero b{font-size:15px;color:#ffd23a;margin-bottom:40px;font-style:italic}
-.wk-cont{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:16px;background:linear-gradient(135deg,rgba(242,193,78,.3),rgba(242,193,78,.12));border:1px solid rgba(242,193,78,.6);text-align:left;margin-bottom:10px}
+.wk-hero img{width:120px;height:135px}.wk-hero b{font-size:15px;color:var(--accent);margin-bottom:40px;font-style:italic}
+.wk-cont{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border-radius:16px;background:rgba(var(--accent-rgb),.16);border:1px solid rgba(var(--accent-rgb),.6);text-align:left;margin-bottom:10px}
 .wk-cont[hidden]{display:none}
 .wk-cont img{width:64px;height:41px;border-radius:8px}.wk-cont span{flex:1;display:flex;flex-direction:column}.wk-cont small{color:var(--muted);font-size:12px}.wk-cont b{font-size:16px}
-.wk-cont em{font-style:normal;width:38px;height:38px;border-radius:50%;background:var(--accent);color:#2b2100;display:flex;align-items:center;justify-content:center}
+.wk-cont em{font-style:normal;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center}
 .wk-play{width:100%;font-size:19px;padding:16px;margin-bottom:14px}
 .wk-pinfo{margin:0 0 12px}
 #wkEndPic{display:flex;align-items:center;justify-content:center;gap:6px}

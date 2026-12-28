@@ -1,8 +1,8 @@
 // Level gehaald: in elk van de 17 spellen verschijnen de lichtlinten (WinGlans) en verdwijnen ze vanzelf weer.
 //   node tests/winglans.mjs [id ...]     (standaard build/web/index.html, of APP_HTML; SHOT=map bewaart een beeld per spel)
-import { existsSync } from 'node:fs'; import { chromium } from 'playwright';
+import { appBrowser } from './browser-util.mjs';
 const target = 'file://' + (process.env.APP_HTML || new URL('../build/web/index.html', import.meta.url).pathname), SHOT = process.env.SHOT;
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) }); let bad = 0;
+const b = await appBrowser(); let bad = 0;
 const ok = (n, c, x = '') => { if (!c) bad++; console.log(`${c ? 'PASS' : 'FAIL'} ${n}${x !== '' ? ' ' + x : ''}`); };
 // how each game reaches its win: real moves where a stored solution exists, otherwise the game's own win event
 const cijfer = i => `const g = __${i}; g.startNo(0); setTimeout(() => { for (let c = 0; c < g.P.sol.length; c++) if (g.G.phase === 'play' && g.G.v[c] !== g.P.sol[c]) { if (g.mode === 'put') { g.tapCell(c); g.digit(g.P.sol[c]); } else g.mark(c, g.P.sol[c]); } }, 300)`;

@@ -1,12 +1,11 @@
-"""Bouwt Plaats Delict (pd): games/pdsrc/ -> games/pd.js en games/pd.json.
-   python3 games/pdbuild.py            schrijf het pakket
-   python3 games/pdbuild.py install    zet het ook in index.html (of INDEX=kopie.html), nieuw of over de vorige versie heen
+"""Bouwt Plaats Delict (pd): games/pdsrc/ -> pakket. In de app zetten: python3 games/pakket.py install pd
    data.js  locaties, zaken, voorwerpen, personages   } draaien ook in Node (pdsrc/load.mjs, games/pdcore.test.mjs)
    core.js  puzzels maken, oplossen en uitleggen      }
    cases.json  zaden van de 80 vaste zaken (node games/pdgen.mjs; opnieuw draaien als data.js of core.js andere puzzels geeft)
    art.js  tekeningen · ui.js  scherm · screen.html, modals.html, style.css"""
-import json, os, subprocess, sys
-HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE); sys.path.insert(0, HERE)
+import os
+import pakket
+HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
 src = lambda f: open('pdsrc/' + f, encoding='utf-8').read()
 js = ('''/* ================ PLAATS DELICT (games/pdsrc, gebouwd door games/pdbuild.py) ================
    Moordmysteries op een plattegrond: één persoon per rij en kolom, aanwijzingen over ruimtes en voorwerpen, en de dader is wie
@@ -15,7 +14,6 @@ const PlaatsDelict = (() => {
   const CASES = ''' + src('cases.json').strip() + ';\n' + src('data.js') + src('core.js') + src('art.js') + src('ui.js') + '''})();
 $('#tilePd').addEventListener('click', () => PlaatsDelict.enter());
 ''')
-open('pd.js', 'w', encoding='utf-8').write(js)
 
 # ---------- pictogram (512x512): een plattegrond met drie ruimtes, een krijtomtrek en een vergrootglas ----------
 icon_body = (
@@ -76,10 +74,4 @@ g = {
               "    ['pd6', '🏆', 'Hoofdinspecteur', 'Los alle 80 vaste zaken op in Plaats Delict', S => Object.keys(S.pd.cases || {}).length >= 80],"),
  'track': track, 'sfx': sfx, 'icon': icon,
 }
-old = json.load(open('pd.json', encoding='utf-8')) if os.path.exists('pd.json') else None
-json.dump(g, open('pd.json', 'w', encoding='utf-8'), ensure_ascii=False)
-print('js', len(js) // 1024, 'KB')
-if 'install' in sys.argv:
-    import addgame, updategame
-    if 'id="tilePd"' in open(addgame.F, encoding='utf-8').read(): updategame.update(old, g)
-    else: addgame.add(g)
+pakket.schrijf(g)

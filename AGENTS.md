@@ -5,7 +5,7 @@ repository **at the same time**; the rules below keep that safe. The owner is Re
 
 ## What this is
 An Android games app: a WebView (`app/src/main/assets/index.html`, one large single-file web app built from
-IIFE modules, ~25k lines) inside a small Java shell (`app/src/main/java/nl/rene/spelletjes/`). Installed apps update
+IIFE modules, ~45k lines) inside a small Java shell (`app/src/main/java/nl/rene/spelletjes/`). Installed apps update
 themselves from this repository: they read `update/update.json` on `main` and download the signed web bundle
 (`update/index.html`) or, for native changes, the APK from the GitHub release `app`.
 
@@ -14,7 +14,7 @@ themselves from this repository: they read `update/update.json` on `main` and do
 |---|---|---|
 | `app/src/main/assets/index.html` | the whole web app (all games, menu, settings, sound engine) | agents |
 | `app/src/main/java/`, `res/`, `AndroidManifest.xml` | native shell (WebView, updater, bridge) | agents, rarely |
-| `games/` | per-game package sources, builders (`*build.py`), generators and tests; `addgame.py` installs a package into `index.html` | agents |
+| `games/` | per-game package sources, builders (`*build.py`), generators and tests; `pakket.py` builds a game, installs it into `index.html` and checks that both are equal | agents |
 | `tests/` | app-wide Playwright tests (`tiles.mjs`, `smoke.mjs` run in CI; the others are regression tests) | agents |
 | `tools/` | `build_web.py` (web bundle), `build_apk.sh` (APK), `release.py` (release pipeline) | rarely |
 | `changes/` | release-note fragments, one file per change (see below) | agents |
@@ -70,7 +70,8 @@ Spelletjes is moving onto the shared base framework of Rene's apps, the *kern*, 
    npm test               # tiles.mjs (opens every game, portrait+landscape) + smoke.mjs
    node tests/<x>.mjs     # extra regression tests; per-game tests live in games/ (e.g. node games/bh1.mjs)
    ```
-   All tests default to `build/web/index.html`; set `APP_HTML=/path/to/index.html` to test another file.
+   All tests default to `build/web/index.html`; set `APP_HTML=/path/to/index.html` to test another file. Start the browser with `appBrowser()` from
+   `tests/browser-util.mjs` and end with a non-zero exit code on failure (`process.exitCode = 1`): a test that only prints its failures checks nothing.
 6. Commit with a clear message and push to `main` (or open a PR — the `Checks` workflow tests branches and PRs).
    If the push is rejected: `git pull --rebase origin main`, re-run the build + tests, push again.
 7. The `Release` workflow then tests, builds, signs and publishes the new version (usually within ~10 minutes).
@@ -102,27 +103,28 @@ Spelletjes is moving onto the shared base framework of Rene's apps, the *kern*, 
   can never block input (a past NaN-timer bug froze Bushalte after "Terug"). New games ship with a fuzz test.
 
 ## Adding a game
-Games are installed into `index.html` as JSON packages: see `games/addgame.py` and a recent example (`games/ls*`,
-`games/bs*`, `games/wq*`, `games/vd*`: `<id>build.py` builds `<id>.json` from `<id>src/`, `<id>1.mjs` is its test).
-`INDEX=path/to/copy.html python3 games/addgame.py games/<id>.json` installs into a copy; without `INDEX` it edits
-`app/src/main/assets/index.html`. Pick an unused 2-letter id (see `MODAL_GAME` in `index.html`).
+A game is `games/<id>src/` plus `games/<id>build.py`, which makes its package (recent examples: `ls`, `bs`, `wq`, `vd`; `<id>1.mjs` is its test).
+`python3 games/pakket.py install <id>` builds it and puts it in `app/src/main/assets/index.html`, new or over the previous version
+(`INDEX=path/to/copy.html` for a copy). Never edit a game that has a builder only in `index.html`: `python3 games/pakket.py check` (in Checks) fails when
+the source and the app differ. `games/<id>.json` is the package as it is installed now; only `install` writes it. The older games without a
+builder (Patience, Klaverjassen, Goudgraver, Mijnenveger, Zeeslag, …) live only in `index.html`. Pick an unused 2-letter id (see `MODAL_GAME` in `index.html`).
 Give the `gamesEntry` of a new game `added: 'YYYY-MM-DD'` (release day): the main screen marks it as "Nieuw" for 30 days
 (`NEW_DAYS`) and lists it under the filter "Nieuw". Leave the date alone in later updates of that game.
 Also add its id to `categories` in `index.html` (`tests/nieuw.mjs` fails when a game is in no category).
-Add the id (and any extra storage keys) to `tools/lib/persistence.js` **and** its copy in `index.html`, plus a check for its `.save` in `validLegacySave`:
+Add the id (and any extra storage keys) to `tools/lib/persistence.js` (`tools/build_web.py` puts it in the app), plus a check for its `.save` in `validLegacySave`:
 only then is the game part of the back-up. `tests/backup.mjs` fails when a storage key is missing.
 
 Planetensmelt (`pn`), Bergkoerier (`bk`) and Spinnezwaai (`sw`) share `games/arcade/kit.js`/`kit.css` (loop, particles, dialogs, options, save).
-Edit `games/<id>src/` or the kit and run `python3 games/arcade/build.py install` (also replaces an installed version); levels come from
+Edit `games/<id>src/` or the kit and run `python3 games/pakket.py install sw bk pn`; levels come from
 `games/<id>gen.mjs`; tests: `node games/arcade/core.test.mjs` and `node games/arcade/ui.test.mjs [id]` (`PERF=1` measures frame times).
 
-Plaats Delict (`pd`, moordmysteriepuzzels): edit `games/pdsrc/`, then `python3 games/pdbuild.py install` (also replaces an installed version).
+Plaats Delict (`pd`, moordmysteriepuzzels): edit `games/pdsrc/`, then `python3 games/pakket.py install pd`.
 The generator only accepts puzzles that its own step-by-step solver solves without guessing; hints use the same solver. The 80 fixed cases are seeds
 in `pdsrc/cases.json`: rerun `node games/pdgen.mjs` when `core.js` or the rooms/objects in `data.js` change. Tests: `node games/pdcore.test.mjs`, `node games/pd1.mjs`.
 
 Sommen invullen (`si`), Getallen wegstrepen (`gw`), Wolkenkrabbers (`wo`) and Vakjes kleuren (`vk`) share everything in `games/cijfer/`: `core.js` (generator,
-line solver, hints), `levels.js`, `pics.js` (the 60 pictures of `vk`), `kit.js`/`kit.css` (screen). Run `python3 games/cijfer/build.py install` after a change (also
-replaces an installed version). The 60 fixed puzzles per game are made on the phone from their number: changing `core.js` or `levels.js` changes them. Every puzzle must be
+line solver, hints), `levels.js`, `pics.js` (the 60 pictures of `vk`), `kit.js`/`kit.css` (screen). Run `python3 games/pakket.py install gw wo si vk` after a
+change. The 60 fixed puzzles per game are made on the phone from their number: changing `core.js` or `levels.js` changes them. Every puzzle must be
 solvable line by line without guessing. Tests: `node games/cijfer/cijfer.test.mjs`, `node games/cijfer/cijfer1.mjs`.
 
 ## Never

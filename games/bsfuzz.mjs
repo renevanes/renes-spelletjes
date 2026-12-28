@@ -1,18 +1,18 @@
-import { existsSync as require_exists } from 'node:fs';
 // Bellenschieter robustness fuzz: random aims and shots (also rapid bursts and taps during animations), drags that are
 // cancelled, pause/resume through the menu dialog, boosters, restart, level changes, endless games, leaving and coming
 // back, and page reloads. After every action it waits until the animations are done and checks:
 //   drawn grid == logic grid, nothing floating, all scheduled times finite, the timeline queue is empty,
 //   the render loop has stopped, and (when a game is running) the game accepts a shot.
 // Usage: node bsfuzz.mjs [index.html]   env: STEPS=220, SEED=1, MODE=mix|lvl|end
-import { chromium, devices } from 'playwright';
+import { devices } from 'playwright';
+import { appBrowser } from '../tests/browser-util.mjs';
 import path from 'path'; import { fileURLToPath } from 'url';
 const here = path.dirname(fileURLToPath(import.meta.url));
-const target = 'file://' + path.resolve(process.argv[2] || path.join(here, '..', 'bstest', 'index.html'));
+const target = 'file://' + path.resolve(process.argv[2] || process.env.APP_HTML || path.join(here, '..', 'build', 'web', 'index.html'));
 const STEPS = +process.env.STEPS || 220, MODE = process.env.MODE || 'mix';
 let seed = +process.env.SEED || 1; const R = () => { seed ^= seed << 13; seed >>>= 0; seed ^= seed >> 17; seed ^= seed << 5; seed >>>= 0; return seed / 4294967296; };
 const pick = a => a[Math.floor(R() * a.length)];
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (require_exists('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
+const b = await appBrowser();
 const ctx = await b.newContext({ ...devices['Pixel 7'] }), p = await ctx.newPage();
 const errs = [], issues = []; let actions = 0, checks = 0, verified = 0;
 p.on('pageerror', e => errs.push(e.stack || e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
@@ -82,4 +82,4 @@ for (let step = 0; step < STEPS; step++) {
 }
 console.log(JSON.stringify({ actions, checks, verifiedShots: verified, issues: issues.slice(0, 8), errors: errs.slice(0, 5) }, null, 1));
 console.log(issues.length || errs.length ? 'FUZZ FAIL' : 'FUZZ PASS');
-await b.close();
+await b.close(); process.exitCode = issues.length || errs.length ? 1 : 0;

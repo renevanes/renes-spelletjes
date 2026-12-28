@@ -1,6 +1,7 @@
-import json, math, os
+import math, os
+import pakket
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-js = open('sm.js').read()
+js = open('smsrc/ui.js', encoding='utf-8').read()
 
 # ---------- vector icon (512x512) ----------
 def heart(cx, cy, R):
@@ -168,7 +169,7 @@ g = {
 .sm-levels button.lock b{font-size:16px}
 .sm-levels button.next{animation:smGlow 1.4s ease-in-out infinite}
 @keyframes smGlow{0%,100%{box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 3px 0 #5e1a55,0 0 0 0 rgba(255,225,77,.0)}50%{box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 3px 0 #5e1a55,0 0 0 4px rgba(255,225,77,.85)}}
-.sm-endless{width:100%;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:linear-gradient(115deg,#5b33d6,#b040b0 60%,#e0558f);margin:2px 0 14px;text-align:left;box-shadow:inset 0 2px 0 rgba(255,255,255,.28),0 3px 0 #2c1268;color:#fff}
+.sm-endless{width:100%;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:rgba(var(--accent-rgb),.16);margin:2px 0 14px;text-align:left;box-shadow:none;color:#fff}
 .sm-endless:active{transform:translateY(2px)}
 .sm-endless span{font-size:30px;line-height:1} .sm-endless b{display:block;font-size:16px} .sm-endless small{color:rgba(255,255,255,.82);font-size:12px}
 .sm-lvnum{display:inline-block;background:linear-gradient(160deg,#ff93cb,#c0449e);border-radius:99px;padding:4px 14px;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;box-shadow:0 2px 0 #5e1a55}
@@ -177,9 +178,9 @@ g = {
 .sm-lvgoals b{font-size:22px;font-weight:800;line-height:1.1} .sm-lvgoals small{color:var(--muted);font-size:12px}
 #smEndModal .row .btn{padding:14px 6px;white-space:nowrap;font-size:15px}
 .sm-stars{display:flex;justify-content:center;align-items:flex-end;gap:4px;margin:-6px 0 8px;min-height:62px}
-.sm-stars span{font-size:46px;color:rgba(255,255,255,.14);line-height:1}
+.sm-stars span{font-size:46px;color:rgba(255,255,255,.26);line-height:1}
 .sm-stars span:nth-child(2){font-size:60px;margin-bottom:8px}
-.sm-stars span.on{color:#ffd84a;text-shadow:0 0 16px rgba(255,200,40,.7),0 3px 0 #b8780a;animation:smStar .55s cubic-bezier(.3,1.7,.5,1) both}
+.sm-stars span.on{color:var(--goud);animation:smStar .55s cubic-bezier(.3,1.7,.5,1) both}
 .sm-stars .sm-endico{font-size:54px;color:inherit}
 @keyframes smStar{0%{transform:scale(0) rotate(-40deg);opacity:0}100%{transform:scale(1);opacity:1}}
 @media (max-width:360px){.sm-moves{min-width:56px}.sm-moves b{font-size:26px}.sm-score b{font-size:17px}.sm-goal img{width:26px;height:26px}}''',
@@ -206,5 +207,4 @@ g = {
  'sfx': sfx,
  'icon': icon,
 }
-json.dump(g, open('sm.json', 'w'), ensure_ascii=False)
-print('ok', len(js))
+pakket.schrijf(g)

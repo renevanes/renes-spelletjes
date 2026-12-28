@@ -1,6 +1,6 @@
   /* ================= tile artwork (drawn once per size into sprites) ================= */
   const CJK = '"Noto Serif CJK SC","Noto Serif CJK TC","Noto Serif CJK JP","Source Han Serif SC","Songti SC","SimSun","Noto Sans CJK SC","Noto Sans CJK JP",serif';
-  const SANS = 'system-ui,Roboto,"Segoe UI",sans-serif';
+  const SANS = '"Games Iconen",system-ui,Roboto,"Segoe UI",sans-serif';
   const C = { blue: '#1f4f9e', green: '#18804a', red: '#c42630', navy: '#172a4e', ink: '#1f2733', gold: '#c9921c' };
   const TABLES = {
     groen: { name: 'Groen vilt', back: ['#33a07a', '#17604a'], edge: '#0f4434' },

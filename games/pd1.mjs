@@ -1,7 +1,7 @@
 // Plaats Delict in de browser, met echte tikken.   node games/pd1.mjs [index.html]   (standaard build/web/index.html, of APP_HTML)
-import { existsSync } from 'node:fs'; import { chromium } from 'playwright';
+import { appBrowser } from '../tests/browser-util.mjs';
 const target = 'file://' + (process.argv[2] || process.env.APP_HTML || new URL('../build/web/index.html', import.meta.url).pathname), SHOT = process.env.SHOT;
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) }), errs = [], res = [];
+const b = await appBrowser(), errs = [], res = [];
 const ok = (n, c, x = '') => { res.push(!!c); console.log(`${c ? 'PASS' : 'FAIL'} ${n}${x !== '' ? ' ' + x : ''}`); };
 async function page(w, h, cfg = '{"seen":"9.99","mute":true}', opslag = null) {
   const p = await (await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, isMobile: true, hasTouch: true })).newPage();

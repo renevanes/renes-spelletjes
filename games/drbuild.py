@@ -1,5 +1,6 @@
 import json, os
-# Builds dr.js (the complete Dakrenner module) from drsrc/ and the package dr.json for addgame.py.
+import pakket
+# Builds the package of Dakrenner (dr) from drsrc/. Install with: python3 games/pakket.py install dr
 #   drsrc/build.js   worlds, the level language and the level builder        } these three also run in Node
 #   drsrc/levels.js  the 32 handmade levels and the endless-run generator    } (drsrc/load.mjs: core tests,
 #   drsrc/core.js    deterministic 60 Hz parkour simulation (no DOM)         }  the test bot, solvability)
@@ -25,7 +26,6 @@ const Dakrenner = (() => {
 ''' + body + '''})();
 $('#tileDr').addEventListener('click', () => Dakrenner.enter());
 ''')
-open('dr.js', 'w', encoding='utf-8').write(js)
 
 # ---------- menu icon (512x512): a runner mid-flip over the rooftops at sunset ----------
 win = ''.join(f'<rect x="{x}" y="{y}" width="9" height="12" fill="#ffd86a" opacity=".8"/>' for x, y in [(40, 360), (58, 360), (40, 384), (128, 330), (146, 354), (128, 378), (330, 344), (348, 344), (330, 368), (420, 316), (438, 340), (420, 364), (456, 316)])
@@ -140,5 +140,4 @@ g = {
  'sfx': sfx,
  'icon': icon,
 }
-json.dump(g, open('dr.json', 'w', encoding='utf-8'), ensure_ascii=False)
-print('ok js', len(js), 'json', os.path.getsize('dr.json'), 'levels', n, 'medals', sum(1 for m in medals if m))
+pakket.schrijf(g)

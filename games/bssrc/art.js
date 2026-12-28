@@ -1,5 +1,5 @@
   /* ================= art: pre-rendered sprites (one canvas per bubble kind and colour), scenery, the launcher ================= */
-  const TAU = Math.PI * 2, FONT = 'system-ui,Roboto,"Segoe UI",sans-serif';
+  const TAU = Math.PI * 2, FONT = '"Games Iconen",system-ui,Roboto,"Segoe UI",sans-serif';
   const PAL = [
     { n: 'rood', b: '#f2394c', l: '#ff9aa2', d: '#8e0c1f' },
     { n: 'geel', b: '#ffcc1a', l: '#fff3a0', d: '#b87800' },

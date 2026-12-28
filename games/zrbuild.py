@@ -1,5 +1,6 @@
-import json, os
-# Builds zr.js (the complete Zandrijk module) from zrsrc/ and the package zr.json for addgame.py.
+import os
+import pakket
+# Builds the package of Zandrijk (zr) from zrsrc/. Install with: python3 games/pakket.py install zr
 #   zrsrc/data.js    factions, units, buildings, damage table, tech tree, the campaign      } these four also run in Node
 #   zrsrc/map.js     seeded desert map generator                                           } (zrsrc/load.mjs: core tests,
 #   zrsrc/core.js    deterministic 15 Hz simulation: economy, production, combat, A*, fog  }  headless AI-vs-AI matches,
@@ -21,7 +22,6 @@ const Zandrijk = (() => {
 ''' + body + '''})();
 $('#tileZr').addEventListener('click', () => Zandrijk.enter());
 ''')
-open('zr.js', 'w', encoding='utf-8').write(js)
 
 # ---------- menu icon (512x512): a desert at sunset, glowing crystals, a tank and the sand creeper's ripple ----------
 icon_body = (
@@ -129,5 +129,4 @@ g = {
  'sfx': sfx,
  'icon': icon,
 }
-json.dump(g, open('zr.json', 'w', encoding='utf-8'), ensure_ascii=False)
-print('ok js', len(js), 'json', os.path.getsize('zr.json'))
+pakket.schrijf(g)

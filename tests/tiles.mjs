@@ -1,10 +1,9 @@
 // Opens every game from the menu (portrait and landscape), goes back, and fails on any page/console error.
 // Usage: node tests/tiles.mjs [path/to/index.html]   (default: build/web/index.html)
-import { existsSync } from 'node:fs';
-import { chromium, devices } from 'playwright';
+import { devices } from 'playwright';
+import { appBrowser } from './browser-util.mjs';
 const file = process.argv[2] || process.env.APP_HTML || new URL('../build/web/index.html', import.meta.url).pathname;
-const exe = process.env.PW_CHROMIUM || (existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined);
-const b = await chromium.launch({ executablePath: exe });
+const b = await appBrowser();
 const errs = [];
 let opened = 0;
 for (const land of [false, true]) {

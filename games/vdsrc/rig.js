@@ -437,7 +437,7 @@
     }
 
     /* ---------- drawing ---------- */
-    const MB = new Float64Array(6), ML = new Float64Array(6);
+    const ML = new Float64Array(6);
     function setT(g, B, x, y, ang) {                           // g.setTransform(B * translate(x, y) * rotate(ang))
       const c = Math.cos(ang), s = Math.sin(ang);
       g.setTransform(B[0] * c + B[2] * s, B[1] * c + B[3] * s, -B[0] * s + B[2] * c, -B[1] * s + B[3] * c, B[0] * x + B[2] * y + B[4], B[1] * x + B[3] * y + B[5]);
@@ -464,7 +464,6 @@
       legPart(g, B, K, J.hipF, J.knF, J.anF, ANG.f1 - ra, flash, true);
       // neck, torso, pelvis
       setT(g, B, J.sh[0], J.sh[1], limbAng(180 - ANG.hd - ANG.r)); fillPart(g, PT.neck, flash);
-      const tAng = (90 - ANG.t + ra * 0) * DEG;
       setT(g, B, J.hip[0], J.hip[1], Math.atan2(J.sh[1] - J.hip[1], J.sh[0] - J.hip[0])); fillPart(g, PT.torso, flash);
       if (!flash) torsoDetails(g, K, L);
       setT(g, B, J.hip[0], J.hip[1], Math.atan2(J.sh[1] - J.hip[1], J.sh[0] - J.hip[0])); fillPart(g, PT.pelvis, flash);
