@@ -297,7 +297,7 @@
       if (nw) sfx('drMedal');
     } else {
       const i = GS.lv, f = S.fin, m = medalOf(i, f), old = stats.lv[i] || {}, first = !old.t, best = !old.t || f < old.t;
-      const starsBefore = starsTotal(), shoesBefore = shoesTotal();
+      const shoesBefore = shoesTotal();
       const r = stats.lv[i] = { t: best ? f : old.t, m: Math.max(old.m || 0, m), c: (old.c || 0) | S.coins, s: Math.max(old.s || 0, S.style) };
       stats.done++;
       if (best && rec && !GS.resumed) { const gst = store.get('dr.ghost', {}); gst[i] = { v: CORE_V, h: levelHash(L), f, rle: rec }; try { store.set('dr.ghost', gst); } catch (e) {} }
@@ -308,7 +308,7 @@
       text = `<div class="dr-res"><div><b>${fmt(f)}</b><small>${best && !first ? '<span class="dr-new">nieuw record!</span>' : 'tijd'}</small></div><div><b>${coins}/${L.coins.length} <img src="${SHOE}" style="width:18px;vertical-align:-3px" alt=""></b><small>schoentjes</small></div><div><b>${S.style}</b><small>stijlpunten</small></div></div>`
         + `<div class="dr-medals">${[3, 2, 1].map(k => `<span class="${m >= k ? 'got' : ''}">${MEDAL[k]} ${fmt1(M[3 - k])}</span>`).join('')}</div>`
         + `<div>Beste tijd <b>${fmt(r.t)}</b>${GS.crashes ? ` · ${GS.crashes}× gevallen` : ''}${S.maxCombo > 2 ? ` · langste combo ×${S.maxCombo}` : ''}</div>`;
-      const starsNow = starsTotal(), shoesNow = shoesTotal(), notes = [];
+      const shoesNow = shoesTotal(), notes = [];
       for (let w = 1; w < WORLDS.length; w++) if (worldOpen(w) && !(stats.seenW || {})[w]) { stats.seenW = Object.assign(stats.seenW || {}, { [w]: 1 }); notes.push(`${WORLDS[w].emo} Nieuwe wereld open: <b>${WORLDS[w].full}</b>!`); }
       OUTFITS.forEach((O, k) => { if (k && shoesBefore < O.need && shoesNow >= O.need) notes.push(`👕 Nieuwe outfit: <b>${O.nm}</b>!`); });
       if (i === 2 && first) notes.push('♾️ De <b>Eindeloze run</b> is nu open!');

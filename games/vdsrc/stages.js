@@ -124,7 +124,6 @@
     }
     function cloudShape(g) { g.fillStyle = 'rgba(255,255,255,.7)'; for (let k = 0; k < 4; k++) { g.beginPath(); g.ellipse(k * 26, (k % 2) * 8, 30, 16, 0, 0, TAU); g.fill(); } }
     function clouds3(list, t, Lf) { const w = Lf.u1 - Lf.u0; list.forEach((s, i) => s.set(Lf.u0 + ((t * (.08 + i * .03) + i * 400) % (w + 300)) - 150, 420 - i * 40)); }
-    function clouds2(g, t, Lf) { const w = Lf.u1 - Lf.u0; g.fillStyle = 'rgba(255,255,255,.7)'; for (let i = 0; i < 3; i++) { const x = Lf.u0 + ((t * (.08 + i * .03) + i * 400) % (w + 300)) - 150, y = 420 - i * 40; for (let k = 0; k < 4; k++) { g.beginPath(); g.ellipse(x + k * 26, y + (k % 2) * 8, 30, 16, 0, 0, TAU); g.fill(); } } }
     /* ---------- 3. Molen in de polder ---------- */
     S.polder = {
       far(g, u0, u1) {

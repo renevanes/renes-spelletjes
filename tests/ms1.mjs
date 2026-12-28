@@ -1,6 +1,6 @@
-import { existsSync as require_exists } from 'node:fs';
-import { chromium, devices } from 'playwright';
-const b = await chromium.launch({executablePath: process.env.PW_CHROMIUM || (require_exists('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined)});
+import { devices } from 'playwright';
+import { appBrowser } from './browser-util.mjs';
+const b = await appBrowser();
 const errs=[];
 for (const lvl of ['makkelijk','moeilijk']) {
 const p = await (await b.newContext({...devices['Pixel 7']})).newPage(); p.on('pageerror',e=>errs.push(e.message)); p.on('console',m=>{ if(m.type()==='error') errs.push(m.text()); });
@@ -31,4 +31,4 @@ await p.tap('#tileMs'); await p.waitForTimeout(300); await p.click('#msLevels bu
 await p.evaluate(()=>{ __ms.reveal(0); const S=__ms.S; const m=S.mine.indexOf(1); __ms.reveal(m); });
 await p.waitForTimeout(700); await p.screenshot({path:'gfx/ms_boom.png'}); await p.waitForTimeout(3000);
 console.log('lost modal', await p.evaluate(()=>document.querySelector('#msEndModal').classList.contains('show')));
-console.log(errs); await b.close();
+console.log(errs); await b.close(); process.exitCode = errs.length ? 1 : 0;

@@ -1,6 +1,6 @@
-import { existsSync as require_exists } from 'node:fs';
-import { chromium, devices } from 'playwright';
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (require_exists('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
+import { devices } from 'playwright';
+import { appBrowser } from './browser-util.mjs';
+const b = await appBrowser();
 const p = await (await b.newContext({ ...devices['Pixel 7'] })).newPage();
 const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
 await p.addInitScript(() => localStorage.setItem('app.cfg', '{"seen":"9.99","mute":true}'));
@@ -31,4 +31,4 @@ for (const mode of ['vlag', 'hoofd', 'land', 'wijs', 'reis']) {
 await p.setViewportSize({ width: 915, height: 412 }); await p.waitForTimeout(400);
 await p.evaluate(() => { document.querySelectorAll('.modal.show').forEach(m => m.classList.remove('show')); __wq.renderStart(); document.getElementById('wqStartModal').classList.add('show'); }); await p.waitForTimeout(300);
 await p.screenshot({ path: 'gfx/wq_cont_land.png' });
-check('no console errors', !errs.length, JSON.stringify(errs)); console.log(ok ? 'ALL PASS' : 'SOME FAILED'); await b.close();
+check('no console errors', !errs.length, JSON.stringify(errs)); console.log(ok ? 'ALL PASS' : 'SOME FAILED'); await b.close(); process.exitCode = !ok ? 1 : 0;

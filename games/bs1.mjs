@@ -1,13 +1,13 @@
-import { existsSync as require_exists } from 'node:fs';
-// Bellenschieter test: node bs1.mjs [path-to-index.html]   (default: ../bstest/index.html)
+// Bellenschieter test: node bs1.mjs [path-to-index.html]   (default: APP_HTML or build/web/index.html)
 // env: PART=main|bot|perf (default: all), LEVELS=1-60 (bot range)
-import { chromium, devices } from 'playwright';
+import { devices } from 'playwright';
+import { appBrowser } from '../tests/browser-util.mjs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 const here = path.dirname(fileURLToPath(import.meta.url));
-const target = 'file://' + path.resolve(process.argv[2] || path.join(here, '..', 'bstest', 'index.html'));
+const target = 'file://' + path.resolve(process.argv[2] || process.env.APP_HTML || path.join(here, '..', 'build', 'web', 'index.html'));
 const PART = process.env.PART || 'all';
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (require_exists('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
+const b = await appBrowser();
 const errs = [], res = [];
 const ok = (name, cond, extra = '') => { res.push(`${cond ? 'PASS' : 'FAIL'} ${name} ${extra}`); console.log(`${cond ? 'PASS' : 'FAIL'} ${name} ${extra}`); };
 async function page(dev = 'Pixel 7', cfg = '{"seen":"9.99","mute":true}') {
@@ -324,4 +324,4 @@ if (PART === 'all' || PART === 'perf') {
 
 ok('no console errors', !errs.length, errs.slice(0, 5).join(' | '));
 console.log(`\n${res.filter(r => r.startsWith('PASS')).length} passed, ${res.filter(r => r.startsWith('FAIL')).length} failed`);
-await b.close();
+await b.close(); process.exitCode = res.some(r => r.startsWith('FAIL')) ? 1 : 0;

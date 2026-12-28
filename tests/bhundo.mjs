@@ -1,6 +1,6 @@
-import { existsSync as require_exists } from 'node:fs';
-import { chromium, devices } from 'playwright';
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (require_exists('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
+import { devices } from 'playwright';
+import { appBrowser } from './browser-util.mjs';
+const b = await appBrowser();
 const p = await (await b.newContext({ ...devices['Pixel 7'] })).newPage();
 const errs = []; p.on('pageerror', e => errs.push(e.message));
 await p.addInitScript(() => { localStorage.setItem('app.cfg', '{"seen":"9.99","mute":true}'); });
@@ -39,4 +39,4 @@ const res = await p.evaluate(async LVL => {
   }
   return { actions, issues };
 }, LVL);
-console.log(JSON.stringify(res, null, 0).slice(0, 3000)); console.log('errors', errs); await b.close();
+console.log(JSON.stringify(res, null, 0).slice(0, 3000)); console.log('errors', errs); await b.close(); process.exitCode = errs.length ? 1 : 0;

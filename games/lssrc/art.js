@@ -14,7 +14,6 @@
     ['#9b5b2d', '#d0915e', '#623512'],   // bruin
     ['#e6e9f0', '#ffffff', '#a9b1c2'],   // wit
   ];
-  const CNAME = ['rood', 'oranje', 'geel', 'limoen', 'groen', 'turkoois', 'blauw', 'indigo', 'paars', 'roze', 'bruin', 'wit'];
   const THEMES = {
     avond: { name: 'Avond', top: '#2a1f5c', mid: '#3b2a78', bot: '#120d2e', bokeh: ['#ff7ac8', '#7a8cff', '#ffcf6b', '#6be4ff'], shelf: 'rgba(190,200,255,.16)', bar: '#231a4f' },
     lagune: { name: 'Lagune', top: '#0f5f73', mid: '#11788a', bot: '#07283a', bokeh: ['#7affd9', '#6bc8ff', '#fff3a8', '#b4ffb0'], shelf: 'rgba(190,255,245,.16)', bar: '#0c4a5b' },
@@ -178,7 +177,7 @@
         const yTop = (bandTop - G.cx * s) / c, yLo = bandLo === null ? G.iyb : (bandLo - G.cx * s) / c, ym = (yTop + yLo) / 2, hgt = yLo - yTop;
         if (hgt > G.lh * .45) {
           g.save(); g.translate(G.cx, ym);
-          if (hid) { g.fillStyle = 'rgba(255,255,255,.82)'; g.font = `800 ${Math.round(G.iw * .62)}px system-ui,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('?', 0, G.iw * .03); }
+          if (hid) { g.fillStyle = 'rgba(255,255,255,.82)'; g.font = `800 ${Math.round(G.iw * .62)}px "Games Iconen",system-ui,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('?', 0, G.iw * .03); }
           else { const k = Math.min(G.iw * .3, hgt * .3); g.scale(k, k); symbol(g, col); g.fillStyle = col === 11 || col === 2 || col === 3 ? 'rgba(40,40,60,.62)' : 'rgba(255,255,255,.8)'; g.fill(); }
           g.restore();
         }

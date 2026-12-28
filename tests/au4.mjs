@@ -1,23 +1,25 @@
-import { existsSync as require_exists } from 'node:fs';
-import { chromium, devices } from 'playwright';
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (require_exists('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined), args: ['--autoplay-policy=no-user-gesture-required'] });
+import { devices } from 'playwright';
+import { appBrowser } from './browser-util.mjs';
+const b = await appBrowser({ args: ['--autoplay-policy=no-user-gesture-required'] });
 const p = await (await b.newContext({ ...devices['Pixel 7'] })).newPage();
 const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
 await p.addInitScript(() => { if (!sessionStorage.getItem('init')) { sessionStorage.setItem('init', 1); localStorage.setItem('app.cfg', '{"seen":"9.99"}'); localStorage.setItem('zs.settings', '{"sound":false}'); } });
 await p.goto('file://' + (process.env.APP_HTML || new URL('../build/web/index.html', import.meta.url).pathname)); await p.waitForTimeout(500);
 let ok = true; const check = (n, c, x = '') => { console.log(c ? 'PASS' : 'FAIL', n, x); if (!c) ok = false; };
 const st = () => p.evaluate(() => __sfx._state());
+// the button shows the drawn icon of the setting: sound, bell (no music) or mute
+const icon = name => p.evaluate(n => { const svg = document.createElement('i'); svg.innerHTML = ReneGlyphs.icon(n); return svg.innerHTML === document.getElementById('muteBtn').innerHTML; }, name);
 const cfg = () => p.evaluate(() => JSON.parse(localStorage.getItem('app.cfg')));
 // menu quick panel
 await p.tap('#muteBtn'); await p.waitForTimeout(300);
 check('sound panel opens', await p.isVisible('#sndModal'));
 check('panel has both rows', (await p.textContent('#sndBody')).includes('Achtergrondmuziek') && (await p.textContent('#sndBody')).includes('Geluidseffecten'));
 await p.tap('#sndBody button[data-app="music"][data-val=\'"uit"\']'); await p.waitForTimeout(150);
-check('music off saved', (await cfg()).music === 'uit'); check('icon 🔔', (await p.textContent('#muteBtn')) === '🔔');
+check('music off saved', (await cfg()).music === 'uit'); check('icon: bell', await icon('bell'));
 await p.tap('#sndBody button[data-app="sfxVol"][data-val=\'"uit"\']'); await p.waitForTimeout(150);
-check('sfx off saved', (await cfg()).sfxVol === 'uit'); check('icon 🔇', (await p.textContent('#muteBtn')) === '🔇');
+check('sfx off saved', (await cfg()).sfxVol === 'uit'); check('icon: mute', await icon('mute'));
 await p.tap('#sndBody button[data-app="music"][data-val=\'"normaal"\']'); await p.tap('#sndBody button[data-app="sfxVol"][data-val=\'"normaal"\']'); await p.waitForTimeout(150);
-check('icon back 🔊', (await p.textContent('#muteBtn')) === '🔊');
+check('icon: sound again', await icon('sound'));
 await p.tap('#sndModal [data-close]'); await p.waitForTimeout(300);
 // Zeeslag: old setting "sound off" migrates to music off too; then music on separately
 await p.tap('#tileZs'); await p.waitForTimeout(800);
@@ -55,4 +57,4 @@ await p.evaluate(() => { if (window.appBack) window.appBack(); }); await p.waitF
 await p.tap('#setBtn'); await p.waitForTimeout(400); await p.tap('#setBody [data-page="geluid"]'); await p.waitForTimeout(200);
 check('settings effects Uit', await p.isVisible('#setBody button[data-app="sfxVol"][data-val=\'"uit"\']'));
 check('no console errors', !errs.length, JSON.stringify(errs));
-console.log(ok ? 'ALL PASS' : 'SOME FAILED'); await b.close();
+console.log(ok ? 'ALL PASS' : 'SOME FAILED'); await b.close(); process.exitCode = !ok ? 1 : 0;

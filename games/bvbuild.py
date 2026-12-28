@@ -1,6 +1,7 @@
-import json, os
+import os
+import pakket
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
-js = open('bv.js').read()
+js = open('bvsrc/ui.js', encoding='utf-8').read()
 
 SVG = {
     'L': '<svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>',
@@ -73,10 +74,9 @@ g = {
 </div>
 <div class="modal center" id="bvPauseModal">
   <div class="sheet">
-    <h3>Pauze</h3>
-    <p id="bvPauseInfo"></p>
-    <div id="bvPauseOpts" style="text-align:left"></div>
-    <div class="row"><button class="btn" id="bvPauseMenu">Menu</button><button class="btn" id="bvPauseRestart">Opnieuw</button><button class="btn primary" id="bvPauseGo">Verder</button></div>
+    <div class="pz-kop"><img data-gi="bv" alt=""><div><h3>Pauze</h3><p id="bvPauseInfo"></p></div></div>
+    <div class="row"><button class="btn primary" id="bvPauseGo">Verder</button><button class="btn" id="bvPauseRestart">Opnieuw</button><button class="btn" id="bvPauseMenu">Menu</button></div>
+    <div id="bvPauseOpts"></div>
   </div>
 </div>
 <div class="modal center" id="bvEndModal">
@@ -144,5 +144,4 @@ g = {
  },
  'icon': icon,
 }
-json.dump(g, open('bv.json', 'w'), ensure_ascii=False)
-print('ok', len(js))
+pakket.schrijf(g)

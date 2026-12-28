@@ -1,6 +1,6 @@
-import { existsSync as require_exists } from 'node:fs';
-import { chromium, devices } from 'playwright';
-const b = await chromium.launch({executablePath: process.env.PW_CHROMIUM || (require_exists('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined)});
+import { devices } from 'playwright';
+import { appBrowser } from './browser-util.mjs';
+const b = await appBrowser();
 const errs=[];
 for (const land of [false,true]) {
 const p = await (await b.newContext(land?{...devices['Pixel 7 landscape']}:{...devices['Pixel 7']})).newPage();
@@ -15,4 +15,4 @@ await p.screenshot({path:`smoke_pf${land?'L':''}.png`});
 await p.close();
 }
 console.log(errs);
-await b.close();
+await b.close(); process.exitCode = errs.length ? 1 : 0;

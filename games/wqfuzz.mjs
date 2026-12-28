@@ -1,16 +1,16 @@
-import { existsSync as require_exists } from 'node:fs';
-// Wereldquiz robustness fuzz: node wqfuzz.mjs [path-to-index.html] [actions]   (default ../wqtest/index.html, 400 actions)
+// Wereldquiz robustness fuzz: node wqfuzz.mjs [path-to-index.html] [actions]   (default: APP_HTML or build/web/index.html, 400 actions)
 // Random real taps on answers / Verder / map (taps, double taps, pinch, pan, zoom buttons), typing, mode switches through the
 // start dialog, atlas + progress, menu / back / reopen, reloads + resume, clock games. After every action: the state is
 // consistent (question index, phase, answer), the screen shows that state, timers bounded; at checkpoints (after a pause):
 // render loop stopped, no animation running, the clock only runs in a clock game on screen. No page errors, no hang.
-import { chromium, devices } from 'playwright';
+import { devices } from 'playwright';
+import { appBrowser } from '../tests/browser-util.mjs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 const here = path.dirname(fileURLToPath(import.meta.url));
-const target = 'file://' + path.resolve(process.argv[2] || path.join(here, '..', 'wqtest', 'index.html'));
+const target = 'file://' + path.resolve(process.argv[2] || process.env.APP_HTML || path.join(here, '..', 'build', 'web', 'index.html'));
 const N = +(process.argv[3] || 400);
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (require_exists('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
+const b = await appBrowser();
 const ctx = await b.newContext({ ...devices['Pixel 7'] });
 const p = await ctx.newPage();
 const errs = []; p.on('pageerror', e => errs.push(e.stack || e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });

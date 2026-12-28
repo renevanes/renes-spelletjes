@@ -1,11 +1,11 @@
-import { existsSync, mkdirSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 // Woordzoeker screenshots -> build/gfx/wz_*.png, then: python3 games/wzsheet.py
 //   node games/wzshots.mjs [path-to-index.html]
-import { chromium } from 'playwright';
+import { appBrowser } from '../tests/browser-util.mjs';
 import path from 'path'; import { fileURLToPath } from 'url';
 const here = path.dirname(fileURLToPath(import.meta.url)), G = path.join(here, '..', 'build', 'gfx'); mkdirSync(G, { recursive: true });
-const target = 'file://' + path.resolve(process.argv[2] || process.env.APP_HTML || path.join(here, '..', 'build', 'work', 'wztest', 'index.html'));
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
+const target = 'file://' + path.resolve(process.argv[2] || process.env.APP_HTML || path.join(here, '..', 'build', 'web', 'index.html'));
+const b = await appBrowser();
 const errs = [];
 const STATS = JSON.stringify({ played: 31, solved: 27, words: 412, hints: 9, secrets: 18, best: { mk: 74, nm: 166, md: 341, ex: 612 }, byLv: { mk: 6, nm: 12, md: 7, ex: 2 }, daily: {}, dailyWon: 4, recent: [] });
 async function page(port, cfg = '{"seen":"9.99","mute":true}') {

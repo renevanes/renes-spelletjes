@@ -39,7 +39,7 @@
 .vd-side canvas{flex:1;min-height:0;width:100%}
 .vd-info{width:100%;text-align:center;line-height:1.25}
 .vd-info b{display:block;font-size:19px;font-weight:900}
-.vd-info em{display:block;font-style:normal;color:#ffd23a;font-size:12px;font-weight:700}
+.vd-info em{display:block;font-style:normal;color:var(--accent);font-size:12px;font-weight:700}
 .vd-info small{display:block;color:var(--muted);font-size:11.5px;margin-top:2px;max-height:2.6em;overflow:hidden}
 .vd-info .vd-tag{display:inline-block;background:rgba(255,255,255,.14);border-radius:99px;padding:1px 9px;font-size:11px;font-weight:800;margin-bottom:2px}
 .vd-side.p1 .vd-tag{background:#e8452e}.vd-side.p2 .vd-tag{background:#2f6fe0}
@@ -56,7 +56,7 @@
 .vd-card i.l{left:3px;background:#e8452e}.vd-card i.r{right:3px;background:#2f6fe0}
 .vd-sel-bot{display:flex;align-items:center;gap:10px;min-height:46px}
 #vdSelHint{flex:1;color:var(--muted);font-size:13px}
-#vdSelGo{background:var(--accent);color:#2b2100;font-weight:900;border-radius:14px;padding:11px 26px;font-size:17px}
+#vdSelGo{background:var(--accent);color:var(--on-accent);font-weight:900;border-radius:14px;padding:11px 26px;font-size:17px}
 #vdSelGo:disabled{opacity:.35}
 html.big-text .vd-info b{font-size:21px}html.big-text .vd-info small{font-size:13px}html.big-text .vd-sel-top h2{font-size:22px}html.big-text #vdSelHint{font-size:15px}
 /* start dialog */
@@ -67,11 +67,11 @@ html.big-text .vd-info b{font-size:21px}html.big-text .vd-info small{font-size:1
 .vd-mode b{font-size:16px}.vd-mode small{color:var(--muted);font-size:12px;line-height:1.3}
 .vd-mode .ic{font-size:24px;line-height:1.1}
 .vd-mode:active{background:rgba(255,255,255,.16)}
-.vd-cont{width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;margin-bottom:10px;background:linear-gradient(115deg,rgba(255,210,58,.3),rgba(255,210,58,.1));border:1px solid rgba(255,210,58,.55);text-align:left}
+.vd-cont{width:100%;display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;margin-bottom:10px;background:rgba(var(--accent-rgb),.16);border:1px solid rgba(var(--accent-rgb),.55);text-align:left}
 .vd-cont[hidden]{display:none}
 .vd-cont img{width:46px;height:46px;border-radius:10px;background:rgba(0,0,0,.2)}
 .vd-cont span{flex:1;display:flex;flex-direction:column}.vd-cont small{color:var(--muted);font-size:12px}
-.vd-cont em{font-style:normal;font-weight:800;background:var(--accent);color:#2b2100;border-radius:99px;padding:6px 11px;font-size:14px}
+.vd-cont em{font-style:normal;font-weight:800;background:var(--accent);color:var(--on-accent);border-radius:99px;padding:6px 11px;font-size:14px}
 #vdOpts .opt-label small{color:var(--muted);font-weight:400}
 .vd-trophy-line{font-size:12.5px;color:var(--muted);margin:-4px 0 10px;text-align:center}
 /* moves */
@@ -88,7 +88,7 @@ html.big-text .vd-info b{font-size:21px}html.big-text .vd-info small{font-size:1
 .vd-ladder{display:flex;justify-content:center;gap:4px;margin:6px 0 10px;flex-wrap:wrap}.vd-ladder img{width:34px;height:34px;border-radius:8px;background:rgba(0,0,0,.25);border:2px solid transparent}.vd-ladder img.done{opacity:.4}.vd-ladder img.now{border-color:var(--accent)}
 @media (orientation:landscape) and (max-height:500px){#vdEndModal .sheet,#vdPauseModal .sheet,#vdMovesModal .sheet{max-height:calc(100vh - 16px);margin:8px;padding:12px 18px}#vdEndModal .sheet h3,#vdPauseModal .sheet h3,#vdMovesModal .sheet h3{margin-bottom:8px}#vdEndPic img{width:72px;height:72px}#vdMovesList{max-height:calc(100vh - 190px);margin:8px 0}#vdPauseModal .sheet{max-width:620px}#vdPauseModal .col{gap:8px}}
 /* the in-fight HUD (HTML, updated only when a value changes) */
-.vdh{position:absolute;inset:0;pointer-events:none;--s:1;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;z-index:1}
+.vdh{position:absolute;inset:0;pointer-events:none;--s:1;color:#fff;font-family:"Games Iconen",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;z-index:1}
 .vdh-side{position:absolute;top:calc(8px*var(--s));width:36%;display:flex;flex-direction:column;gap:calc(4px*var(--s))}
 .vdh-side.l{right:calc(50% + 34px*var(--s))}.vdh-side.r{left:calc(50% + 34px*var(--s))}
 .vdh-bar{position:relative;height:calc(15px*var(--s));background:#4a1a24;outline:calc(3px*var(--s)) solid rgba(10,8,20,.75)}

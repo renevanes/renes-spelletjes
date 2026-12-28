@@ -4,7 +4,7 @@
   const saveOpt = () => store.set('wb.settings', opt);
   let stats = Object.assign({ played: 0, won: 0, lost: 0, draw: 0, duo: 0, sterk: 0, bestWord: 0, bestWordTxt: '', bestGame: 0 }, store.get('wb.stats', {}));
   const saveStats = () => store.set('wb.stats', stats);
-  Sfx.gate('wb', () => opt.sound);
+  Sfx.gate('wb', () => opt.music !== false); if (opt.music === undefined) opt.music = opt.sound !== false;
   const sfx = (n, a) => { if (opt.sound) Sfx.play(n, a); };
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -532,7 +532,7 @@
         : `<div class="opt"><div class="opt-label">Namen</div><div class="names2"><input data-name="name1" maxlength="12" value="${esc(opt.name1)}" placeholder="Speler 1"><input data-name="name2" maxlength="12" value="${esc(opt.name2)}" placeholder="Speler 2"></div></div>`)
       + `<div class="opt"><div class="opt-label">Bord</div>${seg('layout', [['std', 'Standaard'], ['rnd', '🎲 Willekeurig bord']])}</div>`
       + `<div class="opt"><div class="opt-label">Inzoomen bij het leggen</div>${seg('zoom', [[true, 'Aan'], [false, 'Uit']])}</div>`
-      + `<div class="opt"><div class="opt-label">Geluid en muziek</div>${seg('sound', [[true, 'Aan'], [false, 'Uit']])}</div>`
+      + `<div class="opt"><div class="opt-label">Geluidseffecten</div>${seg('sound', [[true, 'Aan'], [false, 'Uit']])}</div><div class="opt"><div class="opt-label">Achtergrondmuziek</div>${seg('music', [[true, 'Aan'], [false, 'Uit']])}</div>`
       + `<div class="stats"><div class="stat"><b>${stats.won}</b><small>Gewonnen</small></div><div class="stat"><b>${stats.bestWord}</b><small>Beste zet</small></div><div class="stat"><b>${stats.bestGame}</b><small>Hoogste score</small></div></div>`
       + `<p class="wb-credit">${dict ? `${dict.words.toLocaleString('nl-NL')} woorden` : 'Woordenlijst laden…'} · Woordenlijst: OpenTaal (BSD / CC BY 3.0)</p>`;
     $('#wbResume').hidden = !(S && !S.over);

@@ -1,7 +1,7 @@
-import { existsSync as require_exists } from 'node:fs';
-import { chromium, devices } from 'playwright';
+import { devices } from 'playwright';
+import { appBrowser } from './browser-util.mjs';
 const land = process.argv[2] === 'land', file = process.argv[3] || 'app/src/main';
-const b = await chromium.launch({executablePath: process.env.PW_CHROMIUM || (require_exists('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined)});
+const b = await appBrowser();
 const p = await (await b.newContext(land ? {...devices['Pixel 7 landscape']} : {...devices['Pixel 7']})).newPage();
 const errs=[]; p.on('pageerror',e=>errs.push(e.message)); p.on('console',m=>{ if(m.type()==='error') errs.push(m.text()); });
 await p.addInitScript(()=>localStorage.setItem('app.cfg','{"seen":"9.99"}'));
@@ -30,4 +30,4 @@ await p.tap('#tileSd'); await p.waitForTimeout(300); console.log('resumed', awai
 await p.evaluate(() => { const S = __sd.S; for (let i = 0; i < 81; i++) if (S.val[i] !== S.sol[i]) { __sd.select(i); __sd.place(S.sol[i]); } });
 await p.waitForTimeout(1500); await p.screenshot({path:`gfx/sd_win${land?'L':''}.png`});
 console.log('win', await p.textContent('#sdEndText'), errs);
-await b.close();
+await b.close(); process.exitCode = errs.length ? 1 : 0;

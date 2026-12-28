@@ -1,6 +1,6 @@
-import { existsSync as require_exists } from 'node:fs';
-import { chromium, devices } from 'playwright';
-const b = await chromium.launch({executablePath: process.env.PW_CHROMIUM || (require_exists('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined), args:['--autoplay-policy=no-user-gesture-required']});
+import { devices } from 'playwright';
+import { appBrowser } from './browser-util.mjs';
+const b = await appBrowser({ args:['--autoplay-policy=no-user-gesture-required'] });
 const p = await (await b.newContext({...devices['Pixel 7']})).newPage();
 const errs=[]; p.on('pageerror',e=>errs.push(e.message)); p.on('console',m=>{ if(m.type()==='error') errs.push(m.text()); });
 await p.addInitScript(()=>{ localStorage.setItem('app.cfg','{"seen":"9.99"}'); localStorage.setItem('pf.progress', JSON.stringify({unlocked:12,best:{},tips:{1:1,2:1,3:1,4:1,5:1,6:1,7:1,8:1,9:1,10:1,11:1,12:1,wall:1}})); });
@@ -20,4 +20,4 @@ await p.evaluate(()=>window.appBack()); await p.waitForTimeout(500);
 // music off setting
 await p.click('#setBtn'); await p.waitForTimeout(300); await p.click('#setBody [data-page="geluid"]'); await p.waitForTimeout(150); await p.click('#setBody button[data-app="music"][data-val=\'"uit"\']'); await p.evaluate(()=>document.querySelectorAll('.modal.show').forEach(m=>m.classList.remove('show'))); await p.tap('#tileZs'); await p.waitForTimeout(2500); console.log('zs music off', JSON.stringify(await st()));
 await p.evaluate(()=>window.appBack()); await p.waitForTimeout(300); await p.evaluate(()=>document.querySelectorAll('.modal.show').forEach(m=>m.classList.remove('show'))); await p.click('#setBtn'); await p.waitForTimeout(300); await p.click('#setBody [data-page="geluid"]'); await p.waitForTimeout(150); await p.click('#setBody button[data-app="music"][data-val=\'"zacht"\']'); await p.evaluate(()=>document.querySelectorAll('.modal.show').forEach(m=>m.classList.remove('show'))); await p.tap('#tileZs'); await p.waitForTimeout(5000); console.log('zs music on', JSON.stringify(await st()));
-console.log(errs); await b.close();
+console.log(errs); await b.close(); process.exitCode = errs.length ? 1 : 0;

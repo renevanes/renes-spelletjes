@@ -62,7 +62,7 @@
     { id: 'land', g: 'ca', label: 'Vakantie', pl: 'landen', v: 'gaat', o: 'naar {n}', no: 'niet naar {n}', p: 'op vakantie', ref: 'degene die naar {n} gaat',
       items: [['Frankrijk', '', '🇫🇷'], ['Spanje', '', '🇪🇸'], ['Italië', '', '🇮🇹'], ['Duitsland', '', '🇩🇪'], ['Griekenland', '', '🇬🇷'], ['Noorwegen', '', '🇳🇴'], ['Oostenrijk', '', '🇦🇹'], ['Portugal', '', '🇵🇹'], ['Zweden', '', '🇸🇪']] },
     { id: 'pak', g: 'c', label: 'Verkleedfeest', pl: 'verkleedpakken', v: 'gaat', o: 'als {n}', no: 'niet als {n}', p: 'naar het verkleedfeest', ref: 'de {n}',
-      items: [['ridder', '', '🛡️'], ['piraat', '', '🏴‍☠️'], ['astronaut', '', '🧑‍🚀'], ['tovenaar', '', '🧙'], ['draak', '', '🐉'], ['robot', '', '🤖'], ['clown', '', '🤡'], ['cowboy', '', '🤠'], ['superheld', '', '🦸']] },
+      items: [['ridder', '', '🛡️'], ['piraat', '', '☠️'], ['astronaut', '', '🚀'], ['tovenaar', '', '🧙'], ['draak', '', '🐉'], ['robot', '', '🤖'], ['clown', '', '🤡'], ['cowboy', '', '🤠'], ['superheld', '', '🦸']] },
     { id: 'ijs', g: 'c', label: 'IJsje', pl: 'ijsjes', v: 'eet', o: '{ind}', no: 'geen {n}', ref: 'degene met {def}', ex: ['fruit'],
       items: [['vanille-ijsje', 'het', '🍦', 'vanille'], ['chocolade-ijsje', 'het', '🍫', 'chocolade'], ['aardbeienijsje', 'het', '🍓', 'aardbei'], ['citroenijsje', 'het', '🍋', 'citroen'], ['pistache-ijsje', 'het', '🥜', 'pistache'], ['mango-ijsje', 'het', '🥭', 'mango'], ['muntijsje', 'het', '🌿', 'munt'], ['karamelijsje', 'het', '🍮', 'karamel']] },
     { id: 'cadeau', g: 'c', label: 'Cadeau', pl: 'cadeaus', v: 'krijgt', o: '{ind}', no: 'geen {n}', p: 'cadeau', ref: 'degene die {ind} krijgt',

@@ -1,9 +1,9 @@
-"""Builds the arcade games Planetensmelt (pn), Bergkoerier (bk) and Spinnezwaai (sw): games/<id>src/ -> games/<id>.json.
-   python3 games/arcade/build.py            write the packages
-   python3 games/arcade/build.py install    also (re)install them into index.html (or INDEX=copy.html)
+"""Builds the arcade games Planetensmelt (pn), Bergkoerier (bk) and Spinnezwaai (sw): games/<id>src/ -> packages.
+   Install with: python3 games/pakket.py install sw bk pn
 The shared part (kit.js, kit.css) travels with pn, which is installed last: a later game lands higher in index.html, so the kit is defined first."""
-import json, os, re, sys
+import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); GAMES = os.path.dirname(HERE); sys.path.insert(0, GAMES)
+import pakket
 rd = lambda p: open(os.path.join(GAMES, p), encoding='utf-8').read()
 
 COMMON = {  # soft sine tones and filtered pink noise only
@@ -153,17 +153,5 @@ def package(i):
      'icon': f"{{ bg: {json.dumps(g['bg'])}, ".replace('"', "'") + g['icon'][0] + "body: '" + g['icon'][1] + "' }",
     }
 
-ORDER = ['sw', 'bk', 'pn']
 if __name__ == '__main__':
-    P = {i: package(i) for i in ORDER}
-    for i in ORDER: json.dump(P[i], open(os.path.join(GAMES, i + '.json'), 'w', encoding='utf-8'), ensure_ascii=False); print(i, 'js', len(P[i]['js']) // 1024, 'KB')
-    if 'install' in sys.argv:
-        import addgame
-        s = open(addgame.F, encoding='utf-8').read()
-        if 'id="tilePn"' not in s:
-            for i in ORDER: addgame.add(P[i])
-        else:                                                         # already installed: only replace the code and the style
-            for i in ORDER:
-                n = GAMESET[i]['name']; a = s.index('/* ================================================================\n   ARCADEKIT' if i == 'pn' else f'/* ================ {n.upper()} ('); end = f"$('#tile{i.capitalize()}').addEventListener('click', () => {n}.enter());\n"; b = s.index(end, a) + len(end); s = s[:a] + P[i]['js'] + s[b:]
-                first = '/* ---------- ArcadeKit (' if i == 'pn' else f'/* ---------- {n} ---------- */'; a = s.index(first); nxt = {'sw': f"/* ---------- {GAMESET['bk']['name']} ---------- */", 'bk': '/* ---------- ArcadeKit (', 'pn': '/* ---------- einde arcade ---------- */'}[i]; b = s.index(nxt, a); s = s[:a] + P[i]['css'].replace('\n/* ---------- einde arcade ---------- */', '') + '\n' + s[b:]
-            open(addgame.F, 'w', encoding='utf-8').write(s); print('updated')
+    for i in pakket.SAMEN['arcade/build.py']: pakket.schrijf(package(i))

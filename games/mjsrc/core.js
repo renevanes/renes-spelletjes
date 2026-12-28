@@ -1,12 +1,10 @@
   /* ================= tiles ================= */
   // 42 faces: 0-8 dots 1-9, 9-17 bamboo 1-9, 18-26 characters 1-9, 27-30 winds (O Z W N), 31-33 dragons (rood, groen, wit),
   // 34-37 flowers, 38-41 seasons. Match group: a normal face is its own group (4 tiles); all flowers match, all seasons match.
-  const NFACE = 42;
   const groupOf = f => f < 34 ? f : f < 38 ? 34 : 35;
   const GROUP_FACES = g => g < 34 ? [g, g, g, g] : g === 34 ? [34, 35, 36, 37] : [38, 39, 40, 41];
   const SUIT = f => f < 9 ? 'dots' : f < 18 ? 'bam' : f < 27 ? 'char' : f < 31 ? 'wind' : f < 34 ? 'drag' : f < 38 ? 'flower' : 'season';
   const NAMES_SUIT = { dots: 'Stenen', bam: 'Bamboe', char: 'Karakters' };
-  const FACE_NAME = f => f < 27 ? `${NAMES_SUIT[SUIT(f)]} ${f % 9 + 1}` : f < 31 ? ['Oostenwind', 'Zuidenwind', 'Westenwind', 'Noordenwind'][f - 27] : f < 34 ? ['Rode draak', 'Groene draak', 'Witte draak'][f - 31] : f < 38 ? ['Pruimenbloesem', 'Orchidee', 'Chrysant', 'Pioen'][f - 34] : ['Lente', 'Zomer', 'Herfst', 'Winter'][f - 38];
 
   /* ================= random ================= */
   function rng(seed) { let a = seed >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let t = a; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }

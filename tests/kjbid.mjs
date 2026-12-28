@@ -1,6 +1,6 @@
-import { existsSync as require_exists } from 'node:fs';
-import { chromium, devices } from 'playwright';
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (require_exists('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
+import { devices } from 'playwright';
+import { appBrowser } from './browser-util.mjs';
+const b = await appBrowser();
 const LAND = process.argv[2] === 'land'; const p = await (await b.newContext({ ...devices['Pixel 7'], ...(LAND ? { viewport: { width: 915, height: 412 } } : {}) })).newPage(); const tag = LAND ? 'L' : '';
 const errs = []; p.on('pageerror', e => errs.push(e.message));
 await p.addInitScript(() => { localStorage.setItem('app.cfg', '{"seen":"9.99"}'); localStorage.setItem('kj.settings', JSON.stringify({ speed: 'normaal', level: 'normaal', rounds: 4 })); });
@@ -23,9 +23,9 @@ if (s.ph === 'bid' && s.bt === 0) {
   await p.waitForTimeout(300); s = await st(); check('my pass recorded', (s.bids || []).some(x => x.p === 0 && x.s < 0), JSON.stringify(s.bids));
 }
 let seatsAtPlay = [];
-for (let i = 0; i < 80; i++) { await p.waitForTimeout(150); s = await st(); if (s.ph !== 'bid') { seatsAtPlay = s.seats; break; } if (s.bt === 0) { await p.screenshot({ path: `gfx/kjbid${tag}_forced.png` }); await p.evaluate(() => document.querySelector('#kjBid button[data-s="1"]').click()); } }
+for (let i = 0; i < 80; i++) { await p.waitForTimeout(150); s = await st(); if (s.ph !== 'bid') { seatsAtPlay.push(...s.seats); if (seatsAtPlay.length >= 40 || seatsAtPlay.some(x => x.includes('komt uit'))) break; continue; } if (s.bt === 0) { await p.screenshot({ path: `gfx/kjbid${tag}_forced.png` }); await p.evaluate(() => document.querySelector('#kjBid button[data-s="1"]').click()); } }
 await p.waitForTimeout(250); await p.screenshot({ path: `gfx/kjbid${tag}_after.png` });
 s = await st(); console.log(JSON.stringify(s));
 check('overview hidden in play', !s.show);
 check('"komt uit" shown at start of play', seatsAtPlay.some(x => x.includes('komt uit')), JSON.stringify(seatsAtPlay));
-check('no errors', !errs.length, JSON.stringify(errs)); console.log(ok ? 'ALL PASS' : 'SOME FAILED'); await b.close();
+check('no errors', !errs.length, JSON.stringify(errs)); console.log(ok ? 'ALL PASS' : 'SOME FAILED'); await b.close(); process.exitCode = !ok ? 1 : 0;

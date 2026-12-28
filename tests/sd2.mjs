@@ -1,10 +1,10 @@
 // Sudoku: hints that explain why (step by step, with the technique), graded puzzles per level, the expert level.
 //   node tests/sd2.mjs            (APP_HTML=… to test another file)
-import { existsSync, mkdirSync } from 'node:fs';
-import { chromium } from 'playwright';
+import { mkdirSync } from 'node:fs';
+import { appBrowser } from './browser-util.mjs';
 const APP = process.env.APP_HTML || new URL('../build/web/index.html', import.meta.url).pathname;
 const GFX = new URL('../build/gfx/', import.meta.url).pathname; mkdirSync(GFX, { recursive: true });
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
+const b = await appBrowser();
 let fails = 0; const errs = [];
 const ok = (c, m, x = '') => { console.log((c ? 'PASS ' : 'FAIL ') + m + (x !== '' ? ' ' + x : '')); if (!c) fails++; };
 const PORT = { viewport: { width: 412, height: 915 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };

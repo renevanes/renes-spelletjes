@@ -3,10 +3,10 @@
 // e.g. `node tests/kjtiming.mjs 6 normaal 120` (6x slower CPU; the first ~30 s after the first tap the app pre-renders
 // its sound bank, so measuring starts after the warm-up). Plays Moeilijk with the human seat on autopilot and prints the
 // time per computer turn (incl. the normal turn delay), the thinking time and the longest slice of thinking work.
-import { existsSync } from 'node:fs';
-import { chromium, devices } from 'playwright';
+import { devices } from 'playwright';
+import { appBrowser } from './browser-util.mjs';
 const rate = +(process.argv[2] || 1), speed = process.argv[3] || 'normaal', warm = +(process.argv[4] || 35);
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
+const b = await appBrowser();
 const ctx = await b.newContext({ ...devices['Pixel 7'] }); const p = await ctx.newPage();
 const errs = []; p.on('pageerror', e => errs.push(e.message));
 await p.addInitScript(s => { localStorage.setItem('app.cfg', '{"seen":"9.99"}'); localStorage.setItem('kj.settings', JSON.stringify({ speed: s, level: 'moeilijk', rounds: 16, lv2: true, bidding: 'vrij' })); }, speed);

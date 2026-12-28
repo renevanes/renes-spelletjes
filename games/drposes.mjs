@@ -1,11 +1,10 @@
 // dev helper: a sheet of the runner's poses (build/gfx/dr_poses.png)
-import { existsSync } from 'node:fs';
-import { chromium } from 'playwright';
+import { appBrowser } from '../tests/browser-util.mjs';
 const ROOT = new URL('..', import.meta.url).pathname;
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
+const b = await appBrowser();
 const p = await (await b.newContext({ viewport: { width: 1400, height: 700 } })).newPage();
 await p.addInitScript(() => { localStorage.setItem('app.cfg', '{"seen":"9.99","mute":true}'); });
-await p.goto('file://' + ROOT + 'build/work/drtest/index.html'); await p.waitForTimeout(300);
+await p.goto('file://' + (process.env.APP_HTML || ROOT + 'build/web/index.html')); await p.waitForTimeout(300);
 await p.evaluate(() => {
   const c = document.createElement('canvas'); c.width = 1400; c.height = 700; c.style.cssText = 'position:fixed;left:0;top:0;z-index:99999;background:#8ac8f0'; document.body.appendChild(c);
   const g = c.getContext('2d'), { Rig, OUTFITS } = __dr;

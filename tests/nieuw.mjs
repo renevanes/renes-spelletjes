@@ -1,9 +1,8 @@
 // New games: label "Nieuw" on the tile and a filter "Nieuw", for 30 days after the release day in GAMES (added).
 //   node tests/nieuw.mjs        (default build/web/index.html, or APP_HTML; SHOTS=dir saves screenshots)
-import { existsSync } from 'node:fs';
-import { chromium } from 'playwright';
+import { appBrowser } from './browser-util.mjs';
 const target = 'file://' + (process.env.APP_HTML || new URL('../build/web/index.html', import.meta.url).pathname);
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
+const b = await appBrowser();
 const res = [], errs = [];
 const ok = (name, cond, extra = '') => { res.push(!!cond); console.log(`${cond ? 'PASS' : 'FAIL'} ${name}${extra ? ' ' + extra : ''}`); };
 async function open(day, cfg = {}, view = { width: 390, height: 844 }) {

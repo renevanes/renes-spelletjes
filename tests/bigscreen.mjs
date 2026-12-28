@@ -1,10 +1,9 @@
 // Larger displays (tablet, computer, the web version on GitHub Pages): the menu keeps a readable width,
 // shows more games per row, and every game opens and closes without errors.
 //   node tests/bigscreen.mjs        (default build/web/index.html, or APP_HTML)
-import { existsSync } from 'node:fs';
-import { chromium } from 'playwright';
+import { appBrowser } from './browser-util.mjs';
 const target = 'file://' + (process.env.APP_HTML || new URL('../build/web/index.html', import.meta.url).pathname);
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
+const b = await appBrowser();
 const errs = [], res = [];
 const ok = (name, cond, extra = '') => { res.push(!!cond); console.log(`${cond ? 'PASS' : 'FAIL'} ${name}${extra !== '' ? ' ' + extra : ''}`); };
 const SIZES = [['computer', 1440, 900, false], ['breed scherm', 1920, 1080, false], ['tablet staand', 1024, 1366, true], ['telefoon liggend', 915, 412, true]];

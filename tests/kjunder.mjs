@@ -1,6 +1,6 @@
-import { existsSync as require_exists } from 'node:fs';
-import { chromium, devices } from 'playwright';
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (require_exists('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
+import { devices } from 'playwright';
+import { appBrowser } from './browser-util.mjs';
+const b = await appBrowser();
 const p = await (await b.newContext({ ...devices['Pixel 7'] })).newPage();
 const errs = []; p.on('pageerror', e => errs.push(e.message));
 await p.addInitScript(() => { localStorage.setItem('app.cfg', '{"seen":"9.99"}'); localStorage.setItem('kj.settings', JSON.stringify({ speed: 'turbo', level: 'normaal', rounds: 4 })); });
@@ -26,4 +26,4 @@ check('mag: all allowed', r.mag.legal.length === 3);
 check('moet: only trump', JSON.stringify(r.moet.legal) === '["♠7"]');
 check('only trumps: may undertrump', r.onlyTrumps.legal.length === 2);
 check('over queen: must play ♠9', JSON.stringify(r.overQueen.legal) === '["♠9"]' && r.overQueen.hint.includes('troefvrouw'));
-check('no errors', !errs.length); console.log(ok ? 'ALL PASS' : 'SOME FAILED'); await b.close();
+check('no errors', !errs.length); console.log(ok ? 'ALL PASS' : 'SOME FAILED'); await b.close(); process.exitCode = !ok ? 1 : 0;

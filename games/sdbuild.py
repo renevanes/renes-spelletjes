@@ -1,5 +1,7 @@
-import json
-js = open('sd.js').read()
+import os
+import pakket
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+js = open('sdsrc/ui.js', encoding='utf-8').read()
 g = {
  'id': 'sd', 'tile': 'Sd', 'mod': 'Sudoku', 'bar': '#1c2c3c', 'statsKey': 'sd.stats', 'music': 'sd',
  'tileHtml': '''    <button class="tile" id="tileSd">
@@ -84,7 +86,7 @@ g = {
 .sd-c:nth-child(9n){border-right:0} .sd-c:nth-child(n+73){border-bottom:0}
 .sd-c.br{border-right:2.5px solid #2e2a22} .sd-c.bb{border-bottom:2.5px solid #2e2a22}
 .sd-c.given{color:#231f18;font-weight:700}
-.sd-c.peer{background:#ece6d4} .sd-c.same{background:#f6dd8f} .sd-c.sel{background:#ffd75e}
+.sd-c.peer{background:#ece6d4} .sd-c.same{background:#cfe2fb} .sd-c.sel{background:#a5cdfb}
 .sd-c.bad{color:#d3263a} .sd-c.bad.user{background:#fde1e1} .sd-c.bad.sel{background:#ffc9c0}
 #sdBoard .sd-c.dark:not(.sel){background:#b7c3d6;color:#1c2738} #sdBoard .sd-c.dark.user:not(.sel){color:#1f4fbf} #sdBoard .sd-c.lit:not(.sel){background:#c9f0c0;box-shadow:inset 0 0 0 1px #8fd39a} #sdBoard .sd-c.lamp:not(.sel){background:#ffb81f;box-shadow:inset 0 0 0 3px #b86e00;color:#2b1a00}
 .sd-n i.lp{background:#ffcf3f;color:#3a2f10;font-weight:800}
@@ -104,7 +106,7 @@ html.big-text #sdToast{font-size:16.5px}
 #sdTools{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
 #sdTools button{background:rgba(255,255,255,.1);border:2px solid transparent;border-radius:14px;color:var(--ink);padding:6px 0 4px;display:flex;flex-direction:column;align-items:center;gap:1px;-webkit-tap-highlight-color:transparent}
 #sdTools button b{font-size:20px;line-height:1.1} #sdTools button small{font-size:11px;color:var(--muted)}
-#sdTools button.on{border-color:var(--accent);background:rgba(242,193,78,.2)}
+#sdTools button.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.2)}
 #sdHint{display:none;background:#fbf7ec;color:#2b2418;border-radius:14px;padding:10px 12px 10px;box-shadow:0 4px 14px rgba(0,0,0,.35);font-size:14.5px;line-height:1.4}
 #sd.hinting #sdHint{display:block} #sd.hinting #sdPad{display:none}
 #sdHint p{margin:6px 0 8px} .sd-hh{display:flex;align-items:center;gap:8px;flex-wrap:wrap} .sd-hh b{font-size:16px;color:#1d3a6e}
@@ -151,5 +153,4 @@ html.big-text #sdHint{font-size:16.5px} html.big-text .sd-hh b{font-size:18px}
    'sdLine': "[() => { const d = buf(1.2); [880, 1109, 1319, 1760].forEach((f, i) => bell(d, i * .06, f, .25, .7)); return d; }, .35, .32, 1]",
  },
 }
-json.dump(g, open('sd.json', 'w'), ensure_ascii=False)
-print('ok', len(js))
+pakket.schrijf(g)

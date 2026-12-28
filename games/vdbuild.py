@@ -1,5 +1,6 @@
-import json, os
-# Builds vd.js (the complete Vuistduel module) from vdsrc/ and the package vd.json for addgame.py.
+import os
+import pakket
+# Builds the package of Vuistduel (vd) from vdsrc/. Install with: python3 games/pakket.py install vd
 #   vdsrc/data.js    the cast, moves (frame data) and stages list
 #   vdsrc/core.js    deterministic 60 Hz fight simulation (no DOM)          } these three also run in Node
 #   vdsrc/ai.js      the computer opponent                                  } (vdsrc/load.mjs, tests, balance)
@@ -16,7 +17,6 @@ const Vuistduel = (() => {
 ''' + ''.join(src(f) + '\n' for f in ['data.js', 'core.js', 'ai.js', 'rig.js', 'stages.js', 'draw.js', 'ui.js']) + '''})();
 $('#tileVd').addEventListener('click', () => Vuistduel.enter());
 ''')
-open('vd.js', 'w', encoding='utf-8').write(js)
 
 # ---------- menu icon (512x512): two crossing boxing gloves with a burst behind them ----------
 def glove(tr, g1, cuff):
@@ -124,5 +124,4 @@ g = {
  'sfx': sfx,
  'icon': icon,
 }
-json.dump(g, open('vd.json', 'w', encoding='utf-8'), ensure_ascii=False)
-print('ok js', len(js), 'json', os.path.getsize('vd.json'))
+pakket.schrijf(g)

@@ -40,7 +40,6 @@
   const finite = x => Number.isFinite(x) ? x : now();
 
   /* ================= layout: tubes in 1-3 rows, as big as fits ================= */
-  function capOf(i) { return S.cap[i]; }
   function computeLayout(W, H, land) {
     const n = S.T.length, U = S.U; let best = null;
     for (let rows = 1; rows <= 3; rows++) {
@@ -537,7 +536,7 @@
     const un = unlocked();
     $('#lsLevels').innerHTML = LV.map((_, i) => {
       const n = i + 1, st = stats.stars[n] || 0, lock = n > un;
-      return `<button data-n="${n}" class="${lock ? 'lock' : ''}${n === un && !st ? ' next' : ''}"${lock ? ' aria-disabled="true"' : ''}>${lock ? '<b>🔒</b>' : `<b>${n}</b><span>${[1, 2, 3].map(k => `<i class="${k <= st ? 'on' : ''}">★</i>`).join('')}</span>`}</button>`;
+      return `<button data-n="${n}" class="${lock ? 'lock' : ''}${n === un && !st ? ' next' : ''}"${lock ? ' aria-disabled="true"' : ''}>${lock ? `<b class="lk">${n}</b>` : `<b>${n}</b><span>${[1, 2, 3].map(k => `<i class="${k <= st ? 'on' : ''}">★</i>`).join('')}</span>`}</button>`;
     }).join('');
     const d = dayStr(), dn = new Date().toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' }), done = stats.daily[d], dlock = !dailyOpen();
     $('#lsDaily').innerHTML = `<span class="ls-dico">📅</span><span class="ls-dtx"><b>Dagpuzzel</b><small>${dlock ? 'Elke dag een nieuwe puzzel, vanaf level ' + DAILY_FROM : esc(dn) + ' · elke dag een nieuwe puzzel'}</small></span><em>${dlock ? '🔒' : done ? '✓ ' + '★'.repeat(done) : 'Speel ▶'}</em>`;

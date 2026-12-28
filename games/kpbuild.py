@@ -1,5 +1,6 @@
-import json, math, os
-# Builds kp.js (the complete module) from kpsrc/ and the game package kp.json for addgame.py
+import math, os
+import pakket
+# Builds the package of Katapult (kp) from kpsrc/. Install with: python3 games/pakket.py install kp
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 src = lambda f: open('kpsrc/' + f).read()
 
@@ -15,7 +16,6 @@ const Katapult = (() => {
 ''' + planck + '\n' + src('core.js') + '\n' + src('art.js') + '\n' + src('game.js') + '''})();
 $('#tileKp').addEventListener('click', () => Katapult.enter());
 ''')
-open('kp.js', 'w').write(js)
 
 # ---------- vector icon (512x512) ----------
 def fluffy(cx, cy, R, n=16, amp=.08, rot=.1):
@@ -161,9 +161,9 @@ g = {
 @keyframes kpGlow{50%{box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 3px 0 rgba(0,0,0,.3),0 0 0 4px rgba(255,225,77,.85)}}
 #kpEndModal .row .btn{padding:14px 6px;white-space:nowrap;font-size:15px}
 .kp-stars{display:flex;justify-content:center;align-items:flex-end;gap:4px;margin:-6px 0 8px;min-height:64px}
-.kp-stars span{font-size:48px;color:rgba(255,255,255,.14);line-height:1}
+.kp-stars span{font-size:48px;color:rgba(255,255,255,.26);line-height:1}
 .kp-stars span:nth-child(2){font-size:62px;margin-bottom:8px}
-.kp-stars span.on{color:#ffd84a;text-shadow:0 0 16px rgba(255,200,40,.7),0 3px 0 #b8780a;animation:kpStar .55s cubic-bezier(.3,1.7,.5,1) both}
+.kp-stars span.on{color:var(--goud);animation:kpStar .55s cubic-bezier(.3,1.7,.5,1) both}
 .kp-stars .kp-endico{width:72px;height:72px;animation:kpWob 1s ease-in-out infinite}
 @keyframes kpStar{0%{transform:scale(0) rotate(-40deg);opacity:0}100%{transform:scale(1);opacity:1}}
 @keyframes kpWob{50%{transform:rotate(-8deg) translateY(-4px)}}
@@ -192,5 +192,4 @@ g = {
  'sfx': sfx,
  'icon': icon,
 }
-json.dump(g, open('kp.json', 'w'), ensure_ascii=False)
-print('ok js', len(js), 'json', os.path.getsize('kp.json'))
+pakket.schrijf(g)

@@ -2,10 +2,9 @@ import fs from 'node:fs';
 // Phone layout: the main screen opens at the top, tiles and bars fit, the start dialogs have one way back,
 // and no dialog (pause, result, options, settings) has a cut-off button, also with a wide font.
 //   node tests/mobile.mjs        (default build/web/index.html, or APP_HTML)
-import { existsSync } from 'node:fs';
-import { chromium } from 'playwright';
+import { appBrowser } from './browser-util.mjs';
 const target = 'file://' + (process.env.APP_HTML || new URL('../build/web/index.html', import.meta.url).pathname);
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
+const b = await appBrowser();
 const errs = [], res = [];
 const ok = (name, cond, extra = '') => { res.push(!!cond); console.log(`${cond ? 'PASS' : 'FAIL'} ${name}${extra !== '' ? ' ' + extra : ''}`); };
 async function run(w, h) {

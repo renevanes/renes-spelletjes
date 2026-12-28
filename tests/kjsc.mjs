@@ -1,6 +1,6 @@
-import { existsSync as require_exists } from 'node:fs';
-import { chromium, devices } from 'playwright';
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (require_exists('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
+import { devices } from 'playwright';
+import { appBrowser } from './browser-util.mjs';
+const b = await appBrowser();
 const ctx = await b.newContext({ ...devices['Pixel 7'] }); const p = await ctx.newPage();
 const errs = []; p.on('pageerror', e => errs.push(e.message));
 await p.addInitScript(() => { localStorage.setItem('app.cfg', '{"seen":"9.99"}'); localStorage.setItem('kj.settings', JSON.stringify({ speed: 'turbo', level: 'normaal', rounds: 4 })); });
@@ -35,4 +35,4 @@ await p.locator('.kj-sb').screenshot({ path: 'gfx/kj_sb_totaal.png' });
 // landscape
 await p.tap('#kjOptBtn'); await p.waitForTimeout(300); await p.tap('#kjOptList button[data-key="scoreBig"][data-val=\'"potje"\']'); await p.evaluate(() => document.querySelectorAll('.modal.show').forEach(m => m.classList.remove('show')));
 await p.setViewportSize({ width: 915, height: 412 }); await p.waitForTimeout(600); await p.screenshot({ path: 'gfx/kj_land.png' });
-check('no errors', !errs.length, JSON.stringify(errs)); console.log(ok ? 'ALL PASS' : 'SOME FAILED'); await b.close();
+check('no errors', !errs.length, JSON.stringify(errs)); console.log(ok ? 'ALL PASS' : 'SOME FAILED'); await b.close(); process.exitCode = !ok ? 1 : 0;

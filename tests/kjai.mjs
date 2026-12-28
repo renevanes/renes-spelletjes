@@ -3,8 +3,8 @@
 //                                   # each position 3x; then 4 duplicate deals new vs old in Node (legal moves, timing)
 //   node tests/kjai.mjs --compare   # also: the same positions for the old computer players and for "Normaal" (Node)
 //   node tests/kjai.mjs --only id   # one position;  --node: skip the browser part (quick check of the source)
-import { existsSync as require_exists } from 'node:fs';
-import { chromium, devices } from 'playwright';
+import { devices } from 'playwright';
+import { appBrowser } from './browser-util.mjs';
 import { POSITIONS, buildG, judge, shown } from './kjpos.mjs';
 import { loadKj, rng } from './kjload.mjs';
 import { playDeal, makeDeal } from './kjtourney.mjs';
@@ -16,7 +16,7 @@ let ok = true; const check = (n, c, x = '') => { console.log(c ? 'PASS' : 'FAIL'
 // ---- 1. positions in the browser, with the build that ships ----
 const R = rng(12345);
 if (!args.includes('--node')) {
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (require_exists('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
+const b = await appBrowser();
 const p = await (await b.newContext({ ...devices['Pixel 7'] })).newPage();
 const errs = []; p.on('pageerror', e => errs.push(e.message));
 await p.addInitScript(() => { localStorage.setItem('app.cfg', '{"seen":"9.99"}'); localStorage.setItem('kj.settings', JSON.stringify({ speed: 'turbo', level: 'moeilijk', rounds: 4, lv2: true })); });

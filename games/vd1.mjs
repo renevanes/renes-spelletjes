@@ -1,15 +1,14 @@
-import { existsSync as require_exists } from 'node:fs';
-// Vuistduel browser test: node vd1.mjs [path-to-index.html]   (default: ../vdtest/index.html)
+// Vuistduel browser test: node vd1.mjs [path-to-index.html]   (default: APP_HTML or build/web/index.html)
 // env PART = all | main | arcade | vs2 | train | opts | portrait | small | fuzz | perf | shots    (comma separated)
-import { chromium } from 'playwright';
+import { appBrowser } from '../tests/browser-util.mjs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 const here = path.dirname(fileURLToPath(import.meta.url));
-const target = 'file://' + path.resolve(process.argv[2] || path.join(here, '..', 'vdtest', 'index.html'));
+const target = 'file://' + path.resolve(process.argv[2] || process.env.APP_HTML || path.join(here, '..', 'build', 'web', 'index.html'));
 const GFX = path.join(here, '..', 'gfx');
 const PARTS = (process.env.PART || 'all').split(',');
 const want = p => PARTS.includes('all') || PARTS.includes(p);
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (require_exists('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
+const b = await appBrowser();
 const errs = [], res = [];
 const ok = (name, cond, extra = '') => { res.push(`${cond ? 'PASS' : 'FAIL'} ${name} ${extra}`); console.log(`${cond ? 'PASS' : 'FAIL'} ${name} ${extra}`); };
 const LAND = { viewport: { width: 915, height: 412 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true };
@@ -319,4 +318,4 @@ if (want('perf')) {
 console.log('\nconsole/page errors:', errs.length ? errs.slice(0, 8).join('\n') : 'geen');
 ok('geen consolefouten', errs.length === 0);
 console.log(`\n${res.filter(r => r.startsWith('PASS')).length} geslaagd, ${res.filter(r => r.startsWith('FAIL')).length} mislukt`);
-await b.close();
+await b.close(); process.exitCode = res.some(r => r.startsWith('FAIL')) ? 1 : 0;

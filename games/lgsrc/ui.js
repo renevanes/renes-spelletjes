@@ -10,7 +10,7 @@
   const sfx = n => { if (opt.sound) Sfx.play(n); };
   const scr = $('#lg'), box = $('#lgBox'), cv = $('#lgCv'), pulse = $('#lgPulse');
   let g = cv.getContext('2d');
-  const FONT = 'system-ui,-apple-system,"Segoe UI",Roboto,"Noto Color Emoji",sans-serif';
+  const FONT = '"Games Iconen",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Color Emoji",sans-serif';
   const now = () => performance.now();
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
@@ -629,7 +629,7 @@
   }
 
   /* ---------- dialogs: start, menu, solved ---------- */
-  const OPTS = [['tap', 'Tikken op een vakje', [['xv', '✗ → ✓ → leeg'], ['vx', '✓ → ✗ → leeg'], ['kies', 'Zelf kiezen']]], ['auto', 'Automatisch wegstrepen bij ✓'], ['err', 'Fouten meteen tonen'], ['sound', 'Geluidseffecten'], ['music', 'Achtergrondmuziek']];
+  const OPTS = [['tap', 'Tikken op een vakje', [['xv', '✗ eerst'], ['vx', '✓ eerst'], ['kies', 'Zelf kiezen']]], ['auto', 'Automatisch wegstrepen bij ✓'], ['err', 'Fouten meteen tonen'], ['sound', 'Geluidseffecten'], ['music', 'Achtergrondmuziek']];
   const optRows = () => OPTS.map(([k, l, ch]) => `<div class="opt"><div class="opt-label">${l}</div><div class="seg">${(ch || [[true, 'Aan'], [false, 'Uit']]).map(([v, t]) => `<button data-k="${k}" data-v='${JSON.stringify(v)}' class="${opt[k] === v ? 'on' : ''}">${t}</button>`).join('')}</div></div>`).join('');
   function onOpt(e, again) { const b = e.target.closest('button[data-k]'); if (!b) return; opt[b.dataset.k] = JSON.parse(b.dataset.v); saveOpt(); Sfx.refresh && Sfx.refresh(); sfx('lgTap'); again(); renderSide(); need(); }
   const HELP = `<details class="lg-help"><summary>Hoe speel je?</summary><ul>

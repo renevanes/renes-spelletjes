@@ -1,11 +1,11 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 // Dakrenner screenshots -> build/gfx/dr_*.png (then: python3 games/drsheet.py for the contact sheet)
 //   node games/drshots.mjs [path-to-index.html]
-import { chromium } from 'playwright';
+import { appBrowser } from '../tests/browser-util.mjs';
 import path from 'path'; import { fileURLToPath } from 'url';
 import { load } from './drsrc/load.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
-const target = 'file://' + path.resolve(process.argv[2] || process.env.APP_HTML || path.join(here, '..', 'build', 'work', 'drtest', 'index.html'));
+const target = 'file://' + path.resolve(process.argv[2] || process.env.APP_HTML || path.join(here, '..', 'build', 'web', 'index.html'));
 const GFX = path.join(here, '..', 'build', 'gfx');
 const sol = JSON.parse(readFileSync(path.join(here, 'drsrc', 'solutions.json'), 'utf8'));
 const { Core, LEVELS, buildLevel } = load();
@@ -15,7 +15,7 @@ function frameWhere(lv, pred, off = 0) {
   for (let k = 0; k < rle.length; k += 2) for (let n = 0; n < rle[k + 1]; n++) { Core.step(L, S, rle[k]); f++; if (pred(S, L)) return f + off; }
   return Math.floor(f / 2);
 }
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
+const b = await appBrowser();
 const errs = [];
 async function page(o = { viewport: { width: 915, height: 412 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, pre = {}) {
   const ctx = await b.newContext(o), p = await ctx.newPage();

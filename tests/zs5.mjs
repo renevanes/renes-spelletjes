@@ -1,9 +1,9 @@
 // Zeeslag: statistieken en winkansen per computerniveau, met z'n tweeën per tweetal namen,
 // opgegeven potjes, oude statistieken blijven gelden. Het laatste schot gaat via een echte tik.
-import { existsSync } from 'node:fs';
-import { chromium, devices } from 'playwright';
+import { devices } from 'playwright';
+import { appBrowser } from './browser-util.mjs';
 const APP = process.env.APP_HTML || new URL('../build/web/index.html', import.meta.url).pathname;
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
+const b = await appBrowser();
 let fails = 0; const errs = [];
 const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; };
 async function page(init, land) {

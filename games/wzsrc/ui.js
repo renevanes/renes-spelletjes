@@ -85,7 +85,7 @@
       cellsOf(P.words[+k], n).slice(0, lv).forEach(i => { const [x, y] = cellXY(i); g.beginPath(); g.arc(x, y, cs * .4, 0, 7); g.setLineDash([cs * .12, cs * .08]); g.lineWidth = Math.max(1.5, cs * .07); g.strokeStyle = 'rgba(230,150,0,.95)'; g.stroke(); g.setLineDash([]); });
     }
     g.fillStyle = '#1e2c38'; g.textAlign = 'center'; g.textBaseline = 'middle';
-    g.font = `800 ${Math.round(cs * .6)}px system-ui,Roboto,"Segoe UI",sans-serif`;
+    g.font = `800 ${Math.round(cs * .6)}px "Games Iconen",system-ui,Roboto,"Segoe UI",sans-serif`;
     for (let i = 0; i < n * n; i++) { const [x, y] = cellXY(i); g.fillText(P.grid[i], x, y + cs * .04); }
     painted = { found: G ? G.found.length : 0, phase: G ? G.phase : '' };
     void gs;
@@ -134,7 +134,7 @@
     if (drag) drag.sel.forEach(i => cover.add(i)); if (pend >= 0) cover.add(pend);
     for (const A of anims) if (A.k === 'hint') A.cells.forEach(i => cover.add(i));
     if (cover.size) {
-      g.fillStyle = '#1e2c38'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `800 ${Math.round(cs * .6)}px system-ui,Roboto,"Segoe UI",sans-serif`;
+      g.fillStyle = '#1e2c38'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `800 ${Math.round(cs * .6)}px "Games Iconen",system-ui,Roboto,"Segoe UI",sans-serif`;
       for (const i of cover) { const [x, y] = cellXY(i); g.fillText(P.grid[i], x, y + cs * .04); }
     }
     return busy;

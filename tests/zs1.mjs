@@ -1,7 +1,7 @@
-import { existsSync as require_exists } from 'node:fs';
-import { chromium, devices } from 'playwright';
+import { devices } from 'playwright';
+import { appBrowser } from './browser-util.mjs';
 const land = process.argv[2]==='land';
-const b = await chromium.launch({executablePath: process.env.PW_CHROMIUM || (require_exists('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined)});
+const b = await appBrowser();
 const p = await (await b.newContext(land?{...devices['Pixel 7 landscape']}:{...devices['Pixel 7']})).newPage();
 const errs=[]; p.on('pageerror',e=>errs.push(e.message));
 await p.goto('file://' + (process.env.APP_HTML || new URL('../build/web/index.html', import.meta.url).pathname));
@@ -21,4 +21,4 @@ while (n<300) { const st = await p.evaluate(()=>({ph:__zs.S.phase, turn:__zs.S.t
   await p.waitForTimeout(250); }
 await p.waitForTimeout(1500); await p.screenshot({path:`zs_end${land?'L':''}.png`});
 console.log('shots', n, await p.evaluate(()=>__zs.S.phase), await p.textContent('#zsEndTitle'), errs);
-await b.close();
+await b.close(); process.exitCode = errs.length ? 1 : 0;

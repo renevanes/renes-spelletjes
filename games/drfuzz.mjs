@@ -1,13 +1,12 @@
-import { existsSync } from 'node:fs';
 // Dakrenner fuzz test: random buttons in real time, pausing, the back button, restarting, back to the flag, level changes,
 // the endless run, turning the phone and reloading. Asserts: no errors, no hang, all numbers finite, the render loop stops
 // whenever nothing moves (menus, level select, pause).     node games/drfuzz.mjs [path-to-index.html]   (ROUNDS=n)
-import { chromium } from 'playwright';
+import { appBrowser } from '../tests/browser-util.mjs';
 import path from 'path'; import { fileURLToPath } from 'url';
 const here = path.dirname(fileURLToPath(import.meta.url));
-const target = 'file://' + path.resolve(process.argv[2] || process.env.APP_HTML || path.join(here, '..', 'build', 'work', 'drtest', 'index.html'));
+const target = 'file://' + path.resolve(process.argv[2] || process.env.APP_HTML || path.join(here, '..', 'build', 'web', 'index.html'));
 const ROUNDS = +(process.env.ROUNDS || 60);
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
+const b = await appBrowser();
 const ctx = await b.newContext({ viewport: { width: 915, height: 412 }, deviceScaleFactor: 1.5, isMobile: true, hasTouch: true });
 const p = await ctx.newPage(); const errs = [];
 p.on('pageerror', e => errs.push(e.stack || e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });

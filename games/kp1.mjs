@@ -1,9 +1,9 @@
-import { existsSync as require_exists } from 'node:fs';
 // Katapult end-to-end test: node kp1.mjs [path/to/index.html]
-import { chromium, devices } from 'playwright';
+import { devices } from 'playwright';
+import { appBrowser } from '../tests/browser-util.mjs';
 const file = process.argv[2] || (process.env.APP_HTML || new URL('../build/web/index.html', import.meta.url).pathname);
 const G = new URL('../build/gfx/', import.meta.url).pathname;
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (require_exists('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
+const b = await appBrowser();
 const errs = [], fails = [];
 const ok = (c, m) => { if (!c) fails.push(m); console.log((c ? 'ok   ' : 'FAIL ') + m); };
 async function page(land) {
@@ -143,4 +143,4 @@ await q.screenshot({ path: G + 'kp_land_park.png' });
 
 ok(!errs.length, 'no console errors' + (errs.length ? ': ' + errs.slice(0, 5).join(' | ') : ''));
 console.log(fails.length ? `\n${fails.length} FAILED` : '\nALL OK');
-await b.close();
+await b.close(); process.exitCode = fails.length ? 1 : 0;

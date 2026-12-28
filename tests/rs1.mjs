@@ -1,7 +1,7 @@
-import { existsSync as require_exists } from 'node:fs';
-import { chromium, devices } from 'playwright';
+import { devices } from 'playwright';
+import { appBrowser } from './browser-util.mjs';
 const land = process.argv[2]==='land';
-const b = await chromium.launch({executablePath: process.env.PW_CHROMIUM || (require_exists('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined)});
+const b = await appBrowser();
 const p = await (await b.newContext(land?{...devices['Pixel 7 landscape']}:{...devices['Pixel 7']})).newPage();
 const errs=[]; p.on('pageerror',e=>errs.push(e.message));
 await p.goto('file://' + (process.env.APP_HTML || new URL('../build/web/index.html', import.meta.url).pathname));
@@ -28,4 +28,4 @@ const t0=Date.now(); let shot=0;
 while(Date.now()-t0<45000){ const s=await p.evaluate(()=>__rs.state); if(s==='over') break; if(Date.now()-t0>(shot+1)*6000 && shot<4){ shot++; await p.screenshot({path:`rs_run${shot}${land?'L':''}.png`}); } await p.waitForTimeout(250); }
 console.log('state', await p.evaluate(()=>__rs.state), 'score', Math.round(await p.evaluate(()=>__rs.score)), Math.round((Date.now()-t0)/1000)+'s', errs);
 await p.screenshot({path:`rs_end${land?'L':''}.png`});
-await b.close();
+await b.close(); process.exitCode = errs.length ? 1 : 0;

@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 // Dakrenner solvability test: every level is finished by its recorded input script (drsrc/solutions.json, made by drsolve.mjs).
 //  1. in Node, through the deterministic core: finish, all three golden shoes, no crash, within the gold time;
 //  2. in the browser (test copy or APP_HTML), through the game's real input path: the same bits are "held" exactly like the
@@ -20,9 +20,9 @@ for (let i = 0; i < LEVELS.length; i++) {
   ok(`level ${String(i + 1).padStart(2)} ${LEVELS[i].n.padEnd(26)} (Node)`, S.done === 1 && S.coins === 7 && S.crashes === 0 && S.fin <= s.medals[0] && s.frames === S.fin, `${(S.fin / 60).toFixed(2)} s · goud ${(s.medals[0] / 60).toFixed(0)} s · zilver ${(s.medals[1] / 60).toFixed(0)} s · brons ${(s.medals[2] / 60).toFixed(0)} s`);
 }
 if (!process.env.NODE_ONLY) {
-  const { chromium } = await import('playwright');
-  const target = 'file://' + path.resolve(process.argv[2] || process.env.APP_HTML || path.join(here, '..', 'build', 'work', 'drtest', 'index.html'));
-  const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
+  const { appBrowser } = await import('../tests/browser-util.mjs');
+  const target = 'file://' + path.resolve(process.argv[2] || process.env.APP_HTML || path.join(here, '..', 'build', 'web', 'index.html'));
+  const b = await appBrowser();
   const p = await (await b.newContext({ viewport: { width: 915, height: 412 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true })).newPage();
   const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
   await p.addInitScript(() => { localStorage.setItem('app.cfg', '{"seen":"9.99","mute":true}'); });

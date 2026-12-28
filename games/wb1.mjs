@@ -1,12 +1,12 @@
-import { existsSync as require_exists } from 'node:fs';
 // Woordbord test: node wb1.mjs [path-to-index.html]
-import { chromium, devices } from 'playwright';
+import { devices } from 'playwright';
+import { appBrowser } from '../tests/browser-util.mjs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(here, '..', 'gfx');
 const target = process.argv[2] ? 'file://' + path.resolve(process.argv[2]) : 'file://' + (process.env.APP_HTML || new URL('../build/web/index.html', import.meta.url).pathname);
-const b = await chromium.launch({ executablePath: process.env.PW_CHROMIUM || (require_exists('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
+const b = await appBrowser();
 const errs = [], res = [];
 const ok = (name, cond, extra = '') => { res.push(`${cond ? 'PASS' : 'FAIL'} ${name} ${extra}`); };
 async function page(opts = {}) {
@@ -260,4 +260,4 @@ await pl.waitForTimeout(300); await shot(pl, 'landscape');
 ok('no console errors', errs.length === 0, errs.slice(0, 5).join(' | '));
 console.log(res.join('\n'));
 console.log(res.filter(r => r.startsWith('FAIL')).length ? 'SOME FAILED' : 'ALL PASS');
-await b.close();
+await b.close(); process.exitCode = res.some(r => r.startsWith('FAIL')) ? 1 : 0;

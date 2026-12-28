@@ -16,7 +16,7 @@ const browser = await appBrowser();
 try {
   const { page: p, errors } = await appPage(browser, { acceptDownloads: true });
   const unknown = await p.evaluate(ks => ks.filter(k => !RenePersistence.keyInfo(k).valid), [...keys].filter(k => !CACHE.includes(k)));
-  assert.deepEqual(unknown, [], 'opslag die niet in de back-up komt (zet het spel in tools/lib/persistence.js en index.html)');
+  assert.deepEqual(unknown, [], 'opslag die niet in de back-up komt (zet het spel in tools/lib/persistence.js)');
 
   const T = id => id[0].toUpperCase() + id[1];
   const open = async (q, id) => { await q.evaluate(t => document.getElementById('tile' + t).click(), T(id)); await q.waitForTimeout(400); };

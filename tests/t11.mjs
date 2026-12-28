@@ -1,6 +1,6 @@
-import { existsSync as require_exists } from 'node:fs';
-import { chromium, devices } from 'playwright';
-const b = await chromium.launch({executablePath: process.env.PW_CHROMIUM || (require_exists('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined), args:['--autoplay-policy=no-user-gesture-required']});
+import { devices } from 'playwright';
+import { appBrowser } from './browser-util.mjs';
+const b = await appBrowser({ args:['--autoplay-policy=no-user-gesture-required'] });
 const errs=[];
 for (const map of ['weide','woestijn','sneeuw','vulkaan']) {
   const p = await (await b.newContext({...devices['Pixel 7']})).newPage(); p.on('pageerror',e=>errs.push(map+': '+e.message)); p.on('console', m=>{ if(m.type()==='error') errs.push(map+' console: '+m.text()); });
@@ -23,4 +23,4 @@ for (const map of ['weide','woestijn','sneeuw','vulkaan']) {
   await p.close();
 }
 console.log(errs);
-await b.close();
+await b.close(); process.exitCode = errs.length ? 1 : 0;

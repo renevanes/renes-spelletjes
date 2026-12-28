@@ -39,7 +39,7 @@
       const m = c.getTransform(), sc = Math.max(.01, Math.hypot(m.a, m.b)), q = Math.round(sc * size * 4) / 4, key = t + '|' + q + '|' + col + '|' + weight;
       let e = TXC.get(key);
       if (!e) {
-        const font = `${weight} ${q}px system-ui,'Segoe UI',Roboto,sans-serif`, cv = document.createElement('canvas'), x2 = cv.getContext('2d'); x2.font = font;
+        const font = `${weight} ${q}px "Games Iconen",system-ui,'Segoe UI',Roboto,sans-serif`, cv = document.createElement('canvas'), x2 = cv.getContext('2d'); x2.font = font;
         const w = Math.ceil(x2.measureText(t).width) + 4, h = Math.ceil(q * 1.5) + 4; cv.width = w; cv.height = h;
         x2.font = font; x2.textAlign = 'center'; x2.textBaseline = 'middle'; x2.fillStyle = col; x2.fillText(t, w / 2, h / 2);
         e = { cv, w: w / sc, h: h / sc }; TXC.set(key, e); if (TXC.size > 500) TXC.delete(TXC.keys().next().value);
@@ -648,7 +648,7 @@
           c.globalAlpha = .7; ln(a + .4, b + .3, a + .4, b + 1.2, '#666', .08); rr(a + .25, b + .2, .3, .2, .03); fs('#888', null); ln(a + 1.0, b + .3, a + 1.2, b + 1.4, '#666', .06); circ(a + 1.0, b + .3, .12); fs(null, '#666', .05); ln(a + 1.8, b + .25, a + 1.8, b + 1.2, '#e8453c', .1); c.globalAlpha = 1; break;
         case 'shelf': rr(a - e / 2, b, e, .14, .03); fs(wc.beam, null); for (const sx of [-e / 2 + .2, e / 2 - .2]) poly([[a + sx - .05, b + .14], [a + sx + .05, b + .14], [a + sx, b + .45]]), fs(wc.beam, null);
           for (let i = 0; i < 3; i++) { const bx = a - e / 2 + .4 + i * (e - .8) / 2; if (f === 'cans') { rr(bx - .18, b - .5, .36, .5, .06); fs(['#e8453c', '#3a7ce8', '#3cb45a'][i], OUT, LW * .5); } else if (f === 'pots') { c.beginPath(); c.arc(bx, b - .2, .25, 0, Math.PI); c.closePath(); fs('#8a8a9a', OUT, LW * .5); } else { rr(bx - .25, b - .45, .5, .45, .03); fs('#c98f52', OUT, LW * .5); } } break;
-        case 'sign': c.font = `900 .32px system-ui,sans-serif`; { const w = c.measureText(e).width + .4; rr(a - w / 2, b - .25, w, .5, .08); fs('#fff8e8', wc.beam, .06); txt(e, a, b + .01, .32, '#c0304a'); } break;
+        case 'sign': c.font = `900 .32px "Games Iconen",system-ui,sans-serif`; { const w = c.measureText(e).width + .4; rr(a - w / 2, b - .25, w, .5, .08); fs('#fff8e8', wc.beam, .06); txt(e, a, b + .01, .32, '#c0304a'); } break;
         case 'door': rr(a - e / 2, b - f, e, f, .06); fs('#c9ccd6', wc.beam, .08); for (let i = 1; i < 12; i++) ln(a - e / 2, b - f + i * f / 12, a + e / 2, b - f + i * f / 12, '#a8adb8', .04); break;
         case 'lamp': ln(a, 0, a, .6, '#444', .03); c.beginPath(); c.arc(a, .9, .35, Math.PI, 0); fs('#3cb45a', null); circ(a, .92, .12); fs('#fff8c0', null); break;
         case 'stain': el(a, b - .02, .6, .08); c.fillStyle = 'rgba(40,30,30,.25)'; c.fill(); break;

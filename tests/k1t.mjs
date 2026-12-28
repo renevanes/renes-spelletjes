@@ -1,6 +1,6 @@
-import { existsSync as require_exists } from 'node:fs';
-import { chromium, devices } from 'playwright';
-const b = await chromium.launch({executablePath: process.env.PW_CHROMIUM || (require_exists('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined)});
+import { devices } from 'playwright';
+import { appBrowser } from './browser-util.mjs';
+const b = await appBrowser();
 const p = await (await b.newContext({...devices['Pixel 7']})).newPage();
 const errs=[]; p.on('pageerror',e=>errs.push(e.message));
 await p.addInitScript(()=>localStorage.setItem('kj.settings', JSON.stringify({speed:'turbo', rounds:16})));
@@ -66,4 +66,4 @@ for (let i=0;i<4000;i++){
 await p.screenshot({path:'k_end.png'});
 console.log('deals', deals, 'card-point sums all 162:', sums.every(x=>x===162), sums.slice(0,5), 'errors', errs);
 console.log(await p.evaluate(()=>JSON.stringify(__kj.G && {total:__kj.G.total, log:__kj.G.log.map(l=>l.score.join('-')+(l.note?' '+l.note:''))})));
-await b.close();
+await b.close(); process.exitCode = errs.length ? 1 : 0;
