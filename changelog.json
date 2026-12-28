@@ -633,5 +633,10 @@
   "v": "1.126",
   "date": "2026-12-28",
   "notes": "Hoofdscherm op tablet, computer en liggende telefoon: de spellen staan weer netjes naast elkaar in plaats van enorm groot.\nSudoku: liggend past de uitleg van een hint weer helemaal op het scherm."
+ },
+ {
+  "v": "1.127",
+  "date": "2026-12-28",
+  "notes": "Het hoofdscherm scrolt nu vloeiend, ook vlak na het openen van de app. De geluiden van een spel worden pas gemaakt als je dat spel opent, zodat de app minder geheugen en batterij gebruikt."
  }
 ]

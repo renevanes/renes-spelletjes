@@ -1,13 +1,18 @@
 {
   "app": "Spelletjes",
-  "versionName": "1.126",
-  "versionCode": 127,
+  "versionName": "1.127",
+  "versionCode": 128,
   "nativeLevel": 20,
   "web": "index.html",
-  "webSha256": "ca71de63a5f75f05de376f67b1fe0f78f33dd910f3d2421947604ab9a4a9f334",
-  "apkSha256": "52a9e9f66a2d856a2329dc365d6926986bbbb89e4eae136de4efafd28d1b8d5b",
-  "apkBytes": 2500379,
+  "webSha256": "fbb226a69d46f4d240df4294757f4db23088cde0bfca1bb2f65e5bad19ac8ba5",
+  "apkSha256": "82dc27d0249dd20376317778cd0915c3382fbf7c79090b914e5d0ef0828f90e5",
+  "apkBytes": 2504475,
   "changelog": [
+    {
+      "v": "1.127",
+      "date": "2026-12-28",
+      "notes": "Het hoofdscherm scrolt nu vloeiend, ook vlak na het openen van de app. De geluiden van een spel worden pas gemaakt als je dat spel opent, zodat de app minder geheugen en batterij gebruikt."
+    },
     {
       "v": "1.126",
       "date": "2026-12-28",
@@ -102,13 +107,8 @@
       "v": "1.108",
       "date": "2026-12-21",
       "notes": "Kleine verbeteringen en reparaties."
-    },
-    {
-      "v": "1.107",
-      "date": "2026-12-21",
-      "notes": "Een nieuwe versie van de app wordt nu vanzelf gedownload (alleen via wifi). In het menu staat dan \"Versie … is gedownload; tik op Installeren\", en tijdens het downloaden zie je hoe ver het is. Wat is er nieuw toont de veranderingen van alle versies sinds de vorige keer."
     }
   ],
-  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-127-52a9e9f66a2d.apk",
-  "webSig2": "JvyDSsJFkp/PzcxZK5f8kJbCa37caa78dg64H8V2U9tgfpTz+s8GpTNHOT3/60s2doH2sq5Ea9qJWKLiBLgGtgY5w+IlR8BqjXE+3jbd05mDZOhnGU9urWSvbs4kPDmhxZoMbSnFfjA7nwigQ6fGePKsnrj0/pDTRpOzPHQNDgkP+uPAo8n3yGX1XwgT3w8GoWEM3kiiCjXVjoD+QNpNSnk1JUGG7cTbTWk5TwJ/ijoCoZraB+fDpdLc1jwY/7KjXb72cN0psxdI4XXhQE7LcTifBejD0zCGmxqTusj0DJQnyQGy1ofQUCqyXm9W1wfQcco5y8z6I5T4lhJm9xuqdQ=="
+  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-128-82dc27d0249d.apk",
+  "webSig2": "OIv9Ay/QusJ3PFvKuslpPaD2rnA5F/yWwcTISWe0y+BBawBXdXcsNldx57Ki+2RRmVX3VX6zhb0bE1MJYBqEuTZUkMYEo3zzT8x3wpxb/2zWPkX+jRQsrOyjZWLumC614K/0yFMdcX2BBSxF35qrYl2uMFdwMg8h8t19aJ1kgKwwTIGezuZgIiwxzTB/tBc0LAPYanZWi7FDTqjXKTG2KybymCUhZbmQl/GbccVYg9ZLDQUnXArRtnNA61fPdOtjmZzhLLAJV+LQtR8Uq7gBzL5wYbINZtoRJn+MH1tvIvziem+ROPKMqapMmDVX9f+PQNzvAty9KyOKzZxNXnMNLA=="
 }
