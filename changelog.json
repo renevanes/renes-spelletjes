@@ -628,5 +628,10 @@
   "v": "1.125",
   "date": "2026-12-26",
   "notes": "Tips en meldingen zijn in alle spellen vernieuwd: compact, in de kleur van het spel en met een eigen pictogram. Ook de hintvensters van Sudoku, Logigram en de andere puzzels horen nu bij die stijl."
+ },
+ {
+  "v": "1.126",
+  "date": "2026-12-28",
+  "notes": "Hoofdscherm op tablet, computer en liggende telefoon: de spellen staan weer netjes naast elkaar in plaats van enorm groot.\nSudoku: liggend past de uitleg van een hint weer helemaal op het scherm."
  }
 ]

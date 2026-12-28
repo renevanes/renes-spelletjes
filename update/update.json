@@ -1,13 +1,18 @@
 {
   "app": "Spelletjes",
-  "versionName": "1.125",
-  "versionCode": 126,
+  "versionName": "1.126",
+  "versionCode": 127,
   "nativeLevel": 20,
   "web": "index.html",
-  "webSha256": "9683eb3a1b3f8fa55c15569b1d7688b57d03f0fbb83954ccb08d4af93d6b0e72",
-  "apkSha256": "211f29c1ef9a8b9cce392fba3e94b7da32dda0a466c6648f790d70be41991e5a",
+  "webSha256": "ca71de63a5f75f05de376f67b1fe0f78f33dd910f3d2421947604ab9a4a9f334",
+  "apkSha256": "52a9e9f66a2d856a2329dc365d6926986bbbb89e4eae136de4efafd28d1b8d5b",
   "apkBytes": 2500379,
   "changelog": [
+    {
+      "v": "1.126",
+      "date": "2026-12-28",
+      "notes": "Hoofdscherm op tablet, computer en liggende telefoon: de spellen staan weer netjes naast elkaar in plaats van enorm groot.\nSudoku: liggend past de uitleg van een hint weer helemaal op het scherm."
+    },
     {
       "v": "1.125",
       "date": "2026-12-26",
@@ -102,13 +107,8 @@
       "v": "1.107",
       "date": "2026-12-21",
       "notes": "Een nieuwe versie van de app wordt nu vanzelf gedownload (alleen via wifi). In het menu staat dan \"Versie … is gedownload; tik op Installeren\", en tijdens het downloaden zie je hoe ver het is. Wat is er nieuw toont de veranderingen van alle versies sinds de vorige keer."
-    },
-    {
-      "v": "1.106",
-      "date": "2026-12-21",
-      "notes": "Het scherm Feedback is weg: het versturen werkte niet meer. Problemen of ideeën kun je gewoon rechtstreeks aan Rene vertellen."
     }
   ],
-  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-126-211f29c1ef9a.apk",
-  "webSig2": "AZum0nK9E4e70cDRNkah8SwiKeM6wG5yyL/6wpukW/EEtuFExSEqdhu3PX17hZYSzECE35nQ3zZXsWtOSCRauQU4S8XDClojORPPMO22a3CZ+4k2hOGrHKrs6qi0KE2fvQOHgeRat9s5oQoBdedonhcxpb85rtrO/TPLYS9hgqZx5Hey3tVaFYeYxTt1kgeRI9RmxF5G/vodgRUoxnJm/UgN/RNOxR3j8vnO9sX0Zhn1LhoVBT6V3p/QOxPu/VsHOpvjYO5PkXINt0ntpbXLaG04iVnsgyANeQPpFudTsQ++1SnjHjGMHDlrC6X85vUqJzvMYoLQgFedIafxSOmbQA=="
+  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-127-52a9e9f66a2d.apk",
+  "webSig2": "JvyDSsJFkp/PzcxZK5f8kJbCa37caa78dg64H8V2U9tgfpTz+s8GpTNHOT3/60s2doH2sq5Ea9qJWKLiBLgGtgY5w+IlR8BqjXE+3jbd05mDZOhnGU9urWSvbs4kPDmhxZoMbSnFfjA7nwigQ6fGePKsnrj0/pDTRpOzPHQNDgkP+uPAo8n3yGX1XwgT3w8GoWEM3kiiCjXVjoD+QNpNSnk1JUGG7cTbTWk5TwJ/ijoCoZraB+fDpdLc1jwY/7KjXb72cN0psxdI4XXhQE7LcTifBejD0zCGmxqTusj0DJQnyQGy1ofQUCqyXm9W1wfQcco5y8z6I5T4lhJm9xuqdQ=="
 }
