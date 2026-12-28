@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f3d2a">
 <meta name="app-merk" content="RENES-SPELLETJES-UI">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Games</title>
 <script>
 /* Start colours: put the chosen look (licht/donker/nacht, stijl) on the page before anything is drawn and keep the menu
@@ -7790,7 +7790,7 @@ const Music = (() => {
    little pitch variation through a compressor and a room reverb.
    ================================================================ */
 const Sfx = (() => {
-  let ac = null, out = null, rev = null, musBus = null, sr = 44100, voices = 0;
+  let ac = null, out = null, rev = null, musBus = null, voices = 0;
   // ---- music player: one looping track per screen, crossfaded, ducked under big jingles ----
   const DEF = { vk: 'vk', si: 'si', wo: 'wo', gw: 'gw', pd: 'pd', pn: 'pn', bk: 'bk', sw: 'sw', wz: 'wz', lg: 'lg', zr: 'zrm', wk: 'wkm', dr: 'drm', rk: 'rk', vd: 'vdm', wq: 'wq', bs: 'bs', ls: 'ls', bh: 'bh', mj: 'mj', wb: 'wb', kp: 'kp', sm: 'sm', bv: 'bv', sd: 'sd', kb: 'kb', gg: 'gg', ms: 'ms', patience: 'cards', klaverjas: 'cards', airhockey: 'air', td: 'td', pf: 'pf0', rs: 'rs', zs: 'zs' };
   const want = {}, gates = {}, mCache = new Map(), DUCK = new Set(['zsSink', 'win', 'lose', 'pfWin', 'boss', 'spec', 'goal', 'against', 'meteor', 'bossdie', 'cardWin', 'wave', 'clear', 'leak', 'natLose', 'kbWin', 'kbBossDie']);
@@ -7803,6 +7803,7 @@ const Sfx = (() => {
   }
   function tick() {
     if (!ac) return;
+    prepare(typeof current === 'string' ? current : 'menu');
     const name = desired(), now = ac.currentTime;
     if ((mNow ? mNow.name : null) !== name) {
       if (mNow) { const m = mNow; m.g.gain.cancelScheduledValues(now); m.g.gain.setTargetAtTime(0, now, .35); setTimeout(() => { try { m.src.stop(); } catch (e) {} }, 1800); mNow = null; }
@@ -7825,7 +7826,9 @@ const Sfx = (() => {
     const src = ac.createBufferSource(), g = ac.createGain(); src.buffer = b; src.loop = true; g.gain.value = 0; src.connect(g); g.connect(musBus); src.start();
     g.gain.setTargetAtTime(level() * (anyModal() ? .45 : 1), ac.currentTime, .5); mNow = { name, src, g };
   }
-  const bank = {}, last = {}, TAU = Math.PI * 2;
+  // ---- the synthesiser. It stands on its own (nothing from outside this function), because its text also runs in a Worker ----
+  function synth(sr) {
+  const TAU = Math.PI * 2;
   const wn = () => Math.random() * 2 - 1;
   const ad = (t, a, d) => t < a ? t / a : Math.exp(-(t - a) / d);
   // polyBLEP: removes the aliasing (harsh, metallic fizz) of naive saw and square waves
@@ -8557,16 +8560,57 @@ const Sfx = (() => {
     for (let i = 0; i < d.length; i++) { let x = lp2(lp1(hp2(hp1(d[i] * g)))); if (i < fi) x *= i / fi; d[i] = Math.tanh(x * 1.15) / Math.tanh(1.15); }
     return d;
   }
-  function render(name) {                       // one variant now; the other variants follow one by one in the background
-    const [fn, , , n] = G[name]; const list = bank[name] || (bank[name] = []); if (list.length >= n) return;
-    if (list.length < n - 1) setTimeout(() => { if (bank[name].length < n) render(name); }, 80);
-    {
-      const d = polish(fn()); let pk = 0; for (let i = 0; i < d.length; i++) pk = Math.max(pk, Math.abs(d[i]));
-      const k = pk > 0 ? .8 / pk : 1, fade = Math.min(d.length, Math.floor(sr * .02));
-      for (let i = 0; i < d.length; i++) d[i] *= k;
-      for (let i = 0; i < fade; i++) d[d.length - 1 - i] *= i / fade;
-      const b = ac.createBuffer(1, d.length, sr); b.getChannelData(0).set(d); list.push(b);
-    }
+  function make(name) {                         // one variant of a sound, ready to play
+    const d = polish(G[name][0]()); let pk = 0; for (let i = 0; i < d.length; i++) pk = Math.max(pk, Math.abs(d[i]));
+    const k = pk > 0 ? .8 / pk : 1, fade = Math.min(d.length, Math.floor(sr * .02));
+    for (let i = 0; i < d.length; i++) d[i] *= k;
+    for (let i = 0; i < fade; i++) d[d.length - 1 - i] *= i / fade;
+    return d;
+  }
+  return { G, make, rate(r) { sr = r; } };
+  }
+  const bank = {}, last = {}, wn = () => Math.random() * 2 - 1;
+  let sr = 44100;
+  const SYN = synth(sr), G = SYN.G;
+  /* Which sounds a game needs: the ones that start with its id (gwPick, gwWin, …) and the ones listed here. They are made when
+     that game opens, in a Worker, so making them never holds up the screen. Making every sound of every game at the start took
+     a phone about a minute and 120 MB and made the main screen stutter. A sound missing here still works: it is made on first use. */
+  const CARDS = ['cardFlip', 'cardPlace', 'cardSlide', 'cardPlay', 'cardFound', 'cardWin', 'shuffle', 'deal'];
+  const ALSO = {
+    patience: CARDS, klaverjas: [...CARDS, 'roem', 'trump', 'natLose'], airhockey: ['hit', 'wall', 'goal', 'against'],
+    td: ['arrow', 'cannon', 'boom', 'meteorIn', 'meteor', 'ice', 'storm', 'magic', 'zap', 'pop', 'bossdie', 'leak', 'place', 'build', 'built', 'spec', 'sell', 'deny', 'wave', 'boss', 'clear', 'win', 'lose', 'frost'],
+    pf: ['boss', 'bossdie', 'boom', 'win'], rs: ['pfCoin', 'pfPower'], zs: ['win', 'lose', 'pfCheck'], bv: ['pfWin'], wb: ['tap', 'magic', 'natLose'],
+    sm: ['boom', 'tap'], sd: ['tap', 'magic', 'shuffle', 'pfWin'], kb: ['boss'], gg: ['win', 'pfCoin', 'pfDie', 'pfWin'], ms: ['tap', 'boom', 'pop', 'pfWin'],
+  };
+  const soundsOf = id => Object.keys(G).filter(n => (n.startsWith(id) && /^[A-Z0-9]/.test(n.slice(id.length))) || (ALSO[id] || []).includes(n));
+  const add = (name, d) => { const b = ac.createBuffer(1, d.length, sr); b.getChannelData(0).set(d); (bank[name] || (bank[name] = [])).push(b); };
+  const lacks = name => (bank[name] || []).length < G[name][3];
+  const render = name => { if (lacks(name)) add(name, SYN.make(name)); };          // right now, on the page itself
+  let wanted = [], prepared = null, worker = null, busy = false;
+  function next() {                               // one sound at a time, so another game can take over at once
+    if (busy) return;
+    while (wanted.length && !lacks(wanted[0])) wanted.shift();
+    if (!wanted.length) return;
+    // first one variant of every sound, then the others
+    const name = wanted.shift(); if ((bank[name] || []).length + 1 < G[name][3]) wanted.push(name);
+    busy = true;
+    if (worker) worker.postMessage(name);
+    else setTimeout(() => { busy = false; try { render(name); } catch (e) {} next(); }, 60);
+  }
+  function startWorker() {
+    let url = null;
+    const failed = () => { if (!worker) return; try { worker.terminate(); } catch (e) {} worker = null; busy = false; next(); };   // then on the page itself, in small steps
+    try {
+      url = URL.createObjectURL(new Blob([`const S = (${synth})(${sr}); onmessage = e => { const d = S.make(e.data); postMessage([e.data, d], [d.buffer]); };`], { type: 'text/javascript' }));
+      worker = new Worker(url);
+      worker.onmessage = e => { busy = false; const [name, d] = e.data; if (lacks(name)) add(name, d); next(); };
+      worker.onerror = e => { if (e.preventDefault) e.preventDefault(); failed(); };
+    } catch (e) { worker = null; }
+  }
+  function prepare(id) {
+    if (id === prepared) return; prepared = id;
+    wanted = appCfg.mute || appCfg.sfxVol === 'uit' ? [] : soundsOf(id).filter(lacks);
+    next();
   }
   /* Master chain (sound effects + music):
      sum -> low cut -> "virtual bass" (harmonics of the deep tones so a phone speaker can play them as warmth)
@@ -8600,14 +8644,11 @@ const Sfx = (() => {
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false;
     // 'balanced' gives the audio thread a slightly larger buffer: no crackles from underruns on slower phones
     try { ac = new AC({ latencyHint: 'balanced' }); } catch (e) { try { ac = new AC(); } catch (e2) { return false; } }
-    sr = ac.sampleRate;
+    sr = ac.sampleRate; SYN.rate(sr); startWorker();
     const ch = chain(ac); out = ch.sfx; musBus = ch.mus; rev = ch.rev;
     setInterval(tick, 250);
     document.addEventListener('visibilitychange', () => { try { if (document.hidden) ac.suspend(); else ac.resume(); } catch (e) {} tick(); });
-    // render the rest of the bank in the background so the first use doesn't stutter
-    const names = Object.keys(G); let q = 0;
-    const idle = () => { if (q < names.length && !bank[names[q]]) render(names[q]); q++; if (q < names.length) setTimeout(idle, 40); };
-    setTimeout(idle, 50);
+    tick();
     return true;
   }
   const gap = { arrow: .05, cannon: .06, boom: .07, ice: .07, magic: .07, zap: .06, pop: .04, leak: .15, hit: .03, wall: .05, storm: .25, place: .05, build: .2, built: .1 };
@@ -8617,11 +8658,12 @@ const Sfx = (() => {
     _test() { init(); const r = {}; for (const n of Object.keys(G)) { const t0 = performance.now(); render(n); const d = bank[n][0].getChannelData(0); let pk = 0, rms = 0, nan = 0; for (const x of d) { if (x !== x) nan++; pk = Math.max(pk, Math.abs(x)); rms += x * x; } r[n] = { ms: Math.round(performance.now() - t0), len: +(d.length / sr).toFixed(2), pk: +pk.toFixed(2), rms: +Math.sqrt(rms / d.length).toFixed(3), nan }; } return r; },
     _sr: () => { init(); return sr; }, _G: G, _buf: n => { init(); if (!bank[n]) render(n); return bank[n][0]; }, _music: n => Music.render(n, sr),
     _chain(ctx, vol) { const c = chain(ctx); c.sfx.gain.value = { zacht: .5, normaal: .9, hard: 1.25 }[vol]; return c; },
-    _state: () => ({ ac: ac && ac.state, now: mNow && mNow.name, busy: mBusy, cache: [...mCache.keys()], gain: mNow && +mNow.g.gain.value.toFixed(3) }),
+    _soundsOf: soundsOf,
+    _state: () => ({ ac: ac && ac.state, now: mNow && mNow.name, busy: mBusy, cache: [...mCache.keys()], bank: Object.keys(bank), todo: wanted.length + busy, worker: !!worker, gain: mNow && +mNow.g.gain.value.toFixed(3) }),
     track(screen, name) { want[screen] = name; if (ac) tick(); },
     gate(screen, fn) { gates[screen] = fn; },
     prerender(name) { if (ac && !mCache.has(name)) setTimeout(() => getTrack(name), 400); },
-    refresh() { if (ac) tick(); },
+    refresh() { prepared = null; if (ac) tick(); },
     play(name, arg, pan) {
       if (appCfg.mute || appCfg.sfxVol === 'uit' || !init() || !G[name]) return;
       out.gain.value = { zacht: .5, normaal: .9, hard: 1.25 }[appCfg.sfxVol] ?? .9;
@@ -8631,7 +8673,7 @@ const Sfx = (() => {
       if (voices > 28 && gap[name]) return;                 // busy: skip the small stuff
       last[name] = now;
       try {
-        if (!bank[name]) render(name);
+        if (!bank[name]) { render(name); if (lacks(name)) { wanted.push(name); next(); } }
         const list = bank[name], src = ac.createBufferSource(), g = ac.createGain(), [, wet, vol] = G[name];
         src.buffer = list[Math.floor(Math.random() * list.length)];
         src.playbackRate.value = name === 'cardFound' && arg ? Math.pow(2, [0, 2, 4, 5, 7, 9, 11, 12, 14, 16, 17, 19, 21][(arg - 1) % 13] / 12) : 1 + (Math.random() * 2 - 1) * (vary[name] || 0) + (name === 'hit' ? ((arg || .5) - .5) * .15 : 0);
@@ -8644,7 +8686,11 @@ const Sfx = (() => {
   };
 })();
 window.__sfx = Sfx;
-document.addEventListener('pointerdown', () => Sfx.play('__warm'), { once: true, capture: true });   // start audio + pre-render on the first touch
+// start audio on the first tap; on the main screen not at the first touch, because that is often the start of a scroll
+['pointerdown', 'click'].forEach(type => document.addEventListener(type, function warm() {
+  if (type === 'pointerdown' && typeof current === 'string' && current === 'menu') return;
+  document.removeEventListener(type, warm, true); Sfx.play('__warm');
+}, true));
 
 /* ---------------- Settings ---------------- */
 const DEFAULTS = {
@@ -45271,11 +45317,12 @@ function paintHues() {
   st.textContent = GAMES.filter(g => gameHue[g.id] != null).map(g => `#${g.tile},#menu [data-open="${g.id}"],#menu [data-daily="${g.id}"]{--hue:${gameHue[g.id]}}`).join('\n');
 }
 if (huesKnown) paintHues();
-const iconsReady = Promise.all(GAMES.map(g => new Promise(res => {
+const iconLoads = {};
+const loadIcon = g => iconLoads[g.id] || (iconLoads[g.id] = new Promise(res => {      // only the icons that are needed as a bitmap
   const im = new Image();
-  im.onload = () => { iconImg[g.id] = im; if (!huesKnown) try { gameHue[g.id] = hueOf(im); } catch (e) {} res(); };
+  im.onload = () => { iconImg[g.id] = im; if (gameHue[g.id] == null) try { gameHue[g.id] = hueOf(im); } catch (e) {} res(); };
   im.onerror = () => res(); im.src = GameIcons.url(g.id, 'full');
-})));
+}));
 function iconPng(g) {
   if (!iconCache[g.id] && iconImg[g.id]) try { const c = document.createElement('canvas'); c.width = c.height = 216; c.getContext('2d').drawImage(iconImg[g.id], 0, 0, 216, 216); iconCache[g.id] = c.toDataURL('image/png'); } catch (e) {}
   return iconCache[g.id];
@@ -45293,9 +45340,11 @@ let scTimer = 0;
 function updateShortcuts() {
   if (!(window.Android && Android.setShortcuts)) return;
   clearTimeout(scTimer);
-  scTimer = setTimeout(() => {
+  scTimer = setTimeout(async () => {
     const recent = store.get('recent', []), order = [...recent, ...GAMES.map(g => g.id)].filter((v, i, a) => a.indexOf(v) === i);
-    const list = order.map(id => GAMES.find(g => g.id === id)).filter(Boolean).slice(0, 4).map(g => ({ id: g.id, label: g.label, png: gameIconPng(g) }));
+    const four = order.map(id => GAMES.find(g => g.id === id)).filter(Boolean).slice(0, 4);
+    await Promise.all(four.map(loadIcon));
+    const list = four.map(g => ({ id: g.id, label: g.label, png: gameIconPng(g) }));
     try { Android.setShortcuts(JSON.stringify(list)); } catch (e) {}
   }, 800);
 }
@@ -45308,7 +45357,8 @@ show = function (id) {
   if (id === 'menu' && window.__homeRender) setTimeout(window.__homeRender, 0);
 };
 const canPin = () => { try { return !!(window.Android && Android.canPinShortcut && Android.canPinShortcut()); } catch (e) { return false; } };
-function pinGame(g, btn) {
+async function pinGame(g, btn) {
+  if (!iconImg[g.id]) await loadIcon(g);
   let ok = false;
   try { ok = Android.pinShortcut(g.id, g.label, gameIconPng(g)); } catch (e) {}
   if (ok) { if (btn) { btn.textContent = '✓ Gevraagd'; btn.classList.add('done'); } menuToast(`Bevestig op je telefoon om ${g.label} toe te voegen`, 2600); }
@@ -45330,7 +45380,7 @@ $('#scBtn').addEventListener('click', () => { renderShortcuts(); openModal('scMo
   function openTile(g) {
     game = g;
     const fav = Shell.isFavorite(g.id);
-    $('#tileIcon').src = gameIcon(g); $('#tileName').textContent = g.label;
+    loadIcon(g); $('#tileIcon').src = gameIcon(g); $('#tileName').textContent = g.label;
     $('#tileFav').innerHTML = icon(fav ? 'starFill' : 'star', fav ? 'Uit favorieten halen' : 'Bij favorieten zetten');
     $('#tilePin').innerHTML = icon('pin', 'Snelkoppeling op beginscherm'); $('#tilePin').hidden = !canPin();
     openModal('tileModal');
@@ -45349,9 +45399,8 @@ $('#scBtn').addEventListener('click', () => { renderShortcuts(); openModal('scMo
   menu.addEventListener('click', e => { if (fired) { e.stopPropagation(); e.preventDefault(); fired = false; } }, true);
   menu.addEventListener('contextmenu', e => { if (e.target.closest(CARD)) e.preventDefault(); });
 })();
-iconsReady.then(updateShortcuts);
-iconsReady.then(() => {
-  if (huesKnown) return;
+updateShortcuts();
+if (!huesKnown) Promise.all(GAMES.map(loadIcon)).then(() => {
   paintHues();
   if (GAMES.every(g => gameHue[g.id] != null)) store.set('app.hues', { v: APP_VERSION, h: Object.fromEntries(GAMES.map(g => [g.id, gameHue[g.id]])) });
 });
