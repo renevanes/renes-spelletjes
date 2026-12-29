@@ -653,5 +653,10 @@
   "v": "1.130",
   "date": "2026-12-29",
   "notes": "Klaverjassen: na het kiezen van troef zie je eerst groot welke kleur er gespeeld wordt, wie die koos en wie uitkomt. De eerste slag begint pas als je op Beginnen tikt, en bovenin blijft staan wie welke kleur speelt."
+ },
+ {
+  "v": "1.131",
+  "date": "2026-12-29",
+  "notes": "Games is nu ook gemaakt voor de tablet: grotere spelpictogrammen, knoppen, vensters en tekst in alle spellen, staand en liggend. Bij klaverjassen zijn de kaarten, de troefkleur en de namen een stuk groter; ook patience en sudoku gebruiken nu het hele scherm."
  }
 ]

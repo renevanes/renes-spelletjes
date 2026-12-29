@@ -1,1 +1,0 @@
-Games is nu ook gemaakt voor de tablet: grotere spelpictogrammen, knoppen, vensters en tekst in alle spellen, staand en liggend. Bij klaverjassen zijn de kaarten, de troefkleur en de namen een stuk groter; ook patience en sudoku gebruiken nu het hele scherm.
