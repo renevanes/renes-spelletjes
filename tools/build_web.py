@@ -6,7 +6,7 @@ Needs no Android tools, so every agent can build and test locally:
     python3 tools/build_web.py --no-minify      # readable output for debugging
 The release pipeline (tools/release.py) calls this with the new version and the updated version history.
 """
-import argparse, datetime, importlib.util, json, os, re, shutil, subprocess, sys
+import argparse, base64, datetime, importlib.util, json, os, re, shutil, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'app', 'src', 'main', 'assets', 'index.html')
@@ -21,6 +21,16 @@ def manifest_version():
 KERN_PLEK = '<!--KERN: de vensters en scripts van de kern (tools/build_web.py)-->'
 LIB_PLEK = '/*LIB: tools/lib/persistence.js (door tools/build_web.py)*/'
 CONTRACT = os.path.join(ROOT, 'app', 'src', 'main', 'web', 'kern-app.js')
+
+FAVICON_PLEK = '<!--FAVICON: app/src/main/web/favicon.* (door tools/build_web.py)-->'
+
+
+def favicon():
+    """The browser-tab icon of the web version, inline because the Content-Security-Policy only allows data: images.
+    The PNG is for browsers without SVG icons; the iOS icon (a separate file) is added by .github/workflows/pages.yml, only on the website."""
+    data = lambda f: base64.b64encode(open(os.path.join(ROOT, 'app', 'src', 'main', 'web', f), 'rb').read()).decode()
+    return (f'<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,{data("favicon.png")}">\n'
+            f'<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml;base64,{data("favicon.svg")}">')
 
 
 def kern_blok():
@@ -62,6 +72,9 @@ def main():
     if html.count(KERN_PLEK) != 1:
         sys.exit('build_web: de plek voor de kern (' + KERN_PLEK + ') moet precies één keer in index.html staan')
     html = html.replace(KERN_PLEK, kern_blok())
+    if html.count(FAVICON_PLEK) != 1:
+        sys.exit('build_web: de plek voor het favicon (' + FAVICON_PLEK + ') moet precies één keer in index.html staan')
+    html = html.replace(FAVICON_PLEK, favicon())
     if html.count(LIB_PLEK) != 1:
         sys.exit('build_web: de plek voor persistence.js (' + LIB_PLEK + ') moet precies één keer in index.html staan')
     html = html.replace(LIB_PLEK, open(os.path.join(ROOT, 'tools', 'lib', 'persistence.js'), encoding='utf-8').read().rstrip('\n'))
