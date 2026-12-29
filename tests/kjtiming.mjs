@@ -24,6 +24,7 @@ for (let i = 0; i < 20000 && Date.now() - t0 < 600000; i++) {
   if (!reset && Date.now() - t0 > warm * 1000) { reset = true; r0 = await p.evaluate(() => __kj.G.round); await p.evaluate(() => { window.__turns.length = 0; window.__lt.length = 0; if (__kj.thinkLog) __kj.thinkLog.length = 0; }); }
   const st = await p.evaluate(() => { const G = __kj.G; if (!G) return 'none';
     if (document.querySelector('#kjResModal.show')) return 'res';
+    if (G.announce) { document.querySelector('#kjStartGo')?.click(); return 'start'; }
     if (G.phase === 'bid' && G.bidTurn === 0) { const bt = document.querySelector('#kjBid button[data-s="-1"]') || document.querySelector('.kj-suits button'); bt && bt.click(); return 'bid'; }
     if (G.phase === 'play' && G.turn === 0 && G.trick.length < 4) { __kj.play(0, __kj.aiHeur(0)); return 'me'; } return 'wait'; });
   if (st === 'res') { const n = await p.evaluate(() => __kj.G.round); if (reset && n >= r0 + 2) break; await p.tap('#kjResNext'); }

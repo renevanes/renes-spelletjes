@@ -30,6 +30,7 @@ const r = await p.evaluate(async () => {
   return K.G.phase;
 });
 console.log('kj phase', r);
+await p.waitForTimeout(400); await p.evaluate(() => document.querySelector('#kjStartGo')?.click());
 await p.evaluate(() => { const o = __kj.opt; o.collect = 'tik'; });
 const r2 = await p.evaluate(async () => {
   const K = __kj; const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -40,7 +41,7 @@ const r2 = await p.evaluate(async () => {
 console.log('trick length before new game', r2);
 await p.evaluate(() => { __kj.G = null; }); // simulate "Nieuw potje"
 const r3 = await p.evaluate(async () => { const wait = ms => new Promise(r => setTimeout(r, ms)); appBack(); await wait(200); document.getElementById('tileKj').click(); await wait(800);
-  const K = __kj; for (let i = 0; i < 80 && !(K.G.phase === 'play' && K.G.turn === 0); i++) { if (K.G.phase === 'bid' && K.G.bidTurn === 0) document.querySelector('#kjBid button')?.click(); await wait(150); }
+  const K = __kj; for (let i = 0; i < 80 && !(K.G.phase === 'play' && K.G.turn === 0 && !K.G.announce); i++) { if (K.G.announce) document.querySelector('#kjStartGo')?.click(); if (K.G.phase === 'bid' && K.G.bidTurn === 0) document.querySelector('#kjBid button')?.click(); await wait(150); }
   const n = K.G.hands[0].length; if (K.G.phase === 'play' && K.G.turn === 0) K.play(0, K.legal(0)[0]); await wait(300); return [K.G.phase, n, K.G.hands[0].length]; });
 console.log('kj after new game (phase, cards before, after play):', r3);
 // 5. Sudoku moeilijk
