@@ -1,7 +1,7 @@
 // Klaverjas: after the bidding the table shows which suit is played and by whom, and waits for "Beginnen".
 import { appBrowser, appPage } from './browser-util.mjs';
 const b = await appBrowser();
-let ok = true; const check = (n, c, x = '') => { console.log(c ? 'PASS' : 'FAIL', n, c ? '' : x); if (!c) ok = false; };
+let ok = true; const check = (n, c, x = '') => { console.log(c ? 'PASS' : 'FAIL', n, c && !/fits/.test(n) ? '' : x); if (!c) ok = false; };
 const views = { staand: { width: 412, height: 839 }, liggend: { width: 839, height: 412 }, klein: { width: 320, height: 568 }, kleinliggend: { width: 568, height: 320 } };
 await Promise.all(Object.entries(views).map(async ([tag, viewport]) => {
   const { page: p, errors } = await appPage(b, { viewport });
@@ -16,7 +16,7 @@ await Promise.all(Object.entries(views).map(async ([tag, viewport]) => {
   }, [who, s]);
   const box = () => p.evaluate(() => {
     const e = document.querySelector('#kjStart'), r = e.getBoundingClientRect(), t = document.querySelector('#kjBoard').getBoundingClientRect(), hand = Math.min(...__kj.G.hands[0].map(c => document.querySelector(`.card.kj[data-id="${c}"]`).getBoundingClientRect().top));
-    return { on: e.classList.contains('show'), text: e.innerText, fits: r.left >= 0 && r.right <= innerWidth && r.top >= t.top && r.bottom <= hand, r: [r.top, r.bottom, t.top, hand], mid: document.querySelector('#kjMid').innerText, n: __kj.G.played.length };
+    return { on: e.classList.contains('show'), text: e.innerText, fits: r.left >= 0 && r.right <= innerWidth && r.top >= t.top && r.bottom <= hand, r: [r.top, r.bottom, t.top, hand].map(Math.round), mid: document.querySelector('#kjMid').innerText, n: __kj.G.played.length };
   });
   await p.waitForTimeout(300); await deal(0, 1);
   await p.evaluate(() => document.querySelector('#kjStartGo').click());
@@ -35,6 +35,9 @@ await Promise.all(Object.entries(views).map(async ([tag, viewport]) => {
   await deal(1, 3); await p.waitForTimeout(500); s = await box();
   check(tag + ': choice of a computer player shown and fits', s.on && /Willemijntje speelt klaveren/.test(s.text) && s.fits, JSON.stringify(s));
   if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/${tag}-ander.png` });
+  await p.evaluate(() => { document.documentElement.classList.add('big-text'); __kj.step(); }); await p.waitForTimeout(400); s = await box();
+  check(tag + ': fits with big text', s.on && s.fits, JSON.stringify(s.r));
+  if (process.env.SHOTS) await p.screenshot({ path: `${process.env.SHOTS}/${tag}-groot.png` });
   check(tag + ': no errors', !errors.length, JSON.stringify(errors));
 }));
 console.log(ok ? 'ALL PASS' : 'SOME FAILED'); await b.close(); process.exitCode = ok ? 0 : 1;

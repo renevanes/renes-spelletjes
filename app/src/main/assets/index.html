@@ -401,6 +401,8 @@ html:not(.reduced-motion) :is(.tile,.discovery-card).pressing{transform:scale(.9
   #kjStart i{width:64px;height:64px;font-size:44px} #kjStart strong{font-size:19px;margin-bottom:3px} #kjStart p{font-size:14px}
   #kjStart .btn{width:auto;white-space:nowrap}
 }
+@media (orientation:portrait) and (max-height:680px){#kjStart{gap:8px;padding:12px} #kjStart i{width:56px;height:56px;font-size:38px} #kjStart strong{font-size:20px;margin-bottom:3px} #kjStart p{line-height:1.35}}
+@media (orientation:landscape) and (max-height:380px){#kjStart{padding:8px 14px} #kjStart small{line-height:1.25} #kjStart strong{font-size:17px;margin:0 0 2px} #kjStart p{font-size:13px;line-height:1.3}}
 #kjToast{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);background:rgba(0,0,0,.8);padding:10px 16px;border-radius:12px;font-size:15px;
   opacity:0;transition:opacity .2s;pointer-events:none;z-index:1000;text-align:center;max-width:88%}
 #kjToast.show{opacity:1}
