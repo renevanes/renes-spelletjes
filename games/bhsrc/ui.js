@@ -64,7 +64,7 @@
     // scenery at full screen resolution; the live layer (redrawn while things move) at most 2x: plenty sharp, much cheaper
     dprB = Math.min(3, devicePixelRatio || 1); dpr = Math.min(+(window.__bhDpr || 2), dprB);
     const ly = layoutWorld(land), bw = ly.bx1 - ly.bx0, bh = ly.by1 - ly.by0;
-    const c = Math.min(r.width / bw, r.height / bh, 62);
+    const c = Math.min(r.width / bw, r.height / bh, document.documentElement.classList.contains('tablet') ? 88 : 62);
     ly.c = c; ly.ox = (r.width - bw * c) / 2 - ly.bx0 * c; ly.oy = (r.height - bh * c) / 2 - ly.by0 * c; ly.cw = r.width; ly.ch = r.height;
     ly.xEdge = (r.width - ly.ox) / c;
     const same = LY && !force && LY.c === ly.c && LY.ox === ly.ox && LY.oy === ly.oy && LY.land === ly.land && LY.lvKey === lvKey();

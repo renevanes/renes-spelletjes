@@ -32,18 +32,18 @@
   let port = false;
   function fit() {
     const r = stageEl.getBoundingClientRect(); if (r.width < 20 || r.height < 20) return;
-    const W = r.width, Hh = r.height, big = document.documentElement.classList.contains('big-text');
+    const W = r.width, Hh = r.height, cl = document.documentElement.classList, big = cl.contains('big-text'), tab = cl.contains('tablet');
     port = Hh > W * 1.05;
     const d = Math.min(window.__wkDpr || [2, 1.6, 1.25, 1, .85, .72][quality], devicePixelRatio || 1);
     R.resize(W, Hh, d);
     let s, rx, ry;
     if (port) {
-      const topH = 54, botH = big ? 112 : 96, msgH = big ? 96 : 80;
+      const topH = 54, botH = tab ? 122 : big ? 112 : 96, msgH = tab || big ? 96 : 80;
       s = Math.min((W - 8) / 14, (Hh - topH - botH - msgH) / 9); rx = (W - 14 * s) / 2; ry = topH + Math.max(0, (Hh - topH - botH - msgH - 9 * s) / 3);
       scr.classList.add('port'); scr.classList.remove('land');
       Object.assign(H.msg.style, { left: '10px', right: '10px', top: (ry + 9 * s + 8) + 'px', width: 'auto', bottom: 'auto' });
     } else {
-      const side = big ? 112 : 98;
+      const side = tab ? 134 : big ? 112 : 98;
       s = Math.min((W - side - 18) / 14, (Hh - 10) / 9); rx = 8 + (W - side - 8 - 14 * s) / 2; ry = (Hh - 9 * s) / 2;
       scr.classList.add('land'); scr.classList.remove('port');
       Object.assign(H.msg.style, { left: (rx + 14 * s * .25) + 'px', width: (14 * s * .55) + 'px', right: 'auto', top: (ry + 8) + 'px', bottom: 'auto' });

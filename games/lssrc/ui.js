@@ -45,7 +45,7 @@
     for (let rows = 1; rows <= 3; rows++) {
       if (rows > 1 && n <= (land ? 8 : 4)) continue;
       const per = Math.ceil(n / rows), cellW = W / per;
-      let gw = Math.min(cellW * .64, 60), lh = Math.min(gw * 1.02, (H / rows - gw * .62 - 14) / (U + 1.25));
+      let gw = Math.min(cellW * .64, document.documentElement.classList.contains('tablet') ? 92 : 60), lh = Math.min(gw * 1.02, (H / rows - gw * .62 - 14) / (U + 1.25));
       gw = Math.min(gw, lh / .68);
       if (lh <= 4) continue;
       const sc = gw * lh * (rows > 1 ? .97 : 1);
