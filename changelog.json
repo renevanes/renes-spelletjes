@@ -648,5 +648,10 @@
   "v": "1.129",
   "date": "2026-12-29",
   "notes": "Webversie: Games heeft nu een eigen icoontje in het tabblad van je browser en op het beginscherm van een iPhone of iPad."
+ },
+ {
+  "v": "1.130",
+  "date": "2026-12-29",
+  "notes": "Klaverjassen: na het kiezen van troef zie je eerst groot welke kleur er gespeeld wordt, wie die koos en wie uitkomt. De eerste slag begint pas als je op Beginnen tikt, en bovenin blijft staan wie welke kleur speelt."
  }
 ]

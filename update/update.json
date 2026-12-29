@@ -1,13 +1,18 @@
 {
   "app": "Spelletjes",
-  "versionName": "1.129",
-  "versionCode": 130,
+  "versionName": "1.130",
+  "versionCode": 131,
   "nativeLevel": 20,
   "web": "index.html",
-  "webSha256": "e50ce554af1264763a28f61d5648b0c3cf15b7dcd42954bf91fa4021d6c41c8f",
-  "apkSha256": "9e73d0a6e2f9fac7e6b7cc6224201b40d48a03a4d37567be08788d1c89486cf2",
+  "webSha256": "bd997810efe6e109196cb77a5ace548552825327bd6887e347945844028a0276",
+  "apkSha256": "942ad7a375c6ee304f01269bca6ae02baa63c0d07f7bc5b16d6a6f584433b7cd",
   "apkBytes": 2508571,
   "changelog": [
+    {
+      "v": "1.130",
+      "date": "2026-12-29",
+      "notes": "Klaverjassen: na het kiezen van troef zie je eerst groot welke kleur er gespeeld wordt, wie die koos en wie uitkomt. De eerste slag begint pas als je op Beginnen tikt, en bovenin blijft staan wie welke kleur speelt."
+    },
     {
       "v": "1.129",
       "date": "2026-12-29",
@@ -102,13 +107,8 @@
       "v": "1.111",
       "date": "2026-12-22",
       "notes": "Alle tussenschermen en menu's zien er moderner uit: vensters in de kleur van het spel, rondere knoppen en een rustige beweging bij het openen. In eind- en pauzeschermen staat de knop om verder te gaan groot bovenaan en wordt niets meer afgesneden. Instellingen, trofeeën en Over deze app zijn opnieuw vormgegeven, levels op slot tonen nu hun nummer en de knoppen boven elk spel hebben dezelfde nette pictogrammen."
-    },
-    {
-      "v": "1.110",
-      "date": "2026-12-22",
-      "notes": "Het hoofdscherm is opnieuw ingedeeld voor de telefoon: de app opent weer bovenaan, er staan drie spellen naast elkaar en onderin zit een balk met Spellen, Statistieken en Trofeeën. In de startvensters van de spellen staat nog één terugknop, zijn lange teksten ingeklapt (tik voor de rest) en wordt geen knop meer afgesneden. Te kleine knoppen en levelvakjes zijn groter gemaakt."
     }
   ],
-  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-130-9e73d0a6e2f9.apk",
-  "webSig2": "XetMI/jwgZ0dDZ5UOmSOD534vMe3llp2tyL5Og2VSveNO5HfMx3PaY74D+KWOYFkv4anD05onn0Pbn+mj6dYoK76eIZ1RBHl+xmq5G2nlHfNgqNfFKXYTo9iuUsjx2nPYjww7TyISKb8A1RxM2KPz9+4r7VB6MJj5qbTvWAJ20U6dHTcU8zscZQkv6rrPAy6Mh6HJYGXUUwO9QZuYrQAQwJcnG7K6KOw2aR4WjoSbT1zeiNkn752BEHMe7Z5V3E3q7/FMjjNfqZwHck4NpqpK27gXDpe7KWU4Q7JRZ/fPql84KGKtI4Hky5KruWGS+O0YzM8sfKgl/HFAxPrHv05mw=="
+  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-131-942ad7a375c6.apk",
+  "webSig2": "pdebsjV9m/KBtOIPtjDOI3udOjZ1vwdn39DEbrZhR5ITG/dHxNHEZkT38RTUJlxfyMSRpnyAxvR06UKAFDneGbJLLHFcU+FKjolX+WXDx4BP9eabOz+v8Y29az2UOeDgNqPq1oXAYIo7zRFYxOcpttCOf5OucnldrJMZ+pCzsGi3f/6hngOzA58ue6Ir1YJ+FJYhXK2rIV1Onxkt57vUw7IzBBaGzG1YF3EjTFaySXokCZb70WraKCf4Dt28Pi3Fwxcwf6DBIzQMVarq8vH1DdJZtPUtFmRzTHcwDbhY5PUwGxsxjsivo+ESTAKYvnh3a8Zq5ZEz3TlJ1nsDM9zNRA=="
 }
