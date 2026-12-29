@@ -1,0 +1,1 @@
+Klaverjassen: na het kiezen van troef zie je eerst groot welke kleur er gespeeld wordt, wie die koos en wie uitkomt. De eerste slag begint pas als je op Beginnen tikt, en bovenin blijft staan wie welke kleur speelt.

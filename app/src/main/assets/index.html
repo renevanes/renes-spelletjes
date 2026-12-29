@@ -7,6 +7,7 @@
 <meta name="app-merk" content="RENES-SPELLETJES-UI">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; worker-src blob:; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data: blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Games</title>
+<!--FAVICON: app/src/main/web/favicon.* (door tools/build_web.py)-->
 <script>
 /* Start colours: put the chosen look (licht/donker/nacht, stijl) on the page before anything is drawn and keep the menu
    hidden until it is built, in the menu colour of the last start. Otherwise the old green menu showed first. */
@@ -360,6 +361,7 @@ html:not(.reduced-motion) :is(.tile,.discovery-card).pressing{transform:scale(.9
 .kj-suits.one{grid-template-columns:1fr}
 .card.kj-win .face{box-shadow:0 0 0 3px var(--accent),0 0 16px rgba(var(--accent-rgb),.9)}
 .kj-seat{position:absolute;z-index:400;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:13px;pointer-events:none;white-space:nowrap}
+.kj-seat.s0{flex-direction:row}
 .kj-seat b{background:rgba(0,0,0,.35);padding:3px 10px;border-radius:99px;font-weight:700}
 .kj-seat b.turn{background:var(--accent);color:var(--on-accent)}
 .kj-seat .tag{font-style:normal;font-size:11px;background:rgba(255,255,255,.14);padding:1px 7px;border-radius:99px;color:var(--ink)}
@@ -393,6 +395,19 @@ html:not(.reduced-motion) :is(.tile,.discovery-card).pressing{transform:scale(.9
 .kj-suits button{background:#fffdf8;color:#111;border-radius:12px;padding:8px 0 6px;font-size:28px;line-height:1;display:flex;flex-direction:column;align-items:center;gap:4px}
 .kj-suits button.red{color:#d4151f}
 .kj-suits small{font-size:11px;color:#555;font-weight:600}
+#kjStart{position:absolute;left:50%;top:41%;transform:translate(-50%,-50%);z-index:900;display:none;flex-direction:column;align-items:center;gap:12px;background:rgba(10,30,20,.95);border:1px solid rgba(255,255,255,.15);border-radius:18px;padding:16px;width:min(300px,calc(100% - 24px));text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+#kjStart.show{display:flex}
+#kjStart i{flex:none;font-style:normal;width:84px;height:84px;border-radius:50%;background:#fffdf8;color:#111;display:flex;align-items:center;justify-content:center;font-size:58px;line-height:1}
+#kjStart i.red{color:#d4151f}
+#kjStart small{display:block;font-size:13px;color:var(--muted);font-weight:600;line-height:1.4}
+#kjStart strong{display:block;font-size:22px;line-height:1.2;margin:2px 0 6px}
+#kjStart p{margin:0;font-size:15px;line-height:1.45}
+#kjStart .btn{width:100%;margin:0}
+@media (orientation:landscape){
+  #kjStart{flex-direction:row;width:max-content;max-width:calc(100% - 24px);padding:12px 16px;gap:16px;text-align:left}
+  #kjStart i{width:64px;height:64px;font-size:44px} #kjStart strong{font-size:19px;margin-bottom:3px} #kjStart p{font-size:14px}
+  #kjStart .btn{width:auto;white-space:nowrap}
+}
 #kjToast{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);background:rgba(0,0,0,.8);padding:10px 16px;border-radius:12px;font-size:15px;
   opacity:0;transition:opacity .2s;pointer-events:none;z-index:1000;text-align:center;max-width:88%}
 #kjToast.show{opacity:1}
@@ -3881,12 +3896,12 @@ html.tablet #menu .recent-card b{font-size:15px}
 @media (min-width:900px){html.tablet #menu.dash-ready{grid-template-columns:112px minmax(0,1fr) minmax(0,1180px) minmax(0,1fr)}html.tablet #menu.dash-ready > .dash-nav{height:calc(100vh / 1.2)}}
 /* klaverjassen */
 html.tablet .kj-team{justify-content:center}html.tablet .kj-team b{font-size:28px}html.tablet .kj-team :is(small,span){font-size:13px}
-html.tablet .kj-trump{width:54px;height:54px;font-size:38px}html.tablet .kj-mid span{font-size:13px;max-width:none}
+html.tablet .kj-trump{width:54px;height:54px;font-size:46px}html.tablet .kj-mid span{font-size:13px;max-width:none}
 html.tablet .kj-seat{font-size:20px;gap:5px}html.tablet .kj-seat:is(.s0,.s2){flex-direction:row}html.tablet .kj-seat b{padding:5px 16px}html.tablet .kj-seat .tag{font-size:17px;padding:3px 12px}
 html.tablet #kjTricksBtn{min-height:52px;padding:10px 20px;font-size:18px;right:12px;top:12px}
-html.tablet :is(#kjBidInfo,#kjBid){zoom:1.45}
+html.tablet :is(#kjBidInfo,#kjBid,#kjStart){zoom:1.45}
 html.tablet #kjBid{max-width:440px;margin:0 auto;bottom:calc(var(--ch) / 1.45 + 48px)}
-html.tablet .kj-suits button{font-size:52px;padding:10px 0 8px}html.tablet #kjBoard:has(#kjBid.show) #kjBidInfo{display:none}html.tablet .kj-suits small{font-size:13px}
+html.tablet .kj-suits button{font-size:70px;line-height:.85;padding:10px 0 8px}html.tablet #kjStart i{font-size:72px}@media (orientation:landscape){html.tablet .kj-team{align-items:center}html.tablet #kjStart i{font-size:56px}}html.tablet #kjBoard:has(#kjBid.show) #kjBidInfo{display:none}html.tablet .kj-suits small{font-size:13px}
 /* andere spellen */
 html.tablet .bbtn{min-width:72px}
 html.tablet :is(.wq-ask,.wq-opts button){font-size:24px}html.tablet .wq-opts button{min-height:68px}html.tablet .wq-opts.n6 button{font-size:20px}
@@ -4252,6 +4267,7 @@ html.tablet :is(.vd-sel-top,.vd-sel-bot,.vd-info,#vdPause,.vd-rot > div,.dr-lv-t
     <button id="kjTricksBtn">🂠 Slagen</button>
     <div id="kjBidInfo"></div>
     <div id="kjBid"></div>
+    <div id="kjStart"></div>
     <div id="kjToast"></div>
   </div>
 </section>
@@ -11036,7 +11052,7 @@ const Klaverjas = (() => {
     G.prevTricks = G.tricksLog && G.tricksLog.length ? G.tricksLog : (G.prevTricks || []); G.tricksLog = [];
     G.trump = null; G.hands.forEach(h => sortHand(h));
     G.bidding = opt.bidding; G.proposed = G.bidding === 'gedraaid' ? Math.floor(Math.random() * 4) : null; G.verzaakt = null;
-    G.trump = null; G.chooser = null; G.trick = []; G.played = []; G.lastTrick = null;
+    G.trump = null; G.chooser = null; G.announce = false; G.trick = []; G.played = []; G.lastTrick = null;
     G.pts = [0, 0]; G.roem = [0, 0]; G.tricks = [0, 0];
     G.phase = 'bid'; G.bidTurn = (G.dealer + 1) % 4; G.passes = 0; G.bids = [];
     G.leader = (G.dealer + 1) % 4; G.turn = G.leader;
@@ -11068,6 +11084,7 @@ const Klaverjas = (() => {
       return;
     }
     hideBid();
+    if (G.announce) return;                            // first show who plays which suit; "Beginnen" starts the first trick
     if (G.phase === 'play' && G.turn !== 0) {
       const p = G.turn, t0 = performance.now(), go = c => { if (G.phase === 'play' && G.turn === p && !busy) play(p, c); };
       if (opt.level !== 'moeilijk') { timer = setTimeout(() => go(aiPlay(p)), DELAY[opt.speed]); return; }
@@ -11080,12 +11097,12 @@ const Klaverjas = (() => {
     (G.bids || (G.bids = [])).push({ p, s });
     G.trump = s; G.chooser = p; G.phase = 'play'; ksfx('trump');
     G.hands.forEach(h => sortHand(h));
-    toast(`${p === 0 ? 'Jij speelt' : nm(p) + ' speelt'} ${SUITN[s].toLowerCase()} ${SUITS[s]}` + (G.leader === p ? ` en ${p === 0 ? 'komt' : 'komt'} zelf uit` : ` · ${G.leader === 0 ? 'jij komt' : nm(G.leader) + ' komt'} uit`), 2200);
-    save(); render(); later(step, 600);
+    G.announce = true; announceAt = performance.now();
+    save(); step();
   }
 
   function play(p, c) {
-    if (G.phase !== 'play' || G.turn !== p || busy) return;
+    if (G.phase !== 'play' || G.turn !== p || busy || G.announce) return;
     let verzaakt = null;
     if (!legal(p).includes(c)) { if (p !== 0 || opt.protect) return; verzaakt = ruleHint(); }
     sel = null;
@@ -11206,7 +11223,7 @@ const Klaverjas = (() => {
     if (!G) return;
     layout();
     const { W, H, cw, ch } = geo;
-    const myTurn = G.phase === 'play' && G.turn === 0 && !busy;
+    const myTurn = G.phase === 'play' && G.turn === 0 && !busy && !G.announce;
     const L = myTurn && opt.mark ? legal(0) : null;
     const tip = myTurn && opt.tips && G.hands[0].length ? aiHeur(0) : null;
     if (!myTurn) sel = null;
@@ -11251,9 +11268,9 @@ const Klaverjas = (() => {
         if ((G.dealer + 1) % 4 === p && !(G.bids || []).some(x => x.p === p)) tags.push('<i class="tag first">kiest eerst</i>');
         if ((G.bids || []).some(x => x.p === p && x.s < 0) && G.bidTurn !== p) tags.push('<i class="tag pass">past</i>');
       }
-      if (G.chooser === p) tags.push(`<i class="tag trump">gaat ${suitH(G.trump)}</i>`);
+      if (G.chooser === p) tags.push(`<i class="tag trump">speelt ${suitH(G.trump)}</i>`);
       if (G.phase === 'play' && G.leader === p && !G.played.length) tags.push('<i class="tag lead">komt uit</i>');
-      const turn = (G.phase === 'play' && G.turn === p && !busy) || (G.phase === 'bid' && G.bidTurn === p);
+      const turn = (G.phase === 'play' && G.turn === p && !busy && !G.announce) || (G.phase === 'bid' && G.bidTurn === p);
       return `<b class="${turn ? 'turn' : ''}">${esc(nm(p))}</b>${tags.join('')}`;
     };
     [1, 2, 3].forEach((p, i) => { seatEls[i].innerHTML = lbl(p); });
@@ -11277,8 +11294,9 @@ const Klaverjas = (() => {
     const tr = $('#kjTrump');
     tr.className = 'kj-trump' + (G.trump == null ? ' none' : (G.trump === 1 || G.trump === 2 ? ' red' : ''));
     tr.textContent = G.trump == null ? '?' : SUITS[G.trump];
-    $('#kjMid').innerHTML = `Ronde ${G.round}/${G.rounds}<br>` + (G.chooser != null ? `<b>${esc(nm(G.chooser))} gaat</b>` : G.phase === 'bid' ? `<b>${G.bidTurn === 0 ? 'Jij kiest' : esc(nm(G.bidTurn)) + ' kiest'}</b>` : 'troef kiezen');
-    renderBidInfo();
+    $('#kjMid').innerHTML = `Ronde ${G.round}/${G.rounds}<br>` + (G.chooser != null ? `<b>${G.chooser === 0 ? 'Jij speelt' : esc(nm(G.chooser)) + ' speelt'} ${SUITN[G.trump].toLowerCase()}</b>` : G.phase === 'bid' ? `<b>${G.bidTurn === 0 ? 'Jij kiest' : esc(nm(G.bidTurn)) + ' kiest'}</b>` : 'troef kiezen');
+    if (board.clientHeight !== geo.H) return render(highlightP);   // the text above made the bar higher or lower: place the cards again
+    renderBidInfo(); renderStart();
   }
 
   function dealAnim() {
@@ -11306,11 +11324,28 @@ const Klaverjas = (() => {
     const rows = [0, 1, 2, 3].map(i => (first + i) % 4).map((p, i) => {
       const b = bids.filter(x => x.p === p).pop(), now = G.bidTurn === p;
       const what = now ? (forced && (all || G.bidding === 'verplicht') ? (p === 0 ? 'jij moet kiezen' : 'moet kiezen…') : p === 0 ? 'jij bent aan de beurt' : 'denkt na…')
-        : b ? (b.s < 0 ? 'past' : `gaat ${suitH(b.s)}`) : 'wacht';
+        : b ? (b.s < 0 ? 'past' : `speelt ${suitH(b.s)}`) : 'wacht';
       return `<li class="${now ? 'now' : b ? 'done' + (b.s < 0 ? ' pass' : ' go') : ''}"><span>${i + 1}</span><b>${esc(nm(p))}</b><em>${what}</em></li>`;
     });
     el.innerHTML = `<p>${head}</p><ol>${rows.join('')}</ol>`; el.classList.add('show');
   }
+  // after the bidding: which suit is trump, who chose it and who leads; play waits for the button
+  let announceAt = 0;
+  function renderStart() {
+    const el = $('#kjStart'), on = !!(G && G.announce && G.phase === 'play');
+    el.classList.toggle('show', on); if (!on) return;
+    const p = G.chooser, s = G.trump, name = SUITN[s].toLowerCase(), all = G.passes >= 4;
+    el.innerHTML = `<i class="${s === 1 || s === 2 ? 'red' : ''}">${SUITS[s]}</i>
+      <div><small>${all ? `Iedereen paste, ${p === 0 ? 'jij moest' : esc(nm(p)) + ' moest'} kiezen` : 'Troef deze ronde'}</small>
+      <strong>${p === 0 ? 'Jij speelt' : esc(nm(p)) + ' speelt'} ${name}</strong>
+      <p>${team(p) === 0 ? `Jij en ${esc(nm(2))} moeten de meeste punten halen` : `${esc(nm(1))} en ${esc(nm(3))} moeten de meeste punten halen`}.<br><b>${G.leader === 0 ? 'Jij komt' : esc(nm(G.leader)) + ' komt'} uit.</b></p></div>
+      <button class="btn primary" id="kjStartGo">Beginnen</button>`;
+  }
+  $('#kjStart').addEventListener('click', e => {
+    e.stopPropagation();
+    if (!e.target.closest('#kjStartGo') || !G || !G.announce || performance.now() - announceAt < 350) return;   // not by a double tap on the suit
+    G.announce = false; save(); step();
+  });
   function toast(t, ms) { const e = $('#kjToast'); Meld(e, t); e.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('show'), ms || 1200); }
 
   function showBid(forced) {
@@ -11339,7 +11374,7 @@ const Klaverjas = (() => {
     if (waitTap) { finishTrick(); return; }
     const el = e.target.closest('.card.kj');
     const c = el ? +el.dataset.id : null;
-    if (G.phase === 'play' && G.turn === 0 && !busy && c != null && G.hands[0].includes(c)) {
+    if (G.phase === 'play' && G.turn === 0 && !busy && !G.announce && c != null && G.hands[0].includes(c)) {
       const ok = legal(0).includes(c);
       if (!ok && opt.protect) { el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake'); toast(ruleHint(), 4200); return; }
       if (opt.tap2 && sel !== c) { sel = c; render(); toast('Tik nog een keer om te spelen', 1000); return; }

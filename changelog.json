@@ -643,5 +643,10 @@
   "v": "1.128",
   "date": "2026-12-28",
   "notes": "De app opent nu met een korte startpagina: laatst gespeeld, favorieten en nieuwe spellen. Alle spellen staan bij Spellen, met zoeken, soorten en de puzzels van vandaag."
+ },
+ {
+  "v": "1.129",
+  "date": "2026-12-29",
+  "notes": "Webversie: Games heeft nu een eigen icoontje in het tabblad van je browser en op het beginscherm van een iPhone of iPad."
  }
 ]

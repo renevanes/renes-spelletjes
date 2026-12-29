@@ -100,7 +100,7 @@ for (let k = 0; k < k3; k++) { await click(p, 'next'); await wait(p, 30); }
 c = await card(p);
 const look = await ev(p, () => ({ del: document.querySelectorAll('#sdBoard .sd-n.hx i.del').length, pat: document.querySelectorAll('#sdBoard .hx-pat').length, pad: getComputedStyle(document.getElementById('sdPad')).display, fit: document.getElementById('sdHint').getBoundingClientRect().bottom <= innerHeight + 1 }));
 ok(look.del > 0 && look.pat >= 3 && look.pad === 'none' && look.fit, 'staand: patroon geel, af te strepen cijfers rood, uitleg past op het scherm', JSON.stringify(look));
-ok(/Stap \d van \d/.test(c.txt), 'staand: stappen genummerd', c.txt.slice(0, 60));
+ok(/Stap \d+ van \d+/.test(c.txt), 'staand: stappen genummerd', c.txt.slice(0, 60));
 await p.screenshot({ path: GFX + 'sd_hint_adv.png' });
 if (c.btns.includes('next')) { await click(p, 'next'); await wait(p, 40); }
 await p.screenshot({ path: GFX + 'sd_hint_adv2.png' });
