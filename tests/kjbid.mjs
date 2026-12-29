@@ -28,4 +28,6 @@ await p.waitForTimeout(250); await p.screenshot({ path: `gfx/kjbid${tag}_after.p
 s = await st(); console.log(JSON.stringify(s));
 check('overview hidden in play', !s.show);
 check('"komt uit" shown at start of play', seatsAtPlay.some(x => x.includes('komt uit')), JSON.stringify(seatsAtPlay));
+check('waits for Beginnen', await p.isVisible('#kjStartGo')); await p.waitForTimeout(400); await p.tap('#kjStartGo'); await p.waitForTimeout(200);
+check('Beginnen starts play', !(await p.isVisible('#kjStart')));
 check('no errors', !errs.length, JSON.stringify(errs)); console.log(ok ? 'ALL PASS' : 'SOME FAILED'); await b.close(); process.exitCode = !ok ? 1 : 0;

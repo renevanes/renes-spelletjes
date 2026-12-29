@@ -50,6 +50,7 @@ for (let i=0;i<4000;i++){
     if (deals===2) await p.screenshot({path:'k_res.png'});
     await p.tap('#kjResNext'); await p.waitForTimeout(50); continue;
   }
+  if (await p.isVisible('#kjStartGo')) { await p.waitForTimeout(360); await p.tap('#kjStartGo'); continue; }
   if (st.phase==='bid' && st.bid===0 && await p.isVisible('#kjBid')) {
     if (deals===0 && i<40) await p.screenshot({path:'k_bid.png'});
     const forced = !(await p.isVisible('#kjBid button[data-s="-1"]'));

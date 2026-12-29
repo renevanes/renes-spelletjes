@@ -10,6 +10,7 @@ let ok = true; const check = (n, c, x = '') => { console.log(c ? 'PASS' : 'FAIL'
 const playTricks = (max) => p.evaluate(async max => { const K = __kj, wait = ms => new Promise(r => setTimeout(r, ms));
   for (let i = 0; i < 800 && K.G.phase !== 'done'; i++) {
     if (max != null && K.G.tricks && K.G.tricks[0] + K.G.tricks[1] >= max && K.G.trick.length === 0) break;
+    if (K.G.announce) document.querySelector('#kjStartGo')?.click();
     if (K.G.phase === 'bid' && K.G.bidTurn === 0) { const bt = document.querySelector('.kj-suits button'); if (bt) bt.click(); else document.querySelector('#kjBid button')?.click(); }
     if (K.G.phase === 'play' && K.G.turn === 0 && K.G.trick.length < 4) K.play(0, K.aiHeur(0));
     await wait(60);
