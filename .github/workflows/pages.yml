@@ -32,6 +32,10 @@ jobs:
           test -s update/index.html || { echo "::error::update/index.html ontbreekt"; exit 1; }
           mkdir -p site
           cp update/index.html site/index.html
+          # Home screen icon for iPhone/iPad: a separate file, so only here (not in the app) the page may load images from its own site
+          cp app/src/main/web/apple-touch-icon.png site/
+          sed -i -e "s|img-src data: blob:|img-src 'self' data: blob:|" -e 's|<title>Games</title>|&<link rel="apple-touch-icon" href="apple-touch-icon.png">|' site/index.html
+          grep -q "img-src 'self' data: blob:" site/index.html && grep -q 'rel="apple-touch-icon"' site/index.html || { echo "::error::apple-touch-icon niet in de pagina gezet"; exit 1; }
           touch site/.nojekyll
           echo "::notice::Webversie $(python3 -c 'import json;print(json.load(open("update/update.json"))["versionName"])')"
       - uses: actions/configure-pages@v5

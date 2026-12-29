@@ -21,6 +21,7 @@ themselves from this repository: they read `update/update.json` on `main` and do
 | `update/`, `changelog.json` | **published release** — written only by the release workflow | **nobody by hand** |
 | `secrets/`, `keys/` | signing material (encrypted / never committed) | **never** |
 | `app/src/main/web/kern-app.js` | the app's side of the kern interface contract (`kernApp`, back button, `thCss`) | agents, rarely |
+| `app/src/main/web/favicon.*`, `apple-touch-icon.png` | tab icon of the web version, a simplified app icon; `tools/build_web.py` puts it in the page, `pages.yml` adds the iOS icon | agents, rarely |
 | `kern/` | **read-only copy** of the shared base framework ("de kern") from `renevanes/renes-tools`, with `KOPIE.json` | **nobody by hand** (see below) |
 
 ## The shared framework (`kern/`)
