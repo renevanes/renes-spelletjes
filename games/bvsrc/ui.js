@@ -352,11 +352,12 @@ const Blokval = (() => {
     const w = Math.max(...xs) - Math.min(...xs) + 1, h = Math.max(...ys) - Math.min(...ys) + 1;
     drawPiece(t, 0, Math.round((cx - w * s / 2 - Math.min(...xs) * s) * dpr) / dpr, Math.round((cy - h * s / 2 - Math.min(...ys) * s) * dpr) / dpr, s, alpha, false, k);
   }
+  const tabl = () => document.documentElement.classList.contains('tablet');
   function panel(R, label) {
     ctx.save(); rr(ctx, R.x, R.y, R.w, R.h, 12);
     const g = ctx.createLinearGradient(0, R.y, 0, R.y + R.h); g.addColorStop(0, 'rgba(255,255,255,.085)'); g.addColorStop(1, 'rgba(255,255,255,.035)'); ctx.fillStyle = g; ctx.fill();
     ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(255,255,255,.1)'; ctx.stroke();
-    if (label) { ctx.fillStyle = '#a69ff0'; ctx.font = `800 ${Math.max(9, Math.min(11, R.w / 8))}px "Games Iconen",system-ui,sans-serif`; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillText(label, R.x + 10, R.y + 8); }
+    if (label) { ctx.fillStyle = '#a69ff0'; ctx.font = `800 ${Math.max(9, Math.min(tabl() ? 15 : 11, R.w / 8))}px "Games Iconen",system-ui,sans-serif`; ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillText(label, R.x + 10, R.y + 8); }
     ctx.restore();
   }
   function hudItems() {
@@ -386,16 +387,16 @@ const Blokval = (() => {
     ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
     if (!land) {
       const cx = R.x + R.w / 2, big = Math.max(18, Math.min(30, R.w / 6.2, R.h * .28));
-      ctx.fillStyle = '#a69ff0'; ctx.font = '800 10px "Games Iconen",system-ui,sans-serif'; ctx.fillText(pri.l, cx, R.y + 17);
+      ctx.fillStyle = '#a69ff0'; ctx.font = `800 ${tabl() ? 13 : 10}px "Games Iconen",system-ui,sans-serif`; ctx.fillText(pri.l, cx, R.y + 17);
       ctx.fillStyle = '#ffffff'; ctx.font = `800 ${big}px "Games Iconen",system-ui,sans-serif`; ctx.fillText(pri.v, cx, R.y + 17 + big * 1.02);
       const iw = R.w / items.length, yl = R.y + R.h - 25;
-      items.forEach((it, i) => { const x = R.x + iw * (i + .5); ctx.fillStyle = '#8f88d6'; ctx.font = `800 ${Math.min(9, iw / 6.4)}px "Games Iconen",system-ui,sans-serif`; ctx.fillText(it.l, x, yl); ctx.fillStyle = '#efeaff'; ctx.font = `700 ${Math.min(15, iw / 3.4)}px "Games Iconen",system-ui,sans-serif`; ctx.fillText(it.v, x, yl + 16); });
+      items.forEach((it, i) => { const x = R.x + iw * (i + .5); ctx.fillStyle = '#8f88d6'; ctx.font = `800 ${Math.min(tabl() ? 13 : 9, iw / 6.4)}px "Games Iconen",system-ui,sans-serif`; ctx.fillText(it.l, x, yl); ctx.fillStyle = '#efeaff'; ctx.font = `700 ${Math.min(15, iw / 3.4)}px "Games Iconen",system-ui,sans-serif`; ctx.fillText(it.v, x, yl + 16); });
     } else {
       const cx = R.x + R.w / 2;
-      ctx.fillStyle = '#a69ff0'; ctx.font = '800 10px "Games Iconen",system-ui,sans-serif'; ctx.fillText(pri.l, cx, R.y + 18);
+      ctx.fillStyle = '#a69ff0'; ctx.font = `800 ${tabl() ? 13 : 10}px "Games Iconen",system-ui,sans-serif`; ctx.fillText(pri.l, cx, R.y + 18);
       ctx.fillStyle = '#fff'; ctx.font = `800 ${Math.min(26, R.w / 6)}px "Games Iconen",system-ui,sans-serif`; ctx.fillText(pri.v, cx, R.y + 44);
       const rowH = Math.min(34, (R.h - 58) / items.length);
-      items.forEach((it, i) => { const y = R.y + 58 + rowH * i + rowH * .65; ctx.textAlign = 'left'; ctx.fillStyle = '#8f88d6'; ctx.font = '800 10px "Games Iconen",system-ui,sans-serif'; ctx.fillText(it.l, R.x + 12, y); ctx.textAlign = 'right'; ctx.fillStyle = '#efeaff'; ctx.font = '700 15px "Games Iconen",system-ui,sans-serif'; ctx.fillText(it.v, R.x + R.w - 12, y); });
+      items.forEach((it, i) => { const y = R.y + 58 + rowH * i + rowH * .65; ctx.textAlign = 'left'; ctx.fillStyle = '#8f88d6'; ctx.font = `800 ${tabl() ? 13 : 10}px "Games Iconen",system-ui,sans-serif`; ctx.fillText(it.l, R.x + 12, y); ctx.textAlign = 'right'; ctx.fillStyle = '#efeaff'; ctx.font = '700 15px "Games Iconen",system-ui,sans-serif'; ctx.fillText(it.v, R.x + R.w - 12, y); });
       ctx.textAlign = 'center';
     }
   }

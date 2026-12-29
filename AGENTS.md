@@ -101,6 +101,9 @@ Spelletjes is moving onto the shared base framework of Rene's apps, the *kern*, 
 - **Main screen** (Rene, 28-12-2026: short start, separate list of games): `#menu` has two pages. `vw-start` shows last played, favourites and new;
   `vw-all` shows search, kinds ("Vandaag" is one of them) and the tiles. `window.__menuView('start' | 'all')` switches; back goes from all games to the start.
   `appBrowser()` opens tests on all games; use `newContext({ start: true })` for the start page (`tests/home.mjs`).
+- **Tablet** (Rene, 29-12-2026: bigger icons and cards, above all in Klaverjassen): the first script sets `html.tablet` on touch screens from 600 px wide.
+  All sizes live in the block "tablet" at the end of the main `<style>`: bars, tool rows, messages and windows are enlarged with `zoom`. Add the tool row of a new game
+  to that list, and let a canvas or board that has a maximum size grow when `html.tablet` is set. `tests/tablet.mjs` checks this.
 - Performance target: smooth on a mid-range Android phone (test with Playwright CPU throttling 6×, ≥ 50 fps, after a few
   seconds, when the sounds of the opened game are made). Stop render loops when nothing moves.
 - Robustness: after undo/restart/resume rebuild the view from the logic state; animation timers must stay finite and

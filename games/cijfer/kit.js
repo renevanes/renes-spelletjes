@@ -83,7 +83,7 @@ const CijferSpel = (T, NAME) => {
   }
   function fit() {
     if (current !== T || !P) return; const land = innerWidth > innerHeight * 1.1; scr.classList.toggle('land', land);
-    const r = stage.getBoundingClientRect(); if (r.width < 60 || r.height < 60) return; size(box, P, r.width - 16, r.height - 12, 84);
+    const r = stage.getBoundingClientRect(); if (r.width < 60 || r.height < 60) return; size(box, P, r.width - 16, r.height - 12, document.documentElement.classList.contains('tablet') ? 124 : 84);
   }
   function build() { box.className = 'cz-box cz-' + T; box.innerHTML = board(P, 'button'); fit(); }
   function render() {
