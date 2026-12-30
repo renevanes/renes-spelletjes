@@ -7,10 +7,10 @@ import { chromium, devices } from 'playwright';
 export async function appBrowser(options = {}) {
   const browser = await chromium.launch({ ...options, executablePath: process.env.PW_CHROMIUM || (existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined) });
   const newContext = browser.newContext.bind(browser);
-  // The app opens on the start page; most tests want the tiles, so they begin on the page with all games (not with `start: true`).
+  // The app opens on the start page; most tests want the tiles, so they begin on the page with all games, every tile at once (not with `start: true`).
   browser.newContext = async ({ start, ...o } = {}) => {
     const context = await newContext(o);
-    if (!start) await context.addInitScript(() => addEventListener('DOMContentLoaded', () => window.__menuView?.('all')));
+    if (!start) await context.addInitScript(() => { window.__menuStep = 1e3; addEventListener('DOMContentLoaded', () => window.__menuView?.('all')); });
     const newPage = context.newPage.bind(context);
     await context.route(ORIGIN + '**', route => {
       const path = decodeURIComponent(new URL(route.request().url()).pathname);
