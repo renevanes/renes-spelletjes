@@ -99,6 +99,10 @@ Spelletjes is moving onto the shared base framework of Rene's apps, the *kern*, 
   light in the game's `--accent-rgb`; open the end dialog about 1.9 s later. `tests/winglans.mjs` checks every game that uses it.
 - **Messages and tips** (Rene, 27-12-2026): show them with `Meld(el, text, html?)`; a leading symbol or "Tip:" becomes the icon. All looks live in
   the block "meldingen en tips" at the end of the main `<style>`; add a new message element to its lists instead of styling it per game.
+- **Menus** (Rene, 30-12-2026: a settings menu must not be a long scrolling list): option windows (`OPTMENU`) and start windows are split into pages by `bladen()`
+  (next to `dress` in `index.html`). In an option window every `.opt-section` becomes a page; options under an empty heading or `data-open` stay on the first page. In a start window
+  the switches, the options in `#<id>Opts`/`#<id>OptList` and the `.stats` go to the page Instellingen (button top right); options needed to start a game are listed in `STARTKEUS`.
+  Lists of more than about 40 levels are shown in parts (`LEVELS`). Games just render their options as before. `tests/menus.mjs` checks length, reachability and the back button.
 - **Main screen** (Rene, 28-12-2026: short start, separate list of games): `#menu` has two pages. `vw-start` shows last played, favourites and new;
   `vw-all` shows search, kinds ("Vandaag" is one of them) and the tiles. `window.__menuView('start' | 'all')` switches; back goes from all games to the start.
   `appBrowser()` opens tests on all games; use `newContext({ start: true })` for the start page (`tests/home.mjs`).

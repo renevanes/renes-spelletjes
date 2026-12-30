@@ -25,6 +25,7 @@ check('zij same', s.z.startsWith(String(s.G.pts[1])) && s.r1 === 'totaal ' + s.G
 await p.locator('.kj-sb').screenshot({ path: 'gfx/kj_sb_potje.png' });
 await p.screenshot({ path: 'gfx/kj_potje.png' });
 await p.tap('#kjOptBtn'); await p.waitForTimeout(400);
+await p.tap('#kjOptModal [data-blad="Weergave en sorteren"]');
 check('option visible', await p.isVisible('#kjOptList button[data-key="scoreBig"][data-val=\'"totaal"\']'));
 await p.locator('#kjOptList button[data-key="scoreBig"]').first().scrollIntoViewIfNeeded(); await p.screenshot({ path: 'gfx/kj_opt.png' });
 await p.tap('#kjOptList button[data-key="scoreBig"][data-val=\'"totaal"\']'); await p.waitForTimeout(200);
