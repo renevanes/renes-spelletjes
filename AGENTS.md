@@ -73,10 +73,12 @@ Spelletjes is moving onto the shared base framework of Rene's apps, the *kern*, 
    ```
    All tests default to `build/web/index.html`; set `APP_HTML=/path/to/index.html` to test another file. Start the browser with `appBrowser()` from
    `tests/browser-util.mjs` and end with a non-zero exit code on failure (`process.exitCode = 1`): a test that only prints its failures checks nothing.
-6. Commit with a clear message and push to `main` (or open a PR — the `Checks` workflow tests branches and PRs).
+6. Publish completed Games changes by default, unless Rene explicitly asks to hold a change.
+   Commit the tested work for this task with a clear message and push to `main`, or merge its PR after `Checks` passes.
    If the push is rejected: `git pull --rebase origin main`, re-run the build + tests, push again.
 7. The `Release` workflow then tests, builds, signs and publishes the new version (usually within ~10 minutes).
    Releases run one at a time; a run always releases the newest `main`, including everything pushed meanwhile.
+   Verify the published version in `update/update.json`, the Android APK and the `Webversie` deployment before reporting it live.
 
 ## Product rules (from Rene)
 - All in-app text is **Dutch**. Communicate with Rene in Dutch.
