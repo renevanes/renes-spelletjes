@@ -29,6 +29,20 @@ async function run(w, h) {
   await p.tap('.dash-nav-mobile [data-dash="trophy"]'); await p.waitForTimeout(200);
   ok(`${n} Trofeeën opent`, await ev(() => document.getElementById('trophyModal').classList.contains('show')));
   await ev(() => window.appBack()); await p.waitForTimeout(200);
+  await p.tap('#setBtn'); await p.waitForSelector('#setBody .set-grid');
+  ok(`${n} instellingen passen zonder scrollen, alle knoppen minstens 48 px`, await ev(() => {
+    const sheet = document.querySelector('#setModal .sheet'), buttons = [...sheet.querySelectorAll('[data-page]')];
+    return sheet.scrollHeight <= sheet.clientHeight + 1 && sheet.scrollWidth <= sheet.clientWidth + 1 && buttons.length === 8 &&
+      buttons.every(e => e.offsetWidth >= 48 && e.offsetHeight >= 48 && e.scrollWidth <= e.clientWidth + 1 && e.querySelector('.glyph'));
+  }));
+  await p.tap('#setBody [data-page="geluid"]');
+  ok(`${n} muziek en effecten hebben drie en vier benoemde volumeknoppen`, await ev(() =>
+    ['music', 'sfxVol'].every((key, i) => {
+      const buttons = [...document.querySelectorAll(`#setBody [data-app="${key}"]`)];
+      return buttons.length === i + 3 && buttons.filter(b => b.getAttribute('aria-pressed') === 'true').length === 1 &&
+        buttons.every(b => b.getAttribute('aria-label') && b.offsetWidth >= 48 && b.offsetHeight >= 48);
+    })));
+  await ev(() => { window.appBack(); window.appBack(); }); await p.waitForTimeout(200);
   const bad = [];
   for (const id of await ev(() => [...document.querySelectorAll('button.tile[id^="tile"]')].map(t => t.id))) {
     await ev(id => document.getElementById(id).click(), id); await p.waitForTimeout(500);

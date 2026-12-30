@@ -188,17 +188,16 @@ html.light .start-search{background:#fff;border-color:rgba(0,0,0,.12)}
 /* kinds: the way in for who doesn't know yet which game */
 .kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-bottom:6px}
 .kinds h2{grid-column:1 / -1;margin-bottom:0}
-.kind{--h:225;position:relative;display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:72px;padding:10px 8px 10px 13px;border-radius:18px;overflow:hidden;text-align:left;color:var(--ink);background:hsl(var(--h),34%,20%)}
+.kind{--h:225;display:flex;align-items:center;gap:8px;min-height:58px;padding:8px 12px;border-radius:16px;text-align:left;color:var(--ink);background:hsl(var(--h),34%,20%)}
 html.light .kind{background:hsl(var(--h),62%,91%)}
-.kind>span{display:flex;flex-direction:column;gap:2px;min-width:0}
-.kind b{font-size:14.5px;line-height:1.15}
-.kind small{font-size:12px;opacity:.75}
-.kind div{flex:none;display:flex}
-.kind img{width:38px;height:38px;border-radius:11px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
-.kind img+img{margin-left:-16px;transform:translateY(7px)}
-.kind div img:first-child:not(:last-child){transform:translateY(-6px)}
+.kind .glyph{width:24px;height:24px;color:hsl(var(--h),80%,82%)}
+html.light .kind .glyph{color:hsl(var(--h),56%,36%)}
+.kind b{flex:1;min-width:0;font-size:14px;line-height:1.2;overflow-wrap:anywhere;hyphens:auto}
+.kind small{font-size:13px;font-weight:650;font-variant-numeric:tabular-nums;opacity:.85}
 #allGames{background:var(--accent);color:var(--on-accent)}
-#allGames .glyph{flex:none;width:26px;height:26px;margin-right:8px}
+#allGames .glyph{color:inherit}
+@media(max-width:360px){.kind{padding-inline:8px;gap:5px}.kind .glyph{width:21px;height:21px}}
+@media(max-width:380px){html.big-text .kinds{grid-template-columns:1fr}}
 .kinds.odd #allGames,#menu.hm-no-cats #allGames{grid-column:1 / -1}
 .more-games{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:calc(100% - 24px);max-width:420px;min-height:54px;margin:0 auto 24px;border-radius:16px;background:var(--accent);color:var(--on-accent)}
 .more-games b{font-size:16px}.more-games small{font-size:12px;opacity:.85}
@@ -2301,9 +2300,15 @@ html.reduced-motion *::after {
   padding: 12px 2px 8px;
   scrollbar-width: thin;
 }
+.category-filters button .glyph{width:18px;height:18px}
+.category-filters button .glyph:last-child{width:15px;height:15px}
+.category-filters button[aria-pressed="false"] .glyph:last-child{display:none}
 .category-filters button {
+  display:flex;
+  align-items:center;
+  gap:6px;
   flex-shrink: 0;
-  min-height: 44px;
+  min-height: 48px;
   padding: 10px 14px;
   background: #ffffff12;
   border: 1px solid #ffffff20;
@@ -3256,7 +3261,7 @@ html:is(.st-luchtig,.st-speels,.st-kleur) #menu .tile p{color:var(--m-muted)}
 html:is(.st-luchtig,.st-speels,.st-kleur) .tile .badge,html:is(.st-luchtig,.st-speels,.st-kleur) .recent-card em{background:var(--m-badge,var(--m-chip-on));color:var(--m-chip-on-ink)}
 html.st-speels .tile .badge,html.st-speels .recent-card em{color:#fff}
 html:is(.st-luchtig,.st-speels,.st-kleur) :is(#setModal,#profModal,#statModal,#trophyModal,#newsModal,#pinModal,#scModal,#aboutModal,#favoritesModal,#tileModal,#themeModal,#sndModal) :is(.sheet,.sticky-actions){background:var(--m-sheet)!important;--ink:var(--m-ink);--muted:var(--m-muted);color:var(--m-ink)}
-html:is(.st-luchtig,.st-speels,.st-kleur) :is(#setModal,#profModal,#statModal,#trophyModal,#newsModal,#pinModal,#scModal,#aboutModal,#favoritesModal,#tileModal,#themeModal,#sndModal) :is(.seg,.set-row,.stat,.btn:not(.primary),.set-back){background:var(--m-row)!important;color:var(--m-ink)}
+html:is(.st-luchtig,.st-speels,.st-kleur) :is(#setModal,#profModal,#statModal,#trophyModal,#newsModal,#pinModal,#scModal,#aboutModal,#favoritesModal,#tileModal,#themeModal,#sndModal) :is(.seg,.set-row:not(.set-tile),.stat,.btn:not(.primary),.set-back){background:var(--m-row)!important;color:var(--m-ink)}
 /* Luchtig: a soft colour block behind every icon */
 html.st-luchtig #menu .tile .art{background:hsl(var(--hue,40) var(--m-icon-s) var(--m-icon-l));border-radius:20px}
 html.st-luchtig.compact #menu .tile .art{flex:0 0 78px;width:78px;height:78px}
@@ -3979,6 +3984,96 @@ html.tablet :is(.vd-sel-top,.vd-sel-bot,.vd-info,#vdPause,.vd-rot > div,.dr-lv-t
 .blad-lv{margin:0 0 10px}
 .sheet .sw-row .opt-label :is(.note,.hint){margin:2px 0 0!important;font-size:12.5px;font-weight:400;line-height:1.35;color:var(--muted)}
 .sheet > p.intro-fold:not(.open) + .kb-help{display:none}
+/* Games: vaste menupictogrammen en korte labels, ook in de grote-tekststand. */
+.set-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.set-grid .set-row{min-width:0;padding:10px;justify-content:center;gap:6px;border-radius:16px}
+.set-grid .set-tile{min-height:84px;flex-direction:column;text-align:center;background:color-mix(in srgb,var(--tint) 18%,transparent)}
+.set-grid .set-row b{min-width:0;font-size:14.5px;line-height:1.2;overflow-wrap:anywhere;text-wrap:balance}
+.set-grid .set-tile .glyph{width:32px;height:32px;color:color-mix(in srgb,var(--tint) 40%,white)}
+html.light .set-grid .set-tile{background:color-mix(in srgb,var(--tint) 10%,transparent)}
+html.light .set-grid .set-tile .glyph{color:var(--tint)}
+.set-grid .set-wide{grid-column:1/-1;min-height:50px;justify-content:flex-start;gap:12px;padding-inline:14px}
+.set-grid .set-wide .glyph{width:22px;height:22px}
+.set-grid .set-wide .glyph:last-child{margin-left:auto;transform:rotate(180deg);width:18px}
+#setBody .set-grid [data-page="wissen"]{background:transparent!important;border:1px solid rgba(213,68,85,.4);color:#ffabb2}
+html.light #setBody .set-grid [data-page="wissen"]{color:#aa2639}
+.sheet .sw-row,#kjOptList .seg:not(.sw) button,#optList .seg:not(.sw) button,#setBody :is(.btn,.wipe button){min-height:48px}
+#kjOptList .opt:has(.kj-help){margin-bottom:6px}
+.sheet .set-back,.sheet .nav-top,.sheet .blad-top{width:48px;height:48px;padding:0}
+.sheet .set-back .glyph{width:22px;height:22px}
+.sheet .blad-lijst .set-row{min-height:50px;gap:10px;padding:8px 12px}
+.blad-lijst .set-row>.glyph,.sound-label>.glyph{width:22px;height:22px;color:var(--accent)}
+.blad-lijst .set-row small{font-size:13px;color:var(--muted)}
+.blad-lijst .set-tx b{font-size:15px;overflow-wrap:anywhere;hyphens:auto}
+.sheet .sound-label{display:flex;align-items:center;gap:10px}
+#kjOptModal .row:has(#kjLast){gap:6px}
+#kjOptModal .row:has(#kjLast) .btn{min-height:48px;padding:5px 2px;gap:4px;line-height:1.15;font-size:13px}
+#kjOptModal .btn.small .glyph{width:18px;height:18px;color:var(--accent)}
+@media(max-width:390px){#kjOptModal .btn.small:has(.glyph){flex-direction:column;min-height:55px;gap:3px}}
+.sheet .btn>.glyph,.sheet .btn>.glyph+span{pointer-events:none}
+.sheet .opt-info{padding:0;text-align:left;color:var(--muted);font-size:13px}
+.sheet .opt-info summary{display:flex;align-items:center;min-height:48px;gap:8px;list-style:none;color:var(--ink);font-weight:600;cursor:pointer}
+.opt-info summary .glyph{width:20px;height:20px;color:var(--accent)}
+.opt-info[open] summary .glyph{background:var(--accent);color:var(--on-accent);border-radius:50%}
+.opt-info>div{line-height:1.4;padding-bottom:10px}
+#kjOptList .opt:has(.kj-help){position:relative;margin-top:8px}
+#kjOptList .opt:has(.kj-help) .opt-label{min-height:48px;display:flex;align-items:center;padding-right:48px;margin:0}
+.kj-help summary{position:absolute;top:0;right:0;width:48px;justify-content:center}
+.kj-help>div{padding:8px 0 0}
+:is(#setBody,#sndBody,#themeBody) .opt{text-align:left}
+:is(#setBody,#sndBody,#themeBody) .seg:not(.sw) button{min-width:0;min-height:48px;overflow-wrap:anywhere;line-height:1.2}
+:is(#setBody,#sndBody,#themeBody) .seg:not(.sw) button.on{background:var(--accent);color:var(--on-accent)}
+.sheet .style-pick b,.sheet .volume .opt-label{display:flex;align-items:center;gap:8px}
+.style-pick b .glyph,.volume b{margin-left:auto;color:var(--accent)}
+.sheet .modes button{flex-direction:column;gap:3px;font-size:12px;padding:6px 1px}
+.modes .glyph,.volume .glyph,.sheet .hm-row .glyph{width:21px;height:21px}
+.hm-row .glyph,.volume .opt-label .glyph{color:var(--accent)}
+.size-demo button:first-child b{font-size:14px}
+.size-demo button:last-child b{font-size:20px}
+.sheet .app-switch{padding:10px 12px;border-radius:16px;background:rgba(127,136,157,.12);border:none;margin:0 0 12px;color:var(--ink);font-size:14px;font-weight:600}
+.sheet .volume{margin:16px 0}
+.volume b{text-transform:capitalize;font-size:13px}
+.meter{display:inline-flex;align-items:flex-end;gap:3px;height:21px}
+.meter i{height:8px;width:5px;border-radius:2px;background:currentColor;opacity:.25}
+.meter i:nth-child(2){height:14px}
+.meter i:nth-child(3){height:20px}
+.meter i.filled{opacity:1}
+.sheet .hm-row{min-height:48px}
+.sheet .hm-row span{min-width:0;overflow-wrap:anywhere}
+#setHome .hm-row .glyph{margin-left:5px}
+#setOrder{container-type:inline-size}
+#setOrder .ord-row{display:grid;grid-template-columns:34px minmax(0,1fr) repeat(4,48px);gap:4px}
+#setOrder .ord-row b{overflow-wrap:anywhere;hyphens:auto}
+#setOrder .ord-row button{display:grid;place-items:center;position:relative;width:48px;height:48px}
+#setOrder .ord-row .glyph{width:22px;height:22px}
+.ord-row [data-o="up"] .glyph{transform:rotate(90deg)}
+.ord-row [data-o="down"] .glyph{transform:rotate(-90deg)}
+.ord-row.off [data-o="hide"]::after{content:"";position:absolute;width:24px;height:2px;background:currentColor;transform:rotate(45deg)}
+
+@container (max-width:370px){
+  #setOrder .ord-row{grid-template-columns:40px repeat(4,1fr);gap:0 4px}
+  #setOrder .ord-row b{grid-column:2/-1}
+  #setOrder .ord-row img{grid-row:1/3;align-self:start;margin-top:4px}
+  #setOrder .ord-row button{width:100%}
+}
+@media(max-width:354px){.sheet .recent-count{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}}
+html.big-text .sheet .recent-count{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-height:520px) and (orientation:landscape){
+  #setModal .sheet:has(.set-grid,.volume),.modal.center#sndModal .sheet{max-width:680px;padding-block:12px calc(10px + env(safe-area-inset-bottom));max-height:calc(100vh - 12px)}
+  #setModal .sheet:has(.set-grid,.volume) .sticky-actions{bottom:-10px;padding-block:6px 0;margin-top:0}
+  #setModal .sheet:has(.set-grid,.volume) h3{margin-bottom:8px}
+  :is(#setBody,#sndBody):has(.volume){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px}
+  :is(#setBody,#sndBody) :is(.volume,.app-switch){margin:0}
+  #setBody [data-app="vibrate"]{grid-area:1/2}
+  #setBody:has(.volume) .opt-info{grid-column:1/-1}
+  #sndBody .opt-info{grid-area:1/2}
+  .set-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+  .set-grid .set-tile{grid-column:span 2;min-height:56px;padding:5px;flex-direction:row}
+  .set-grid .set-wide{grid-column:span 3}
+  .set-grid .set-tile .glyph{width:24px;height:24px}
+  .set-grid .set-row b{font-size:13px}
+}
+
 .sheet .rk-sound-options{display:block;margin:12px 0}
 .sheet .rk-sound-options label{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;min-height:52px;margin:0;padding:8px 14px;border-radius:18px;background:rgba(0,0,0,.2);font-size:14px;font-weight:600}
 .sheet .rk-sound-options label + label{margin-top:8px}
@@ -6449,7 +6544,7 @@ html.tablet :is(.vd-sel-top,.vd-sel-bot,.vd-info,#vdPause,.vd-rot > div,.dr-lv-t
     const focusables = (el) =>
       [
         ...el.querySelectorAll(
-          'button:not(:disabled),a[href],input:not(:disabled),select:not(:disabled),textarea:not(:disabled),[tabindex="0"]',
+          'button:not(:disabled),summary,a[href],input:not(:disabled),select:not(:disabled),textarea:not(:disabled),[tabindex="0"]',
         ),
       ].filter(visible);
     function dialogs() {
@@ -6474,7 +6569,7 @@ html.tablet :is(.vd-sel-top,.vd-sel-bot,.vd-info,#vdPause,.vd-rot > div,.dr-lv-t
           next.setAttribute("role", "dialog");
           next.setAttribute("aria-modal", "true");
           next.tabIndex = -1;
-          const heading = next.querySelector("h3,h2");
+          const heading = next.querySelector("h3:not(.blad-uit):not(.blad-uit *),h2:not(.blad-uit *)");
           if (heading) {
             if (!heading.id) heading.id = `${next.id}Heading`;
             next.setAttribute("aria-labelledby", heading.id);
@@ -6591,7 +6686,13 @@ html.tablet :is(.vd-sel-top,.vd-sel-bot,.vd-info,#vdPause,.vd-rot > div,.dr-lv-t
     });
     sync();
   }
+  const KINDS = {
+    all: ["Alle spellen", "games"], puzzles: ["Puzzels", "bulb", 225], cards: ["Kaarten & woorden", "cards", 150],
+    action: ["Actie", "bolt", 8], strategy: ["Strategie", "shield", 275], multiplayer: ["Samen", "players", 190],
+    daily: ["Vandaag", "calendar", 330], new: ["Nieuw", "sparkle", 250],
+  };
   function createDiscovery(api) {
+    const glyph = window.ReneGlyphs.icon;
     const games = api.games,
       config = api.config;
     let query = "",
@@ -6604,21 +6705,10 @@ html.tablet :is(.vd-sel-top,.vd-sel-bot,.vd-info,#vdPause,.vd-rot > div,.dr-lv-t
       <section id="kinds" class="kinds" aria-labelledby="kindsHeading"></section>
       <section id="favoritesSection" aria-labelledby="favoritesHeading"><div class="discovery-head"><h2 id="favoritesHeading">Favorieten</h2></div><div class="recent-row"><div id="favoritesRow"></div><p id="favoritesEmpty" class="favorites-empty">Nog geen favorieten. Tik op Kiezen, of houd een spel ingedrukt.</p><button id="chooseFavorites" class="discovery-card recent-card fav-add" aria-label="Favorieten kiezen">${window.ReneGlyphs ? ReneGlyphs.icon("star") : ""}<span><b>Kiezen</b></span></button></div></section>
       <div class="game-search"><span aria-hidden="true" class="glyph-slot"></span><label class="visually-hidden" for="gameSearch">Zoek een spel</label><input id="gameSearch" type="search" placeholder="Zoek een spel…" autocomplete="off"><button id="clearGameSearch" aria-label="Zoekopdracht wissen" hidden>×</button></div>
-      <nav class="category-filters" aria-label="Soort spel">${[
-        ["all", "Alle spellen"],
-        ["new", "Nieuw"],
-        ["daily", "Vandaag"],
-        ["cards", "Kaarten & woorden"],
-        ["puzzles", "Puzzels"],
-        ["action", "Actie"],
-        ["strategy", "Strategie"],
-        ["multiplayer", "Samen spelen"],
-      ]
-        .map(
-          ([id, label]) =>
-            `<button data-category="${id}" aria-pressed="${id === "all"}">${label}</button>`,
-        )
-        .join("")}</nav>
+      <nav class="category-filters" aria-label="Soort spel">${["all", "new", "daily", "cards", "puzzles", "action", "strategy", "multiplayer"].map(id => {
+        const [title, name] = KINDS[id];
+        return `<button data-category="${id}" aria-pressed="${id === "all"}">${glyph(name)}${id === "all" ? "Alle" : title}${glyph("check")}</button>`;
+      }).join("")}</nav>
       <section id="dailySection" aria-labelledby="dailyHeading"><h2 id="dailyHeading">Vandaag</h2><div id="dailyRow" class="discovery-row"></div></section>
 `;
     $("#menu .games").before(block);
@@ -6759,9 +6849,7 @@ html.tablet :is(.vd-sel-top,.vd-sel-bot,.vd-info,#vdPause,.vd-rot > div,.dr-lv-t
       wide = innerWidth;
     });
     // ---- the start page: highlights and kinds. The choice changes per day, not at every visit. ----
-    const KINDS = [["puzzles", "Puzzels", 225], ["cards", "Kaarten & woorden", 150], ["action", "Actie", 8], ["strategy", "Strategie", 275], ["multiplayer", "Samen spelen", 190], ["daily", "Vandaag", 330], ["new", "Nieuw", 250]];
     const DAILY = { mj: "Dezelfde puzzel voor iedereen", bh: "De dagrit staat klaar", ls: "De dagpuzzel staat klaar", wq: "Tien nieuwe vragen" };
-    const glyph = (name) => (window.ReneGlyphs ? ReneGlyphs.icon(name) : "");
     const put = (el, html) => el.dataset.html !== html && ((el.innerHTML = html), (el.dataset.html = html));   // unchanged = keep the swiped place
     function renderStart(date) {
       const seen = games.filter((g) => !config.hidden.includes(g.id)), day = Math.floor(Date.parse(date) / 864e5);
@@ -6782,16 +6870,18 @@ html.tablet :is(.vd-sel-top,.vd-sel-bot,.vd-info,#vdPause,.vd-rot > div,.dr-lv-t
       put($("#promoRow"), cards.map(([g, tag, text]) => `<button class="promo-card" data-${tag === "Vandaag" ? "daily" : "open"}="${g.id}"><span><em>${tag}</em><b>${escape(g.label)}</b><small>${escape(text || about(g))}</small><i>${glyph("play")}Speel</i></span><img src="${api.icon(g)}" alt=""></button>`).join(""));
       put($("#promoDots"), cards.map((_, i) => `<span${i ? "" : ' class="on"'}></span>`).join(""));
       $("#promo").hidden = !cards.length;
-      // kinds, each with two of its games that no other kind shows
-      const shown = new Set();
-      const tiles = KINDS.map(([id, label, hue]) => {
-        const own = seen.filter((g) => (id === "new" ? api.isNew(g) : id === "daily" ? DAILY[g.id] : categories[id].includes(g.id)));
-        if (!own.length || (id === "daily" && !(api.homeOn ? api.homeOn("daily") : true))) return "";
-        const two = [...own.filter((g) => !shown.has(g.id)), ...own.filter((g) => shown.has(g.id))].slice(0, 2);
-        two.forEach((g) => shown.add(g.id));
-        return `<button class="kind" data-kind="${id}" style="--h:${hue}"><span><b>${label}</b><small>${own.length} ${own.length === 1 ? "spel" : "spellen"}</small></span><div>${two.map((g) => `<img src="${api.icon(g)}" alt="">`).join("")}</div></button>`;
+      const kindTile = (id, count) => {
+        const [title, name, hue] = KINDS[id];
+        const attr = id === "all" ? 'id="allGames"' : `data-kind="${id}" style="--h:${hue}"`;
+        const desc = `${title}, ${count} ${count === 1 ? "spel" : "spellen"}`;
+        return `<button class="kind" ${attr} aria-label="${escape(desc)}">${glyph(name)}<b>${escape(title)}</b><small>${count}</small></button>`;
+      };
+      const tiles = ["puzzles", "cards", "action", "strategy", "multiplayer", "daily", "new"].map(id => {
+        if (id === "daily" && api.homeOn && !api.homeOn("daily")) return "";
+        const count = seen.filter(g => id === "new" ? api.isNew(g) : id === "daily" ? DAILY[g.id] : categories[id].includes(g.id)).length;
+        return count ? kindTile(id, count) : "";
       }).filter(Boolean);
-      put($("#kinds"), `<h2 id="kindsHeading">${glyph("games")} Waar heb je zin in?</h2>${tiles.join("")}<button id="allGames" class="kind"><span><b>Alle spellen</b><small>${seen.length} spellen</small></span>${glyph("games")}</button>`);
+      put($("#kinds"), `<h2 id="kindsHeading">${glyph("games")} Waar heb je zin in?</h2>${tiles.join("")}${kindTile("all", seen.length)}`);
       $("#kinds").classList.toggle("odd", tiles.length % 2 === 0);
     }
     const row = $("#promoRow");
@@ -6824,7 +6914,8 @@ html.tablet :is(.vd-sel-top,.vd-sel-bot,.vd-info,#vdPause,.vd-rot > div,.dr-lv-t
         steps = 1;
         render();
         const chip = block.querySelector(`[data-category="${category}"]`), bar = chip.parentNode;
-        bar.scrollLeft = category === "all" ? 0 : chip.offsetLeft - bar.offsetLeft - 60;
+        const spare = Math.max(0, (bar.clientWidth - chip.offsetWidth) / 2);
+        bar.scrollLeft = category === "all" ? 0 : chip.offsetLeft - bar.offsetLeft - spare;
       }
       window.ReneDashboard?.markNav(next === "all" ? (cat === "daily" ? "daily" : "games") : "home");
       if (same) return menu.scrollTo({ top: 0, behavior: "smooth" });
@@ -6992,6 +7083,10 @@ html.tablet :is(.vd-sel-top,.vd-sel-bot,.vd-info,#vdPause,.vd-rot > div,.dr-lv-t
     hand: "<path d=\"M9.9 4.1Q10.05 3.7 10.38 3.38Q11.01 2.75 11.9 2.75Q12.98 2.75 13.51 3.29Q13.73 3.5 13.86 3.81Q14.15 3.75 14.5 3.75Q16.65 3.75 16.65 5.9V6.08Q16.86 6.05 17.1 6.05Q19.25 6.05 19.25 8.2V14.2Q19.25 21.25 12.6 21.25Q8.44 21.25 6.16 17.01L3.86 13.02Q3.83 12.96 3.8 12.89Q3.19 11.21 4.73 10.31Q6.08 9.51 7.15 10.45V6.2Q7.15 4.05 9.3 4.05Q9.62 4.05 9.9 4.1ZM12.35 10.8V4.9Q12.35 4.68 12.24 4.56Q12.12 4.45 11.9 4.45Q11.71 4.45 11.58 4.58Q11.45 4.71 11.45 4.9V11Q11.45 11.35 11.2 11.6Q10.95 11.85 10.6 11.85Q10.25 11.85 10 11.6Q9.75 11.35 9.75 11V6.2Q9.75 5.75 9.3 5.75Q8.85 5.75 8.85 6.2V12.2Q8.85 12.48 8.69 12.7L8.72 12.75Q8.91 13.04 8.83 13.39Q8.75 13.73 8.45 13.92Q8.16 14.11 7.81 14.03Q7.47 13.95 7.28 13.65L6.12 11.82Q5.89 11.59 5.59 11.77Q5.3 11.94 5.38 12.25L7.64 16.18Q7.64 16.19 7.65 16.2Q9.45 19.55 12.6 19.55Q17.55 19.55 17.55 14.2V8.2Q17.55 7.75 17.1 7.75Q16.65 7.75 16.65 8.2V11.4Q16.65 11.75 16.4 12Q16.15 12.25 15.8 12.25Q15.45 12.25 15.2 12Q14.95 11.75 14.95 11.4V5.9Q14.95 5.45 14.5 5.45Q14.05 5.45 14.05 5.9V10.8Q14.05 11.15 13.8 11.4Q13.55 11.65 13.2 11.65Q12.85 11.65 12.6 11.4Q12.35 11.15 12.35 10.8Z\" fill=\"currentColor\"/>",
     save: "<path d=\"M6 3.15H15.8Q16.15 3.15 16.4 3.4L20.6 7.6Q20.85 7.85 20.85 8.2V18Q20.85 20.85 18 20.85H6Q3.15 20.85 3.15 18V6Q3.15 3.15 6 3.15ZM6 4.85Q4.85 4.85 4.85 6V18Q4.85 19.15 6 19.15H18Q19.15 19.15 19.15 18V8.55L15.45 4.85V8.6Q15.45 8.95 15.2 9.2Q14.95 9.45 14.6 9.45H8Q7.65 9.45 7.4 9.2Q7.15 8.95 7.15 8.6V4.85ZM13.75 4.85H8.85V7.75H13.75Z\" fill=\"currentColor\"/><path d=\"M8.6 12.8H15.4C15.84 12.8 16.2 13.16 16.2 13.6V19.2C16.2 19.64 15.84 20 15.4 20H8.6C8.16 20 7.8 19.64 7.8 19.2V13.6C7.8 13.16 8.16 12.8 8.6 12.8Z\" fill=\"currentColor\"/>",
     warning: "<path d=\"M12.73 3.97 21.33 18.77Q21.51 19.08 21.42 19.42Q21.33 19.76 21.03 19.93Q20.83 20.05 20.6 20.05H3.4Q3.05 20.05 2.8 19.8Q2.55 19.55 2.55 19.2Q2.55 18.97 2.67 18.77L11.27 3.97Q11.44 3.67 11.78 3.58Q12.12 3.49 12.43 3.67Q12.62 3.78 12.73 3.97ZM12 6.09 4.88 18.35H19.12ZM12.85 10V14.2Q12.85 14.55 12.6 14.8Q12.35 15.05 12 15.05Q11.65 15.05 11.4 14.8Q11.15 14.55 11.15 14.2V10Q11.15 9.65 11.4 9.4Q11.65 9.15 12 9.15Q12.35 9.15 12.6 9.4Q12.85 9.65 12.85 10Z\" fill=\"currentColor\"/><path d=\"M10.9 16.7C10.9 16.09 11.39 15.6 12 15.6C12.61 15.6 13.1 16.09 13.1 16.7C13.1 17.31 12.61 17.8 12 17.8C11.39 17.8 10.9 17.31 10.9 16.7Z\" fill=\"currentColor\"/>",
+    vibrate: "<path d=\"M9.2 2.15H14.8Q18.25 2.15 18.25 5.6V18.4Q18.25 21.85 14.8 21.85H9.2Q5.75 21.85 5.75 18.4L5.75 5.6Q5.75 2.15 9.2 2.15ZM9.2 3.85Q7.45 3.85 7.45 5.6L7.45 18.4Q7.45 20.15 9.2 20.15H14.8Q16.55 20.15 16.55 18.4V5.6Q16.55 3.85 14.8 3.85ZM21.85 9V15Q21.85 15.35 21.6 15.6Q21.35 15.85 21 15.85Q20.65 15.85 20.4 15.6Q20.15 15.35 20.15 15V9Q20.15 8.65 20.4 8.4Q20.65 8.15 21 8.15Q21.35 8.15 21.6 8.4Q21.85 8.65 21.85 9ZM3.85 9V15Q3.85 15.35 3.6 15.6Q3.35 15.85 3 15.85Q2.65 15.85 2.4 15.6Q2.15 15.35 2.15 15V9Q2.15 8.65 2.4 8.4Q2.65 8.15 3 8.15Q3.35 8.15 3.6 8.4Q3.85 8.65 3.85 9Z\" fill=\"currentColor\"/><path d=\"M10.7 17.4H13.3C13.69 17.4 14 17.71 14 18.1C14 18.49 13.69 18.8 13.3 18.8H10.7C10.31 18.8 10 18.49 10 18.1C10 17.71 10.31 17.4 10.7 17.4Z\" fill=\"currentColor\"/>",
+    sun: "<path d=\"M5.6 4.4 7.1 5.9Q7.35 6.15 7.35 6.5Q7.35 6.85 7.1 7.1Q6.85 7.35 6.5 7.35Q6.15 7.35 5.9 7.1L4.4 5.6Q4.15 5.35 4.15 5Q4.15 4.65 4.4 4.4Q4.65 4.15 5 4.15Q5.35 4.15 5.6 4.4ZM16.9 5.9 18.4 4.4Q18.65 4.15 19 4.15Q19.35 4.15 19.6 4.4Q19.85 4.65 19.85 5Q19.85 5.35 19.6 5.6L18.1 7.1Q17.85 7.35 17.5 7.35Q17.15 7.35 16.9 7.1Q16.65 6.85 16.65 6.5Q16.65 6.15 16.9 5.9ZM4.4 18.4 5.9 16.9Q6.15 16.65 6.5 16.65Q6.85 16.65 7.1 16.9Q7.35 17.15 7.35 17.5Q7.35 17.85 7.1 18.1L5.6 19.6Q5.35 19.85 5 19.85Q4.65 19.85 4.4 19.6Q4.15 19.35 4.15 19Q4.15 18.65 4.4 18.4ZM18.1 16.9 19.6 18.4Q19.85 18.65 19.85 19Q19.85 19.35 19.6 19.6Q19.35 19.85 19 19.85Q18.65 19.85 18.4 19.6L16.9 18.1Q16.65 17.85 16.65 17.5Q16.65 17.15 16.9 16.9Q17.15 16.65 17.5 16.65Q17.85 16.65 18.1 16.9ZM12.85 20V22Q12.85 22.35 12.6 22.6Q12.35 22.85 12 22.85Q11.65 22.85 11.4 22.6Q11.15 22.35 11.15 22V20Q11.15 19.65 11.4 19.4Q11.65 19.15 12 19.15Q12.35 19.15 12.6 19.4Q12.85 19.65 12.85 20ZM20 11.15H22Q22.35 11.15 22.6 11.4Q22.85 11.65 22.85 12Q22.85 12.35 22.6 12.6Q22.35 12.85 22 12.85H20Q19.65 12.85 19.4 12.6Q19.15 12.35 19.15 12Q19.15 11.65 19.4 11.4Q19.65 11.15 20 11.15ZM12.85 2V4Q12.85 4.35 12.6 4.6Q12.35 4.85 12 4.85Q11.65 4.85 11.4 4.6Q11.15 4.35 11.15 4V2Q11.15 1.65 11.4 1.4Q11.65 1.15 12 1.15Q12.35 1.15 12.6 1.4Q12.85 1.65 12.85 2ZM2 11.15H4Q4.35 11.15 4.6 11.4Q4.85 11.65 4.85 12Q4.85 12.35 4.6 12.6Q4.35 12.85 4 12.85H2Q1.65 12.85 1.4 12.6Q1.15 12.35 1.15 12Q1.15 11.65 1.4 11.4Q1.65 11.15 2 11.15Z\" fill=\"currentColor\"/><path d=\"M7 12C7 9.24 9.24 7 12 7C14.76 7 17 9.24 17 12C17 14.76 14.76 17 12 17C9.24 17 7 14.76 7 12Z\" fill=\"currentColor\"/>",
+    moon: "<path d=\"M19.78 13.68Q20.01 13.62 20.23 13.68Q20.57 13.78 20.74 14.09Q20.91 14.39 20.82 14.73Q19.89 17.98 17.11 19.89Q14.32 21.8 10.96 21.49Q7.6 21.18 5.21 18.79Q2.82 16.4 2.51 13.04Q2.2 9.68 4.11 6.89Q6.02 4.11 9.27 3.18Q9.49 3.12 9.72 3.18Q10.06 3.27 10.23 3.57Q10.41 3.88 10.32 4.22Q9.19 8.52 12.34 11.66Q15.48 14.81 19.78 13.68ZM18.67 15.62Q14.39 16.12 11.14 12.86Q7.88 9.61 8.38 5.33Q6.65 6.19 5.51 7.85Q3.95 10.13 4.21 12.88Q4.46 15.63 6.41 17.59Q8.37 19.54 11.12 19.79Q13.87 20.05 16.15 18.49Q17.81 17.35 18.67 15.62Z\" fill=\"currentColor\"/>",
+    night: "<path d=\"M19.37 14.68Q19.67 14.6 19.95 14.72Q20.27 14.87 20.39 15.2Q20.52 15.53 20.38 15.85Q17.53 22.2 10.64 21.23Q3.75 20.25 2.77 13.36Q1.8 6.47 8.15 3.62Q8.43 3.5 8.73 3.58Q9.07 3.68 9.24 3.98Q9.41 4.29 9.32 4.63Q8.03 9.22 11.4 12.6Q14.78 15.97 19.37 14.68ZM17.98 16.69Q13.58 17.18 10.2 13.8Q6.82 10.42 7.31 6.02Q3.79 8.42 4.46 13.12Q5.25 18.75 10.88 19.54Q15.58 20.21 17.98 16.69Z\" fill=\"currentColor\"/><path d=\"M17.03 1.89 18.18 5.52 21.81 6.67Q21.94 6.71 22.01 6.84Q22.08 6.97 22.03 7.11Q21.98 7.28 21.81 7.33L18.18 8.48L17.03 12.11Q16.99 12.24 16.86 12.31Q16.73 12.38 16.59 12.33Q16.42 12.28 16.37 12.11L15.22 8.48L11.59 7.33Q11.46 7.29 11.39 7.16Q11.32 7.03 11.37 6.89Q11.42 6.72 11.59 6.67L15.22 5.52L16.37 1.89Q16.41 1.76 16.54 1.69Q16.67 1.62 16.81 1.67Q16.98 1.72 17.03 1.89Z\" fill=\"currentColor\"/>",
     /*/GLYPHS*/
   };
   for (const k in Glyphs) Glyphs[k] = svg(Glyphs[k]);
@@ -11615,7 +11710,9 @@ const Klaverjas = (() => {
       const n = o.note ? o.note() : '';
       return `<div class="opt"><div class="opt-label">${o.label}</div><div class="seg">` +
         o.choices.map(([v, l]) => `<button data-key="${o.key}" data-val='${JSON.stringify(v)}' class="${(o.global ? settings[o.key] : opt[o.key]) === v ? 'on' : ''}">${l}</button>`).join('') + `</div>` +
-        (n ? `<div class="note" style="color:var(--muted);margin-top:6px">${n}</div>` : '') + `</div>`;
+        (n && ['variant','under','bidding','scoreBig'].includes(o.key)
+          ? `<details class="opt-info kj-help"><summary aria-label="Uitleg over ${esc(o.label)}">${window.ReneGlyphs.icon('info')}</summary><div>${n}</div></details>`
+          : n ? `<div class="note" style="color:var(--muted);margin-top:6px">${n}</div>` : '') + `</div>`;
     }).join('');
     const pct = stats.played ? Math.round(stats.won / stats.played * 100) : 0;
     $('#kjStats').innerHTML = [['Gespeeld', stats.played], ['Gewonnen', stats.won], ['Winst %', pct + '%']]
@@ -45649,7 +45746,9 @@ if (!huesKnown) Promise.all(GAMES.map(loadIcon)).then(() => {
 const Shell = (() => {
   let discovery = null;
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const seg = (key, ch) => `<div class="seg">` + ch.map(([v, l]) => `<button data-app="${key}" data-val='${JSON.stringify(v)}' class="${appCfg[key] === v ? 'on' : ''}">${l}</button>`).join('') + `</div>`;
+  const glyph = window.ReneGlyphs.icon;
+  const seg = (key, ch, css = '') => `<div class="seg ${css}">` + ch.map(([v, l, a]) =>
+    `<button data-app="${key}" data-val='${JSON.stringify(v)}' class="${appCfg[key] === v ? 'on' : ''}" aria-pressed="${appCfg[key] === v}"${a ? ` aria-label="${esc(a)}"` : ''}>${l}</button>`).join('') + '</div>';
   const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   const fmtMin = s => s < 60 ? Math.round(s) + ' s' : s < 3600 ? Math.round(s / 60) + ' min' : fmtNum(s / 3600, 1) + ' uur';
 
@@ -45694,10 +45793,11 @@ const Shell = (() => {
     applyHome(); discovery?.render();
   }
   $('#continueBtn').addEventListener('click', () => openGame($('#continueBtn').dataset.game));
-  /* ---------- the main screen: which parts are shown (Instellingen → Hoofdscherm) ---------- */
+  /* ---------- the main screen: which parts are shown (Instellingen → Startscherm) ---------- */
   const HOME_PARTS = [['cont', 'Verder waar je was', 'Grote knop naar het spel dat je het laatst speelde'], ['recent', 'Laatst gespeeld', ''], ['fav', 'Favorieten', ''], ['new', 'Uitgelicht', 'Kaarten met nieuwe spellen, tips en de puzzel van vandaag'],
     ['search', 'Zoeken', 'Bij Spellen: het zoekveld'], ['cats', 'Soorten spellen', 'Bij Spellen: knoppen Puzzels, Actie, Strategie …'], ['daily', 'Vandaag', 'Bij Spellen: knop met de puzzels en ritten van de dag'], ['count', 'Aantal spellen', 'Bij Spellen: regel met het aantal spellen'],
     ['theme', 'Themaknop', 'Knop bovenaan om snel stijl en licht, donker of nacht te kiezen'], ['links', 'Knoppen onderaan', 'Statistieken, Trofeeën en Snelkoppelingen'], ['version', 'Versie en updates', 'Regel met de versie onderaan'], ['sub', 'Tekst onder de titel', '„Kies een spel om te spelen”']];
+  const HOME_ICONS = { cont: 'play', fav: 'star', new: 'sparkle', search: 'search', cats: 'games', daily: 'calendar', count: 'stats', theme: 'theme', links: 'link', version: 'info', sub: 'pencil' };
   const RECENT_N = [0, 2, 3, 4, 6, 8];
   const homeCfg = () => { if (!appCfg.home || typeof appCfg.home !== 'object' || Array.isArray(appCfg.home)) appCfg.home = {}; return appCfg.home; };
   const recentN = () => { const n = homeCfg().recentN; return RECENT_N.includes(n) ? n : 4; };
@@ -46019,18 +46119,48 @@ const Shell = (() => {
   const sfx2 = n => { try { Sfx.play(n); } catch (e) {} };
 
   /* ---------- settings page ---------- */
-  /* settings: an overview with one row per topic; each topic has its own page (back = to the overview) */
+  // Six everyday topics, then the app information and the separate destructive action.
   let setPage = null;
-  const SET_PAGES = [ // id, pictogram, titel, kleur van het pictogram
-    ['geluid', 'sound', 'Geluid en trillen', '#d6457c'], ['weergave', 'theme', 'Weergave', '#7a5be0'], ['hoofd', 'home', 'Hoofdscherm', '#2f77d8'], ['spellen', 'games', 'Spellen in het menu', '#12876a'],
-    ['gezin', 'players', 'Gezin en spelers', '#c9581b'], ['updates', 'download', 'Updates en back-up', '#2583a0'], ['wissen', 'trash', 'Voortgang wissen', '#c93a45'], ['over', 'info', 'Over deze app', '#667085']];
-  const setIcon = p => `<span class="set-ic" style="--c:${p[3]}">${window.ReneGlyphs.icon(p[1])}</span>`;
+  const SET_PAGES = [
+    ['geluid', 'sound', 'Geluid', '#bf3463'], ['weergave', 'theme', 'Weergave', '#7147c6'],
+    ['hoofd', 'home', 'Startscherm', '#2363bb'], ['spellen', 'games', 'Spelbeheer', '#107154'],
+    ['gezin', 'players', 'Gezin en spelers', '#ac481c'], ['updates', 'download', 'Updates en back-up', '#116b84'],
+    ['over', 'info', 'Over de app'], ['wissen', 'trash', 'Voortgang wissen']];
+  function topicButton([id, image, title, tint]) {
+    const style = tint ? `style="--tint:${tint}"` : '';
+    return `<button type="button" class="set-row ${tint ? 'set-tile' : 'set-wide'}" data-page="${id}" ${style} aria-description="${esc(setSummary(id))}">
+      ${glyph(image)}<b>${title}</b>${tint ? '' : glyph('chevron')}</button>`;
+  }
+  function moreInfo(label, text) {
+    return `<details class="opt-info"><summary>${glyph('info')}${label}</summary><div>${text}</div></details>`;
+  }
+  function settingSwitch(key, name, image) {
+    const on = key === 'mute' ? !appCfg.mute : !!appCfg[key];
+    return `<button type="button" class="hm-row app-switch${on ? ' on' : ''}" data-app="${key}" data-val="${!appCfg[key]}" role="switch" aria-checked="${on}">
+      ${glyph(image)}<span>${name}</span><i aria-hidden="true"></i></button>`;
+  }
+  function volumeRow(key, name, image, levels) {
+    const bars = n => levels.slice(1).map((_, i) => `<i class="${i < n ? 'filled' : ''}"></i>`).join('');
+    const choices = levels.map((v, i) => [v, i ? `<span class="meter" aria-hidden="true">${bars(i)}</span>` : glyph('mute'), `${name}, ${v}`]);
+    return `<div class="opt volume"><div class="opt-label">${glyph(image)}${name}<b>${esc(LBL[appCfg[key]])}</b></div>${seg(key, choices, 'levels-volume')}</div>`;
+  }
+  function soundHtml(full) {
+    return settingSwitch('mute', 'Geluid in alle spellen', appCfg.mute ? 'mute' : 'sound') +
+      volumeRow('music', 'Muziek', 'music', ['uit', 'zacht', 'normaal']) +
+      volumeRow('sfxVol', 'Effecten', 'bell', ['uit', 'zacht', 'normaal', 'hard']) +
+      (full ? settingSwitch('vibrate', 'Trillen', 'vibrate') : '') +
+      moreInfo('Geluid per spel', 'In elk spel kun je muziek en effecten apart uitzetten. De hoofdschakelaar dempt beide zonder de standen te vergeten.');
+  }
   const STYLES = [['klassiek', 'Klassiek', 'Het bekende groen', ['#12151c', '#a9bcff', '#262c3a']], ['luchtig', 'Luchtig', 'Rustig, veel ruimte, zachte kleuren', ['#f6f7fb', '#ffffff', '#dbe7ff', '#141824']], ['speels', 'Speels', 'Donkerblauw met gekleurde gloed', ['#0b1020', '#7c5cff', '#e255d0', '#0e6b8a']], ['kleur', 'Kleurrijk', 'Elk spel in zijn eigen kleur', ['#fffaf2', '#c8f2e0', '#d9dcff', '#ffd8c2']]];
   const LBL = { nacht: 'nacht', uit: 'uit', zacht: 'zacht', normaal: 'normaal', hard: 'hard', auto: 'automatisch', donker: 'donker', licht: 'licht', raster: 'raster', lijst: 'lijst', wifi: 'alleen wifi', manual: 'zelf' };
   // Stijl and Licht of donker: on the settings page and behind the 🎨 button on the main screen
   function themeHtml() {
-    return `<div class="opt"><div class="opt-label">Stijl</div><div class="style-pick">${STYLES.map(([v, l, d, sw]) => `<button data-app="style" data-val='"${v}"' class="${appCfg.style === v ? 'on' : ''}" aria-pressed="${appCfg.style === v}"><i style="background:${sw[0]}">${sw.slice(1).map(c => `<u style="background:${c}"></u>`).join('')}</i><b>${l}</b><small>${d}</small></button>`).join('')}</div></div>
-      <div class="opt"><div class="opt-label">Licht of donker</div>${seg('theme', [['auto', 'Automatisch'], ['licht', 'Licht'], ['donker', 'Donker'], ['nacht', 'Nacht']])}<div class="hint">Automatisch volgt je telefoon. Nacht is donker en maakt alles, ook de spellen, wat donkerder en warmer: prettig voor je ogen in bed.</div></div>`;
+    const modes = [['auto', 'Auto', 'theme'], ['licht', 'Licht', 'sun'], ['donker', 'Donker', 'moon'], ['nacht', 'Nacht', 'night']];
+    return `<div class="opt"><div class="opt-label">Stijl</div><div class="style-pick">${STYLES.map(([v, l, d, sw]) =>
+      `<button data-app="style" data-val='"${v}"' class="${appCfg.style === v ? 'on' : ''}" aria-pressed="${appCfg.style === v}" aria-description="${d}">
+      <i aria-hidden="true" style="background:${sw[0]}">${sw.slice(1).map(c => `<u style="background:${c}"></u>`).join('')}</i><b>${l}${appCfg.style === v ? glyph('check') : ''}</b></button>`).join('')}</div></div>
+      <div class="opt"><div class="opt-label">Licht of donker</div>${seg('theme', modes.map(([v,l,g]) => [v, glyph(g) + l, v === 'auto' ? 'Automatisch' : l]), 'modes')}</div>
+      ${moreInfo('Auto en nacht', 'Auto volgt je toestel. Nacht maakt ook de spellen donkerder en warmer.')}`;
   }
   const renderTheme = () => { $('#themeBody').innerHTML = themeHtml(); };
   $('#themeBtn').addEventListener('click', () => { renderTheme(); openModal('themeModal'); });
@@ -46054,30 +46184,31 @@ const Shell = (() => {
   }
   function setPageHtml(id) {
     switch (id) {
-      case 'geluid': return `
-      <div class="opt"><div class="opt-label">Geluid in alle spellen</div>${seg('mute', [[false, '🔊 Aan'], [true, '🔇 Alles uit']])}</div>
-      <div class="opt"><div class="opt-label">🎵 Achtergrondmuziek</div>${seg('music', [['uit', 'Uit'], ['zacht', 'Zacht'], ['normaal', 'Normaal']])}</div>
-      <div class="opt"><div class="opt-label">🔔 Geluidseffecten</div>${seg('sfxVol', [['uit', 'Uit'], ['zacht', 'Zacht'], ['normaal', 'Normaal'], ['hard', 'Hard']])}</div>
-      <div class="hint">Per spel kun je muziek en geluidseffecten ook apart aan- of uitzetten bij de opties van dat spel.</div>
-      <div class="opt"><div class="opt-label">Trillen</div>${seg('vibrate', [[true, 'Aan'], [false, 'Uit']])}</div>
-      <div class="opt"><div class="opt-label">Scherm aan houden tijdens spelen</div>${seg('awake', [[true, 'Aan'], [false, 'Uit']])}</div>`;
+      case 'geluid': return soundHtml(true);
       case 'weergave': return `
       ${themeHtml()}
-      <div class="opt"><div class="opt-label">Tekst en knoppen</div>${seg('text', [['normaal', 'Normaal'], ['groot', 'Groot']])}</div>
-      <div class="opt"><div class="opt-label">Beweging</div>${seg('motion', [['auto', 'Volg toestel'], ['reduce', 'Minder'], ['full', 'Normaal']])}<div class="hint">Minder menu-, venster- en kaartanimaties.</div></div>
-      <div class="opt"><div class="opt-label">Kleurenhulp in alle kleurpuzzels</div>${seg('colorblind', [[false, 'Uit'], [true, 'Aan']])}<div class="hint">Symbolen in Bushalte, Kleurbuisjes en Bellenschieter. Na wijzigen wordt het menu opnieuw geopend.</div></div>
-      <div class="opt"><div class="opt-label">Menu</div>${seg('layout', [['raster', '▦ Raster'], ['lijst', '☰ Lijst']])}</div>`;
-      case 'hoofd': return `
-      <p class="set-intro">Wat je ziet op de startpagina en bij Spellen.</p>
-      <div id="setHome">${HOME_PARTS.map(([k, l, d]) => k === 'recent'
-        ? `<div class="opt"><div class="opt-label">${l}</div><div class="seg">${RECENT_N.map(n => `<button data-home="recentN" data-val="${n}" class="${recentN() === n ? 'on' : ''}">${n ? n : 'Uit'}</button>`).join('')}</div><div class="hint">Zoveel spellen die je het laatst speelde, nieuwste eerst.</div></div>`
-        : `<button class="hm-row${homeOn(k) ? ' on' : ''}" role="switch" aria-checked="${homeOn(k)}" data-home="${k}" data-val="${!homeOn(k)}"><span><b>${l}</b>${d ? `<small>${d}</small>` : ''}</span><i></i></button>`).join('')}
+      <div class="opt"><div class="opt-label">Tekst en knoppen</div>${seg('text', [['normaal', '<b aria-hidden="true">Aa</b> Normaal'], ['groot', '<b aria-hidden="true">Aa</b> Groot']], 'size-demo')}</div>
+      <div class="opt"><div class="opt-label">Beweging</div>${seg('motion', [['auto', 'Volg toestel'], ['reduce', 'Minder'], ['full', 'Normaal']])}</div>
+      <div class="opt"><div class="opt-label">Spelmenu</div>${seg('layout', [['raster', glyph('games') + 'Raster'], ['lijst', glyph('list') + 'Lijst']])}</div>
+      ${settingSwitch('awake', 'Scherm aanhouden', 'sun')}
+      <div class="opt"><div class="opt-label">Kleurenhulp</div>${seg('colorblind', [[false, 'Uit'], [true, 'Aan']])}<div class="hint">Symbolen in kleurpuzzels. Wijzigen heropent het menu.</div></div>`;
+      case 'hoofd': return `<div id="setHome">${HOME_PARTS.map(([k, l, d]) => k === 'recent'
+        ? `<div class="opt"><div class="opt-label">${l}</div><div class="seg recent-count">${RECENT_N.map(n => `<button data-home="recentN" data-val="${n}" class="${recentN() === n ? 'on' : ''}" aria-pressed="${recentN() === n}" aria-label="Laatst gespeeld, ${n ? n + ' spellen' : 'uit'}">${n || 'Uit'}</button>`).join('')}</div></div>`
+        : `<button class="hm-row${homeOn(k) ? ' on' : ''}" role="switch" aria-checked="${homeOn(k)}" data-home="${k}" data-val="${!homeOn(k)}" aria-description="${esc(d)}">${glyph(HOME_ICONS[k])}<span><b>${l}</b></span><i aria-hidden="true"></i></button>`).join('')}
       <div class="row"><button class="btn small" data-s="homeAll">Alles weer tonen</button></div></div>`;
       case 'spellen': {
         const ord = (appCfg.order.length ? appCfg.order : GAMES.map(g => g.id)).filter(id => GAMES.some(g => g.id === id)); GAMES.forEach(g => { if (!ord.includes(g.id)) ord.push(g.id); });
         return `
-      <p class="set-intro">★ favoriet (vooraan) · 👁 tonen of verbergen · ▲▼ volgorde</p>
-      <div id="setOrder">${ord.map((id, i) => { const g = GAMES.find(x => x.id === id), hid = appCfg.hidden.includes(id), pin = appCfg.pinned.includes(id); return `<div class="ord-row${hid ? ' off' : ''}" data-g="${id}"><img src="${gameIcon(g)}" alt=""><b>${g.label}</b><button data-o="pin" class="${pin ? 'on' : ''}" aria-label="Favoriet" aria-pressed="${pin}">${pin ? '★' : '☆'}</button><button data-o="hide" aria-label="Verbergen">${hid ? '🚫' : '👁'}</button><button data-o="up" ${i === 0 ? 'disabled' : ''}>▲</button><button data-o="down" ${i === ord.length - 1 ? 'disabled' : ''}>▼</button></div>`; }).join('')}</div>`;
+      ${moreInfo('Spellen ordenen', 'Met de ster zet je een favoriet vooraan. Het oog toont of verbergt een spel. De pijlen verplaatsen het spel.')}
+      <div id="setOrder">${ord.map((id, i) => {
+        const g = GAMES.find(x => x.id === id), hid = appCfg.hidden.includes(id), pin = appCfg.pinned.includes(id);
+        const action = (act, label, name, attr = '') => `<button data-o="${act}" aria-label="${esc(g.label)}, ${label}" ${attr}>${glyph(name)}</button>`;
+        return `<div class="ord-row${hid ? ' off' : ''}" data-g="${id}"><img src="${gameIcon(g)}" alt=""><b>${esc(g.label)}</b>
+          ${action('pin', 'favoriet', pin ? 'starFill' : 'star', `class="${pin ? 'on' : ''}" aria-pressed="${pin}"`)}
+          ${action('hide', hid ? 'tonen' : 'verbergen', 'eye')}
+          ${action('up', 'omhoog', 'chevron', i === 0 ? 'disabled' : '')}
+          ${action('down', 'omlaag', 'chevron', i === ord.length - 1 ? 'disabled' : '')}</div>`;
+      }).join('')}</div>`;
       }
       case 'gezin': return `
       <div class="opt"><div class="opt-label">Speeltijd per dag</div>${seg('limit', [[0, 'Geen limiet'], [30, '30 min'], [60, '1 uur'], [90, '1,5 uur'], [120, '2 uur']])}<div class="hint">Vandaag gespeeld: ${fmtMin((store.get('app.today', {}).date === today() ? store.get('app.today', {}).sec : 0) || 0)}</div></div>
@@ -46098,8 +46229,8 @@ const Shell = (() => {
   function renderSettings() {
     const body = $('#setBody'), title = $('#setModal h3'), pg = SET_PAGES.find(p => p[0] === setPage);
     if (!pg) setPage = null;
-    title.innerHTML = pg ? `<button class="set-back" data-s="back" aria-label="Terug naar instellingen">‹</button><span>${pg[2]}</span>` : `<span class="h-ic">${window.ReneGlyphs.icon('settings')}</span>Instellingen`;
-    body.innerHTML = pg ? setPageHtml(pg[0]) : `<div class="set-list">${SET_PAGES.map(p => `<button class="set-row" data-page="${p[0]}">${setIcon(p)}<span class="set-tx"><b>${p[2]}</b><small>${esc(setSummary(p[0]))}</small></span><span class="set-chev" aria-hidden="true">›</span></button>`).join('')}</div>`;
+    title.innerHTML = pg ? `<button class="set-back" data-s="back" aria-label="Terug naar instellingen">${glyph('chevron')}</button><span>${pg[2]}</span>` : `<span class="h-ic">${window.ReneGlyphs.icon('settings')}</span>Instellingen`;
+    body.innerHTML = pg ? setPageHtml(pg[0]) : `<div class="set-grid">${SET_PAGES.map(topicButton).join('')}</div>`;
   }
   function setGo(id) {
     setPage = id; renderSettings(); const sh = $('#setModal .sheet'); if (sh) sh.scrollTop = 0;
@@ -46112,13 +46243,19 @@ const Shell = (() => {
   $('#setModal').addEventListener('click', async e => {
     const segB = e.target.closest('button[data-app]'), o = e.target.closest('button[data-o]'), sb = e.target.closest('button[data-s]'), w = e.target.closest('button[data-wipe]'), hb = e.target.closest('button[data-home]'), pgB = e.target.closest('button[data-page]');
     if (pgB) { lastPage = pgB.dataset.page; setGo(pgB.dataset.page); return; }
-    if (hb) { homeCfg()[hb.dataset.home] = JSON.parse(hb.dataset.val); saveApp(); applyMenu(); renderSettings(); return; }
+    if (hb) {
+      homeCfg()[hb.dataset.home] = JSON.parse(hb.dataset.val); saveApp(); applyMenu(); renderSettings();
+      const sel = hb.dataset.home === 'recentN' ? `[data-val="${hb.dataset.val}"]` : '';
+      $(`#setHome [data-home="${hb.dataset.home}"]${sel}`)?.focus({ preventScroll: true }); return;
+    }
     if (segB) {
       const k = segB.dataset.app; appCfg[k] = JSON.parse(segB.dataset.val); saveApp();
       if (k === 'colorblind') { store.setColorblind(appCfg.colorblind); reloadApp(350); }
       if (k === 'update') native('setUpdateMode', appCfg.update);
       if (k === 'limit') warned = false;
-      applyLook(); renderSettings(); return;
+      applyLook(); renderSettings();
+      if (['mute','music','sfxVol'].includes(k)) Sfx.refresh();
+      $(`#setBody [data-app="${k}"]:is(.on,[role="switch"])`)?.focus({ preventScroll: true }); return;
     }
     if (o) {
       const id = o.closest('[data-g]').dataset.g, ord = [...document.querySelectorAll('#setOrder [data-g]')].map(x => x.dataset.g), i = ord.indexOf(id);
@@ -46126,7 +46263,9 @@ const Shell = (() => {
       if (o.dataset.o === 'down' && i < ord.length - 1) [ord[i + 1], ord[i]] = [ord[i], ord[i + 1]];
       if (o.dataset.o === 'hide') appCfg.hidden = appCfg.hidden.includes(id) ? appCfg.hidden.filter(x => x !== id) : [...appCfg.hidden, id];
       if (o.dataset.o === 'pin') appCfg.pinned = appCfg.pinned.includes(id) ? appCfg.pinned.filter(x => x !== id) : [...appCfg.pinned, id];
-      appCfg.order = ord; saveApp(); applyMenu(); renderSettings(); return;
+      appCfg.order = ord; saveApp(); applyMenu(); renderSettings();
+      const row = $(`#setOrder [data-g="${id}"]`);
+      (row.querySelector(`[data-o="${o.dataset.o}"]:enabled`) || row.querySelector('[data-o="pin"]')).focus(); return;
     }
     if (w) {
       const g = GAMES.find(x => x.id === w.dataset.wipe);
@@ -46191,10 +46330,22 @@ const Shell = (() => {
       };
       loop(sheet); return op;
     }
-    function samenvatting(els) {                                   // wat er nu gekozen is, in het klein onder de naam van het blad
-      const q = s => els.flatMap(e => [...e.querySelectorAll(s)]), aan = q(':is(.seg:not(.sw),.picker) > .on').map(b => b.getAttribute('aria-label') || (b.querySelector('span') || b).textContent.trim());
-      const t = aan.length ? aan : q('.stat').slice(0, 2).map(x => `${x.querySelector('b')?.textContent} ${(x.querySelector('small')?.textContent || '').toLowerCase()}`);
-      return (t.length ? t : els.filter(e => e.matches('.sw-row')).map(e => e.querySelector('.opt-label')?.firstChild.textContent)).join(' · ');
+    // A label can change without changing data-blad, back navigation or saved game settings.
+    const TOPICS = {
+      Regels: 'scroll', Computerspelers: 'robot', 'Kaarten spelen': 'hand', 'Weergave en sorteren': 'eye',
+      Spel: 'play', 'Voorkant kaarten': 'cards', 'Achterkant kaarten': 'swap', 'Tafel en weergave': 'theme',
+      Bediening: 'hand', Statistieken: 'stats', 'Tafel en puck': 'target', 'Zo speel je': 'bulb', Voortgang: 'flag',
+      'Torens en specialisaties': 'hammer', 'Spreuken, goud en verbouwen': 'sparkle', 'Vijanden en kaarten': 'map',
+      [QUIZ]: 'globe', [INST]: 'settings'
+    };
+    const SHORT = { 'Weergave en sorteren': 'Beeld en sorteren', 'Torens en specialisaties': 'Torens', 'Spreuken, goud en verbouwen': 'Spreuken en goud' };
+    function topicRow(m, name) {
+      // Only a recognisable value belongs here. Other choices need their original question.
+      const variant = name === 'Regels' && m.id === 'kjOptModal' ? m.querySelector('[data-key="variant"].on')?.textContent : '';
+      const detail = variant ? `<small>${htmlEsc(variant)}</small>` : '';
+      return `<button type="button" class="set-row" data-blad="${esc(name)}">
+        ${glyph(TOPICS[name] || 'settings')}<span class="set-tx"><b>${htmlEsc(SHORT[name] || name)}</b></span>${detail}
+        <span class="set-chev" aria-hidden="true">${glyph('chevron')}</span></button>`;
     }
     function bladen(m) {
       const sheet = m.querySelector(':scope > .sheet'); if (!sheet || !/StartModal$/.test(m.id) && !OPTMENU.test(m.id)) return;
@@ -46215,8 +46366,7 @@ const Shell = (() => {
         const b = document.createElement('button'); b.type = 'button'; b.className = 'blad-top'; b.setAttribute('aria-label', INST); b.innerHTML = window.ReneGlyphs.icon('settings');
         b.addEventListener('click', () => bladOpen(m, INST)); nav.after(b);
       }
-      const rijen = namen.filter(n => n !== INST).map(n => { const s = samenvatting([...op].filter(x => x[1] === n).map(x => x[0]));
-        return `<button type="button" class="set-row" data-blad="${htmlEsc(n)}"><span class="set-tx"><b>${htmlEsc(n)}</b>${s ? `<small>${htmlEsc(s)}</small>` : ''}</span><span class="set-chev" aria-hidden="true">${window.ReneGlyphs.icon('chevron')}</span></button>`; }).join('');
+      const rijen = namen.filter(n => n !== INST).map(n => topicRow(m, n)).join('');
       if (lijst._html !== rijen) { lijst._html = rijen; lijst.innerHTML = rijen; }
       const nu = m._blad, kopEl = [...op.keys()].find(e => e.matches('.opt-section') && op.get(e) === nu), sub = kopEl?.querySelector('small')?.textContent || '';
       const titel = nu ? htmlEsc(nu) + (sub ? `<small>${htmlEsc(sub.replace(/^\(|\)$/g, ''))}</small>` : '') : '', h = kop.lastChild;
@@ -46232,6 +46382,11 @@ const Shell = (() => {
         e.classList.toggle('blad-uit', !!uit);
       } };
       zet(sheet);
+      const heading = nu ? h : sheet.querySelector('h3:not(.blad-kop *)');
+      if (heading) {
+        if (!heading.id) heading.id = m.id + (nu ? 'PageTitle' : 'Heading');
+        m.setAttribute('aria-labelledby', heading.id);
+      }
     }
     function bladOpen(m, naam) {
       const was = m._blad, sheet = m.querySelector('.sheet'); m._blad = naam; bladen(m); sheet.scrollTop = 0;
@@ -46265,6 +46420,16 @@ const Shell = (() => {
     window.appBack = () => { const m = [...document.querySelectorAll('.modal.show')].pop(); if (m && m._blad) { bladOpen(m, null); return true; } return vorigeBack(); };
     const VRAAG = /^(askModal|confirmModal|kjConfirm|pinModal|newsModal|themeModal|sndModal|setModal)$/;
     const bare = t => t.replace(/^[^\p{L}\d+]+|[^\p{L}\d!?)]+$/gu, '');
+    const AUDIO_LABELS = { Geluidseffecten: ['bell','Effecten'], Achtergrondmuziek: ['music','Muziek'], Trillen: ['vibrate','Trillen'] };
+    function compactLabel(label) {
+      if (!label || label.querySelector('.glyph')) return;
+      const node = [...label.childNodes].find(n => n.nodeType === 3 && n.data.trim());
+      const choice = node && AUDIO_LABELS[node.data.trim()];
+      if (!choice) return;
+      node.data = choice[1];
+      label.insertAdjacentHTML('afterbegin', glyph(choice[0]));
+      label.classList.add('sound-label');
+    }
     function dress(m) {
       for (const g of m.querySelectorAll('.seg:not(.sw)')) {
         const b = g.children; if (b.length !== 2) continue;
@@ -46275,7 +46440,23 @@ const Shell = (() => {
         row.classList.add('sw-row'); if (g.parentElement !== row) g.parentElement.style.display = 'contents';
         const lb = row.querySelector(':scope > .opt-label'); if (lb) for (const n of row.querySelectorAll(':scope > :is(.note,.hint)')) lb.append(n);   // uitleg hoort onder de naam, niet naast de schakelaar
       }
+      for (const label of m.querySelectorAll('.opt-label:not(.sound-label),.rk-sound-options label:not(.sound-label)')) compactLabel(label);
       for (const o of m.querySelectorAll('.sw-row')) {
+        // Both buttons still drive the original game handlers. Only the actionable one is a switch to assistive technology.
+        const group = o.querySelector('.seg.sw'), title = o.querySelector('.opt-label');
+        if (group && title) {
+          const checked = !!group.querySelector('.aan.on'), hint = title.querySelector('.note,.hint')?.textContent;
+          const label = (hint ? title.textContent.replace(hint, '') : title.textContent).trim();
+          for (const button of group.children) {
+            button.inert = button.classList.contains('on');
+            button.setAttribute('aria-hidden', String(button.inert));
+            button.removeAttribute('aria-pressed');
+            button.setAttribute('role', 'switch');
+            button.setAttribute('aria-label', label);
+            if (hint) button.setAttribute('aria-description', hint);
+            button.setAttribute('aria-checked', String(checked));
+          }
+        }
         const near = (e, d) => { do e = e[d]; while (e && e.hidden); return !!e && e.classList.contains('sw-row'); };
         o.classList.toggle('sw-a', !near(o, 'previousElementSibling')); o.classList.toggle('sw-z', !near(o, 'nextElementSibling'));
       }
@@ -46283,7 +46464,10 @@ const Shell = (() => {
       if (VRAAG.test(m.id)) return;
       const mid = m.classList.contains('center');
       for (const b of m.querySelectorAll('.btn')) {
-        if (b.children.length || b.classList.contains('small')) continue;
+        if (b.children.length) continue;
+        const extra = { kjLast: 'cards', kjScores: 'list', kjNew: 'plus', resetStats: 'trash' }[b.id];
+        if (extra) { b.innerHTML = glyph(extra) + `<span>${htmlEsc(b.textContent.trim())}</span>`; continue; }
+        if (b.classList.contains('small')) continue;
         const raw = b.textContent.trim(), t = bare(raw), go = b.classList.contains('primary');
         const ic = go ? (/^↻|^Opnieuw/.test(raw) ? 'again' : /▶|^(Verder|Volgende|Nog een|Nieuw|Start|Spelen)/.test(raw) ? 'play' : '') : mid ? (raw === '↶ Terug' ? 'undo' : ICO[t]) : '';
         if (ic) b.innerHTML = `${window.ReneGlyphs.icon(ic)}<span>${t.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</span>`;
@@ -46291,9 +46475,17 @@ const Shell = (() => {
       if (mid) for (const w of m.querySelectorAll('.row,.bh-lrow,.ls-lrow')) w.classList.toggle('tegels', [...w.children].filter(b => b.matches('.btn:not(.primary)') && !b.hidden && b.querySelector('.glyph')).length > 1);
     }
     for (const m of document.querySelectorAll('.modal:not(#modal)')) {
-      dress(m); new MutationObserver(() => dress(m)).observe(m, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+      dress(m);
+      new MutationObserver(changes => {
+        if (changes.some(c => c.attributeName !== 'class' || c.target.matches('.seg.sw > button'))) dress(m);
+      }).observe(m, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'class'] });
       let open = false;                                            // bij het openen van een venster: het eerste blad, en het deel met het volgende level
       new MutationObserver(() => { const nu = m.classList.contains('show'); if (nu && !open) { m._blad = m._deel = null; bladen(m); } open = nu; }).observe(m, { attributes: true, attributeFilter: ['class'] });
+    }
+    for (const [modal, game] of Object.entries({ optModal: 'patience', kjOptModal: 'klaverjas', tdOptModal: 'td', ahOptModal: 'airhockey', pfOptModal: 'pf' })) {
+      const title = document.querySelector(`#${modal} .sheet > h3`);
+      title.insertAdjacentHTML('afterbegin', `<img data-gi="${game}" alt="">`);
+      title.classList.add('met-plaatje');
     }
     for (const i of document.querySelectorAll('img[data-gi]')) i.src = GameIcons.url(i.dataset.gi);
     // startvensters: het plaatje van het spel voor de naam
@@ -46320,19 +46512,16 @@ const Shell = (() => {
     const TOP = { '‹': 'chevron', '☰': 'menu', '↻': 'again', '⚙': 'settings' };
     for (const b of document.querySelectorAll('.iconbtn')) { const g = TOP[b.textContent.trim().replace('\uFE0E', '')]; if (g) b.innerHTML = window.ReneGlyphs.icon(g); }
   })();
-  function renderSound() {
-    const sg = (k, ch) => `<div class="seg">` + ch.map(([v, l]) => `<button data-app="${k}" data-val='${JSON.stringify(v)}' class="${appCfg[k] === v ? 'on' : ''}">${l}</button>`).join('') + `</div>`;
-    $('#sndBody').innerHTML = (appCfg.mute ? `<div class="note" style="color:var(--kop);margin-bottom:10px">🔇 Alle geluid staat uit.</div><button class="btn primary" data-unmute style="width:100%;margin-bottom:12px">🔊 Geluid weer aanzetten</button>` : '')
-      + `<div class="opt"><div class="opt-label">🎵 Achtergrondmuziek</div>${sg('music', [['uit', 'Uit'], ['zacht', 'Zacht'], ['normaal', 'Normaal']])}</div>`
-      + `<div class="opt"><div class="opt-label">🔔 Geluidseffecten in de spellen</div>${sg('sfxVol', [['uit', 'Uit'], ['zacht', 'Zacht'], ['normaal', 'Normaal'], ['hard', 'Hard']])}</div>`
-      + `<div class="hint">Geldt voor alle spellen. Per spel kun je ze ook apart regelen bij de opties van dat spel.</div>`;
-  }
+  function renderSound() { $('#sndBody').innerHTML = soundHtml(false); }
   $('#muteBtn').addEventListener('click', () => { renderSound(); openModal('sndModal'); });
   $('#sndModal').addEventListener('click', e => {
-    if (e.target.closest('[data-unmute]')) { appCfg.mute = false; saveApp(); applyLook(); renderSound(); Sfx.refresh(); return; }
     const b = e.target.closest('button[data-app]'); if (!b) return;
-    appCfg[b.dataset.app] = JSON.parse(b.dataset.val); appCfg.mute = false; saveApp(); applyLook(); renderSound(); Sfx.refresh();
-    if (b.dataset.app === 'sfxVol' && appCfg.sfxVol !== 'uit') sfx2('tap');
+    const k = b.dataset.app;
+    appCfg[k] = JSON.parse(b.dataset.val);
+    if (k !== 'mute') appCfg.mute = false;  // zoals voorheen zet een volumekeuze via de snelknop het geluid aan
+    saveApp(); applyLook(); renderSound(); Sfx.refresh();
+    $(`#sndBody [data-app="${k}"]:is(.on,[role="switch"])`)?.focus({ preventScroll: true });
+    if (k === 'sfxVol' && appCfg.sfxVol !== 'uit') sfx2('tap');
   });
 
   /* ---------- backup ---------- */
