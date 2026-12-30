@@ -1,13 +1,18 @@
 {
   "app": "Spelletjes",
-  "versionName": "1.132",
-  "versionCode": 133,
+  "versionName": "1.133",
+  "versionCode": 134,
   "nativeLevel": 20,
   "web": "index.html",
-  "webSha256": "fad75f0dcba0b1e229c267177899c1751dd3e7a1a9687de42e4ce40f03c925af",
-  "apkSha256": "f307e749e312c5457d8269e36a7c4bc37eb8e9bcd8f39eaa8cc67849387dba88",
+  "webSha256": "f2be2b04471f8e5040fbec455f27d1b71989cc9d9e91139e681e8d3944c2b6c3",
+  "apkSha256": "a35405f089324fb37d35655ef4fe3d5c0efab8cc59fe721f7e0bb38e17a41d8e",
   "apkBytes": 2512667,
   "changelog": [
+    {
+      "v": "1.133",
+      "date": "2026-12-30",
+      "notes": "De instellingen zijn geen lange scrolllijst meer: elk spel heeft nu een kort menu met onderwerpen die je apart opent, en in het startvenster zit een knop Instellingen rechtsboven. In Klaverjassen staan de schakelaars en namen weer netjes in beeld. Lange levellijsten zijn in delen verdeeld."
+    },
     {
       "v": "1.132",
       "date": "2026-12-30",
@@ -102,13 +107,8 @@
       "v": "1.114",
       "date": "2026-12-22",
       "notes": "Alle pictogrammen zijn opnieuw getekend: fijne, strakke lijnen in één stijl en veel rustiger van kleur. Ook de dieren en gezichten van spelers, de plaatjes in Logigram en Woordzoeker en de sterren na een level zijn vernieuwd."
-    },
-    {
-      "v": "1.113",
-      "date": "2026-12-22",
-      "notes": "Alle pauzemenu's, start- en eindschermen zijn opnieuw ontworpen: strakker, met vlakke knoppen in de kleur van het spel en schuifknoppen voor aan en uit. De gele knoppen zijn weg.\nDe app heeft nu eigen getekende pictogrammen: ruim 340 nieuwe tekeningen vervangen de standaard emoji en iconen, van de spelbalken tot de trofeeën en spelersplaatjes."
     }
   ],
-  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-133-f307e749e312.apk",
-  "webSig2": "pwkTbqFIGGWcznSf2N9efWWNk9G5yyzQSjNd88Meqac5Y9SyOfZgEb9eH7mfASB8m+7iuJhr3PrQeHGVWZnx0GEV03kSqXRKg0zoHpFvJxubtQH5Lb1TaJ+p4y7cedxKVl3D7l0WOqSIFP2LYoub2/mKTHPvQAPpe9LX6jayRq6b0iipzlbJW+aKbrJqqbA53gB0cwcpRubu6vz62GRum4JG85laZO02JD7TKrOO90uDVTBujJM8E6AB8gYvIPaiVjmDK9Lw+BtQ7Z4JfRjuvIJZ67a7FtTe1zuI3ewS4Me5CvF/FaeiTK1VAOTccf4l490EbNkgKoTYnobz/7Dxnw=="
+  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-134-a35405f08932.apk",
+  "webSig2": "PW8tYUz89V1gmFg6eurUMvNpUPRgBaURDGn4rNB4MLAQbUYE8mzapdikjy0PQbEzrom0yTZJJFf4hDxYpGFpPfXfoaFGpNoCrQ7KT2knYCjf8GwJMO9F5gOtYEIKTJBzUll4ZfkAqUBFjQLujkNRwTgWUNls9Y6jw0H3ALC9LSo0NcWN4a+60r2KUFMu+wWemYkKKh34C+4zeJZ1gczgf+qtNst8ccYS4H/Rb21T7BKBYiEWVdn3r8B/7MfCyDT3gOaptKhe5h2BVnUbaA9V0BoVFUFjSHDCCvoVbvcJtvcxNTFfnLKLoY7J/VdZUsgFWBGHGWbO9FznfmaMHAQYfA=="
 }

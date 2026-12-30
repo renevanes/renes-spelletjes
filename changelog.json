@@ -663,5 +663,10 @@
   "v": "1.132",
   "date": "2026-12-30",
   "notes": "De startpagina is mooier en helpt je sneller een spel te vinden: bovenaan zoek je direct of veeg je door uitgelichte spellen, en daaronder kies je waar je zin in hebt, zoals puzzels, kaarten of actie. Bij Spellen verschijnt de lijst nu in delen, met de knop \"Meer spellen\" voor de rest."
+ },
+ {
+  "v": "1.133",
+  "date": "2026-12-30",
+  "notes": "De instellingen zijn geen lange scrolllijst meer: elk spel heeft nu een kort menu met onderwerpen die je apart opent, en in het startvenster zit een knop Instellingen rechtsboven. In Klaverjassen staan de schakelaars en namen weer netjes in beeld. Lange levellijsten zijn in delen verdeeld."
  }
 ]
