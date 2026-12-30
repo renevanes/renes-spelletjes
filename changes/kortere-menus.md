@@ -1,0 +1,1 @@
+De instellingen zijn geen lange scrolllijst meer: elk spel heeft nu een kort menu met onderwerpen die je apart opent, en in het startvenster zit een knop Instellingen rechtsboven. In Klaverjassen staan de schakelaars en namen weer netjes in beeld. Lange levellijsten zijn in delen verdeeld.

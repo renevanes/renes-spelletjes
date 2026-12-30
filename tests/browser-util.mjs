@@ -18,6 +18,10 @@ export async function appBrowser(options = {}) {
     });
     context.newPage = async () => {
       const page = await newPage(), goto = page.goto.bind(page);
+      // Options in a menu can be on another page of it ("bladen"): a test that clicks one opens that page first (tests/menus.mjs tests the pages themselves).
+      for (const f of ['click', 'tap']) { const doe = page[f].bind(page); page[f] = async (sel, o) => { await page.evaluate(s => { try { window.__bladToon?.(document.querySelector(s)); } catch (e) {} }, sel).catch(() => {}); return doe(sel, o); }; }
+      const loc = Object.getPrototypeOf(page.locator('body'));
+      if (!loc.bladToon) { loc.bladToon = true; for (const f of ['click', 'tap', 'check', 'uncheck']) { const doe = loc[f]; loc[f] = async function (...a) { await this.evaluateAll(e => { window.__bladToon?.(e[0]); }).catch(() => {}); return doe.apply(this, a); }; } }
       page.goto = (url, opts) => goto(url.startsWith('file:///') ? ORIGIN + url.slice(8) : url, opts);
       return page;
     };

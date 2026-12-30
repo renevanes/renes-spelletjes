@@ -660,7 +660,7 @@ html:not(.reduced-motion) :is(.tile,.discovery-card,.promo-card).pressing{transf
 .ah-art .pk{width:12px;height:12px;background:#222;left:26px;top:22px}
 #airhockey{background:#14202e}
 #airhockey .topbar{background:#14202e}
-.names{display:grid;gap:8px}
+.names{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
 .names label{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.25);border-radius:12px;padding:6px 12px}
 .names i{width:18px;height:18px;border-radius:50%;flex:0 0 18px}
 .names input{flex:1;min-width:0;background:none;border:0;color:var(--ink);font:inherit;font-size:16px;padding:8px 0;outline:none}
@@ -3323,8 +3323,8 @@ html.light #modal .modal-btns button:not(#modal-ok),html.light #sheet .sheet-box
 .nav-top:active{background:rgba(110,120,130,.7)}
 html.light .nav-top{background:rgba(70,80,90,.55)}
 .sheet:has(> .nav-top){padding-top:14px}
-.nav-top + h3{display:flex;align-items:center;min-height:44px;margin:0 0 10px;font-size:21px;line-height:1.15}
-.nav-top:has(+ :is(.rk-lobby-hero,.zr-hero)){float:none;display:flex;margin:6px 0 -50px 6px}
+.nav-top ~ h3{display:flex;align-items:center;min-height:44px;margin:0 0 10px;font-size:21px;line-height:1.15}
+.nav-top:has(~ :is(.rk-lobby-hero,.zr-hero)){float:none;display:flex;margin:6px 0 -50px 6px}
 .sticky-actions > :is([id$="StartBack"],#rkStartMenu){display:none}
 .sticky-actions:not(:has(> :not([hidden],[id$="StartBack"],#rkStartMenu))){display:none}
 .sheet > .row > #rkStartMenu{display:none}
@@ -3961,6 +3961,30 @@ html.tablet #wkSide button b{font-size:32px}html.tablet #wkSide button small{fon
 html.tablet .vd-grid{width:min(46vw,600px)}html.tablet .vd-card span{font-size:15px}
 html.tablet :is(.vd-sel-top,.vd-sel-bot,.vd-info,#vdPause,.vd-rot > div,.dr-lv-top,.dr-worlds,#drPause,.dr-rot > div,#zrSide,#zrTop,#zrCmd){zoom:1.25}
 /* ---------- einde tablet ---------- */
+/* ---------- lange menu's in bladen (zie "bladen" bij dress) ---------- */
+.blad-uit,.deel-uit{display:none!important}
+.blad-top{float:right;position:sticky;top:0;z-index:3;display:flex;align-items:center;justify-content:center;width:44px;height:44px;margin:0 -6px 0 10px;border-radius:50%;background:rgba(70,80,90,.55);color:#fff}
+.blad-top .glyph{width:23px;height:23px}
+.blad-top:active{background:rgba(110,120,130,.7)}
+.blad-top:has(~ :is(.rk-lobby-hero,.zr-hero)){margin:6px 6px -50px 0}
+.blad-kop{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.blad-kop h3{flex:1;min-width:0;margin:0!important;display:block!important;min-height:0!important}
+.blad-kop h3 small{display:block;font-size:13px;font-weight:400;letter-spacing:0;color:var(--muted)}
+.blad-lijst{margin:12px 0;gap:6px}
+.blad-lijst .set-row{min-height:54px;padding:6px 14px;background:rgba(0,0,0,.2);color:var(--ink)}
+.blad-lijst .set-tx small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.blad-lijst .set-chev .glyph{display:block;width:20px;height:20px;transform:rotate(180deg)}
+.opt-section:empty{display:none}
+@media (orientation:landscape) and (max-height:520px){.modal .sheet:has(> .blad-kop){max-width:660px}.blad-lijst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
+.blad-lv{margin:0 0 10px}
+.sheet .sw-row .opt-label :is(.note,.hint){margin:2px 0 0!important;font-size:12.5px;font-weight:400;line-height:1.35;color:var(--muted)}
+.sheet > p.intro-fold:not(.open) + .kb-help{display:none}
+.sheet .rk-sound-options{display:block;margin:12px 0}
+.sheet .rk-sound-options label{display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;min-height:52px;margin:0;padding:8px 14px;border-radius:18px;background:rgba(0,0,0,.2);font-size:14px;font-weight:600}
+.sheet .rk-sound-options label + label{margin-top:8px}
+.sheet .rk-sound-options input{-webkit-appearance:none;appearance:none;position:relative;flex:none;width:52px;height:32px;margin:0;border-radius:99px;background:rgba(150,160,175,.42);transition:background-color .18s}
+.sheet .rk-sound-options input::after{content:'';position:absolute;left:3px;top:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 5px rgba(0,0,0,.35);transition:transform .18s}
+.sheet .rk-sound-options input:checked{background:var(--accent)}.sheet .rk-sound-options input:checked::after{transform:translateX(20px)}
 </style>
 </head>
 <body>
@@ -6183,9 +6207,9 @@ html.tablet :is(.vd-sel-top,.vd-sel-bot,.vd-info,#vdPause,.vd-rot > div,.dr-lv-t
   <div class="sheet">
     <h3>Klaverjassen</h3>
     <div id="kjOptList"></div>
+    <div class="row" style="margin-bottom:10px"><button class="btn small" id="kjLast">Slagen</button><button class="btn small" id="kjScores">Scorelijst</button><button class="btn small" id="kjNew">Nieuw potje</button></div>
     <div class="opt-section">Statistieken</div>
     <div class="stats" id="kjStats"></div>
-    <div class="row" style="margin-bottom:10px"><button class="btn small" id="kjLast">Slagen</button><button class="btn small" id="kjScores">Scorelijst</button><button class="btn small" id="kjNew">Nieuw potje</button></div>
     <div class="row sticky-actions"><button class="btn primary" data-close>Verder spelen</button></div>
   </div>
 </div>
@@ -9832,6 +9856,7 @@ const Patience = (() => {
     { key: 'autoPlay', label: 'Azen en tweeën automatisch afleggen', choices: ONOFF },
     { key: 'stuckAlert', label: 'Melding als er geen zetten meer zijn', choices: ONOFF },
     { key: 'vibrate', label: 'Trillen', choices: ONOFF },
+    { section: '' },
     { key: 'sound', label: 'Geluidseffecten', choices: ONOFF },
     { key: 'music', label: 'Achtergrondmuziek', choices: ONOFF }
   ];
@@ -9840,7 +9865,7 @@ const Patience = (() => {
     const pending = S && (settings.draw !== S.draw || settings.rounds !== S.rounds || settings.jokers !== S.jokersTotal);
     let h = '';
     for (const o of OPTIONS) {
-      if (o.section) {
+      if (o.section != null) {
         h += `<div class="opt-section">${o.section}${o.note ? `<small>(${o.note})</small>` : ''}</div>`;
         if (o.note && pending) h += `<div class="note">Gewijzigd — start een nieuw spel om dit te gebruiken.</div>`;
         continue;
@@ -10372,8 +10397,8 @@ const AirHockey = (() => {
       (opt.mode === '2p' ? `<div class="note" style="color:var(--muted)">Leg de telefoon plat tussen jullie in. Ieder bestuurt zijn eigen helft van het scherm.</div>` : '');
   }
   function renderOpts() {
-    $('#ahOptList').innerHTML = optHtml(['mode', 'level', 'names', 'target', 'goalSize', 'speed', 'sound', 'music']) +
-      `<div class="note" style="color:var(--muted)">Andere spelers of instellingen voor het potje? Kies "Nieuw potje".</div>`;
+    $('#ahOptList').innerHTML = optHtml(['mode', 'level', 'names', 'target', 'sound', 'music']) +
+      `<div class="opt-section">Tafel en puck</div>` + optHtml(['goalSize', 'speed']);
     const pct = stats.played ? Math.round(stats.won / stats.played * 100) : 0;
     $('#ahStats').innerHTML = [['Gespeeld', stats.played], ['Gewonnen', stats.won], ['Winst %', pct + '%'], ['Goals voor', stats.goalsFor], ['Goals tegen', stats.goalsAgainst], ['Stand nu', score ? score[0] + '–' + score[1] : '–']]
       .map(([l, v]) => `<div class="stat"><b>${v}</b><small>${l}</small></div>`).join('');
@@ -11556,12 +11581,13 @@ const Klaverjas = (() => {
     { section: 'Regels' },
     { key: 'variant', label: 'Troefplicht', choices: [['rotterdams', 'Rotterdams'], ['amsterdams', 'Amsterdams']],
       note: () => opt.variant === 'rotterdams' ? 'Kun je niet bekennen, dan moet je altijd (over)troeven, ook als je maat de slag al heeft.' : 'Heeft je maat de slag, dan hoef je niet te troeven.' },
-    { key: 'under', label: 'Ondertroeven', choices: [['nee', 'Niet (officieel)'], ['mag', 'Mag'], ['moet', 'Verplicht']],
-      note: () => ({ nee: 'Kun je niet bekennen en niet over de hoogste troef heen? Dan mag je niet ondertroeven zolang je nog een andere kaart hebt: gooi een andere kaart bij. Alleen met uitsluitend troef in de hand troef je onder. Dit is de officiële regel.', mag: 'Kun je niet overtroeven, dan mag je kiezen: ondertroeven of een andere kaart bijgooien.', moet: 'Kun je niet bekennen, dan moet je altijd troeven, ook als dat onder de hoogste troef is.' })[opt.under] },
+    { key: 'under', label: 'Ondertroeven', choices: [['nee', 'Niet'], ['mag', 'Mag'], ['moet', 'Verplicht']],
+      note: () => ({ nee: 'Officieel: kun je niet over de hoogste troef heen, dan gooi je een andere kaart bij. Alleen met enkel troef in de hand troef je onder.', mag: 'Kun je niet overtroeven, dan mag je kiezen: ondertroeven of een andere kaart bijgooien.', moet: 'Kun je niet bekennen, dan moet je altijd troeven, ook als dat onder de hoogste troef is.' })[opt.under] },
     { key: 'bidding', label: 'Troef bepalen', choices: [['vrij', 'Vrij'], ['verplicht', 'Verplicht'], ['gedraaid', 'Gedraaid']],
       note: () => ({ vrij: 'Om de beurt kiezen of passen; past iedereen, dan moet de eerste hand kiezen.', verplicht: 'De speler naast de gever moet altijd troef kiezen.', gedraaid: 'Er wordt een troefkleur gedraaid: spelen of passen. Past iedereen, dan kiest de eerste hand vrij.' })[opt.bidding] },
     { key: 'roem', label: 'Roem tellen', choices: AANUIT },
-    { key: 'rounds', label: 'Rondes per potje', choices: [[4, '4'], [8, '8'], [12, '12'], [16, '16']], note: () => 'Het aantal rondes geldt vanaf een nieuw potje.' },
+    { key: 'rounds', label: 'Rondes (vanaf een nieuw potje)', choices: [[4, '4'], [8, '8'], [12, '12'], [16, '16']] },
+    { section: '' },   // geen kop: deze twee staan op de eerste bladzijde
     { key: 'sound', label: 'Geluidseffecten', choices: AANUIT },
     { key: 'music', label: 'Achtergrondmuziek', choices: AANUIT },
     { section: 'Computerspelers' },
@@ -11575,17 +11601,15 @@ const Klaverjas = (() => {
     { key: 'mark', label: 'Speelbare kaarten markeren', choices: AANUIT },
     { key: 'tips', label: 'Speeltip tonen', choices: AANUIT, note: () => opt.tips ? 'De kaart die de computer zou spelen licht groen op.' : '' },
     { key: 'collect', label: 'Slag opruimen', choices: [['auto', 'Automatisch'], ['tik', 'Na een tik']] },
-    { section: 'Kaarten' },
+    { section: 'Weergave en sorteren' },
     { key: 'cornerBR', global: true, label: 'Waarde en symbool ook rechtsonder', choices: AANUIT, note: () => 'Geldt voor alle kaartspellen. Kaartafbeeldingen kies je bij Patience → Opties.' },
-    { section: 'Scorebord' },
-    { key: 'scoreBig', label: 'Groot in beeld', choices: [['potje', 'Dit potje'], ['totaal', 'Totaal']], note: () => opt.scoreBig === 'totaal' ? 'Groot: de totaalscore. Klein eronder: de punten van dit potje (+ roem).' : 'Groot: de punten van dit potje (+ roem). Klein eronder: de totaalscore.' },
-    { section: 'Hand sorteren' },
-    { key: 'sort', label: 'Volgorde kleuren', choices: [['troefLinks', 'Troef links'], ['troefRechts', 'Troef rechts'], ['kleur', 'Vaste volgorde'], ['geen', 'Niet']] },
+    { key: 'scoreBig', label: 'Scorebord, groot in beeld', choices: [['potje', 'Dit potje'], ['totaal', 'Totaal']], note: () => opt.scoreBig === 'totaal' ? 'Groot: de totaalscore. Klein eronder: de punten van dit potje (+ roem).' : 'Groot: de punten van dit potje (+ roem). Klein eronder: de totaalscore.' },
+    { key: 'sort', label: 'Hand sorteren, volgorde kleuren', choices: [['troefLinks', 'Troef links'], ['troefRechts', 'Troef rechts'], ['kleur', 'Vaste volgorde'], ['geen', 'Niet']] },
     { key: 'sortDir', label: 'Binnen een kleur', choices: [['laag', 'Laag → hoog'], ['hoog', 'Hoog → laag']] }
   ];
   function renderOpts() {
     $('#kjOptList').innerHTML = OPTS.map(o => {
-      if (o.section) return `<div class="opt-section">${o.section}</div>`;
+      if (o.section != null) return `<div class="opt-section">${o.section}</div>`;
       if (o.key === 'names') return `<div class="opt"><div class="opt-label">${o.label}</div><div class="names">` +
         [2, 1, 3].map(i => `<label><small style="min-width:52px">${['', 'links', 'maat', 'rechts'][i]}</small><input data-name="${i}" maxlength="12" value="${esc(nm(i))}" placeholder="${NAMES[i]}"></label>`).join('') + `</div></div>`;
       const n = o.note ? o.note() : '';
@@ -12691,17 +12715,16 @@ const TowerDefense = (() => {
   function renderOpts() {
     const seg = (key, ch) => `<div class="seg">` + ch.map(([v, l]) => `<button data-key="${key}" data-val='${JSON.stringify(v)}' class="${opt[key] === v ? 'on' : ''}">${l}</button>`).join('') + `</div>`;
     const ch = CH();
-    $('#tdOptList').innerHTML = (ch ? `<div class="opt-section">Uitdaging</div><div class="td-info"><b>${ch.icon} ${ch.name}</b> — ${ch.desc}</div>` : '') + `<div class="opt"><div class="opt-label">Volgende golf komt automatisch na</div>${seg('nextDelay', [[0, 'Zelf starten'], [10, '10 s'], [15, '15 s'], [25, '25 s'], [40, '40 s']])}<div class="opt-hint" style="font-size:12px;color:var(--muted);margin-top:6px">Start je eerder met ▶, dan krijg je een bonus in goud. De eerste golf start je altijd zelf.</div></div>
+    $('#tdOptList').innerHTML = (ch ? `<div class="opt-section" data-open>Uitdaging</div><div class="td-info"><b>${ch.icon} ${ch.name}</b> — ${ch.desc}</div>` : '') + `<div class="opt"><div class="opt-label">Volgende golf komt automatisch na</div>${seg('nextDelay', [[0, 'Zelf starten'], [10, '10 s'], [15, '15 s'], [25, '25 s'], [40, '40 s']])}<div class="opt-hint" style="font-size:12px;color:var(--muted);margin-top:6px">Start je eerder met ▶, dan krijg je een bonus in goud. De eerste golf start je altijd zelf.</div></div>
       <div class="opt"><div class="opt-label">Geluidseffecten</div>${seg('sound', [[true, 'Aan'], [false, 'Uit']])}</div><div class="opt"><div class="opt-label">Achtergrondmuziek</div>${seg('music', [[true, 'Aan'], [false, 'Uit']])}</div>
-      <div class="opt-section">Torens</div>` +
+      <div class="opt-section">Torens en specialisaties</div>` +
       Object.values(TOWERS).map(d => `<div class="td-info"><b>${d.icon} ${d.name}</b> · ${d.cost} 💰 — ${d.desc}. Bereik ${d.range[0]}, schade ${d.dmg[0]}${d.magic ? ', negeert pantser' : ''}.</div>`).join('') +
-      `<div class="opt-section">Specialisaties</div><div class="td-info">Een toren op niveau 3 kan een specialisatie kiezen (★). Per toren zijn er twee keuzes:</div>` +
+      `<div class="td-info">Een toren op niveau 3 kan een specialisatie kiezen (★). Per toren zijn er twee keuzes:</div>` +
       Object.entries(SPECS).map(([k, a]) => `<div class="td-info"><b>${TOWERS[k].icon} ${TOWERS[k].name}</b> → ` + a.map(o => `<b>${o.name}</b> (${o.cost} 💰): ${o.desc}`).join(' · ') + `</div>`).join('') +
-      `<div class="td-info">🎯 Tik op een toren om te kiezen op welke vijand hij mikt: de eerste, de laatste, de sterkste of de dichtstbijzijnde.</div>
-      <div class="opt-section">Verbouwen</div><div class="td-info">🔨 Verbeteren en specialiseren kost bouwtijd: ${BUILD_T[0]} s naar niveau 2, ${BUILD_T[1]} s naar niveau 3 en ${BUILD_T[2]} s voor een specialisatie. Tijdens de verbouwing schiet de toren niet — plan het dus tussen de golven door.</div>
-      <div class="opt-section">Spreuken & goud</div><div class="td-info">☄️ <b>Meteoor</b> — tik daarna op het veld: grote schade in een gebied (35 s wachten). 🌨️ <b>Vriesgolf</b> — bevriest alle vijanden 2,5 s (50 s wachten). Alleen tijdens een golf.<br>💰 <b>Rente</b>: na elke golf krijg je 5% van je goud erbij (max 30). Sparen loont!<br>★ <b>Sterren</b>: win met ≥90% levens voor 3 sterren.</div>
-      <div class="opt-section">Vijanden</div><div class="td-info">🔴 gewoon · 🟡 snel · 🛡️ gepantserd (pijlen en kanonnen doen minder schade, magie niet) · 🟢 zwerm · 🦇 vliegend (kanonnen kunnen ze niet raken) · 🟣 splitser (valt uiteen in 3 kleintjes) · 💚 genezer (heelt vijanden om zich heen) · 👑 baas (elke 5e golf, kost 5 ❤ als hij erdoor komt)</div>
-      <div class="opt-section">Kaarten</div><div class="td-info">🌋 <b>Vulkaan</b> (expert) heeft twee ingangen die samenkomen — verdeel je torens goed.</div>
+      `
+      <div class="opt-section">Spreuken, goud en verbouwen</div><div class="td-info">☄️ <b>Meteoor</b> — tik daarna op het veld: grote schade in een gebied (35 s wachten). 🌨️ <b>Vriesgolf</b> — bevriest alle vijanden 2,5 s (50 s wachten). Alleen tijdens een golf.<br>💰 <b>Rente</b>: na elke golf krijg je 5% van je goud erbij (max 30). Sparen loont!<br>★ <b>Sterren</b>: win met ≥90% levens voor 3 sterren.</div><div class="td-info">🔨 Verbeteren en specialiseren kost bouwtijd: ${BUILD_T[0]} s naar niveau 2, ${BUILD_T[1]} s naar niveau 3 en ${BUILD_T[2]} s voor een specialisatie. Tijdens de verbouwing schiet de toren niet — plan het dus tussen de golven door.</div>
+      <div class="opt-section">Vijanden en kaarten</div><div class="td-info">🎯 Tik op een toren om te kiezen op welke vijand hij mikt: de eerste, de laatste, de sterkste of de dichtstbijzijnde.</div><div class="td-info">🔴 gewoon · 🟡 snel · 🛡️ gepantserd (pijlen en kanonnen doen minder schade, magie niet) · 🟢 zwerm · 🦇 vliegend (kanonnen kunnen ze niet raken) · 🟣 splitser (valt uiteen in 3 kleintjes) · 💚 genezer (heelt vijanden om zich heen) · 👑 baas (elke 5e golf, kost 5 ❤ als hij erdoor komt)</div>
+      <div class="td-info">🌋 <b>Vulkaan</b> (expert) heeft twee ingangen die samenkomen — verdeel je torens goed.</div>
       <div class="opt-section">Statistieken</div><div class="stats">` +
       [['Gespeeld', stats.played], ['Gewonnen', stats.won], ['Uitdagingen', Object.keys(stats.challenges || {}).length + '/' + CHALLENGES.length], ...Object.entries(MAPS).map(([k, m]) => [`Record ${m.name}`, stats.best[k] ? 'golf ' + stats.best[k] : '–'])].map(([l, v]) => `<div class="stat"><b>${v}</b><small>${l}</small></div>`).join('') + `</div>`;
   }
@@ -46142,6 +46165,104 @@ const Shell = (() => {
     const ICO = { 'Opnieuw': 'again', 'Revanche': 'again', 'Oefen fouten': 'again', 'Levels': 'games', 'Zaken': 'games', 'Niveau kiezen': 'games', 'Andere modus': 'games', 'Vorm kiezen': 'games', 'Kaart': 'map', 'Naar vlag': 'flag', 'Bewegingen': 'list',
       'Statistieken': 'stats', 'Rondes': 'stats', 'Alle rondes': 'stats', 'Slagen': 'cards', 'Stoppen': 'exit', 'Nieuwe puzzel': 'plus', 'Nieuw spel': 'plus', 'Bord': 'eye', 'Upgrades': 'star', 'Opties': 'settings', 'Menu': 'menu', 'Spelmenu': 'menu', 'Naar menu': 'menu',
       'Hoofdscherm': 'home', 'Zet terug': 'undo', 'Extra vak': 'plus', 'Extra buisje': 'plus', '+5 schoten': 'plus' };
+    /* Bladen: een lang menu wordt een kort eerste blad met regels die elk een eigen blad openen, zoals bij Instellingen in de app.
+       - optievenster: elke .opt-section is een blad. Een lege kop of data-open: die opties staan op het eerste blad.
+       - startvenster: schakelaars, overige opties en statistieken staan op het blad Instellingen (tandwiel rechtsboven).
+       - LEVELS: lange levellijsten in delen, het deel met het volgende level staat open.
+       De spellen tekenen hun opties steeds opnieuw; daarom verplaatst dit niets, het verbergt alleen wat niet op het open blad hoort. */
+    const OPTMENU = /^(opt|kjOpt|tdOpt|ahOpt|pfOpt)Modal$/, INST = 'Instellingen', QUIZ = 'Vragen en niveau', LEVELS = { lsLevels: 30, bsLevels: 22, kbLevels: 2 };
+    const INSTEL = '.sw-row,[id$="Opts"] > .opt,[id$="OptList"] > .opt,.stats,[id$="StatsBtn"],.wq-credit,.wb-credit,.zs-odds-line,.rk-auto-option,.rk-sound-options';
+    const STARTKEUS = ':has([data-k="start"]),#vdOpts > :has([data-k="diff"]),#ggOptList > :has([data-k="diff"])';   // hoort bij het starten: blijft op het eerste blad
+    const htmlEsc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    function indeling(m, sheet) {                                  // elk onderdeel met een eigen blad -> naam van dat blad
+      const op = new Map();
+      if (!OPTMENU.test(m.id)) {
+        for (const e of sheet.querySelectorAll(INSTEL)) if (!e.matches(STARTKEUS)) op.set(e, e.matches('#wqOpts > .opt:not(.sw-row)') ? QUIZ : INST);
+        return op;
+      }
+      const loop = box => {
+        let nu = null;
+        for (const e of box.children) {
+          if (e.matches('.blad-kop,.blad-lijst,.sticky-actions')) continue;
+          if (e.matches('.opt-section')) { nu = e.dataset.open != null || !e.firstChild ? null : e.firstChild.data.trim(); if (nu) op.set(e, nu); }
+          else if (nu) op.set(e, nu);
+          else if (e.matches('[id$="List"]')) loop(e);
+        }
+      };
+      loop(sheet); return op;
+    }
+    function samenvatting(els) {                                   // wat er nu gekozen is, in het klein onder de naam van het blad
+      const q = s => els.flatMap(e => [...e.querySelectorAll(s)]), aan = q(':is(.seg:not(.sw),.picker) > .on').map(b => b.getAttribute('aria-label') || (b.querySelector('span') || b).textContent.trim());
+      const t = aan.length ? aan : q('.stat').slice(0, 2).map(x => `${x.querySelector('b')?.textContent} ${(x.querySelector('small')?.textContent || '').toLowerCase()}`);
+      return (t.length ? t : els.filter(e => e.matches('.sw-row')).map(e => e.querySelector('.opt-label')?.firstChild.textContent)).join(' · ');
+    }
+    function bladen(m) {
+      const sheet = m.querySelector(':scope > .sheet'); if (!sheet || !/StartModal$/.test(m.id) && !OPTMENU.test(m.id)) return;
+      for (const id in LEVELS) { const l = document.getElementById(id); if (m.contains(l)) levelDelen(m, l, LEVELS[id]); }
+      const op = indeling(m, sheet); if (!op.size) return;
+      const namen = [...new Set(op.values())]; if (!namen.includes(m._blad)) m._blad = null;
+      let kop = sheet.querySelector(':scope > .blad-kop'), lijst = sheet.querySelector(':scope > .blad-lijst');
+      if (!kop) {
+        kop = document.createElement('div'); kop.className = 'blad-kop';
+        kop.innerHTML = `<button type="button" class="set-back" aria-label="Terug">${window.ReneGlyphs.icon('chevron')}</button><h3></h3>`;
+        kop.firstChild.addEventListener('click', () => bladOpen(m, null)); sheet.prepend(kop);
+        lijst = document.createElement('div'); lijst.className = 'set-list blad-lijst';
+        lijst.addEventListener('click', e => { const b = e.target.closest('[data-blad]'); if (b) bladOpen(m, b.dataset.blad); });
+        (sheet.querySelector(':scope > :is([id$="OptList"],#optList,#wqOpts)') || sheet.lastElementChild).after(lijst);
+      }
+      const nav = sheet.querySelector(':scope > .nav-top');        // komt pas na de eerste keer
+      if (namen.includes(INST) && nav && !sheet.querySelector(':scope > .blad-top')) {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'blad-top'; b.setAttribute('aria-label', INST); b.innerHTML = window.ReneGlyphs.icon('settings');
+        b.addEventListener('click', () => bladOpen(m, INST)); nav.after(b);
+      }
+      const rijen = namen.filter(n => n !== INST).map(n => { const s = samenvatting([...op].filter(x => x[1] === n).map(x => x[0]));
+        return `<button type="button" class="set-row" data-blad="${htmlEsc(n)}"><span class="set-tx"><b>${htmlEsc(n)}</b>${s ? `<small>${htmlEsc(s)}</small>` : ''}</span><span class="set-chev" aria-hidden="true">${window.ReneGlyphs.icon('chevron')}</span></button>`; }).join('');
+      if (lijst._html !== rijen) { lijst._html = rijen; lijst.innerHTML = rijen; }
+      const nu = m._blad, kopEl = [...op.keys()].find(e => e.matches('.opt-section') && op.get(e) === nu), sub = kopEl?.querySelector('small')?.textContent || '';
+      const titel = nu ? htmlEsc(nu) + (sub ? `<small>${htmlEsc(sub.replace(/^\(|\)$/g, ''))}</small>` : '') : '', h = kop.lastChild;
+      if (h._html !== titel) { h._html = titel; h.innerHTML = titel; }
+      const vast = OPTMENU.test(m.id);
+      const zet = box => { for (const e of box.children) {
+        let uit;
+        if (op.has(e)) uit = op.get(e) !== nu || e.matches('.opt-section');
+        else if (e === kop) uit = !nu;
+        else if (!nu) { uit = e === lijst && !rijen; if (e.querySelector('.blad-uit') || [...op.keys()].some(x => e.contains(x))) zet(e); }
+        else if (vast && e.matches('.sticky-actions')) uit = false;
+        else { uit = ![...op].some(([x, n]) => n === nu && e.contains(x)); if (!uit) zet(e); }
+        e.classList.toggle('blad-uit', !!uit);
+      } };
+      zet(sheet);
+    }
+    function bladOpen(m, naam) {
+      const was = m._blad, sheet = m.querySelector('.sheet'); m._blad = naam; bladen(m); sheet.scrollTop = 0;
+      const f = naam ? sheet.querySelector('.blad-kop .set-back') : was === INST ? sheet.querySelector('.blad-top') : [...sheet.querySelectorAll('[data-blad]')].find(b => b.dataset.blad === was);
+      if (f) f.focus({ preventScroll: true });
+    }
+    function levelDelen(m, l, n) {
+      const k = [...l.children], delen = Math.ceil(k.length / n); if (delen < 2) return;
+      const basis = l.id === 'kbLevels' ? 1 : 0;
+      const lv = k.map(e => [...(e.matches('[data-n]') ? [e] : e.querySelectorAll('[data-n]'))].map(x => +x.dataset.n + basis));
+      if (m._deel == null) {                                       // het deel met het level dat nu aan de beurt is
+        const open = [...l.querySelectorAll('[data-n]:not(.lock)')], b = l.querySelector('.cur,.next') || open[open.length - 1];
+        m._deel = b ? Math.max(0, Math.floor(k.findIndex(e => e.contains(b)) / n)) : 0;
+      }
+      let bar = l.previousElementSibling;
+      if (!bar || !bar.classList.contains('blad-lv')) {
+        bar = document.createElement('div'); bar.className = 'seg blad-lv'; l.before(bar);
+        bar.addEventListener('click', e => { const b = e.target.closest('[data-deel-nr]'); if (b) { m._deel = +b.dataset.deelNr; bladen(m); } });
+      }
+      const h = Array.from({ length: delen }, (_, i) => { const x = lv.slice(i * n, i * n + n).flat(); return `<button type="button" data-deel-nr="${i}" class="${i === m._deel ? 'on' : ''}" aria-pressed="${i === m._deel}" aria-label="Levels ${x[0]} tot en met ${x[x.length - 1]}">${x[0]}–${x[x.length - 1]}</button>`; }).join('');
+      if (bar._html !== h) { bar._html = h; bar.innerHTML = h; }
+      k.forEach((e, i) => e.classList.toggle('deel-uit', Math.floor(i / n) !== m._deel));
+    }
+    // een ander deel van de app (en de tests) kan een onderdeel in beeld brengen dat op een ander blad staat
+    window.__bladToon = e => {
+      const m = e && e.closest('.modal'), sheet = m && m.querySelector('.sheet'); if (!sheet) return;
+      if (e.closest('.deel-uit')) { const l = e.closest(Object.keys(LEVELS).map(i => '#' + i).join()), k = [...l.children]; m._deel = Math.floor(k.findIndex(x => x.contains(e)) / LEVELS[l.id]); bladen(m); }
+      if (e.closest('.blad-uit')) { const x = [...indeling(m, sheet)].find(([y]) => y.contains(e)); m._blad = x ? x[1] : null; bladen(m); }
+    };
+    const vorigeBack = window.appBack;
+    window.appBack = () => { const m = [...document.querySelectorAll('.modal.show')].pop(); if (m && m._blad) { bladOpen(m, null); return true; } return vorigeBack(); };
     const VRAAG = /^(askModal|confirmModal|kjConfirm|pinModal|newsModal|themeModal|sndModal|setModal)$/;
     const bare = t => t.replace(/^[^\p{L}\d+]+|[^\p{L}\d!?)]+$/gu, '');
     function dress(m) {
@@ -46152,11 +46273,13 @@ const Shell = (() => {
         g.classList.add('sw'); b[a].classList.add('aan');
         const o = g.closest('.opt'), row = o && o.querySelectorAll('.seg').length === 1 ? o : g.parentElement;
         row.classList.add('sw-row'); if (g.parentElement !== row) g.parentElement.style.display = 'contents';
+        const lb = row.querySelector(':scope > .opt-label'); if (lb) for (const n of row.querySelectorAll(':scope > :is(.note,.hint)')) lb.append(n);   // uitleg hoort onder de naam, niet naast de schakelaar
       }
       for (const o of m.querySelectorAll('.sw-row')) {
         const near = (e, d) => { do e = e[d]; while (e && e.hidden); return !!e && e.classList.contains('sw-row'); };
         o.classList.toggle('sw-a', !near(o, 'previousElementSibling')); o.classList.toggle('sw-z', !near(o, 'nextElementSibling'));
       }
+      bladen(m);
       if (VRAAG.test(m.id)) return;
       const mid = m.classList.contains('center');
       for (const b of m.querySelectorAll('.btn')) {
@@ -46169,6 +46292,8 @@ const Shell = (() => {
     }
     for (const m of document.querySelectorAll('.modal:not(#modal)')) {
       dress(m); new MutationObserver(() => dress(m)).observe(m, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+      let open = false;                                            // bij het openen van een venster: het eerste blad, en het deel met het volgende level
+      new MutationObserver(() => { const nu = m.classList.contains('show'); if (nu && !open) { m._blad = m._deel = null; bladen(m); } open = nu; }).observe(m, { attributes: true, attributeFilter: ['class'] });
     }
     for (const i of document.querySelectorAll('img[data-gi]')) i.src = GameIcons.url(i.dataset.gi);
     // startvensters: het plaatje van het spel voor de naam
