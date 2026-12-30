@@ -162,13 +162,47 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
 .continue i{font-style:normal;width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:flex;align-items:center;justify-content:center;font-size:16px}
 .tile[hidden]{display:none}
 .menu-links{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:0 16px}
-#menu.hm-no-sub header>p,#menu.hm-no-cont #continueBtn,#menu.hm-no-recent #recentSection,#menu.hm-no-fav #favoritesSection,#menu.hm-no-new #newSection,#menu.hm-no-daily [data-category="daily"],#menu.hm-no-search .game-search,#menu.hm-no-cats .category-filters,#menu.hm-no-count #gameCount,#menu.hm-no-links .menu-links,#menu.hm-no-theme #themeBtn,#menu.hm-no-version .version{display:none!important}
-/* the main screen has two pages: the start (last played, favourites, new) and all games (search, kinds, tiles) */
-#menu.vw-start :is(.game-search,.category-filters,.game-results,.games,#noGames,#dailySection),
-#menu.vw-all :is(#recentSection,#favoritesSection,#newSection,#allGames,.menu-links,.version),#menu.vw-all #continueBtn,#menu.vw-all>header>p,
-#menu:not(.cat-daily) #dailySection,#menu.cat-daily :is(.games,#noGames,.game-results){display:none!important}
-.all-games{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;margin:14px 0 16px;padding:12px 16px;border-radius:16px;background:var(--accent);color:var(--on-accent);font-size:16px;font-weight:700}
-.all-games .glyph{width:22px;height:22px}
+#menu.hm-no-sub header>p,#menu.hm-no-cont #continueBtn,#menu.hm-no-recent #recentSection,#menu.hm-no-fav #favoritesSection,#menu.hm-no-new #promo,#menu.hm-no-search #startSearch,#menu.hm-no-cats :is(#kindsHeading,.kind[data-kind]),#menu.hm-no-daily [data-category="daily"],#menu.hm-no-search .game-search,#menu.hm-no-cats .category-filters,#menu.hm-no-count #gameCount,#menu.hm-no-links .menu-links,#menu.hm-no-theme #themeBtn,#menu.hm-no-version .version{display:none!important}
+/* the main screen has two pages: the start (search, highlights, last played, kinds, favourites) and all games (search, kinds, tiles) */
+#menu.vw-start :is(.game-search,.category-filters,.game-results,.games,#moreGames,#noGames,#dailySection),
+#menu.vw-all :is(#recentSection,#favoritesSection,#promo,#kinds,#startSearch,.menu-links,.version),#menu.vw-all #continueBtn,#menu.vw-all>header>p,
+#menu:not(.cat-daily) #dailySection,#menu.cat-daily :is(.games,#moreGames,#noGames,.game-results){display:none!important}
+.start-search{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;margin:2px 0 12px;padding:0 16px;border:1px solid rgba(127,127,127,.28);border-radius:16px;background:rgba(127,127,127,.12);color:var(--muted);font-size:15px;text-align:left}
+.start-search .glyph{width:20px;height:20px;color:var(--ink)}
+html.light .start-search{background:#fff;border-color:rgba(0,0,0,.12)}
+/* highlights: one card at a time with a bit of the next one, swiped sideways */
+.promo-row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -12px;padding:0 12px;scroll-padding:0 12px;overscroll-behavior-x:contain}
+.promo-row::-webkit-scrollbar{display:none}
+.promo-card{--h:var(--hue,225);position:relative;flex:0 0 min(88%,430px);min-height:184px;display:grid;grid-template-columns:minmax(0,1fr) 122px;align-items:center;gap:12px;padding:16px;border-radius:24px;overflow:hidden;scroll-snap-align:start;text-align:left;color:#fff;
+  background:radial-gradient(circle at 84% 45%,hsla(var(--h),85%,72%,.5) 0,hsla(var(--h),85%,72%,0) 48%),linear-gradient(125deg,hsl(var(--h),52%,20%),hsl(var(--h),50%,35%))}
+.promo-card>span{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.promo-card em{font-style:normal;font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.18)}
+.promo-card b{margin:9px 0 3px;font-size:21px;line-height:1.12;letter-spacing:-.3px;overflow-wrap:break-word;-webkit-hyphens:manual;hyphens:manual}
+.promo-card small{font-size:13.5px;line-height:1.35;color:rgba(255,255,255,.86);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.promo-card i{display:flex;align-items:center;gap:6px;margin-top:11px;padding:8px 15px 8px 11px;border-radius:99px;background:#fff;color:hsl(var(--h),55%,24%);font-style:normal;font-size:14px;font-weight:700}
+.promo-card i .glyph{width:16px;height:16px}
+.promo-card img{width:122px;height:122px;border-radius:28px;transform:rotate(5deg);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.promo-dots{display:flex;justify-content:center;gap:6px;height:22px;align-items:center}
+.promo-dots span{width:6px;height:6px;border-radius:99px;background:var(--muted);opacity:.45;transition:width .25s,opacity .25s}
+.promo-dots span.on{width:20px;opacity:1;background:var(--accent)}
+/* kinds: the way in for who doesn't know yet which game */
+.kinds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding-bottom:6px}
+.kinds h2{grid-column:1 / -1;margin-bottom:0}
+.kind{--h:225;position:relative;display:flex;align-items:center;justify-content:space-between;gap:4px;min-height:72px;padding:10px 8px 10px 13px;border-radius:18px;overflow:hidden;text-align:left;color:var(--ink);background:hsl(var(--h),34%,20%)}
+html.light .kind{background:hsl(var(--h),62%,91%)}
+.kind>span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.kind b{font-size:14.5px;line-height:1.15}
+.kind small{font-size:12px;opacity:.75}
+.kind div{flex:none;display:flex}
+.kind img{width:38px;height:38px;border-radius:11px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.kind img+img{margin-left:-16px;transform:translateY(7px)}
+.kind div img:first-child:not(:last-child){transform:translateY(-6px)}
+#allGames{background:var(--accent);color:var(--on-accent)}
+#allGames .glyph{flex:none;width:26px;height:26px;margin-right:8px}
+.kinds.odd #allGames,#menu.hm-no-cats #allGames{grid-column:1 / -1}
+.more-games{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:calc(100% - 24px);max-width:420px;min-height:54px;margin:0 auto 24px;border-radius:16px;background:var(--accent);color:var(--on-accent)}
+.more-games b{font-size:16px}.more-games small{font-size:12px;opacity:.85}
+.more-games[hidden]{display:none}
 #dailyRow{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
 #dailyRow .discovery-card{max-width:none}
 .discovery-head h2,.discovery h2{display:flex;align-items:center;gap:7px}
@@ -209,9 +243,11 @@ html.compact .tile .badge{left:50%;right:auto;transform:translateX(-50%)}
 /* wide or short (landscape) screens: last played on the left, favourites on the right */
 @media (min-width:1000px), (min-width:700px) and (max-height:520px){
   .vw-start .discovery{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px;align-items:start}
-  .vw-start .discovery>:is(#newSection,#allGames),.vw-start #recentSection[hidden]+#favoritesSection{grid-column:1 / -1}
+  .vw-start .discovery>:is(#startSearch,#promo,#kinds),.vw-start #recentSection[hidden]~#favoritesSection{grid-column:1 / -1}
+  .vw-start #kinds{order:2}
+  .start-search{max-width:620px}
+  .kinds{grid-template-columns:repeat(4,minmax(0,1fr))}
   .category-filters{flex-wrap:wrap}
-  .all-games{max-width:620px;justify-self:center}
   .recent-row{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))!important}
 }
 @media (min-width:700px) and (max-height:520px){
@@ -274,7 +310,7 @@ html.light .pin-pad button{background:rgba(0,0,0,.07)}
 .sc-row b{flex:1;font-size:15px}
 .sc-row button{white-space:nowrap;background:var(--accent);color:var(--on-accent);font-weight:800;border-radius:10px;padding:8px 12px}
 .sc-row button.done{background:rgba(123,216,143,.2);color:#7bd88f}
-html:not(.reduced-motion) :is(.tile,.discovery-card).pressing{transform:scale(.97);transition:transform .4s}
+html:not(.reduced-motion) :is(.tile,.discovery-card,.promo-card).pressing{transform:scale(.97);transition:transform .4s}
 .about-head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
 .about-head h3{margin:0}
 .about-icon{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,#1d6b47,#123f2c);display:flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 3px 10px rgba(0,0,0,.3)}
@@ -2484,6 +2520,7 @@ html.light #menu.dash-ready .tile.hero .hero-actions .btn.ghost{background:rgba(
   #menu.dash-ready > .discovery,
   #menu.dash-ready > .game-results,
   #menu.dash-ready > .games,
+  #menu.dash-ready > #moreGames,
   #menu.dash-ready > #noGames,
   #menu.dash-ready > .menu-links,
   #menu.dash-ready > .version{grid-column:3}
@@ -3885,7 +3922,7 @@ html.tablet :is(#pcToast,#kjToast,#tdToast,#pfBanner,#rsSay,#zsMsg,#msToast,#ggB
 html.tablet .modal{align-items:center}
 html.tablet .modal .sheet{max-height:calc((100vh - 48px) / var(--tz))!important;margin:12px!important;border-radius:24px}
 /* startscherm */
-html.tablet #menu :is(header,.game-search,.category-filters,.dash-nav,.dash-nav-mobile,.discovery h2,.all-games,.menu-links){zoom:1.2}
+html.tablet #menu :is(header,.game-search,.category-filters,.dash-nav,.dash-nav-mobile,.discovery h2,.start-search,.promo-row,.kind,.more-games,.menu-links){zoom:1.2}
 html.tablet.compact #menu.dash-ready .games{grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:14px}
 @media (min-width:900px){html.tablet.compact #menu.dash-ready .games{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}}
 @media (max-width:899px){html.tablet .category-filters{margin:0 -10px;padding-left:10px;padding-right:10px}}
@@ -6537,10 +6574,11 @@ html.tablet :is(.vd-sel-top,.vd-sel-bot,.vd-info,#vdPause,.vd-rot > div,.dr-lv-t
       category = "all";
     const block = document.createElement("div");
     block.className = "discovery";
-    block.innerHTML = `<section id="recentSection" aria-labelledby="recentHeading"><div class="discovery-head"><h2 id="recentHeading">Laatst gespeeld</h2></div><div id="recentRow" class="recent-row"></div></section>
+    block.innerHTML = `<button id="startSearch" class="start-search"></button>
+      <section id="promo" aria-label="Uitgelicht"><div id="promoRow" class="promo-row"></div><div id="promoDots" class="promo-dots" aria-hidden="true"></div></section>
+      <section id="recentSection" aria-labelledby="recentHeading"><div class="discovery-head"><h2 id="recentHeading">Laatst gespeeld</h2></div><div id="recentRow" class="recent-row"></div></section>
+      <section id="kinds" class="kinds" aria-labelledby="kindsHeading"></section>
       <section id="favoritesSection" aria-labelledby="favoritesHeading"><div class="discovery-head"><h2 id="favoritesHeading">Favorieten</h2></div><div class="recent-row"><div id="favoritesRow"></div><p id="favoritesEmpty" class="favorites-empty">Nog geen favorieten. Tik op Kiezen, of houd een spel ingedrukt.</p><button id="chooseFavorites" class="discovery-card recent-card fav-add" aria-label="Favorieten kiezen">${window.ReneGlyphs ? ReneGlyphs.icon("star") : ""}<span><b>Kiezen</b></span></button></div></section>
-      <section id="newSection" aria-labelledby="newHeading"><div class="discovery-head"><h2 id="newHeading">Nieuw</h2></div><div id="newRow" class="recent-row"></div></section>
-      <button id="allGames" class="all-games"></button>
       <div class="game-search"><span aria-hidden="true" class="glyph-slot"></span><label class="visually-hidden" for="gameSearch">Zoek een spel</label><input id="gameSearch" type="search" placeholder="Zoek een spel…" autocomplete="off"><button id="clearGameSearch" aria-label="Zoekopdracht wissen" hidden>×</button></div>
       <nav class="category-filters" aria-label="Soort spel">${[
         ["all", "Alle spellen"],
@@ -6571,7 +6609,10 @@ html.tablet :is(.vd-sel-top,.vd-sel-bot,.vd-info,#vdPause,.vd-rot > div,.dr-lv-t
     empty.hidden = true;
     empty.textContent =
       "Geen spellen gevonden. Probeer een andere zoekopdracht of categorie.";
-    $("#menu .games").after(empty);
+    const more = document.createElement("button");
+    more.className = "more-games";
+    more.id = "moreGames";
+    $("#menu .games").after(empty, more);
     const normal = (value) =>
       value
         .toLocaleLowerCase("nl-NL")
@@ -6601,7 +6642,11 @@ html.tablet :is(.vd-sel-top,.vd-sel-bot,.vd-info,#vdPause,.vd-rot > div,.dr-lv-t
       block.querySelector('[data-category="new"]').hidden = !anyNew;
       if (category === "new" && !anyNew) category = "all";
       let total = 0;
-      for (const g of games) {
+      // in the order on the screen (own order, favourites first), so the first ones are shown first
+      const rank = new Map([...$("#menu .games").children].map((t, i) => [t.id, i]));
+      const list = [...games].sort((a, b) => rank.get(a.tile) - rank.get(b.tile));
+      const max = Math.max(1, steps) * stepSize();
+      for (const g of list) {
         const tile = $("#" + g.tile), fresh = api.isNew(g), mark = tile.querySelector(".new-badge");
         if (fresh && !mark) tile.insertAdjacentHTML("beforeend", '<span class="new-badge">Nieuw</span>');
         else if (!fresh) mark?.remove();
@@ -6610,9 +6655,15 @@ html.tablet :is(.vd-sel-top,.vd-sel-bot,.vd-info,#vdPause,.vd-rot > div,.dr-lv-t
           (category === "all" || category === "daily" || (category === "new" ? fresh : categories[category].includes(g.id))) &&
           (!needle ||
             normal(`${g.label} ${tile.textContent}`).includes(needle));
-        tile.hidden = !match;
         if (match) total++;
+        tile.hidden = !match || total > max;
+        // the picture is made when the tile is first shown
+        const art = tile.querySelector(".tile-img.gi");
+        if (art && !art.getAttribute("src") && !tile.hidden && view === "all") art.src = api.tileIcon(g);
       }
+      const rest = total - max;
+      more.hidden = rest <= 0;
+      if (rest > 0) more.innerHTML = `<b>Meer spellen</b><small>${max} van ${total} getoond</small>`;
       $("#gameCount").textContent =
         `${total} ${total === 1 ? "spel" : "spellen"}`;
       $("#noGames").hidden = total !== 0;
@@ -6632,15 +6683,6 @@ html.tablet :is(.vd-sel-top,.vd-sel-bot,.vd-info,#vdPause,.vd-rot > div,.dr-lv-t
         .map((id) => smallCard(games.find((x) => x.id === id)))
         .join("");
       $("#recentSection").hidden = !$("#recentRow").children.length;
-      // the newest games (newest first), two rows on a phone
-      $("#newRow").innerHTML = games
-        .filter((g) => api.isNew(g) && !config.hidden.includes(g.id))
-        .sort((a, b) => (a.added < b.added ? 1 : a.added > b.added ? -1 : 0))
-        .slice(0, 8)
-        .map(smallCard)
-        .join("");
-      $("#newSection").hidden = !$("#newRow").children.length;
-      $("#allGames").innerHTML = `${window.ReneGlyphs ? ReneGlyphs.icon("games") : ""}<span>Alle ${games.filter((g) => !config.hidden.includes(g.id)).length} spellen</span>`;
       const today = new Date();
       const date = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
       $("#dailyRow").innerHTML = ["mj", "bh", "ls", "wq"]
@@ -6674,39 +6716,118 @@ html.tablet :is(.vd-sel-top,.vd-sel-bot,.vd-info,#vdPause,.vd-rot > div,.dr-lv-t
           ),
         );
       if (window.ReneDashboard) ReneDashboard.markHero(document.getElementById("menu"));
+      renderStart(date);
     }
-    // The two pages of the main screen. The app always opens on the start page; after a game you are back where you came from.
-    let view = "";
-    function setView(next, cat = "all") {
-      if (next === "all") {
-        query = $("#gameSearch").value = "";
-        category = cat;
-        render();
+    // All games come in steps of four full rows; "Meer spellen" adds a step.
+    let steps = 1, view = "";
+    function stepSize() {
+      if (window.__menuStep) return window.__menuStep;                 // tests that want every tile at once
+      const cols = view === "all" ? getComputedStyle($("#menu .games")).gridTemplateColumns.split(" ").length : 3;
+      return Math.max(12, cols * 4);
+    }
+    more.addEventListener("click", () => {
+      steps++;
+      render();
+    });
+    let wide = innerWidth;
+    addEventListener("resize", () => {
+      if (innerWidth !== wide && view === "all") render();
+      wide = innerWidth;
+    });
+    // ---- the start page: highlights and kinds. The choice changes per day, not at every visit. ----
+    const KINDS = [["puzzles", "Puzzels", 225], ["cards", "Kaarten & woorden", 150], ["action", "Actie", 8], ["strategy", "Strategie", 275], ["multiplayer", "Samen spelen", 190], ["daily", "Vandaag", 330], ["new", "Nieuw", 250]];
+    const DAILY = { mj: "Dezelfde puzzel voor iedereen", bh: "De dagrit staat klaar", ls: "De dagpuzzel staat klaar", wq: "Tien nieuwe vragen" };
+    const glyph = (name) => (window.ReneGlyphs ? ReneGlyphs.icon(name) : "");
+    const put = (el, html) => el.dataset.html !== html && ((el.innerHTML = html), (el.dataset.html = html));   // unchanged = keep the swiped place
+    function renderStart(date) {
+      const seen = games.filter((g) => !config.hidden.includes(g.id)), day = Math.floor(Date.parse(date) / 864e5);
+      const time = api.storage.get("playtime", {}) || {}, by = (id) => seen.find((g) => g.id === id);
+      const turn = (list) => list.map((_, i) => list[(i + day) % list.length]);
+      put($("#startSearch"), `${glyph("search")}<span>Zoek in ${seen.length} spellen</span>`);
+      // highlights: new games, the daily puzzle and games that were hardly played
+      const fresh = turn(seen.filter(api.isNew)).map((g) => [g, "Nieuw"]);
+      const today = turn(Object.keys(DAILY)).map(by).filter((g) => g && (api.storage.get(`${g.id}.stats`, {})?.daily || {})[date] == null).map((g) => [g, "Vandaag", DAILY[g.id]]);
+      const rest = turn(seen.filter((g) => !api.isNew(g)));
+      const tips = [...rest.filter((g) => !time[g.id]).map((g) => [g, "Nog niet gespeeld"]), ...rest.filter((g) => time[g.id]).sort((a, b) => time[a.id] - time[b.id]).map((g) => [g, "Weer eens proberen"])];
+      const cards = [], used = new Set();
+      for (const from of [fresh, today, tips, fresh, tips, fresh]) {
+        const c = from.find(([g]) => !used.has(g.id));
+        if (c) { cards.push(c); used.add(c[0].id); }
       }
-      const menu = $("#menu");
-      if (view === next) return menu.scrollTo({ top: 0, behavior: "smooth" });
+      const about = (g) => $("#" + g.tile + " p")?.textContent || "";
+      put($("#promoRow"), cards.map(([g, tag, text]) => `<button class="promo-card" data-${tag === "Vandaag" ? "daily" : "open"}="${g.id}"><span><em>${tag}</em><b>${escape(g.label)}</b><small>${escape(text || about(g))}</small><i>${glyph("play")}Speel</i></span><img src="${api.icon(g)}" alt=""></button>`).join(""));
+      put($("#promoDots"), cards.map((_, i) => `<span${i ? "" : ' class="on"'}></span>`).join(""));
+      $("#promo").hidden = !cards.length;
+      // kinds, each with two of its games that no other kind shows
+      const shown = new Set();
+      const tiles = KINDS.map(([id, label, hue]) => {
+        const own = seen.filter((g) => (id === "new" ? api.isNew(g) : id === "daily" ? DAILY[g.id] : categories[id].includes(g.id)));
+        if (!own.length || (id === "daily" && !(api.homeOn ? api.homeOn("daily") : true))) return "";
+        const two = [...own.filter((g) => !shown.has(g.id)), ...own.filter((g) => shown.has(g.id))].slice(0, 2);
+        two.forEach((g) => shown.add(g.id));
+        return `<button class="kind" data-kind="${id}" style="--h:${hue}"><span><b>${label}</b><small>${own.length} ${own.length === 1 ? "spel" : "spellen"}</small></span><div>${two.map((g) => `<img src="${api.icon(g)}" alt="">`).join("")}</div></button>`;
+      }).filter(Boolean);
+      put($("#kinds"), `<h2 id="kindsHeading">${glyph("games")} Waar heb je zin in?</h2>${tiles.join("")}<button id="allGames" class="kind"><span><b>Alle spellen</b><small>${seen.length} spellen</small></span>${glyph("games")}</button>`);
+      $("#kinds").classList.toggle("odd", tiles.length % 2 === 0);
+    }
+    const row = $("#promoRow");
+    const promoAt = () => {
+      const left = row.scrollLeft, c = [...row.children];
+      if (left + row.clientWidth >= row.scrollWidth - 4 && left > 4) return c.length - 1;
+      return c.reduce((best, el, i) => (Math.abs(el.offsetLeft - c[0].offsetLeft - left) < Math.abs(c[best].offsetLeft - c[0].offsetLeft - left) ? i : best), 0);
+    };
+    row.addEventListener("scroll", () => {
+      const at = promoAt();
+      [...$("#promoDots").children].forEach((d, i) => d.classList.toggle("on", i === at));
+    }, { passive: true });
+    // the highlights move on by themselves until someone touches them
+    let auto = setInterval(() => {
+      if (view !== "start" || document.hidden || !$("#menu").classList.contains("active") || document.querySelector(".modal.show,.overlay.show") || document.documentElement.classList.contains("reduced-motion") || !row.children.length || $("#menu").scrollTop > 200) return;
+      const at = promoAt(), last = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4, el = row.children[last ? 0 : at + 1];
+      if (el) row.scrollTo({ left: el.offsetLeft - row.children[0].offsetLeft, behavior: "smooth" });
+    }, 6000);
+    const hold = () => { clearInterval(auto); auto = 0; };
+    ["pointerdown", "wheel", "focusin"].forEach((t) => row.addEventListener(t, hold, { passive: true, once: true }));
+    // The two pages of the main screen. The app always opens on the start page; after a game you are back where you came from.
+    function setView(next, cat = "all") {
+      const menu = $("#menu"), same = view === next;
       view = next;
       menu.classList.toggle("vw-start", next === "start");
       menu.classList.toggle("vw-all", next === "all");
-      menu.scrollTop = 0;
+      if (next === "all") {
+        query = $("#gameSearch").value = "";
+        category = cat;
+        steps = 1;
+        render();
+        const chip = block.querySelector(`[data-category="${category}"]`), bar = chip.parentNode;
+        bar.scrollLeft = category === "all" ? 0 : chip.offsetLeft - bar.offsetLeft - 60;
+      }
       window.ReneDashboard?.markNav(next === "all" ? (cat === "daily" ? "daily" : "games") : "home");
+      if (same) return menu.scrollTo({ top: 0, behavior: "smooth" });
+      menu.scrollTop = 0;
     }
     window.__menuView = setView;
     window.__menuBack = () => view === "all" && (setView("start"), true);
-    $("#allGames").addEventListener("click", () => setView("all"));
+    $("#startSearch").addEventListener("click", () => {
+      setView("all");
+      $("#gameSearch").focus();
+    });
     $("#gameSearch").addEventListener("input", (event) => {
       query = event.target.value;
+      steps = 1;
       if (category === "daily") category = "all";
       render();
     });
     $("#clearGameSearch").addEventListener("click", () => {
       query = "";
+      steps = 1;
       $("#gameSearch").value = "";
       render();
       $("#gameSearch").focus();
     });
     $("#resetGameFilters").addEventListener("click", () => {
       query = "";
+      steps = 1;
       category = "all";
       $("#gameSearch").value = "";
       render();
@@ -6716,7 +6837,10 @@ html.tablet :is(.vd-sel-top,.vd-sel-bot,.vd-info,#vdPause,.vd-rot > div,.dr-lv-t
       if (!button) return;
       if (button.dataset.category) {
         category = button.dataset.category;
+        steps = 1;
         render();
+      } else if (button.dataset.kind || button.id === "allGames") {
+        setView("all", button.dataset.kind || "all");
       } else if (button.dataset.open) api.open(button.dataset.open);
       else if (button.dataset.daily) {
         const id = button.dataset.daily;
@@ -7037,8 +7161,6 @@ html.tablet :is(.vd-sel-top,.vd-sel-bot,.vd-info,#vdPause,.vd-rot > div,.dr-lv-t
     if (daily) daily.innerHTML = `${G.icon("calendar")} Vandaag`;
     const recent = $("#recentHeading");
     if (recent) recent.innerHTML = `${G.icon("recent")} Laatst gespeeld`;
-    const fresh = $("#newHeading");
-    if (fresh) fresh.innerHTML = `${G.icon("gem")} Nieuw`;
     for (const [sel, glyph, text] of [
       ["#favoritesTitle", "star", "Kies je favorieten"],
       ["#themeModal h3", "theme", "Thema"],
@@ -45378,7 +45500,7 @@ const GameIcons = (() => {
 
 // menu tiles get the vector icons; Android shortcuts need PNGs, rendered once in the background
 $('#appLogo').src = $('#aboutLogo').src = GameIcons.url('app');
-for (const g of GAMES) { const art = $('#' + g.tile + ' .art'); if (art) art.innerHTML = `<img class="tile-img gi" src="${GameIcons.url(g.id)}" alt="">`; }
+for (const g of GAMES) { const art = $('#' + g.tile + ' .art'); if (art) art.innerHTML = '<img class="tile-img gi" alt="">'; }   // the picture follows when the tile is shown
 const iconCache = {};
 function emojiIcon(g) {             // fallback while the vector icon is still being rendered
   const c = document.createElement('canvas'); c.width = c.height = 216; const x = c.getContext('2d');
@@ -45466,7 +45588,7 @@ $('#scBtn').addEventListener('click', () => { renderShortcuts(); openModal('scMo
 // long-press a game in the menu (tile or card): make it a favourite, or put a shortcut on the home screen
 (() => {
   let t = 0, fired = false, el = null, game = null, x = 0, y = 0;
-  const menu = $('#menu'), CARD = '.tile,.discovery-card[data-open],.discovery-card[data-daily]';
+  const menu = $('#menu'), CARD = '.tile,.promo-card,.discovery-card[data-open],.discovery-card[data-daily]';
   const gameOf = c => GAMES.find(g => c.classList.contains('tile') ? g.tile === c.id : g.id === (c.dataset.open || c.dataset.daily));
   const icon = (name, text) => (window.ReneGlyphs ? ReneGlyphs.icon(name) : '') + `<span>${text}</span>`;
   function openTile(g) {
@@ -45550,7 +45672,7 @@ const Shell = (() => {
   }
   $('#continueBtn').addEventListener('click', () => openGame($('#continueBtn').dataset.game));
   /* ---------- the main screen: which parts are shown (Instellingen → Hoofdscherm) ---------- */
-  const HOME_PARTS = [['cont', 'Verder waar je was', 'Grote knop naar het spel dat je het laatst speelde'], ['recent', 'Laatst gespeeld', ''], ['fav', 'Favorieten', ''], ['new', 'Nieuw', 'Spellen die de laatste 30 dagen zijn uitgekomen'],
+  const HOME_PARTS = [['cont', 'Verder waar je was', 'Grote knop naar het spel dat je het laatst speelde'], ['recent', 'Laatst gespeeld', ''], ['fav', 'Favorieten', ''], ['new', 'Uitgelicht', 'Kaarten met nieuwe spellen, tips en de puzzel van vandaag'],
     ['search', 'Zoeken', 'Bij Spellen: het zoekveld'], ['cats', 'Soorten spellen', 'Bij Spellen: knoppen Puzzels, Actie, Strategie …'], ['daily', 'Vandaag', 'Bij Spellen: knop met de puzzels en ritten van de dag'], ['count', 'Aantal spellen', 'Bij Spellen: regel met het aantal spellen'],
     ['theme', 'Themaknop', 'Knop bovenaan om snel stijl en licht, donker of nacht te kiezen'], ['links', 'Knoppen onderaan', 'Statistieken, Trofeeën en Snelkoppelingen'], ['version', 'Versie en updates', 'Regel met de versie onderaan'], ['sub', 'Tekst onder de titel', '„Kies een spel om te spelen”']];
   const RECENT_N = [0, 2, 3, 4, 6, 8];
@@ -46159,7 +46281,7 @@ const Shell = (() => {
 
   function init() {
     native('setUpdateMode', appCfg.update);
-    discovery = ReneEnhancements.createDiscovery({games: GAMES, isNew: isNewGame, config: appCfg, storage: store, icon: gameIcon, open: window.openGame, modal: openModal, saveConfig: saveApp, refreshMenu: applyMenu, homeOn: k => window.__homeOn ? window.__homeOn(k) : true});
+    discovery = ReneEnhancements.createDiscovery({games: GAMES, isNew: isNewGame, config: appCfg, storage: store, icon: gameIcon, tileIcon: g => GameIcons.url(g.id), open: window.openGame, modal: openModal, saveConfig: saveApp, refreshMenu: applyMenu, homeOn: k => window.__homeOn ? window.__homeOn(k) : true});
     ReneEnhancements.initAccessibility(GAMES);
     if (window.ReneDashboard) ReneDashboard.refresh(appCfg);
     matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', () => ReneEnhancements.applyMotion(appCfg));

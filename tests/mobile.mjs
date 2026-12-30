@@ -10,7 +10,7 @@ const ok = (name, cond, extra = '') => { res.push(!!cond); console.log(`${cond ?
 async function run(w, h) {
   const p = await (await b.newContext({ start: true, viewport: { width: w, height: h }, isMobile: true, hasTouch: true })).newPage();
   p.on('pageerror', e => errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') errs.push(m.text()); });
-  await p.addInitScript(() => { localStorage.setItem('app.cfg', '{"seen":"9.99","mute":true}'); localStorage.setItem('recent', '["sd","lg"]'); });
+  await p.addInitScript(() => { localStorage.setItem('app.cfg', '{"seen":"9.99","mute":true}'); localStorage.setItem('recent', '["sd","lg","wz","patience"]'); });
   await p.goto(target); await p.waitForTimeout(1200);
   const ev = (f, a) => p.evaluate(f, a), n = `${w}x${h}:`;
   const S = await ev(() => { const m = document.getElementById('menu'), vis = s => !!document.querySelector(s)?.getClientRects().length, c = [...document.querySelectorAll('.recent-row .recent-card')].filter(x => x.getClientRects().length);
@@ -19,7 +19,7 @@ async function run(w, h) {
   ok(`${n} startpagina: vier op een rij, niets afgekapt, onderbalk onderaan`, S.start && S.wide && S.cols === 4 && !S.cut.length && S.nav, JSON.stringify(S));
   await p.tap('.dash-nav-mobile [data-dash="games"]'); await p.waitForTimeout(200);
   ok(`${n} hoofdscherm opent bovenaan`, (await ev(() => document.getElementById('menu').scrollTop)) === 0);
-  const m = await ev(() => { const r = [...document.querySelectorAll('.games .tile')].map(t => t.getBoundingClientRect()), wd = r.map(x => x.width), nav = document.querySelector('.dash-nav-mobile').getBoundingClientRect();
+  const m = await ev(() => { const r = [...document.querySelectorAll('.games .tile:not([hidden])')].map(t => t.getBoundingClientRect()), wd = r.map(x => x.width), nav = document.querySelector('.dash-nav-mobile').getBoundingClientRect();
     return { cols: new Set(r.map(x => Math.round(x.left))).size, even: Math.max(...wd) - Math.min(...wd) < 1, tall: Math.max(...r.map(x => x.height)), nav: Math.abs(nav.bottom - innerHeight) < 1, wide: document.getElementById('menu').scrollWidth <= innerWidth,
       cut: [...document.querySelectorAll('.games .tile h2')].filter(x => x.scrollWidth > x.clientWidth + 1).map(x => x.textContent) }; });
   ok(`${n} tegels even groot, minstens drie naast elkaar`, m.even && m.cols >= 3 && m.tall < 170, JSON.stringify(m));
