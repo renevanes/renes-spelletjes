@@ -57,9 +57,10 @@ await Promise.all(Array.from({ length: 5 }, async () => { while (werk.length) aw
     document.querySelectorAll('#kjOptModal [data-blad] small').length === 1 &&
     document.querySelector('#kjOptModal [data-blad="Regels"] small')?.textContent === document.querySelector('#kjOptList [data-key="variant"].on')?.textContent));
   await p.tap('#kjOptModal [data-blad="Regels"]');
-  const help = p.locator('#kjOptList .kj-help:visible').first();
-  await help.locator('summary').tap();
-  ok('uitleg bij een regel opent op verzoek', await help.locator('div').isVisible() && !!await help.locator('summary').getAttribute('aria-label'));
+  const help = p.locator('#kjOptList .kj-help').first();
+  const button = help.locator('summary'), wasClosed = !(await help.locator('div').isVisible());
+  await button.tap();
+  ok('uitleg bij een regel opent op verzoek', wasClosed && await help.locator('div').isVisible() && await button.getAttribute('aria-label') === 'Uitleg over Troefplicht');
   await p.evaluate(() => window.appBack());
   await p.tap('#kjOptModal [data-blad="Kaarten spelen"]'); await p.tap('#kjOptList [data-key="protect"]:not(.on)');
   const a = await p.evaluate(() => ({ v: JSON.parse(localStorage.getItem('kj.settings') || Object.entries(localStorage).find(([k]) => k.endsWith('kj.settings'))[1]).protect, t: document.querySelector('#kjOptModal .blad-kop h3').textContent }));
