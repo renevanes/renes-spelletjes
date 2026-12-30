@@ -20,6 +20,19 @@ await Promise.all(SIZES.map(async ([nm, w, h, tab, text]) => {
       return r && r.height > 0 && (r.left < -1 || r.top < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1);
     }).map(d => d.id));
     ok(`${nm}: elk venster past op het scherm`, !bad.length, bad.join(' '));
+    await p.tap('#setBtn'); await p.waitForSelector('#setBody .set-grid');
+    ok(`${nm}: alle acht onderwerpen passen naast of onder elkaar`, await p.evaluate(() => {
+      const sheet = document.querySelector('#setModal .sheet'), rows = [...sheet.querySelectorAll('[data-page]')];
+      return rows.length === 8 && sheet.scrollWidth <= sheet.clientWidth + 1 && rows.every(r => {
+        const label = r.querySelector('b'), rect = r.getBoundingClientRect();
+        return rect.height >= 48 && rect.width >= 48 && label.scrollWidth <= label.clientWidth + 1 && label.scrollHeight <= label.clientHeight + 1;
+      });
+    }));
+    await p.tap('#setBody [data-page="weergave"]');
+    ok(`${nm}: vier lichtstanden met pictogram en één selectie`, await p.evaluate(() =>
+      document.querySelectorAll('#setBody .modes button .glyph').length === 4 &&
+      document.querySelectorAll('#setBody .modes [aria-pressed="true"]').length === 1));
+    await p.evaluate(() => { window.appBack(); window.appBack(); });
   }
   await p.evaluate(() => document.getElementById('tileKj').click()); await p.waitForTimeout(900);
   // a slow computer is still dealing now: measure when the hand has been lying still for 0.6 s

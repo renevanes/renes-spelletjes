@@ -1,0 +1,1 @@
+Op Start en bij Spellen herken je elke categorie aan hetzelfde pictogram. De instellingen hebben grotere knoppen en je kiest het volume met balkjes. Bij Klaverjassen tik je op het informatieknopje voor uitleg over een spelregel.
