@@ -9,6 +9,10 @@ on:
     types: [completed]
     branches: [main]
   workflow_dispatch:
+  # Deploy the current published bundle when the Pages workflow itself is fixed.
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pages.yml']
 permissions:
   contents: read
   pages: write
@@ -18,8 +22,11 @@ concurrency:
   cancel-in-progress: true
 jobs:
   deploy:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04
+    env:
+      # Each retry uploads a new archive. Select only the archive from this attempt.
+      PAGES_ARTIFACT: github-pages-${{ github.run_attempt }}
     timeout-minutes: 10
     environment:
       name: github-pages
@@ -40,6 +47,10 @@ jobs:
           echo "::notice::Webversie $(python3 -c 'import json;print(json.load(open("update/update.json"))["versionName"])')"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v5
-        with: { path: site }
+        with:
+          path: site
+          name: ${{ env.PAGES_ARTIFACT }}
       - id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: ${{ env.PAGES_ARTIFACT }}
