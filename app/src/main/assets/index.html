@@ -46445,12 +46445,15 @@ const Shell = (() => {
         // Both buttons still drive the original game handlers. Only the actionable one is a switch to assistive technology.
         const group = o.querySelector('.seg.sw'), title = o.querySelector('.opt-label');
         if (group && title) {
-          const checked = !!group.querySelector('.aan.on');
+          const checked = !!group.querySelector('.aan.on'), hint = title.querySelector('.note,.hint')?.textContent;
+          const label = (hint ? title.textContent.replace(hint, '') : title.textContent).trim();
           for (const button of group.children) {
             button.inert = button.classList.contains('on');
+            button.setAttribute('aria-hidden', String(button.inert));
             button.removeAttribute('aria-pressed');
             button.setAttribute('role', 'switch');
-            button.setAttribute('aria-label', title.textContent.trim());
+            button.setAttribute('aria-label', label);
+            if (hint) button.setAttribute('aria-description', hint);
             button.setAttribute('aria-checked', String(checked));
           }
         }

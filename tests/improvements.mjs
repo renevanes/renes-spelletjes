@@ -61,11 +61,12 @@ try {
     backup.data['sd.stats'] = '{"won":7}';
     window.backupResult = window.onBackupLoaded(JSON.stringify(backup));
   });
+  const restored = p.waitForEvent('load');
   await p.locator('#askYes').click();
   await p.evaluate(() => window.backupResult);
   assert.equal(await p.evaluate(() => JSON.parse(localStorage.getItem('sd.stats')).won), 7);
   assert.equal(await p.evaluate(() => localStorage.getItem('unrelated')), 'keep');
-  await p.waitForTimeout(1000);
+  await restored;
 
   await p.evaluate(() => {
     localStorage.setItem('app.profiles', JSON.stringify([{ id: 'p0', name: 'Rene', avatar: '🦊' }, { id: 'pabc', name: 'Alex', avatar: '🐻' }]));
@@ -73,8 +74,10 @@ try {
   });
   await p.locator('#setBtn').click();
   await p.locator('#setBody [data-page="weergave"]').click();
-  await p.locator('#setModal [data-app="colorblind"]').getByText('Aan', { exact: true }).click();
-  await p.waitForTimeout(750);
+  await Promise.all([
+    p.waitForEvent('load'),
+    p.locator('#setModal').getByRole('switch', { name: 'Kleurenhulp', exact: true, checked: false }).click()
+  ]);
   assert.deepEqual(await p.evaluate(() => JSON.parse(localStorage.getItem('p_pabc.bs.settings'))), { aim: false, cb: true });
   assert.equal(await p.evaluate(() => JSON.parse(localStorage.getItem('bh.settings')).cb), true);
   for (const width of [320, 390, 768, 1280]) {
