@@ -658,5 +658,10 @@
   "v": "1.131",
   "date": "2026-12-29",
   "notes": "Games is nu ook gemaakt voor de tablet: grotere spelpictogrammen, knoppen, vensters en tekst in alle spellen, staand en liggend. Bij klaverjassen zijn de kaarten, de troefkleur en de namen een stuk groter; ook patience en sudoku gebruiken nu het hele scherm."
+ },
+ {
+  "v": "1.132",
+  "date": "2026-12-30",
+  "notes": "De startpagina is mooier en helpt je sneller een spel te vinden: bovenaan zoek je direct of veeg je door uitgelichte spellen, en daaronder kies je waar je zin in hebt, zoals puzzels, kaarten of actie. Bij Spellen verschijnt de lijst nu in delen, met de knop \"Meer spellen\" voor de rest."
  }
 ]

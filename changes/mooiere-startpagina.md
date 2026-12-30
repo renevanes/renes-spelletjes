@@ -1,1 +1,0 @@
-De startpagina is mooier en helpt je sneller een spel te vinden: bovenaan zoek je direct of veeg je door uitgelichte spellen, en daaronder kies je waar je zin in hebt, zoals puzzels, kaarten of actie. Bij Spellen verschijnt de lijst nu in delen, met de knop "Meer spellen" voor de rest.
