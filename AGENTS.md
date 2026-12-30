@@ -99,9 +99,10 @@ Spelletjes is moving onto the shared base framework of Rene's apps, the *kern*, 
   light in the game's `--accent-rgb`; open the end dialog about 1.9 s later. `tests/winglans.mjs` checks every game that uses it.
 - **Messages and tips** (Rene, 27-12-2026): show them with `Meld(el, text, html?)`; a leading symbol or "Tip:" becomes the icon. All looks live in
   the block "meldingen en tips" at the end of the main `<style>`; add a new message element to its lists instead of styling it per game.
-- **Main screen** (Rene, 28-12-2026: short start, separate list of games): `#menu` has two pages. `vw-start` shows last played, favourites and new;
-  `vw-all` shows search, kinds ("Vandaag" is one of them) and the tiles. `window.__menuView('start' | 'all')` switches; back goes from all games to the start.
-  `appBrowser()` opens tests on all games; use `newContext({ start: true })` for the start page (`tests/home.mjs`).
+- **Main screen** (Rene, 28-12-2026: short start, separate list of games; 29-12-2026: carousel, attractive, a good way in to find a game): `#menu` has two pages.
+  `vw-start` shows a search button, the carousel `#promo` (new, daily and not yet played games, another choice every day), last played, the kinds (`#kinds`) and favourites;
+  `vw-all` shows search, kinds ("Vandaag" is one of them) and the tiles, in steps with the button "Meer spellen" (a tile picture loads when the tile is first shown). `window.__menuView('start' | 'all', kind?)` switches; back goes from all games to the start.
+  `appBrowser()` opens tests on all games with every tile shown (`window.__menuStep`); use `newContext({ start: true })` for the start page (`tests/home.mjs`).
 - **Tablet** (Rene, 29-12-2026: bigger icons and cards, above all in Klaverjassen): the first script sets `html.tablet` on touch screens from 600 px wide.
   All sizes live in the block "tablet" at the end of the main `<style>`: bars, tool rows, messages and windows are enlarged with `zoom`. Add the tool row of a new game
   to that list, and let a canvas or board that has a maximum size grow when `html.tablet` is set. `tests/tablet.mjs` checks this.
@@ -117,7 +118,7 @@ A game is `games/<id>src/` plus `games/<id>build.py`, which makes its package (r
 the source and the app differ. `games/<id>.json` is the package as it is installed now; only `install` writes it. The older games without a
 builder (Patience, Klaverjassen, Goudgraver, Mijnenveger, Zeeslag, …) live only in `index.html`. Pick an unused 2-letter id (see `MODAL_GAME` in `index.html`).
 Give the `gamesEntry` of a new game `added: 'YYYY-MM-DD'` (release day): the main screen marks it as "Nieuw" for 30 days
-(`NEW_DAYS`) and lists it under "Nieuw" on the start page and under the filter "Nieuw". Leave the date alone in later updates of that game.
+(`NEW_DAYS`) and shows it in the carousel on the start page and under the kind "Nieuw". Leave the date alone in later updates of that game.
 Also add its id to `categories` in `index.html` (`tests/nieuw.mjs` fails when a game is in no category).
 Add the id (and any extra storage keys) to `tools/lib/persistence.js` (`tools/build_web.py` puts it in the app), plus a check for its `.save` in `validLegacySave`:
 only then is the game part of the back-up. `tests/backup.mjs` fails when a storage key is missing.
