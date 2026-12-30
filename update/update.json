@@ -1,13 +1,18 @@
 {
   "app": "Spelletjes",
-  "versionName": "1.133",
-  "versionCode": 134,
+  "versionName": "1.134",
+  "versionCode": 135,
   "nativeLevel": 20,
   "web": "index.html",
-  "webSha256": "f2be2b04471f8e5040fbec455f27d1b71989cc9d9e91139e681e8d3944c2b6c3",
-  "apkSha256": "a35405f089324fb37d35655ef4fe3d5c0efab8cc59fe721f7e0bb38e17a41d8e",
-  "apkBytes": 2512667,
+  "webSha256": "f68e6f8ec9f8ca80efb3f4d142f231d3d3db77dd9fe9c789b15dcef14044c7b4",
+  "apkSha256": "f63bfd500c646e9083a1842f28f9fcecd2c67fb0eb36343c871770a183afda42",
+  "apkBytes": 2516763,
   "changelog": [
+    {
+      "v": "1.134",
+      "date": "2026-12-30",
+      "notes": "Op Start en bij Spellen herken je elke categorie aan hetzelfde pictogram. De instellingen hebben grotere knoppen en je kiest het volume met balkjes. Bij Klaverjassen tik je op het informatieknopje voor uitleg over een spelregel."
+    },
     {
       "v": "1.133",
       "date": "2026-12-30",
@@ -102,13 +107,8 @@
       "v": "1.115",
       "date": "2026-12-22",
       "notes": "Favorieten toevoegen gaat nu makkelijker: houd in het menu een spel ingedrukt en tik op “Bij favorieten zetten”. Of tik bij Favorieten op Kiezen en tik de spellen aan. Je favorieten krijgen een sterretje."
-    },
-    {
-      "v": "1.114",
-      "date": "2026-12-22",
-      "notes": "Alle pictogrammen zijn opnieuw getekend: fijne, strakke lijnen in één stijl en veel rustiger van kleur. Ook de dieren en gezichten van spelers, de plaatjes in Logigram en Woordzoeker en de sterren na een level zijn vernieuwd."
     }
   ],
-  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-134-a35405f08932.apk",
-  "webSig2": "PW8tYUz89V1gmFg6eurUMvNpUPRgBaURDGn4rNB4MLAQbUYE8mzapdikjy0PQbEzrom0yTZJJFf4hDxYpGFpPfXfoaFGpNoCrQ7KT2knYCjf8GwJMO9F5gOtYEIKTJBzUll4ZfkAqUBFjQLujkNRwTgWUNls9Y6jw0H3ALC9LSo0NcWN4a+60r2KUFMu+wWemYkKKh34C+4zeJZ1gczgf+qtNst8ccYS4H/Rb21T7BKBYiEWVdn3r8B/7MfCyDT3gOaptKhe5h2BVnUbaA9V0BoVFUFjSHDCCvoVbvcJtvcxNTFfnLKLoY7J/VdZUsgFWBGHGWbO9FznfmaMHAQYfA=="
+  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-135-f63bfd500c64.apk",
+  "webSig2": "KFD7J5Bo22dF2qlijWItvGp/cX0tPW3wg8AuN68QylDPtiJySmX1d7G9MFUcEgKi1txqK99V+0R/T89B/tqwrsiKVJYEJ/BmRjocGFG2FZhHvtoivlMFdRLUtRHZbCSOd4oZH+hrXhRIegmdJ1XZpQ7QcPhZOeqnaJl5rb14UyjvwsR5YSqNG36VHhkRz7doO4FlUNFfkC6sWVvcwhh4VxpRCFvnfa9hsfGrMQqLI3/7LzZEomOupjImiuELAGwphmCvLEhS6tkPt4JjZwZ3jC8/8/33ID+Rvvq95YtNq5j8R2L1Xm8zjKmaF0lr+CbKBxsJvRvf80AzT9r6o41Prw=="
 }

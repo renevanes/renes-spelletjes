@@ -668,5 +668,10 @@
   "v": "1.133",
   "date": "2026-12-30",
   "notes": "De instellingen zijn geen lange scrolllijst meer: elk spel heeft nu een kort menu met onderwerpen die je apart opent, en in het startvenster zit een knop Instellingen rechtsboven. In Klaverjassen staan de schakelaars en namen weer netjes in beeld. Lange levellijsten zijn in delen verdeeld."
+ },
+ {
+  "v": "1.134",
+  "date": "2026-12-30",
+  "notes": "Op Start en bij Spellen herken je elke categorie aan hetzelfde pictogram. De instellingen hebben grotere knoppen en je kiest het volume met balkjes. Bij Klaverjassen tik je op het informatieknopje voor uitleg over een spelregel."
  }
 ]
