@@ -22,6 +22,12 @@ await Promise.all(SIZES.map(async ([nm, w, h, tab, text]) => {
     ok(`${nm}: elk venster past op het scherm`, !bad.length, bad.join(' '));
   }
   await p.evaluate(() => document.getElementById('tileKj').click()); await p.waitForTimeout(900);
+  // a slow computer is still dealing now: measure when the hand has been lying still for 0.6 s
+  await p.waitForFunction(() => {
+    const now = __kj.G.hands[0].map(c => { const r = document.querySelector(`.card.kj[data-id="${c}"]`).getBoundingClientRect(); return [r.left, r.top].map(Math.round); }).join();
+    if (now !== window.__hand) { window.__hand = now; window.__handAt = performance.now(); }
+    return performance.now() - window.__handAt > 600;
+  }, null, { polling: 100, timeout: 10000 });
   const k = await p.evaluate(() => {
     const G = __kj.G, box = document.getElementById('kjBoard').getBoundingClientRect(), r = G.hands[0].map(c => document.querySelector(`.card.kj[data-id="${c}"]`).getBoundingClientRect());
     return { cw: Math.round(r[0].width), inside: r.every(x => x.left >= -1 && x.right <= box.right + 1 && x.bottom <= box.bottom + 1), trump: Math.round(document.getElementById('kjTrump').getBoundingClientRect().width) };
