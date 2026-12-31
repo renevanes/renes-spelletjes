@@ -1,0 +1,38 @@
+/* Feedback, boven het spelmenu of de foutmelding. */
+#feedbackModal{z-index:6800;--accent:#a9bcff;--accent-rgb:169,188,255;--muted:#a9b3c4;--on-accent:#10141f}
+html.light #feedbackModal{--s1:#fff;--s2:#f3f5f9;--ink:#171a22;--muted:#5a6374;--accent:#4a56d8;--accent-rgb:74,86,216;--on-accent:#fff}
+html.st-kleur #feedbackModal{--accent:#ffab9c;--accent-rgb:255,171,156}
+html.st-kleur.light #feedbackModal{--accent:#b23a2a;--accent-rgb:178,58,42}
+#feedbackModal .sheet{background:var(--m-sheet,linear-gradient(var(--s1),var(--s2) 150px));color:var(--ink)}
+#feedbackModal :is(.seg,.btn:not(.primary)){background:var(--m-row,rgba(127,127,127,.15))}
+#errOverlay>div{max-height:100%;overflow:auto}
+#feedbackBtn{min-height:44px}
+#fbOpenSettings{padding-inline:6px;min-width:0;overflow-wrap:anywhere}
+#tileFeedback{overflow-wrap:anywhere}
+@media (max-width:380px){#fbOpenSettings .glyph{display:none}}
+#feedbackModal .sheet{padding-top:14px;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}
+.fb-head,.fb-label{display:flex;align-items:center;gap:8px}
+.fb-head{margin-bottom:14px}
+#feedbackModal .fb-head h3{margin:0;flex:1}
+.fb-head .iconbtn{margin-right:-6px}
+.fb-head .iconbtn .glyph{width:22px;height:22px}
+.sheet .fb-game{flex:none;margin-left:auto;border-radius:50%;background:rgba(var(--accent-rgb),.14);color:var(--accent)}
+.fb-game .glyph{width:22px;height:22px}
+#fbKinds button{min-width:0;min-height:44px;flex-direction:column;gap:4px;padding:8px 0;font-size:13px;overflow-wrap:anywhere}
+#fbKinds .glyph-label{margin:0}
+#fbKinds .glyph{width:23px;height:23px}
+#feedbackModal label{display:block;font-weight:700;font-size:15px}
+#fbWrite > label,.fb-label{margin:16px 0 7px}
+#fbCount{margin-left:auto;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+#feedbackModal :is(textarea,select){display:block;width:100%;margin:0;padding:11px 12px;border:1px solid rgba(135,148,174,.55);border-radius:13px;color:var(--ink);background:var(--s2);font:inherit;font-size:16px;line-height:1.4;user-select:text;-webkit-user-select:text}
+#feedbackModal select{min-height:48px;text-overflow:ellipsis}
+#feedbackModal textarea{resize:vertical;min-height:88px;max-height:36vh}
+#feedbackModal textarea::placeholder{color:var(--muted);opacity:1}
+#feedbackModal p{font-size:14px;margin:10px 0 14px}
+#feedbackModal #fbOther{margin:18px 0 8px}
+#feedbackModal .btn.primary,#feedbackModal #fbStatus{width:100%;max-width:none}
+#feedbackModal .row .btn{min-width:0;padding-inline:5px;overflow-wrap:anywhere}
+#feedbackModal #fbStatus{margin-top:12px;font-size:14px;line-height:1.4;color:var(--kop,var(--accent))}
+html.big-text #feedbackModal :is(label,p,#fbKinds button){font-size:16px}
+html.big-text #feedbackModal :is(textarea,select){font-size:18px}
+@media (max-height:520px){#feedbackModal .sheet{max-width:660px}.fb-head{margin-bottom:6px}#fbKinds button{flex-direction:row}}

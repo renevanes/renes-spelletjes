@@ -78,6 +78,13 @@ def main():
     if html.count(LIB_PLEK) != 1:
         sys.exit('build_web: de plek voor persistence.js (' + LIB_PLEK + ') moet precies één keer in index.html staan')
     html = html.replace(LIB_PLEK, open(os.path.join(ROOT, 'tools', 'lib', 'persistence.js'), encoding='utf-8').read().rstrip('\n'))
+    # Feedback belongs to the shell. Load it after the game registry and before accessibility collects the dialogs.
+    web_dir = os.path.join(ROOT, 'app', 'src', 'main', 'web')
+    for filename, marker in [('feedback.css', '/* APP_SUPPORT_CSS_END */'), ('feedback.js', 'Shell.init();')]:
+        if html.count(marker) != 1:
+            sys.exit(f'build_web: verwacht één invoegpunt voor {filename}: {marker}')
+        with open(os.path.join(web_dir, filename), encoding='utf-8') as src:
+            html = html.replace(marker, src.read() + '\n' + marker)
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
     tmp = a.out + '.tmp.html'
     open(tmp, 'w', encoding='utf-8').write(html)

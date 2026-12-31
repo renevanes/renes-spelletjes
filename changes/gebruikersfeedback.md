@@ -1,0 +1,1 @@
+Meld een bug, stel een vraag of geef een idee via Feedback op Start of in Instellingen. Houd een speltegel ingedrukt om de spelnaam alvast in te vullen. Bekijk je bericht en plaats het zelf op GitHub, deel het via een andere app of kopieer het.
