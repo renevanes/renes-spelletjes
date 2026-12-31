@@ -85,12 +85,49 @@ async function herkenning() {
     document.querySelector('#pdList').scrollTop === 0 && !document.querySelector('#pdSub').textContent.includes('geselecteerd')));
   await p.context().close();
 }
+async function controleren() {
+  const p = await page(360, 740);
+  const sol = await ev(p, () => { document.getElementById('tilePd').click(); __pd.begin(3, 77); return __pd.P.sol; });
+  const check = () => p.tap('#pdCheck'), text = () => p.locator('#pdToast').innerText();
+  const snapshot = () => ev(p, () => JSON.stringify([__pd.G.at, __pd.G.x, __pd.G.notes, __pd.G.undo, __pd.G.hints, __pd.G.miss, __pd.G.phase, __pd.sel]));
+  await check();
+  ok('geen controle van een leeg bord', (await text()).includes('eerst') && await p.locator('#pdCheck').getAttribute('aria-pressed') === 'false');
+  await person(p, 0); await cell(p, sol[0]);
+  await check();
+  ok('één goed poppetje, lege vakjes tellen niet mee', (await text()).includes('1 goed, 0 fout') && await p.locator('#pdGrid .pd-result').count() === 1);
+  await check();
+  ok('tweede tik sluit de controle', await p.locator('#pd .pd-result').count() === 0);
+  await person(p, 1); await cell(p, sol[7]);
+  await p.tap('#pdTools [data-m="note"]');
+  await person(p, 2); await cell(p, sol[2]); await person(p, 3); await cell(p, sol[2]);
+  await p.tap('#pdTools [data-m="x"]'); await cell(p, sol[8]); await cell(p, 1);
+  await ev(p, () => { document.querySelector('#pdList').scrollTop = 0; });
+  const before = await snapshot();
+  await check(); await p.waitForTimeout(300); await p.shot('controle');
+  ok('goed en fout voor poppetjes, kruisjes en potloodletters', await ev(p, sol => {
+    const has = (c, s) => !!document.querySelector(`#pdGrid [data-c="${c}"] ${s}`);
+    return has(sol[0], '.pd-result.right') && has(sol[7], '.pd-result.wrong') &&
+      has(1, '.pd-result.right') && has(sol[8], '.pd-result.wrong') &&
+      has(sol[2], '.pd-notes .right') && has(sol[2], '.pd-notes .wrong') &&
+      document.querySelector('#pdList [data-p="0"] .pd-result.right') && !!document.querySelector('#pdList [data-p="1"] .pd-result.wrong');
+  }, sol) && (await text()).includes('2 goed, 2 fout'));
+  ok('controle verandert geen zetten, selectie, hints of score', before === await snapshot());
+  await p.tap('#pdUndo');
+  ok('ongedaan maken verwijdert de echte laatste zet en de markeringen', await ev(p, () => !__pd.G.x[1] && !document.querySelector('#pd .pd-result,.pd-notes .wrong')));
+  await check(); await cell(p, sol[8]);
+  ok('nieuwe zet sluit de controle', await ev(p, () => !document.querySelector('#pd .pd-result,.pd-notes .wrong,#pdToast.show')));
+  await p.tap('#pdTools [data-m="put"]'); await cell(p, sol[7]); await cell(p, sol[1]); await check();
+  ok('verbeterd poppetje krijgt groen', (await text()).includes('2 goed, 0 fout') && await p.locator('#pdList .pd-result.right').count() === 2);
+  await ev(p, () => { __pd.leave(); __pd.enter(); });
+  ok('geen oude controle na hervatten', await p.locator('#pdCheck').getAttribute('aria-pressed') === 'false' && await p.locator('#pd .pd-result').count() === 0);
+  await p.context().close();
+}
 async function maten() {                                            // elke maat: niets buiten beeld, vakjes groot genoeg
-  for (const [w, h, big] of [[360, 640], [412, 915], [915, 412], [740, 360], [412, 915, 1], [820, 1180]]) {
+  for (const [w, h, big] of [[360, 640], [412, 915], [915, 412], [740, 360], [600, 430, 1], [412, 915, 1], [820, 1180]]) {
     const p = await page(w, h, big ? '{"seen":"9.99","mute":true,"big":true,"bigText":true}' : undefined); if (big) await ev(p, () => document.documentElement.classList.add('big-text'));
     await ev(p, () => { document.getElementById('tilePd').click(); __pd.begin(3, 77); }); await p.waitForTimeout(500);
     await ev(p, () => { const P = __pd.P; [0, 3, 5].forEach(q => { __pd.pick(q); __pd.tapCell(P.sol[q]); }); __pd.setMode('note'); __pd.pick(1); __pd.tapCell(P.sol[1]); __pd.pick(2); __pd.tapCell(P.sol[1]); __pd.setMode('x'); __pd.tapCell(P.sol[2]); }); await p.waitForTimeout(500); await p.shot(`spel-${w}x${h}${big ? '-groot' : ''}`);
-    const r = await ev(p, () => { const g = document.getElementById('pdBox').getBoundingClientRect(), l = document.getElementById('pdList').getBoundingClientRect(), c = document.querySelector('#pdGrid button').getBoundingClientRect(), t = [...document.querySelectorAll('.pd-modes button')]; return { in: g.left >= 0 && g.right <= innerWidth && g.bottom <= innerHeight && l.right <= innerWidth, cel: Math.round(c.width), lijst: Math.round(l.height), knop: t.every(x => x.scrollWidth <= x.clientWidth + 1), zij: document.getElementById('pdList').scrollWidth <= document.getElementById('pdList').clientWidth + 1, check: __pd.check() }; });
+    const r = await ev(p, () => { const g = document.getElementById('pdBox').getBoundingClientRect(), l = document.getElementById('pdList').getBoundingClientRect(), c = document.querySelector('#pdGrid button').getBoundingClientRect(), t = [...document.querySelectorAll('#pdTools button')]; return { in: g.left >= 0 && g.right <= innerWidth && g.bottom <= innerHeight && l.right <= innerWidth, cel: Math.round(c.width), lijst: Math.round(l.height), knop: t.every(x => x.scrollWidth <= x.clientWidth + 1 && x.getBoundingClientRect().right <= innerWidth && x.clientHeight >= 44), zij: document.getElementById('pdList').scrollWidth <= document.getElementById('pdList').clientWidth + 1, check: __pd.check() }; });
     ok(`${w}x${h}${big ? ' grote tekst' : ''}: past`, r.in && r.cel >= 30 && r.lijst > 90 && r.knop && r.zij && !r.check.length, JSON.stringify(r)); await p.context().close();
   }
 }
@@ -105,5 +142,5 @@ async function fuzz() {                                             // willekeur
     } return bad; });
   ok('fuzz: beeld en stand blijven gelijk, elk spel is af te maken', !r.length, r.slice(0, 5).join(' | ')); await p.context().close();
 }
-await Promise.all([spelen(), herkenning(), maten(), fuzz()]); await b.close();
+await Promise.all([spelen(), herkenning(), controleren(), maten(), fuzz()]); await b.close();
 if (errs.length) console.log('fouten: ' + errs.join(' | ')); console.log(`${res.filter(Boolean).length} geslaagd, ${res.filter(x => !x).length} mislukt`); process.exit(res.every(Boolean) && !errs.length ? 0 : 1);

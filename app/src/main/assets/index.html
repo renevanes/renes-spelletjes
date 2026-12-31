@@ -3760,12 +3760,29 @@ html.big-text #pdName{font-size:19px}
 @keyframes pdShake{25%{transform:translateX(-5px)}60%{transform:translateX(5px)}}
 .bad>.pd-piece{border-radius:50%;box-shadow:0 0 0 3px #e5484d}
 #pdSpot{z-index:4;pointer-events:none;opacity:0;transition:opacity .7s}#pdSpot.on{opacity:1}
-#pdSide{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;padding:0 8px}
-#pdTools{flex:none;display:flex;gap:8px}
+#pdSide{flex:1;min-width:0;min-height:0;container-type:inline-size;display:flex;flex-direction:column;gap:8px;padding:0 8px}
+#pdTools{flex:none;display:flex;gap:5px}
 .pd-modes{flex:1;display:flex;padding:3px;border-radius:15px;background:rgba(0,0,0,.24)}
-.pd-modes button{flex:1;min-width:0;min-height:42px;padding:0 4px;border-radius:12px;color:#ddd2ee;font-size:14px;font-weight:600;white-space:nowrap}
-.pd-modes button.on{background:var(--accent);color:var(--on-accent)}
-#pdUndo{flex:0 0 52px;min-height:48px;border-radius:15px;background:rgba(0,0,0,.24);font-size:20px}#pdUndo:disabled{opacity:.4}
+#pdTools button{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1px;min-height:44px;padding:0 3px;border-radius:12px;color:#f2ecff;font-size:11.5px;font-weight:650;line-height:1.15;white-space:nowrap}
+#pdTools button b{font-size:19px;line-height:1.16;font-weight:600}
+.pd-modes button{flex:1;min-width:0}
+#pdTools .pd-modes button.on{background:var(--accent);color:var(--on-accent)}
+#pdCheck,#pdUndo{background:rgba(255,255,255,.1)}
+#pdCheck{flex:0 0 max(74px,22%)}#pdUndo{flex:0 0 max(46px,14%)}#pdUndo:disabled{opacity:.4}
+#pdTools #pdCheck[aria-pressed="true"]{background:#c9f4e3;color:#193e35}
+#pdTools button:active{transform:translateY(1px)}
+@container (max-width:295px){
+  #pdTools{display:grid;grid-template-columns:1fr 1fr}
+  .pd-modes{grid-column:1/-1;min-width:0}
+  #pdTools>button{flex-direction:row;gap:4px}
+}
+.pd-result{display:grid;place-items:center;flex:none;width:1.55em;height:1.55em;line-height:1;font-size:14px;color:#fff;background:#126345;border-radius:50%;border:1.5px solid white;box-shadow:0 1px 3px #20173280;pointer-events:none}
+.pd-result.wrong{background:#b12d48}
+#pdGrid .pd-result{position:absolute;left:0;top:20%;font-size:clamp(9px,calc(var(--cs)*.24),16px)}
+#pdGrid .pd-notes .right{background:#126345}
+#pdGrid .pd-notes .wrong{background:#b12d48;text-decoration:line-through 1.5px white}
+#pdGrid .pd-x.right::before,#pdGrid .pd-x.right::after{background:#126345}
+.pd-row.good{box-shadow:inset 0 0 0 2px #76d9b1}
 #pdList{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
 #pdList[hidden],#pdAsk[hidden],#pdTools[hidden]{display:none}
 .pd-row{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;margin-bottom:4px;padding:4px 10px 4px 5px;border-radius:15px;background:rgba(255,255,255,.075);color:#f3eefb;text-align:left;font-size:14.5px;line-height:1.28}
@@ -3791,7 +3808,7 @@ html.big-text #pdName{font-size:19px}
 #pdConf{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:25}
 #pd.land #pdMain{flex-direction:row}#pd.land #pdStage{padding:12px 6px 6px 12px;align-items:flex-start}#pd.land #pdSide{padding:4px 10px 0 6px}#pd.land .topbar{min-height:44px;padding:2px 6px}
 #pd.land #pdHintBox{left:auto;width:min(52%,440px);max-height:88%}
-html.big-text #pd .pd-row{font-size:17.5px}html.big-text .pd-head b{font-size:18px}html.big-text .pd-head small{font-size:14px}html.big-text #pdHintBox ul{font-size:17px}html.big-text #pdToast,html.big-text #pdAsk p{font-size:17px}html.big-text .pd-modes button{font-size:15px}
+html.big-text #pd .pd-row{font-size:17.5px}html.big-text .pd-head b{font-size:18px}html.big-text .pd-head small{font-size:14px}html.big-text #pdHintBox ul{font-size:17px}html.big-text #pdToast,html.big-text #pdAsk p{font-size:17px}html.big-text #pdTools button{font-size:12.5px}
 #pdScenes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 14px}
 #pdScenes button{display:flex;align-items:center;gap:9px;min-width:0;min-height:58px;padding:7px 9px;border-radius:17px;border:2px solid transparent;background:rgba(0,0,0,.22);color:var(--ink);text-align:left}
 #pdScenes button.on{border-color:var(--accent);background:rgba(var(--accent-rgb),.16)}
@@ -5014,8 +5031,13 @@ html.big-text .sheet .recent-count{display:grid;grid-template-columns:repeat(3,m
     <div id="pdStage"><div id="pdBox"><div id="pdBase"></div><div id="pdGrid" role="grid" aria-label="Plattegrond"></div><div id="pdLabels"></div><span id="pdName" aria-hidden="true" hidden></span><div id="pdSpot"></div></div></div>
     <div id="pdSide">
       <div id="pdTools">
-        <div class="pd-modes" role="group" aria-label="Wat een tik doet"><button data-m="put">📍 Plaats</button><button data-m="note">✎ Potlood</button><button data-m="x">✕ Kruisje</button></div>
-        <button id="pdUndo" aria-label="Ongedaan maken">↶</button>
+        <div class="pd-modes" role="group" aria-label="Wat een tik doet">
+          <button data-m="put"><b aria-hidden="true">📍</b>Plaats</button>
+          <button data-m="note"><b aria-hidden="true">✎</b>Potlood</button>
+          <button data-m="x"><b aria-hidden="true">✕</b>Kruisje</button>
+        </div>
+        <button id="pdCheck" aria-pressed="false"><b aria-hidden="true">☑</b>Controleer</button>
+        <button id="pdUndo" aria-label="Ongedaan maken"><b aria-hidden="true">↶</b>Terug</button>
       </div>
       <div id="pdList"></div>
       <div id="pdAsk" hidden></div>
@@ -16474,7 +16496,12 @@ const PlaatsDelict = (() => {
   const fmtTime = s => { s = Math.max(0, Math.round(Number.isFinite(s) ? s : 0)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
   const starsHtml = k => [1, 2, 3].map(i => `<i class="${i <= k ? 'on' : ''}">★</i>`).join('');
   const RULES = ['In elke <b>rij</b> en elke <b>kolom</b> staat precies één persoon, het slachtoffer telt mee.', 'Elke <b>aanwijzing</b> is waar. Naast betekent: links, rechts, boven of onder, in dezelfde ruimte.', 'Op een stoel, bank, bed, kleed of in een plas kan iemand staan. Andere voorwerpen houden een vakje <b>bezet</b>.', 'De <b>dader</b> is de enige die samen met het slachtoffer in één ruimte was.'];
-  const MORE = ['Kies een persoon en tik op een vakje. Nog een keer tikken haalt iemand weer weg.', 'Met <b>Potlood</b> zet je een letter neer voor wie er misschien staat; een vakje lang ingedrukt houden doet hetzelfde. Een <b>Kruisje</b> betekent: hier staat niemand.', 'Vast? <b>💡</b> legt uit wie je nu kunt plaatsen en waarom. Je hoeft nooit te gokken.'];
+  const MORE = [
+    'Kies een persoon en tik op een vakje. Tik op een geplaatst poppetje om het te kiezen en nog eens om het weg te halen.',
+    'Met <b>Potlood</b> zet je een letter neer voor wie er misschien staat. Een vakje lang ingedrukt houden doet hetzelfde. Een <b>Kruisje</b> betekent dat hier niemand staat.',
+    'Tik op <b>☑ Controleer</b> om je poppetjes, kruisjes en zichtbare potloodletters na te kijken. Groen is goed, rood is fout. Foute letters zijn doorgestreept. Tik opnieuw of doe een zet om de controle te sluiten. Dit kost geen hint of ster.',
+    'Vast? <b>💡</b> legt uit wie je nu kunt plaatsen en waarom. Je hoeft nooit te gokken.'
+  ];
 
   /* ================= stand =================
      P: de puzzel, G: dit spel. Het scherm wordt altijd helemaal uit P en G opgebouwd. */
@@ -16514,14 +16541,40 @@ const PlaatsDelict = (() => {
     box.style.setProperty('--n', P.n);
     grid.innerHTML = Array.from({ length: P.n * P.n }, (_, c) => `<button data-c="${c}"${b.aboveLabel.has(c) ? ' data-above-label' : ''}></button>`).join('');
   }
+  // Een controle geldt alleen voor de huidige zetten en verandert de spelstand niet.
+  let reviewing = false;
+  const verdict = correct => reviewing ? (correct ? 'right' : 'wrong') : '';
+  const verdictText = v => v === 'right' ? ', goed' : v === 'wrong' ? ', fout' : '';
+  const resultIcon = v => v ? `<span class="pd-result ${v}" role="img" aria-label="${v === 'right' ? 'Goed' : 'Fout'}">${v === 'right' ? '✓' : '✕'}</span>` : '';
+  function clearReview() {
+    if (!reviewing) return;
+    reviewing = false; clearTimeout(toastT); $('#pdToast').classList.remove('show');
+  }
+  function checkMoves() {
+    if (!G || G.phase !== 'play' || anyModal()) return;
+    hideHint();
+    if (reviewing) { clearReview(); render(); return; }
+    if (!grid.querySelector('.pd-piece,.pd-x,.pd-notes')) { render(); toast('Plaats eerst een poppetje, kruisje of potloodletter.'); return; }
+    reviewing = true; render();
+    const count = selector => grid.querySelectorAll(selector).length;
+    const good = count('.pd-result.right'), wrong = count('.pd-result.wrong');
+    const letters = count('.pd-notes i'), correct = count('.pd-notes .right');
+    const moves = good + wrong ? `${good} goed, ${wrong} fout.` : '';
+    const notes = letters === 1 ? `Potloodletter ${correct ? 'goed' : 'fout'}.` : letters ? `${correct} van ${letters} potloodletters goed.` : '';
+    toast([moves, notes].filter(Boolean).join(' '), 3500);
+  }
   function render(selected = false) {
     if (!P || !G) return;
     const n = P.n, rows = new Set(), cols = new Set(); G.at.forEach(c => { if (c >= 0) { rows.add(row(c)); cols.add(col(c)); } });
     [...grid.children].forEach((b, c) => {
       const p = who(c), dim = p < 0 && opt.dim && (rows.has(row(c)) || cols.has(col(c))), notes = p < 0 && !dim ? (G.notes[c] || []).filter(q => G.at[q] < 0) : [], ob = P.objs.find(o => o.c.includes(c));
-      b.className = [dim ? 'dim' : '', p >= 0 && p === sel ? 'sel' : '', p >= 0 && bad.includes(p) ? 'bad' : '', hint && hint.start && hint.start.includes(c) && p < 0 ? 'can' : ''].join(' ').trim();
-      b.innerHTML = p >= 0 ? `<span class="pd-piece${fresh === p ? ' new' : ''}">${portrait(p)}</span>` : (G.x[c] ? '<span class="pd-x"></span>' : '') + (notes.length ? `<span class="pd-notes">${notes.map(q => `<i style="--c:${shade(colOf(q), -.22)}">${letterOf(P, q)}</i>`).join('')}</span>` : '');
-      b.setAttribute('aria-label', `Rij ${row(c) + 1}, kolom ${col(c) + 1}, ${roomOf(P, P.rooms[c]).n}${ob ? ', ' + OBJ[ob.t].a.replace(/^een /, '') : ''}${p >= 0 ? ', ' + nameOf(P, p) : ''}${G.x[c] ? ', kruisje' : ''}`);
+      const v = p >= 0 ? verdict(P.sol[p] === c) : G.x[c] ? verdict(!P.sol.includes(c)) : '';
+      b.className = [dim ? 'dim' : '', p >= 0 && p === sel ? 'sel' : '', p >= 0 && (reviewing ? v === 'wrong' : bad.includes(p)) ? 'bad' : '', hint && hint.start && hint.start.includes(c) && p < 0 ? 'can' : ''].join(' ').trim();
+      const piece = p >= 0 ? `<span class="pd-piece${fresh === p ? ' new' : ''}">${portrait(p)}</span>` : G.x[c] ? `<span class="pd-x ${v}"></span>` : '';
+      const pencil = notes.map(q => `<i class="${verdict(P.sol[q] === c)}" style="--c:${shade(colOf(q), -.22)}">${letterOf(P, q)}</i>`).join('');
+      b.innerHTML = piece + (pencil ? `<span class="pd-notes">${pencil}</span>` : '') + resultIcon(v);
+      const noteText = notes.map(q => `, potlood ${nameOf(P, q)}${verdictText(verdict(P.sol[q] === c))}`).join('');
+      b.setAttribute('aria-label', `Rij ${row(c) + 1}, kolom ${col(c) + 1}, ${roomOf(P, P.rooms[c]).n}${ob ? ', ' + OBJ[ob.t].a.replace(/^een /, '') : ''}${p >= 0 ? ', ' + nameOf(P, p) : ''}${G.x[c] ? ', kruisje' : ''}${verdictText(v)}${noteText}`);
     });
     showName(selected ? sel : fresh); fresh = -1;
     $('#pdTitle').textContent = titleOf()[0];
@@ -16529,9 +16582,15 @@ const PlaatsDelict = (() => {
     if (opt.names && sel >= 0 && G.phase === 'play') $('#pdSub').textContent = `${nameOf(P, sel)} geselecteerd`;
     const ask = G.phase !== 'play'; $('#pdList').hidden = $('#pdTools').hidden = ask; $('#pdAsk').hidden = !ask;
     document.querySelectorAll('#pdTools [data-m]').forEach(b => { b.classList.toggle('on', b.dataset.m === mode); b.setAttribute('aria-pressed', b.dataset.m === mode); }); $('#pdUndo').disabled = !G.undo.length;
+    $('#pdCheck').setAttribute('aria-pressed', String(reviewing));
     if (!ask) {
       const el = $('#pdList'), top = el.scrollTop;
-      el.innerHTML = [...Array(n).keys()].map(p => `<button class="pd-row${p === sel ? ' on' : ''}${G.at[p] >= 0 ? ' done' : ''}${bad.includes(p) ? ' bad' : ''}${p === n - 1 ? ' vic' : ''}" data-p="${p}" aria-pressed="${p === sel}"><span class="fc">${portrait(p)}</span><span class="tx"><b>${nameOf(P, p)}</b> ${esc(clueText(P, p))}.</span>${G.at[p] >= 0 ? '<span class="ok">✓</span>' : ''}</button>`).join('');
+      el.innerHTML = [...Array(n).keys()].map(p => {
+        const placed = G.at[p] >= 0, v = placed ? verdict(G.at[p] === P.sol[p]) : '';
+        const state = reviewing ? (v === 'wrong' ? ' bad' : v ? ' good' : '') : bad.includes(p) ? ' bad' : '';
+        const status = resultIcon(v) || (placed ? '<span class="ok" role="img" aria-label="Geplaatst">📍</span>' : '');
+        return `<button class="pd-row${p === sel ? ' on' : ''}${placed ? ' done' : ''}${state}${p === n - 1 ? ' vic' : ''}" data-p="${p}" aria-pressed="${p === sel}"><span class="fc">${portrait(p)}</span><span class="tx"><b>${nameOf(P, p)}</b> ${esc(clueText(P, p))}.</span>${status}</button>`;
+      }).join('');
       el.scrollTop = top;
       if (selected && sel >= 0 && opt.follow) el.children[sel].scrollIntoView({ block: 'nearest', inline: 'nearest' });
     } else {
@@ -16556,7 +16615,7 @@ const PlaatsDelict = (() => {
     clearTimeout(endT); P = p; G = newG(daily); sel = -1; mode = 'put'; clean(); buildBoard(); fit(); render(); $('#pdList').scrollTop = 0; startClock(); save();
     if (!silent) openCase();
   }
-  function clean() { hint = null; bad = []; $('#pdHintBox').classList.remove('show'); $('#pdSpot').className = ''; $('#pdSpot').innerHTML = ''; $('#pdConf').innerHTML = ''; clearTimeout(toastT); $('#pdToast').classList.remove('show'); }
+  function clean() { clearReview(); hint = null; bad = []; $('#pdHintBox').classList.remove('show'); $('#pdSpot').className = ''; $('#pdSpot').innerHTML = ''; $('#pdConf').innerHTML = ''; clearTimeout(toastT); $('#pdToast').classList.remove('show'); }
   function make(fn, daily) { closeModals(); toast('Het dossier wordt klaargelegd…', 4000); setTimeout(() => { if (current === 'pd') begin(fn(), daily); }, 40); }
   const startCase = (sc, no) => make(() => caseOf(CASES, sc, no));
   const startFree = lv => make(() => generate(lv, (Math.random() * 4294967296) >>> 0));
@@ -16568,8 +16627,8 @@ const PlaatsDelict = (() => {
     $('#pdCaseText').textContent = t[1].replace(/\{V\}/g, v.n); $('#pdCaseRules').hidden = stats.solved > 0; openModal('pdCaseModal');
   }
   const snap = () => { G.undo.push(JSON.stringify([G.at, G.notes, G.x])); if (G.undo.length > 60) G.undo.shift(); };
-  function change(fn) { snap(); fn(); bad = []; hideHint(); render(); save(); }
-  function undo() { if (!G || G.phase !== 'play' || !G.undo.length) return; [G.at, G.notes, G.x] = JSON.parse(G.undo.pop()); bad = []; hideHint(); sfx('Note'); render(); save(); }
+  function change(fn) { clearReview(); snap(); fn(); bad = []; hideHint(); render(); save(); }
+  function undo() { if (!G || G.phase !== 'play' || !G.undo.length) return; clearReview(); [G.at, G.notes, G.x] = JSON.parse(G.undo.pop()); bad = []; hideHint(); sfx('Note'); render(); save(); }
   function pick(p) { if (!G || G.phase !== 'play') return; sel = sel === p ? -1 : p; sfx('Pick'); render(true); }
   function put(p, c) {
     if (X.block[c]) { const o = P.objs.find(o => o.c.includes(c)); refuse(c, `Hier staat ${OBJ[o.t].a}. Daar kan niemand staan.`); return false; }
@@ -16589,7 +16648,7 @@ const PlaatsDelict = (() => {
     put(sel, c);
   }
   function full() {
-    if (G.at.some(c => c < 0)) return; bad = wrongOnes(P, G.at, X);
+    if (G.at.some(c => c < 0)) return; bad = G.at.flatMap((c, p) => c !== P.sol[p] ? [p] : []);
     if (bad.length) { sfx('No'); render(); toast(`Nog niet alles klopt. Kijk nog eens naar ${bad.length > 3 ? 'de aanwijzingen met een rode rand' : list(bad.map(p => nameOf(P, p)))}.`, 4200); return; }
     G.phase = 'ask'; sel = -1; sfx('Full'); render(); save();
   }
@@ -16622,7 +16681,7 @@ const PlaatsDelict = (() => {
 
   /* ================= hint: wie kun je nu plaatsen, en waarom ================= */
   function useHint() {
-    if (!live() || anyModal() || hint) return; clearTimeout(toastT); $('#pdToast').classList.remove('show');
+    if (!live() || anyModal() || hint) return; clearReview(); clearTimeout(toastT); $('#pdToast').classList.remove('show');
     if (G.phase === 'ask') { G.hints++; toast(`Zoek ${nameOf(P, P.n - 1)} op de plattegrond. Wie staat er in dezelfde ruimte?`, 4000); save(); return; }
     const h = nextHint(P, G.at); if (!h) return; G.hints++; hint = h; sel = h.wrong ?? h.p; sfx('Hint'); render(true);
     const fc = p => FACE[p]; $('#pdHintBox').innerHTML = h.wrong !== undefined
@@ -16643,6 +16702,7 @@ const PlaatsDelict = (() => {
   $('#pdList').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) { hideHint(); pick(+b.dataset.p); } });
   $('#pdAsk').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) accuse(+b.dataset.p); });
   $('#pdTools').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) { mode = b.dataset.m; sfx('Pick'); render(); } });
+  $('#pdCheck').addEventListener('click', checkMoves);
   $('#pdUndo').addEventListener('click', undo); $('#pdHint').addEventListener('click', useHint); $('#pdBack').addEventListener('click', () => leave());
   $('#pdMenu').addEventListener('click', () => { if (!live()) return; hideHint(); render(); $('#pdPInfo').textContent = `${titleOf()[0]} · ${G.at.filter(c => c >= 0).length} van ${P.n} geplaatst`; renderOpts(); openModal('pdPauseModal'); });
   window.addEventListener('resize', () => { if (current === 'pd') setTimeout(fit, 60); });
@@ -16683,7 +16743,7 @@ const PlaatsDelict = (() => {
   document.querySelectorAll('.pd-rules').forEach(u => { u.innerHTML = (u.id === 'pdCaseRules' ? RULES : RULES.concat(MORE)).map(t => `<li>${t}</li>`).join(''); });
   function openStart() { hideHint(); renderStart(); openModal('pdStartModal'); }
   async function sure(fn) { if (started() && !(await askConfirm('Nieuwe zaak?', 'Je stopt met de zaak waar je nu aan werkt.', 'Nieuwe zaak'))) { openStart(); return; } fn(); }
-  const onOpt = e => { const b = e.target.closest('[data-k]'); if (!b) return; opt[b.dataset.k] = b.dataset.v === 'true'; saveOpt(); renderOpts(); if (P && G) render(); Sfx.refresh && Sfx.refresh(); };
+  const onOpt = e => { const b = e.target.closest('[data-k]'); if (!b) return; if (b.dataset.k === 'dim') clearReview(); opt[b.dataset.k] = b.dataset.v === 'true'; saveOpt(); renderOpts(); if (P && G) render(); Sfx.refresh && Sfx.refresh(); };
   $('#pdOpts').addEventListener('click', onOpt); $('#pdPOpts').addEventListener('click', onOpt);
   $('#pdScenes').addEventListener('click', e => { const b = e.target.closest('[data-sc]'); if (b) { opt.sc = +b.dataset.sc; saveOpt(); renderStart(); } });
   $('#pdCases').addEventListener('click', e => { const b = e.target.closest('[data-no]'); if (!b) return; if (b.classList.contains('lock')) { shake(b); return; } sure(() => startCase(opt.sc, +b.dataset.no)); });

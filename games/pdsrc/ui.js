@@ -10,7 +10,12 @@
   const fmtTime = s => { s = Math.max(0, Math.round(Number.isFinite(s) ? s : 0)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
   const starsHtml = k => [1, 2, 3].map(i => `<i class="${i <= k ? 'on' : ''}">★</i>`).join('');
   const RULES = ['In elke <b>rij</b> en elke <b>kolom</b> staat precies één persoon, het slachtoffer telt mee.', 'Elke <b>aanwijzing</b> is waar. Naast betekent: links, rechts, boven of onder, in dezelfde ruimte.', 'Op een stoel, bank, bed, kleed of in een plas kan iemand staan. Andere voorwerpen houden een vakje <b>bezet</b>.', 'De <b>dader</b> is de enige die samen met het slachtoffer in één ruimte was.'];
-  const MORE = ['Kies een persoon en tik op een vakje. Nog een keer tikken haalt iemand weer weg.', 'Met <b>Potlood</b> zet je een letter neer voor wie er misschien staat; een vakje lang ingedrukt houden doet hetzelfde. Een <b>Kruisje</b> betekent: hier staat niemand.', 'Vast? <b>💡</b> legt uit wie je nu kunt plaatsen en waarom. Je hoeft nooit te gokken.'];
+  const MORE = [
+    'Kies een persoon en tik op een vakje. Tik op een geplaatst poppetje om het te kiezen en nog eens om het weg te halen.',
+    'Met <b>Potlood</b> zet je een letter neer voor wie er misschien staat. Een vakje lang ingedrukt houden doet hetzelfde. Een <b>Kruisje</b> betekent dat hier niemand staat.',
+    'Tik op <b>☑ Controleer</b> om je poppetjes, kruisjes en zichtbare potloodletters na te kijken. Groen is goed, rood is fout. Foute letters zijn doorgestreept. Tik opnieuw of doe een zet om de controle te sluiten. Dit kost geen hint of ster.',
+    'Vast? <b>💡</b> legt uit wie je nu kunt plaatsen en waarom. Je hoeft nooit te gokken.'
+  ];
 
   /* ================= stand =================
      P: de puzzel, G: dit spel. Het scherm wordt altijd helemaal uit P en G opgebouwd. */
@@ -50,14 +55,40 @@
     box.style.setProperty('--n', P.n);
     grid.innerHTML = Array.from({ length: P.n * P.n }, (_, c) => `<button data-c="${c}"${b.aboveLabel.has(c) ? ' data-above-label' : ''}></button>`).join('');
   }
+  // Een controle geldt alleen voor de huidige zetten en verandert de spelstand niet.
+  let reviewing = false;
+  const verdict = correct => reviewing ? (correct ? 'right' : 'wrong') : '';
+  const verdictText = v => v === 'right' ? ', goed' : v === 'wrong' ? ', fout' : '';
+  const resultIcon = v => v ? `<span class="pd-result ${v}" role="img" aria-label="${v === 'right' ? 'Goed' : 'Fout'}">${v === 'right' ? '✓' : '✕'}</span>` : '';
+  function clearReview() {
+    if (!reviewing) return;
+    reviewing = false; clearTimeout(toastT); $('#pdToast').classList.remove('show');
+  }
+  function checkMoves() {
+    if (!G || G.phase !== 'play' || anyModal()) return;
+    hideHint();
+    if (reviewing) { clearReview(); render(); return; }
+    if (!grid.querySelector('.pd-piece,.pd-x,.pd-notes')) { render(); toast('Plaats eerst een poppetje, kruisje of potloodletter.'); return; }
+    reviewing = true; render();
+    const count = selector => grid.querySelectorAll(selector).length;
+    const good = count('.pd-result.right'), wrong = count('.pd-result.wrong');
+    const letters = count('.pd-notes i'), correct = count('.pd-notes .right');
+    const moves = good + wrong ? `${good} goed, ${wrong} fout.` : '';
+    const notes = letters === 1 ? `Potloodletter ${correct ? 'goed' : 'fout'}.` : letters ? `${correct} van ${letters} potloodletters goed.` : '';
+    toast([moves, notes].filter(Boolean).join(' '), 3500);
+  }
   function render(selected = false) {
     if (!P || !G) return;
     const n = P.n, rows = new Set(), cols = new Set(); G.at.forEach(c => { if (c >= 0) { rows.add(row(c)); cols.add(col(c)); } });
     [...grid.children].forEach((b, c) => {
       const p = who(c), dim = p < 0 && opt.dim && (rows.has(row(c)) || cols.has(col(c))), notes = p < 0 && !dim ? (G.notes[c] || []).filter(q => G.at[q] < 0) : [], ob = P.objs.find(o => o.c.includes(c));
-      b.className = [dim ? 'dim' : '', p >= 0 && p === sel ? 'sel' : '', p >= 0 && bad.includes(p) ? 'bad' : '', hint && hint.start && hint.start.includes(c) && p < 0 ? 'can' : ''].join(' ').trim();
-      b.innerHTML = p >= 0 ? `<span class="pd-piece${fresh === p ? ' new' : ''}">${portrait(p)}</span>` : (G.x[c] ? '<span class="pd-x"></span>' : '') + (notes.length ? `<span class="pd-notes">${notes.map(q => `<i style="--c:${shade(colOf(q), -.22)}">${letterOf(P, q)}</i>`).join('')}</span>` : '');
-      b.setAttribute('aria-label', `Rij ${row(c) + 1}, kolom ${col(c) + 1}, ${roomOf(P, P.rooms[c]).n}${ob ? ', ' + OBJ[ob.t].a.replace(/^een /, '') : ''}${p >= 0 ? ', ' + nameOf(P, p) : ''}${G.x[c] ? ', kruisje' : ''}`);
+      const v = p >= 0 ? verdict(P.sol[p] === c) : G.x[c] ? verdict(!P.sol.includes(c)) : '';
+      b.className = [dim ? 'dim' : '', p >= 0 && p === sel ? 'sel' : '', p >= 0 && (reviewing ? v === 'wrong' : bad.includes(p)) ? 'bad' : '', hint && hint.start && hint.start.includes(c) && p < 0 ? 'can' : ''].join(' ').trim();
+      const piece = p >= 0 ? `<span class="pd-piece${fresh === p ? ' new' : ''}">${portrait(p)}</span>` : G.x[c] ? `<span class="pd-x ${v}"></span>` : '';
+      const pencil = notes.map(q => `<i class="${verdict(P.sol[q] === c)}" style="--c:${shade(colOf(q), -.22)}">${letterOf(P, q)}</i>`).join('');
+      b.innerHTML = piece + (pencil ? `<span class="pd-notes">${pencil}</span>` : '') + resultIcon(v);
+      const noteText = notes.map(q => `, potlood ${nameOf(P, q)}${verdictText(verdict(P.sol[q] === c))}`).join('');
+      b.setAttribute('aria-label', `Rij ${row(c) + 1}, kolom ${col(c) + 1}, ${roomOf(P, P.rooms[c]).n}${ob ? ', ' + OBJ[ob.t].a.replace(/^een /, '') : ''}${p >= 0 ? ', ' + nameOf(P, p) : ''}${G.x[c] ? ', kruisje' : ''}${verdictText(v)}${noteText}`);
     });
     showName(selected ? sel : fresh); fresh = -1;
     $('#pdTitle').textContent = titleOf()[0];
@@ -65,9 +96,15 @@
     if (opt.names && sel >= 0 && G.phase === 'play') $('#pdSub').textContent = `${nameOf(P, sel)} geselecteerd`;
     const ask = G.phase !== 'play'; $('#pdList').hidden = $('#pdTools').hidden = ask; $('#pdAsk').hidden = !ask;
     document.querySelectorAll('#pdTools [data-m]').forEach(b => { b.classList.toggle('on', b.dataset.m === mode); b.setAttribute('aria-pressed', b.dataset.m === mode); }); $('#pdUndo').disabled = !G.undo.length;
+    $('#pdCheck').setAttribute('aria-pressed', String(reviewing));
     if (!ask) {
       const el = $('#pdList'), top = el.scrollTop;
-      el.innerHTML = [...Array(n).keys()].map(p => `<button class="pd-row${p === sel ? ' on' : ''}${G.at[p] >= 0 ? ' done' : ''}${bad.includes(p) ? ' bad' : ''}${p === n - 1 ? ' vic' : ''}" data-p="${p}" aria-pressed="${p === sel}"><span class="fc">${portrait(p)}</span><span class="tx"><b>${nameOf(P, p)}</b> ${esc(clueText(P, p))}.</span>${G.at[p] >= 0 ? '<span class="ok">✓</span>' : ''}</button>`).join('');
+      el.innerHTML = [...Array(n).keys()].map(p => {
+        const placed = G.at[p] >= 0, v = placed ? verdict(G.at[p] === P.sol[p]) : '';
+        const state = reviewing ? (v === 'wrong' ? ' bad' : v ? ' good' : '') : bad.includes(p) ? ' bad' : '';
+        const status = resultIcon(v) || (placed ? '<span class="ok" role="img" aria-label="Geplaatst">📍</span>' : '');
+        return `<button class="pd-row${p === sel ? ' on' : ''}${placed ? ' done' : ''}${state}${p === n - 1 ? ' vic' : ''}" data-p="${p}" aria-pressed="${p === sel}"><span class="fc">${portrait(p)}</span><span class="tx"><b>${nameOf(P, p)}</b> ${esc(clueText(P, p))}.</span>${status}</button>`;
+      }).join('');
       el.scrollTop = top;
       if (selected && sel >= 0 && opt.follow) el.children[sel].scrollIntoView({ block: 'nearest', inline: 'nearest' });
     } else {
@@ -92,7 +129,7 @@
     clearTimeout(endT); P = p; G = newG(daily); sel = -1; mode = 'put'; clean(); buildBoard(); fit(); render(); $('#pdList').scrollTop = 0; startClock(); save();
     if (!silent) openCase();
   }
-  function clean() { hint = null; bad = []; $('#pdHintBox').classList.remove('show'); $('#pdSpot').className = ''; $('#pdSpot').innerHTML = ''; $('#pdConf').innerHTML = ''; clearTimeout(toastT); $('#pdToast').classList.remove('show'); }
+  function clean() { clearReview(); hint = null; bad = []; $('#pdHintBox').classList.remove('show'); $('#pdSpot').className = ''; $('#pdSpot').innerHTML = ''; $('#pdConf').innerHTML = ''; clearTimeout(toastT); $('#pdToast').classList.remove('show'); }
   function make(fn, daily) { closeModals(); toast('Het dossier wordt klaargelegd…', 4000); setTimeout(() => { if (current === 'pd') begin(fn(), daily); }, 40); }
   const startCase = (sc, no) => make(() => caseOf(CASES, sc, no));
   const startFree = lv => make(() => generate(lv, (Math.random() * 4294967296) >>> 0));
@@ -104,8 +141,8 @@
     $('#pdCaseText').textContent = t[1].replace(/\{V\}/g, v.n); $('#pdCaseRules').hidden = stats.solved > 0; openModal('pdCaseModal');
   }
   const snap = () => { G.undo.push(JSON.stringify([G.at, G.notes, G.x])); if (G.undo.length > 60) G.undo.shift(); };
-  function change(fn) { snap(); fn(); bad = []; hideHint(); render(); save(); }
-  function undo() { if (!G || G.phase !== 'play' || !G.undo.length) return; [G.at, G.notes, G.x] = JSON.parse(G.undo.pop()); bad = []; hideHint(); sfx('Note'); render(); save(); }
+  function change(fn) { clearReview(); snap(); fn(); bad = []; hideHint(); render(); save(); }
+  function undo() { if (!G || G.phase !== 'play' || !G.undo.length) return; clearReview(); [G.at, G.notes, G.x] = JSON.parse(G.undo.pop()); bad = []; hideHint(); sfx('Note'); render(); save(); }
   function pick(p) { if (!G || G.phase !== 'play') return; sel = sel === p ? -1 : p; sfx('Pick'); render(true); }
   function put(p, c) {
     if (X.block[c]) { const o = P.objs.find(o => o.c.includes(c)); refuse(c, `Hier staat ${OBJ[o.t].a}. Daar kan niemand staan.`); return false; }
@@ -125,7 +162,7 @@
     put(sel, c);
   }
   function full() {
-    if (G.at.some(c => c < 0)) return; bad = wrongOnes(P, G.at, X);
+    if (G.at.some(c => c < 0)) return; bad = G.at.flatMap((c, p) => c !== P.sol[p] ? [p] : []);
     if (bad.length) { sfx('No'); render(); toast(`Nog niet alles klopt. Kijk nog eens naar ${bad.length > 3 ? 'de aanwijzingen met een rode rand' : list(bad.map(p => nameOf(P, p)))}.`, 4200); return; }
     G.phase = 'ask'; sel = -1; sfx('Full'); render(); save();
   }
@@ -158,7 +195,7 @@
 
   /* ================= hint: wie kun je nu plaatsen, en waarom ================= */
   function useHint() {
-    if (!live() || anyModal() || hint) return; clearTimeout(toastT); $('#pdToast').classList.remove('show');
+    if (!live() || anyModal() || hint) return; clearReview(); clearTimeout(toastT); $('#pdToast').classList.remove('show');
     if (G.phase === 'ask') { G.hints++; toast(`Zoek ${nameOf(P, P.n - 1)} op de plattegrond. Wie staat er in dezelfde ruimte?`, 4000); save(); return; }
     const h = nextHint(P, G.at); if (!h) return; G.hints++; hint = h; sel = h.wrong ?? h.p; sfx('Hint'); render(true);
     const fc = p => FACE[p]; $('#pdHintBox').innerHTML = h.wrong !== undefined
@@ -179,6 +216,7 @@
   $('#pdList').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) { hideHint(); pick(+b.dataset.p); } });
   $('#pdAsk').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) accuse(+b.dataset.p); });
   $('#pdTools').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) { mode = b.dataset.m; sfx('Pick'); render(); } });
+  $('#pdCheck').addEventListener('click', checkMoves);
   $('#pdUndo').addEventListener('click', undo); $('#pdHint').addEventListener('click', useHint); $('#pdBack').addEventListener('click', () => leave());
   $('#pdMenu').addEventListener('click', () => { if (!live()) return; hideHint(); render(); $('#pdPInfo').textContent = `${titleOf()[0]} · ${G.at.filter(c => c >= 0).length} van ${P.n} geplaatst`; renderOpts(); openModal('pdPauseModal'); });
   window.addEventListener('resize', () => { if (current === 'pd') setTimeout(fit, 60); });
@@ -219,7 +257,7 @@
   document.querySelectorAll('.pd-rules').forEach(u => { u.innerHTML = (u.id === 'pdCaseRules' ? RULES : RULES.concat(MORE)).map(t => `<li>${t}</li>`).join(''); });
   function openStart() { hideHint(); renderStart(); openModal('pdStartModal'); }
   async function sure(fn) { if (started() && !(await askConfirm('Nieuwe zaak?', 'Je stopt met de zaak waar je nu aan werkt.', 'Nieuwe zaak'))) { openStart(); return; } fn(); }
-  const onOpt = e => { const b = e.target.closest('[data-k]'); if (!b) return; opt[b.dataset.k] = b.dataset.v === 'true'; saveOpt(); renderOpts(); if (P && G) render(); Sfx.refresh && Sfx.refresh(); };
+  const onOpt = e => { const b = e.target.closest('[data-k]'); if (!b) return; if (b.dataset.k === 'dim') clearReview(); opt[b.dataset.k] = b.dataset.v === 'true'; saveOpt(); renderOpts(); if (P && G) render(); Sfx.refresh && Sfx.refresh(); };
   $('#pdOpts').addEventListener('click', onOpt); $('#pdPOpts').addEventListener('click', onOpt);
   $('#pdScenes').addEventListener('click', e => { const b = e.target.closest('[data-sc]'); if (b) { opt.sc = +b.dataset.sc; saveOpt(); renderStart(); } });
   $('#pdCases').addEventListener('click', e => { const b = e.target.closest('[data-no]'); if (!b) return; if (b.classList.contains('lock')) { shake(b); return; } sure(() => startCase(opt.sc, +b.dataset.no)); });
