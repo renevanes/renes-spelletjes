@@ -41,6 +41,50 @@ async function spelen() {
   ok('zaak opgelost', await shown(p, 'pdEndModal') && await ev(p, () => __pd.stats().cases['0-0'].s === 2 && !localStorage.getItem('pd.save') && !Object.keys(localStorage).some(k => k.endsWith('pd.save')))); await p.shot('einde');
   await p.tap('#pdEndNext'); await p.waitForTimeout(500); ok('volgende zaak', await ev(p, () => __pd.P.no === 1)); await p.context().close();
 }
+async function herkenning() {
+  let p = await page(360, 640);
+  await ev(p, () => document.getElementById('tilePd').click());
+  await p.tap('#pdStartModal .blad-top');
+  const toggle = (id, k) => p.tap(`#${id} [data-k="${k}"]:not(.on)`);
+  const keys = ['initials', 'names', 'follow'];
+  ok('herkenning standaard aan', await ev(p, keys => keys.every(k => document.querySelector(`#pdOpts [data-k="${k}"].on`)?.dataset.v === 'true'), keys));
+  await p.shot('instellingen');
+  await toggle('pdOpts', 'names');
+  const sol = await ev(p, () => { __pd.begin(3, 77); return __pd.P.sol; });
+  await person(p, 0); await cell(p, sol[0]);
+  ok('naam apart uit, beginletter blijft', await ev(p, () => document.querySelector('#pdName').hidden && document.querySelector('#pdGrid .pd-initial')?.textContent === 'A'));
+  await p.tap('#pdMenu'); await toggle('pdPOpts', 'names'); await p.tap('#pdPResume');
+  await person(p, 8); await cell(p, sol[8]);
+  ok('naam bij plaatsing op de bovenste rij', await ev(p, () => {
+    const tag = document.querySelector('#pdName'), piece = document.querySelector(`#pdGrid [data-c="${__pd.P.sol[8]}"]`);
+    const r = tag.getBoundingClientRect(), c = piece.getBoundingClientRect();
+    return !tag.hidden && tag.textContent === document.querySelector('#pdList [data-p="8"] b').textContent &&
+      r.top >= c.bottom && Math.abs(r.left + r.right - c.left - c.right) < 2;
+  }));
+  await ev(p, () => { document.querySelector('#pdList').scrollTop = 0; });
+  await cell(p, sol[8]); await p.waitForTimeout(350); await p.shot('naam');
+  ok('selectie toont dezelfde letter, kleur, naam en aanwijzing', await ev(p, () => {
+    const list = document.querySelector('#pdList'), item = list.querySelector('.on'), tag = document.querySelector('#pdName');
+    const a = document.querySelector('#pdGrid .sel .pd-initial'), b = item.querySelector('.pd-initial');
+    return list.scrollTop > 0 && item.getBoundingClientRect().bottom <= list.getBoundingClientRect().bottom + 1 &&
+      a.textContent === 'V' && a.textContent === b.textContent && a.style.background === b.style.background &&
+      !tag.hidden && tag.textContent === item.querySelector('b').textContent && document.querySelector('#pdSub').textContent.includes(tag.textContent);
+  }));
+  await cell(p, sol[0]);
+  ok('naam wisselt en blijft binnen het bord aan de rand', await ev(p, () => {
+    const tag = document.querySelector('#pdName'), board = document.querySelector('#pdBox').getBoundingClientRect(), r = tag.getBoundingClientRect();
+    return !tag.hidden && tag.textContent === document.querySelector('#pdList [data-p="0"] b').textContent && r.left >= board.left && r.right <= board.right;
+  }));
+  await p.waitForSelector('#pdName', { state: 'hidden', timeout: 5000 });
+  await p.tap('#pdMenu'); for (const k of keys) await toggle('pdPOpts', k);
+  await p.tap('#pdPResume'); await ev(p, () => __pd.leave());
+  const opslag = await ev(p, () => Object.assign({}, localStorage)); await p.context().close();
+  p = await page(360, 640, undefined, opslag); await ev(p, () => document.getElementById('tilePd').click()); await cell(p, sol[8]);
+  ok('instellingen bewaard, geen letters of naam en lijst blijft staan', await ev(p, () =>
+    __pd.sel === 8 && !document.querySelector('#pd .pd-initial') && document.querySelector('#pdName').hidden &&
+    document.querySelector('#pdList').scrollTop === 0 && !document.querySelector('#pdSub').textContent.includes('geselecteerd')));
+  await p.context().close();
+}
 async function maten() {                                            // elke maat: niets buiten beeld, vakjes groot genoeg
   for (const [w, h, big] of [[360, 640], [412, 915], [915, 412], [740, 360], [412, 915, 1], [820, 1180]]) {
     const p = await page(w, h, big ? '{"seen":"9.99","mute":true,"big":true,"bigText":true}' : undefined); if (big) await ev(p, () => document.documentElement.classList.add('big-text'));
@@ -61,5 +105,5 @@ async function fuzz() {                                             // willekeur
     } return bad; });
   ok('fuzz: beeld en stand blijven gelijk, elk spel is af te maken', !r.length, r.slice(0, 5).join(' | ')); await p.context().close();
 }
-await Promise.all([spelen(), maten(), fuzz()]); await b.close();
+await Promise.all([spelen(), herkenning(), maten(), fuzz()]); await b.close();
 if (errs.length) console.log('fouten: ' + errs.join(' | ')); console.log(`${res.filter(Boolean).length} geslaagd, ${res.filter(x => !x).length} mislukt`); process.exit(res.every(Boolean) && !errs.length ? 0 : 1);

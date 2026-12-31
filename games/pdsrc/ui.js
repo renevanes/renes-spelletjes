@@ -1,6 +1,6 @@
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   /* ================= instellingen en voortgang ================= */
-  const opt = Object.assign({ sound: true, dim: true, sc: 0 }, store.get('pd.settings', {})); if (!SCENES[opt.sc]) opt.sc = 0;
+  const opt = Object.assign({ sound: true, dim: true, initials: true, names: true, follow: true, sc: 0 }, store.get('pd.settings', {})); if (!SCENES[opt.sc]) opt.sc = 0;
   const saveOpt = () => store.set('pd.settings', opt);
   if (opt.music === undefined) opt.music = opt.sound !== false; Sfx.gate('pd', () => opt.music !== false);
   const sfx = n => { if (opt.sound) Sfx.play('pd' + n); };
@@ -15,12 +15,26 @@
   /* ================= stand =================
      P: de puzzel, G: dit spel. Het scherm wordt altijd helemaal uit P en G opgebouwd. */
   let P = null, G = null, X = null, sel = -1, mode = 'put', hint = null, bad = [], fresh = -1, FACE = [];
-  const scr = $('#pd'), main = $('#pdMain'), box = $('#pdBox'), grid = $('#pdGrid');
+  const scr = $('#pd'), main = $('#pdMain'), box = $('#pdBox'), grid = $('#pdGrid'), tag = $('#pdName');
   const newG = daily => ({ at: new Array(P.n).fill(-1), notes: {}, x: {}, undo: [], hints: 0, miss: 0, time: 0, phase: 'play', daily: daily || null });
   const live = () => !!(P && G && G.phase !== 'done');
   const started = () => live() && (G.undo.length > 0 || G.phase === 'ask');
   const colOf = p => p === P.n - 1 ? RING[8] : RING[p], who = c => G.at.indexOf(c), row = c => Math.floor(c / P.n), col = c => c % P.n;
   const titleOf = () => P.no >= 0 ? SCENES[P.sc].cases[P.no] : SCENES[P.sc].cases[P.seed % 10];
+  const portrait = p => FACE[p] + (opt.initials ? `<span class="pd-initial" aria-hidden="true" style="background:${shade(colOf(p), -.4)}">${letterOf(P, p)}</span>` : '');
+
+  let nameTimer;
+  function showName(p) {
+    clearTimeout(nameTimer); tag.hidden = true;
+    if (!opt.names || p < 0 || G.at[p] < 0 || G.phase !== 'play') return;
+    const c = G.at[p];
+    tag.textContent = nameOf(P, p);
+    tag.style.setProperty('--center', col(c) + .5);
+    tag.style.setProperty('--row', row(c));
+    tag.classList.toggle('below', row(c) === 0);
+    tag.hidden = false;
+    nameTimer = setTimeout(() => { tag.hidden = true; }, 2200);
+  }
 
   function fit() {
     if (current !== 'pd' || !P) return;
@@ -33,28 +47,32 @@
     X = ctx(P); FACE = P.who.map((_, p) => face(castOf(P, p), p, { v: p === P.n - 1 }));
     const b = boardSvg(P); $('#pdBase').innerHTML = b.base; $('#pdLabels').innerHTML = b.labels;
     grid.style.gridTemplate = `repeat(${P.n},1fr)/repeat(${P.n},1fr)`;
-    grid.innerHTML = Array.from({ length: P.n * P.n }, (_, c) => `<button data-c="${c}"></button>`).join('');
+    box.style.setProperty('--n', P.n);
+    grid.innerHTML = Array.from({ length: P.n * P.n }, (_, c) => `<button data-c="${c}"${b.aboveLabel.has(c) ? ' data-above-label' : ''}></button>`).join('');
   }
-  function render() {
+  function render(selected = false) {
     if (!P || !G) return;
     const n = P.n, rows = new Set(), cols = new Set(); G.at.forEach(c => { if (c >= 0) { rows.add(row(c)); cols.add(col(c)); } });
     [...grid.children].forEach((b, c) => {
       const p = who(c), dim = p < 0 && opt.dim && (rows.has(row(c)) || cols.has(col(c))), notes = p < 0 && !dim ? (G.notes[c] || []).filter(q => G.at[q] < 0) : [], ob = P.objs.find(o => o.c.includes(c));
       b.className = [dim ? 'dim' : '', p >= 0 && p === sel ? 'sel' : '', p >= 0 && bad.includes(p) ? 'bad' : '', hint && hint.start && hint.start.includes(c) && p < 0 ? 'can' : ''].join(' ').trim();
-      b.innerHTML = p >= 0 ? `<span class="pd-piece${fresh === p ? ' new' : ''}">${FACE[p]}</span>` : (G.x[c] ? '<span class="pd-x"></span>' : '') + (notes.length ? `<span class="pd-notes">${notes.map(q => `<i style="--c:${shade(colOf(q), -.22)}">${letterOf(P, q)}</i>`).join('')}</span>` : '');
+      b.innerHTML = p >= 0 ? `<span class="pd-piece${fresh === p ? ' new' : ''}">${portrait(p)}</span>` : (G.x[c] ? '<span class="pd-x"></span>' : '') + (notes.length ? `<span class="pd-notes">${notes.map(q => `<i style="--c:${shade(colOf(q), -.22)}">${letterOf(P, q)}</i>`).join('')}</span>` : '');
       b.setAttribute('aria-label', `Rij ${row(c) + 1}, kolom ${col(c) + 1}, ${roomOf(P, P.rooms[c]).n}${ob ? ', ' + OBJ[ob.t].a.replace(/^een /, '') : ''}${p >= 0 ? ', ' + nameOf(P, p) : ''}${G.x[c] ? ', kruisje' : ''}`);
-    }); fresh = -1;
+    });
+    showName(selected ? sel : fresh); fresh = -1;
     $('#pdTitle').textContent = titleOf()[0];
     $('#pdSub').textContent = G.daily ? `Zaak van de dag · ${SCENES[P.sc].name}` : P.no >= 0 ? `${SCENES[P.sc].name} · zaak ${P.no + 1}` : `${SCENES[P.sc].name} · ${LEVELS[P.lv].name.toLowerCase()}`;
+    if (opt.names && sel >= 0 && G.phase === 'play') $('#pdSub').textContent = `${nameOf(P, sel)} geselecteerd`;
     const ask = G.phase !== 'play'; $('#pdList').hidden = $('#pdTools').hidden = ask; $('#pdAsk').hidden = !ask;
     document.querySelectorAll('#pdTools [data-m]').forEach(b => { b.classList.toggle('on', b.dataset.m === mode); b.setAttribute('aria-pressed', b.dataset.m === mode); }); $('#pdUndo').disabled = !G.undo.length;
     if (!ask) {
       const el = $('#pdList'), top = el.scrollTop;
-      el.innerHTML = [...Array(n).keys()].map(p => `<button class="pd-row${p === sel ? ' on' : ''}${G.at[p] >= 0 ? ' done' : ''}${bad.includes(p) ? ' bad' : ''}${p === n - 1 ? ' vic' : ''}" data-p="${p}" aria-pressed="${p === sel}"><span class="fc">${FACE[p]}</span><span class="tx"><b>${nameOf(P, p)}</b> ${esc(clueText(P, p))}.</span>${G.at[p] >= 0 ? '<span class="ok">✓</span>' : ''}</button>`).join('');
+      el.innerHTML = [...Array(n).keys()].map(p => `<button class="pd-row${p === sel ? ' on' : ''}${G.at[p] >= 0 ? ' done' : ''}${bad.includes(p) ? ' bad' : ''}${p === n - 1 ? ' vic' : ''}" data-p="${p}" aria-pressed="${p === sel}"><span class="fc">${portrait(p)}</span><span class="tx"><b>${nameOf(P, p)}</b> ${esc(clueText(P, p))}.</span>${G.at[p] >= 0 ? '<span class="ok">✓</span>' : ''}</button>`).join('');
       el.scrollTop = top;
+      if (selected && sel >= 0 && opt.follow) el.children[sel].scrollIntoView({ block: 'nearest', inline: 'nearest' });
     } else {
       const v = nameOf(P, n - 1);
-      $('#pdAsk').innerHTML = `<h4>Wie is de dader?</h4><p>Iedereen staat op de juiste plek. Wie was er alleen met ${v}?</p><div class="pd-sus">${[...Array(n - 1).keys()].map(p => `<button data-p="${p}" class="${(G.no || []).includes(p) ? 'no' : ''}">${FACE[p]}${nameOf(P, p)}</button>`).join('')}</div>`;
+      $('#pdAsk').innerHTML = `<h4>Wie is de dader?</h4><p>Iedereen staat op de juiste plek. Wie was er alleen met ${v}?</p><div class="pd-sus">${[...Array(n - 1).keys()].map(p => `<button data-p="${p}" class="${(G.no || []).includes(p) ? 'no' : ''}"><span class="fc">${portrait(p)}</span>${nameOf(P, p)}</button>`).join('')}</div>`;
     }
     clockText();
   }
@@ -88,12 +106,12 @@
   const snap = () => { G.undo.push(JSON.stringify([G.at, G.notes, G.x])); if (G.undo.length > 60) G.undo.shift(); };
   function change(fn) { snap(); fn(); bad = []; hideHint(); render(); save(); }
   function undo() { if (!G || G.phase !== 'play' || !G.undo.length) return; [G.at, G.notes, G.x] = JSON.parse(G.undo.pop()); bad = []; hideHint(); sfx('Note'); render(); save(); }
-  function pick(p) { if (!G || G.phase !== 'play') return; sel = sel === p ? -1 : p; sfx('Pick'); render(); }
+  function pick(p) { if (!G || G.phase !== 'play') return; sel = sel === p ? -1 : p; sfx('Pick'); render(true); }
   function put(p, c) {
     if (X.block[c]) { const o = P.objs.find(o => o.c.includes(c)); refuse(c, `Hier staat ${OBJ[o.t].a}. Daar kan niemand staan.`); return false; }
     const q = G.at.findIndex((d, i) => d >= 0 && i !== p && (row(d) === row(c) || col(d) === col(c)));
     if (q >= 0) { refuse(c, `${nameOf(P, q)} staat al in deze ${row(G.at[q]) === row(c) ? 'rij' : 'kolom'}.`); shake(grid.children[G.at[q]].firstChild); return false; }
-    change(() => { G.at[p] = c; delete G.x[c]; }); fresh = p; sel = -1; render(); sfx('Put'); vibrate(10); full(); return true;
+    change(() => { G.at[p] = c; delete G.x[c]; fresh = p; sel = -1; }); sfx('Put'); vibrate(10); full(); return true;
   }
   function refuse(c, t) { sfx('No'); toast(t); shake(grid.children[c]); }
   function note(p, c) { if (X.block[c] || who(c) >= 0) return; change(() => { const l = G.notes[c] || []; G.notes[c] = l.includes(p) ? l.filter(q => q !== p) : [...l, p].sort((a, b) => a - b); if (!G.notes[c].length) delete G.notes[c]; }); sfx('Note'); }
@@ -142,7 +160,7 @@
   function useHint() {
     if (!live() || anyModal() || hint) return; clearTimeout(toastT); $('#pdToast').classList.remove('show');
     if (G.phase === 'ask') { G.hints++; toast(`Zoek ${nameOf(P, P.n - 1)} op de plattegrond. Wie staat er in dezelfde ruimte?`, 4000); save(); return; }
-    const h = nextHint(P, G.at); if (!h) return; G.hints++; hint = h; sel = h.wrong ?? h.p; sfx('Hint'); render();
+    const h = nextHint(P, G.at); if (!h) return; G.hints++; hint = h; sel = h.wrong ?? h.p; sfx('Hint'); render(true);
     const fc = p => FACE[p]; $('#pdHintBox').innerHTML = h.wrong !== undefined
       ? `<div class="pd-hh">${fc(h.wrong)}<span>${nameOf(P, h.wrong)} staat niet goed</span></div><ul><li>Hier loopt het spoor dood. Haal ${nameOf(P, h.wrong)} weg en kijk opnieuw.</li></ul><div class="pd-hb"><button data-h="no">Laat staan</button><button data-h="go" class="primary">Haal weg</button></div>`
       : `<div class="pd-hh">${fc(h.p)}<span>${nameOf(P, h.p)} kun je nu plaatsen</span></div><ul>${h.why.map(w => `<li>${esc(w)}</li>`).join('')}<li>Er blijft één vakje over.</li></ul><div class="pd-hb"><button data-h="no">Zelf zoeken</button><button data-h="go" class="primary">Zet neer</button></div>`;
@@ -181,7 +199,10 @@
 
   /* ================= startvenster ================= */
   const ICON = ['piano', 'tent', 'dino', 'stuurwiel', 'tractor', 'sneeuwpop', 'camera', 'harnas'];
-  const optHtml = () => [['sound', 'Geluidseffecten'], ['music', 'Achtergrondmuziek'], ['dim', 'Bezette rijen en kolommen verdonkeren']].map(([k, l]) => `<div class="opt"><div class="opt-label">${l}</div><div class="seg">${[[true, 'Aan'], [false, 'Uit']].map(([v, t]) => `<button data-k="${k}" data-v="${v}" class="${(opt[k] !== false) === v ? 'on' : ''}">${t}</button>`).join('')}</div></div>`).join('');
+  const optHtml = () => [
+    ['sound', 'Geluidseffecten'], ['music', 'Achtergrondmuziek'], ['dim', 'Bezette rijen en kolommen verdonkeren'],
+    ['initials', 'Beginletters op portretten'], ['names', 'Naam bij kiezen en plaatsen'], ['follow', 'Naar de aanwijzing scrollen']
+  ].map(([k, l]) => `<div class="opt"><div class="opt-label">${l}</div><div class="seg">${[[true, 'Aan'], [false, 'Uit']].map(([v, t]) => `<button data-k="${k}" data-v="${v}" class="${(opt[k] !== false) === v ? 'on' : ''}">${t}</button>`).join('')}</div></div>`).join('');
   const renderOpts = () => { $('#pdOpts').innerHTML = $('#pdPOpts').innerHTML = optHtml(); };
   function renderStart() {
     const img = $('#pdHeroImg'); if (!img.src && typeof GameIcons !== 'undefined') img.src = GameIcons.url('pd');
