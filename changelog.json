@@ -683,5 +683,10 @@
   "v": "1.136",
   "date": "2026-12-31",
   "notes": "Met Controleer in Plaats Delict zie je meteen welke poppetjes en kruisjes goed of fout staan. Je zichtbare potloodletters worden apart nagekeken. Controleren kost geen hint of ster."
+ },
+ {
+  "v": "1.137",
+  "date": "2026-12-31",
+  "notes": "Meld een bug, stel een vraag of geef een idee via Feedback op Start of in Instellingen. Houd een speltegel ingedrukt om de spelnaam alvast in te vullen. Bekijk je bericht en plaats het zelf op GitHub, deel het via een andere app of kopieer het."
  }
 ]

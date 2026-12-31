@@ -1,13 +1,18 @@
 {
   "app": "Spelletjes",
-  "versionName": "1.136",
-  "versionCode": 137,
+  "versionName": "1.137",
+  "versionCode": 138,
   "nativeLevel": 20,
   "web": "index.html",
-  "webSha256": "921e654888e891370cb9247a42dc255767058383a30751fb1b1fcceb3a228243",
-  "apkSha256": "3e714127af73d8bf8dd003999d05cd694a8b9249160f35584fcc741268a5bf1f",
-  "apkBytes": 2516763,
+  "webSha256": "571b62a4223446120390952bca46b1379a4270db0738be4de0ccff7e8107a414",
+  "apkSha256": "80d2af34f036e795cbec0fb2cc7651b749776c906f88e68f08a4a5484fb41ac4",
+  "apkBytes": 2520859,
   "changelog": [
+    {
+      "v": "1.137",
+      "date": "2026-12-31",
+      "notes": "Meld een bug, stel een vraag of geef een idee via Feedback op Start of in Instellingen. Houd een speltegel ingedrukt om de spelnaam alvast in te vullen. Bekijk je bericht en plaats het zelf op GitHub, deel het via een andere app of kopieer het."
+    },
     {
       "v": "1.136",
       "date": "2026-12-31",
@@ -102,13 +107,8 @@
       "v": "1.118",
       "date": "2026-12-23",
       "notes": "Updates: wordt het downloaden van een nieuwe versie onderbroken, dan gaat het de volgende keer verder waar het gebleven was. Valt de verbinding even weg, dan zie je dat in de updatebalk en gaat het downloaden vanzelf verder."
-    },
-    {
-      "v": "1.117",
-      "date": "2026-12-23",
-      "notes": "Drie nieuwe spellen! Planetensmelt: schiet gelijke planeten tegen elkaar tot er een zon ontstaat. Bergkoerier: breng de pakjes heel over de heuvels. Spinnezwaai: slinger als spin van lantaarn naar lantaarn. Elk spel heeft 24 levels en een eindeloze stand."
     }
   ],
-  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-137-3e714127af73.apk",
-  "webSig2": "I85cNqMLST3gWoAQ4rqY6tkRexBQ+FTq/jnIeXEk1ry+IrkBmI2mYGHZ2Prs/xIf6QtdF5vlnDPymBrYa8rRDTUDNq8SadE8UqeT9szpASsuMOSCUzH2e1qS9L/RZISSt2uknyoD4VrgDmdDZQEIH1GyW2ZMtUSKS/qIauXDf/fxPe+VnNXAn4I8Ka0EZtuXYKYETd3ndd/2s3RX1lKGWLPMcv/xvvGGVaX/JfkzPCghHHVxI81pjp+4Ht+uXvuSwayDiUKLAPom+nXhCkpHHnNdq7BqgiXq44GfmDKsg9z6QVOYyI5Z8LMgfeWM3IXCzhVrOIL0Zxwvmn1auJcp7g=="
+  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-138-80d2af34f036.apk",
+  "webSig2": "PfSfxlkRy3qAcluqGxf/aPnQHL2Y35nGiRM7IBMqs2b3B0B6a/r2Lf5p2gzxbna1nuA2023CiLyMQ/xg1+Qx5tumkwACNjBfO24lZnCXEHPmvqmUjh5ezkOZQHawSMShdWGlUI5yVodv6JptNqyfM6Sz8SDOnr9PcVcbihqTxgvk/8j7NHttF7XKCZR2EJwXCFCs2IoqPrZMRwtux5z5z5iKy7LuRF3WR4TM7zIUePnPdgKMBLKk96ay7HLBGVKzV41KiTqH6HCLEiy0lmUaOXqeeGj8a8tPHxW8k4Prv/vwbjKc7COeQNx9arxweDPXz8dHXCbNSVE+FNQ6EWuK1Q=="
 }
