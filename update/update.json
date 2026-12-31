@@ -1,13 +1,18 @@
 {
   "app": "Spelletjes",
-  "versionName": "1.135",
-  "versionCode": 136,
+  "versionName": "1.136",
+  "versionCode": 137,
   "nativeLevel": 20,
   "web": "index.html",
-  "webSha256": "348d1e1f9d55f8bcd48e52d3a286318adf17a80471dce2f94fb37b4f8745a62d",
-  "apkSha256": "d3a238c7c9d5a13067b096985057fd83ab4438d7c532d4da83649391dc81f519",
+  "webSha256": "921e654888e891370cb9247a42dc255767058383a30751fb1b1fcceb3a228243",
+  "apkSha256": "3e714127af73d8bf8dd003999d05cd694a8b9249160f35584fcc741268a5bf1f",
   "apkBytes": 2516763,
   "changelog": [
+    {
+      "v": "1.136",
+      "date": "2026-12-31",
+      "notes": "Met Controleer in Plaats Delict zie je meteen welke poppetjes en kruisjes goed of fout staan. Je zichtbare potloodletters worden apart nagekeken. Controleren kost geen hint of ster."
+    },
     {
       "v": "1.135",
       "date": "2026-12-31",
@@ -102,13 +107,8 @@
       "v": "1.117",
       "date": "2026-12-23",
       "notes": "Drie nieuwe spellen! Planetensmelt: schiet gelijke planeten tegen elkaar tot er een zon ontstaat. Bergkoerier: breng de pakjes heel over de heuvels. Spinnezwaai: slinger als spin van lantaarn naar lantaarn. Elk spel heeft 24 levels en een eindeloze stand."
-    },
-    {
-      "v": "1.116",
-      "date": "2026-12-23",
-      "notes": "Kleine verbeteringen en reparaties."
     }
   ],
-  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-136-d3a238c7c9d5.apk",
-  "webSig2": "qwOTRw5Q5I8lKwKzqYXfZysF5TcCG1FVyuNT4LzHu55aVCIMnyLhbKY3vURNLN6cyv8dehjiR59OwkzzmEsS+pda9+UGSjxE33l101xcaklyYNl+/QdaXNm9pqsJXtun86C7KaUiYPjJD7Je9WHWxVSWbb2oQDNXFwDLA2fxsQgCLckP8qMJlXFFsolqqKDw190xTBjkfLke8JFHye4RIskHKEs32o5QCm+QVGvtmKUqEryKwJ4EQtSAJ0LAUBs6QLZbrcIBzZ5x1ZqkJ1pvdzWHkurhbbhdOLtlUOrjInfyVfo/M290bzt0/1l2RF63QBAOMUlU3NHYvNjSuyApfw=="
+  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-137-3e714127af73.apk",
+  "webSig2": "I85cNqMLST3gWoAQ4rqY6tkRexBQ+FTq/jnIeXEk1ry+IrkBmI2mYGHZ2Prs/xIf6QtdF5vlnDPymBrYa8rRDTUDNq8SadE8UqeT9szpASsuMOSCUzH2e1qS9L/RZISSt2uknyoD4VrgDmdDZQEIH1GyW2ZMtUSKS/qIauXDf/fxPe+VnNXAn4I8Ka0EZtuXYKYETd3ndd/2s3RX1lKGWLPMcv/xvvGGVaX/JfkzPCghHHVxI81pjp+4Ht+uXvuSwayDiUKLAPom+nXhCkpHHnNdq7BqgiXq44GfmDKsg9z6QVOYyI5Z8LMgfeWM3IXCzhVrOIL0Zxwvmn1auJcp7g=="
 }
