@@ -1,1 +1,0 @@
-In Plaats Delict herken je iedereen aan dezelfde beginletter op de plattegrond en in de lijst. Bij het kiezen en plaatsen zie je de naam en de lijst scrolt naar de gekozen aanwijzing. Je kunt de letters, namen en het automatisch scrollen apart aan- en uitzetten.

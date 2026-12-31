@@ -1,13 +1,18 @@
 {
   "app": "Spelletjes",
-  "versionName": "1.134",
-  "versionCode": 135,
+  "versionName": "1.135",
+  "versionCode": 136,
   "nativeLevel": 20,
   "web": "index.html",
-  "webSha256": "f68e6f8ec9f8ca80efb3f4d142f231d3d3db77dd9fe9c789b15dcef14044c7b4",
-  "apkSha256": "f63bfd500c646e9083a1842f28f9fcecd2c67fb0eb36343c871770a183afda42",
+  "webSha256": "348d1e1f9d55f8bcd48e52d3a286318adf17a80471dce2f94fb37b4f8745a62d",
+  "apkSha256": "d3a238c7c9d5a13067b096985057fd83ab4438d7c532d4da83649391dc81f519",
   "apkBytes": 2516763,
   "changelog": [
+    {
+      "v": "1.135",
+      "date": "2026-12-31",
+      "notes": "In Plaats Delict herken je iedereen aan dezelfde beginletter op de plattegrond en in de lijst. Bij het kiezen en plaatsen zie je de naam en de lijst scrolt naar de gekozen aanwijzing. Je kunt de letters, namen en het automatisch scrollen apart aan- en uitzetten."
+    },
     {
       "v": "1.134",
       "date": "2026-12-30",
@@ -102,13 +107,8 @@
       "v": "1.116",
       "date": "2026-12-23",
       "notes": "Kleine verbeteringen en reparaties."
-    },
-    {
-      "v": "1.115",
-      "date": "2026-12-22",
-      "notes": "Favorieten toevoegen gaat nu makkelijker: houd in het menu een spel ingedrukt en tik op “Bij favorieten zetten”. Of tik bij Favorieten op Kiezen en tik de spellen aan. Je favorieten krijgen een sterretje."
     }
   ],
-  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-135-f63bfd500c64.apk",
-  "webSig2": "KFD7J5Bo22dF2qlijWItvGp/cX0tPW3wg8AuN68QylDPtiJySmX1d7G9MFUcEgKi1txqK99V+0R/T89B/tqwrsiKVJYEJ/BmRjocGFG2FZhHvtoivlMFdRLUtRHZbCSOd4oZH+hrXhRIegmdJ1XZpQ7QcPhZOeqnaJl5rb14UyjvwsR5YSqNG36VHhkRz7doO4FlUNFfkC6sWVvcwhh4VxpRCFvnfa9hsfGrMQqLI3/7LzZEomOupjImiuELAGwphmCvLEhS6tkPt4JjZwZ3jC8/8/33ID+Rvvq95YtNq5j8R2L1Xm8zjKmaF0lr+CbKBxsJvRvf80AzT9r6o41Prw=="
+  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-136-d3a238c7c9d5.apk",
+  "webSig2": "qwOTRw5Q5I8lKwKzqYXfZysF5TcCG1FVyuNT4LzHu55aVCIMnyLhbKY3vURNLN6cyv8dehjiR59OwkzzmEsS+pda9+UGSjxE33l101xcaklyYNl+/QdaXNm9pqsJXtun86C7KaUiYPjJD7Je9WHWxVSWbb2oQDNXFwDLA2fxsQgCLckP8qMJlXFFsolqqKDw190xTBjkfLke8JFHye4RIskHKEs32o5QCm+QVGvtmKUqEryKwJ4EQtSAJ0LAUBs6QLZbrcIBzZ5x1ZqkJ1pvdzWHkurhbbhdOLtlUOrjInfyVfo/M290bzt0/1l2RF63QBAOMUlU3NHYvNjSuyApfw=="
 }
