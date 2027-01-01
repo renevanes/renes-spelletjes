@@ -3745,11 +3745,9 @@ html.big-text #pnTools small{font-size:14px}html.big-text #pnTools button{width:
 #pdGrid button.can{box-shadow:inset 0 0 0 3px #7a2f63;background:rgba(230,184,216,.5)}
 #pdGrid button:focus-visible{outline:3px solid #fff;outline-offset:-3px}
 .pd-x::before,.pd-x::after{content:'';position:absolute;left:50%;top:50%;width:44%;height:3.5px;margin:-1.75px 0 0 -22%;border-radius:3px;background:#a02c48;box-shadow:0 0 0 1.5px rgba(255,255,255,.75);transform:rotate(45deg)}.pd-x::after{transform:rotate(-45deg);box-shadow:none}
-.pd-notes{position:absolute;inset:4%;display:flex;flex-wrap:wrap;align-content:flex-end;justify-content:center;gap:1px;pointer-events:none}
-/* Een naambordje steekt met rand tot 19% het vakje in. Verdeel de resterende hoogte over 1–3 regels. */
-[data-above-label] .pd-notes{bottom:23%}
-[data-below-label] .pd-notes{top:23%}
-.pd-notes i{width:30%;height:min(calc(var(--cs)*.28),calc((100% + 1px)/var(--lines) - 1px));display:flex;align-items:center;justify-content:center;border-radius:30%;background:var(--c);color:#fff;font:800 calc(var(--cs)*.21)/1 system-ui,sans-serif;text-shadow:0 1px 1px rgba(0,0,0,.45);box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+/* Overal dezelfde onderlijn. Houd boven en onder ruimte voor naambordjes die tot 19% het vakje in steken. */
+.pd-notes{position:absolute;inset:23% 4%;display:flex;flex-wrap:wrap;align-content:flex-end;justify-content:center;gap:1px;pointer-events:none}
+.pd-notes i{width:30%;height:calc((100% + 1px)/var(--note-lines) - 1px);display:flex;align-items:center;justify-content:center;border-radius:30%;background:var(--c);color:#fff;font:800 calc(var(--cs)*.21)/1 system-ui,sans-serif;text-shadow:0 1px 1px rgba(0,0,0,.45);box-shadow:0 0 0 1px rgba(0,0,0,.25)}
 .pd-piece{position:absolute;inset:5%;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
 .pd-initial{position:absolute;right:-3%;bottom:-2%;display:grid;place-items:center;box-sizing:border-box;width:1.55em;height:1.55em;border-radius:50%;border:1.5px solid white;color:white;font:850 12px/1 system-ui,sans-serif;box-shadow:0 1px 3px #20173280;pointer-events:none}
 .pd-piece .pd-initial{font-size:clamp(10px,calc(var(--cs)*.27),20px)}
@@ -16489,19 +16487,18 @@ const PlaatsDelict = (() => {
     }
     for (const o of P.objs) { const c = o.c[0]; ob += `<g transform="translate(${c % n * 100 + 6 * o.c.length} ${Math.floor(c / n) * 100 + 8}) scale(.88)">${ART[o.t]}</g>`; }
     // naam op de langste bovenmuur van de ruimte
-    const fs = n > 7 ? 25 : 23, aboveLabel = new Set(), belowLabel = new Set();
+    const fs = n > 7 ? 25 : 23, aboveLabel = new Set();
     P.rn.forEach((_, i) => {
       let best = null; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (at(y, x) === i && at(y - 1, x) !== i && !(at(y, x - 1) === i && at(y - 1, x - 1) !== i)) { let w = 1; while (at(y, x + w) === i && at(y - 1, x + w) !== i) w++; if (!best || w > best.w) best = { x, y, w }; }
       const t = roomOf(P, i).n, w = t.length * fs * .6 + 24, cx = Math.max(w / 2 + 6, Math.min(W - w / 2 - 6, best.x * 100 + best.w * 50)), y = best.y * 100;
-      // Het bordje ligt óp de muur. Houd in beide rijen de hele breedte vrij, ook bij een gedeeltelijke overlap.
-      for (let x = 0; x < n; x++) {
+      // Houd de beginletters van geplaatste poppetjes vrij van het naambordje eronder.
+      if (best.y) for (let x = 0; x < n; x++) {
         if (x * 100 + 100 < cx - w / 2 - 2 || x * 100 > cx + w / 2 + 2) continue;
-        if (best.y) aboveLabel.add((best.y - 1) * n + x);
-        belowLabel.add(best.y * n + x);
+        aboveLabel.add((best.y - 1) * n + x);
       }
       lab += `<g><rect x="${(cx - w / 2).toFixed(1)}" y="${y - fs / 2 - 5}" width="${w.toFixed(1)}" height="${fs + 10}" rx="${fs / 2 + 5}" fill="#fffdf7" stroke="${INK}" stroke-width="3"/><text x="${cx.toFixed(1)}" y="${y + fs * .35}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${INK}">${t}</text></g>`;
     });
-    return { aboveLabel, belowLabel, base: `<svg viewBox="0 0 ${W} ${W}" aria-hidden="true"><defs>${defs}</defs>${fl}<path d="${thin}" stroke="${INK}" stroke-opacity=".3" stroke-width="2.5" fill="none"/><g ${STR}>${ob}</g><path d="${wall}" stroke="${INK}" stroke-width="9" stroke-linecap="square" fill="none"/></svg>`,
+    return { aboveLabel, base: `<svg viewBox="0 0 ${W} ${W}" aria-hidden="true"><defs>${defs}</defs>${fl}<path d="${thin}" stroke="${INK}" stroke-opacity=".3" stroke-width="2.5" fill="none"/><g ${STR}>${ob}</g><path d="${wall}" stroke="${INK}" stroke-width="9" stroke-linecap="square" fill="none"/></svg>`,
       labels: `<svg viewBox="0 0 ${W} ${W}" aria-hidden="true">${lab}</svg>` };
   }
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -16572,7 +16569,7 @@ const PlaatsDelict = (() => {
     const b = boardSvg(P); $('#pdBase').innerHTML = b.base; $('#pdLabels').innerHTML = b.labels;
     grid.style.gridTemplate = `repeat(${P.n},1fr)/repeat(${P.n},1fr)`;
     box.style.setProperty('--n', P.n);
-    grid.innerHTML = Array.from({ length: P.n * P.n }, (_, c) => `<button data-c="${c}"${b.aboveLabel.has(c) ? ' data-above-label' : ''}${b.belowLabel.has(c) ? ' data-below-label' : ''}></button>`).join('');
+    grid.innerHTML = Array.from({ length: P.n * P.n }, (_, c) => `<button data-c="${c}"${b.aboveLabel.has(c) ? ' data-above-label' : ''}></button>`).join('');
   }
   // Beoordeel alleen geplaatste personen. Notities op alle vakjes zouden de oplossing verraden.
   let reviewing = false;
@@ -16596,16 +16593,19 @@ const PlaatsDelict = (() => {
   function render(selected = false) {
     if (!P || !G) return;
     const n = P.n, rows = new Set(), cols = new Set(); G.at.forEach(c => { if (c >= 0) { rows.add(row(c)); cols.add(col(c)); } });
+    let noteLines = 2;  // Eén regelhoogte voor het hele bord, ook als een vakje een derde regel nodig heeft.
     [...grid.children].forEach((b, c) => {
       const p = who(c), dim = !looking && p < 0 && opt.dim && (rows.has(row(c)) || cols.has(col(c))), notes = p < 0 && !dim ? (G.notes[c] || []).filter(q => G.at[q] < 0) : [], ob = P.objs.find(o => o.c.includes(c));
       const v = verdict(p);
       b.className = [dim ? 'dim' : '', p >= 0 && p === sel ? 'sel' : '', p >= 0 && (reviewing ? v === 'wrong' : bad.includes(p)) ? 'bad' : '', hint && hint.start && hint.start.includes(c) && p < 0 ? 'can' : ''].join(' ').trim();
       const piece = p >= 0 ? `<span class="pd-piece${fresh === p ? ' new' : ''}">${portrait(p)}</span>` : G.x[c] ? '<span class="pd-x"></span>' : '';
       const pencil = notes.map(q => `<i style="--c:${shade(colOf(q), -.22)}">${letterOf(P, q)}</i>`).join('');
-      b.innerHTML = piece + (pencil ? `<span class="pd-notes" style="--lines:${Math.ceil(notes.length / 3)}">${pencil}</span>` : '') + resultIcon(v);
+      noteLines = Math.max(noteLines, Math.ceil(notes.length / 3));
+      b.innerHTML = piece + (pencil ? `<span class="pd-notes">${pencil}</span>` : '') + resultIcon(v);
       const noteText = notes.map(q => `, potlood ${nameOf(P, q)}`).join('');
       b.setAttribute('aria-label', `Rij ${row(c) + 1}, kolom ${col(c) + 1}, ${roomOf(P, P.rooms[c]).n}${ob ? ', ' + OBJ[ob.t].a.replace(/^een /, '') : ''}${p >= 0 ? ', ' + nameOf(P, p) : ''}${G.x[c] ? ', kruisje' : ''}${verdictText(v)}${noteText}`);
     });
+    grid.style.setProperty('--note-lines', noteLines);
     showName(selected ? sel : fresh); fresh = -1;
     $('#pdTitle').textContent = titleOf()[0];
     $('#pdSub').textContent = G.daily ? `Zaak van de dag · ${SCENES[P.sc].name}` : P.no >= 0 ? `${SCENES[P.sc].name} · zaak ${P.no + 1}` : `${SCENES[P.sc].name} · ${LEVELS[P.lv].name.toLowerCase()}`;

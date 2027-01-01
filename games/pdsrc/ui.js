@@ -66,7 +66,7 @@
     const b = boardSvg(P); $('#pdBase').innerHTML = b.base; $('#pdLabels').innerHTML = b.labels;
     grid.style.gridTemplate = `repeat(${P.n},1fr)/repeat(${P.n},1fr)`;
     box.style.setProperty('--n', P.n);
-    grid.innerHTML = Array.from({ length: P.n * P.n }, (_, c) => `<button data-c="${c}"${b.aboveLabel.has(c) ? ' data-above-label' : ''}${b.belowLabel.has(c) ? ' data-below-label' : ''}></button>`).join('');
+    grid.innerHTML = Array.from({ length: P.n * P.n }, (_, c) => `<button data-c="${c}"${b.aboveLabel.has(c) ? ' data-above-label' : ''}></button>`).join('');
   }
   // Beoordeel alleen geplaatste personen. Notities op alle vakjes zouden de oplossing verraden.
   let reviewing = false;
@@ -90,16 +90,19 @@
   function render(selected = false) {
     if (!P || !G) return;
     const n = P.n, rows = new Set(), cols = new Set(); G.at.forEach(c => { if (c >= 0) { rows.add(row(c)); cols.add(col(c)); } });
+    let noteLines = 2;  // Eén regelhoogte voor het hele bord, ook als een vakje een derde regel nodig heeft.
     [...grid.children].forEach((b, c) => {
       const p = who(c), dim = !looking && p < 0 && opt.dim && (rows.has(row(c)) || cols.has(col(c))), notes = p < 0 && !dim ? (G.notes[c] || []).filter(q => G.at[q] < 0) : [], ob = P.objs.find(o => o.c.includes(c));
       const v = verdict(p);
       b.className = [dim ? 'dim' : '', p >= 0 && p === sel ? 'sel' : '', p >= 0 && (reviewing ? v === 'wrong' : bad.includes(p)) ? 'bad' : '', hint && hint.start && hint.start.includes(c) && p < 0 ? 'can' : ''].join(' ').trim();
       const piece = p >= 0 ? `<span class="pd-piece${fresh === p ? ' new' : ''}">${portrait(p)}</span>` : G.x[c] ? '<span class="pd-x"></span>' : '';
       const pencil = notes.map(q => `<i style="--c:${shade(colOf(q), -.22)}">${letterOf(P, q)}</i>`).join('');
-      b.innerHTML = piece + (pencil ? `<span class="pd-notes" style="--lines:${Math.ceil(notes.length / 3)}">${pencil}</span>` : '') + resultIcon(v);
+      noteLines = Math.max(noteLines, Math.ceil(notes.length / 3));
+      b.innerHTML = piece + (pencil ? `<span class="pd-notes">${pencil}</span>` : '') + resultIcon(v);
       const noteText = notes.map(q => `, potlood ${nameOf(P, q)}`).join('');
       b.setAttribute('aria-label', `Rij ${row(c) + 1}, kolom ${col(c) + 1}, ${roomOf(P, P.rooms[c]).n}${ob ? ', ' + OBJ[ob.t].a.replace(/^een /, '') : ''}${p >= 0 ? ', ' + nameOf(P, p) : ''}${G.x[c] ? ', kruisje' : ''}${verdictText(v)}${noteText}`);
     });
+    grid.style.setProperty('--note-lines', noteLines);
     showName(selected ? sel : fresh); fresh = -1;
     $('#pdTitle').textContent = titleOf()[0];
     $('#pdSub').textContent = G.daily ? `Zaak van de dag · ${SCENES[P.sc].name}` : P.no >= 0 ? `${SCENES[P.sc].name} · zaak ${P.no + 1}` : `${SCENES[P.sc].name} · ${LEVELS[P.lv].name.toLowerCase()}`;

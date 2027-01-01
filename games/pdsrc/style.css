@@ -22,11 +22,9 @@
 #pdGrid button.can{box-shadow:inset 0 0 0 3px #7a2f63;background:rgba(230,184,216,.5)}
 #pdGrid button:focus-visible{outline:3px solid #fff;outline-offset:-3px}
 .pd-x::before,.pd-x::after{content:'';position:absolute;left:50%;top:50%;width:44%;height:3.5px;margin:-1.75px 0 0 -22%;border-radius:3px;background:#a02c48;box-shadow:0 0 0 1.5px rgba(255,255,255,.75);transform:rotate(45deg)}.pd-x::after{transform:rotate(-45deg);box-shadow:none}
-.pd-notes{position:absolute;inset:4%;display:flex;flex-wrap:wrap;align-content:flex-end;justify-content:center;gap:1px;pointer-events:none}
-/* Een naambordje steekt met rand tot 19% het vakje in. Verdeel de resterende hoogte over 1–3 regels. */
-[data-above-label] .pd-notes{bottom:23%}
-[data-below-label] .pd-notes{top:23%}
-.pd-notes i{width:30%;height:min(calc(var(--cs)*.28),calc((100% + 1px)/var(--lines) - 1px));display:flex;align-items:center;justify-content:center;border-radius:30%;background:var(--c);color:#fff;font:800 calc(var(--cs)*.21)/1 system-ui,sans-serif;text-shadow:0 1px 1px rgba(0,0,0,.45);box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+/* Overal dezelfde onderlijn. Houd boven en onder ruimte voor naambordjes die tot 19% het vakje in steken. */
+.pd-notes{position:absolute;inset:23% 4%;display:flex;flex-wrap:wrap;align-content:flex-end;justify-content:center;gap:1px;pointer-events:none}
+.pd-notes i{width:30%;height:calc((100% + 1px)/var(--note-lines) - 1px);display:flex;align-items:center;justify-content:center;border-radius:30%;background:var(--c);color:#fff;font:800 calc(var(--cs)*.21)/1 system-ui,sans-serif;text-shadow:0 1px 1px rgba(0,0,0,.45);box-shadow:0 0 0 1px rgba(0,0,0,.25)}
 .pd-piece{position:absolute;inset:5%;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.4))}
 .pd-initial{position:absolute;right:-3%;bottom:-2%;display:grid;place-items:center;box-sizing:border-box;width:1.55em;height:1.55em;border-radius:50%;border:1.5px solid white;color:white;font:850 12px/1 system-ui,sans-serif;box-shadow:0 1px 3px #20173280;pointer-events:none}
 .pd-piece .pd-initial{font-size:clamp(10px,calc(var(--cs)*.27),20px)}

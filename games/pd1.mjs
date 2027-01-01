@@ -125,6 +125,15 @@ async function controleren() {
   const snapshot = () => ev(p, () => JSON.stringify([__pd.G.at, __pd.G.x, __pd.G.notes, __pd.G.undo, __pd.G.hints, __pd.G.miss, __pd.G.phase, __pd.sel]));
   // Vergelijk ook de voorleestekst en alle markeringen van de genoteerde vakjes.
   const marks = () => ev(p, () => [...document.querySelectorAll('#pdGrid button')].filter(b => b.querySelector('.pd-notes,.pd-x')).map(b => b.outerHTML).join(''));
+  const aligned = () => ev(p, () => {
+    const groups = [...document.querySelectorAll('#pdGrid .pd-notes')];
+    const positions = groups.map(group => {
+      const cell = group.closest('button').getBoundingClientRect(), last = group.lastElementChild.getBoundingClientRect();
+      return [last.top - cell.top, cell.bottom - last.bottom];
+    });
+    return positions.length > 1 && positions.every(([top, bottom]) =>
+      Math.abs(top - positions[0][0]) < .5 && Math.abs(bottom - positions[0][1]) < .5);
+  });
   await check();
   ok('geen controle van een leeg bord', (await text()).includes('eerst') && await p.locator('#pdCheck').getAttribute('aria-pressed') === 'false');
   await person(p, 0); await cell(p, sol[0]);
@@ -162,6 +171,7 @@ async function controleren() {
     }, mode);
     const all = await marks(), saved = await snapshot();
     if (mode === 'note') {
+      ok('potloodletters op één hoogte met en zonder kamernaam', await aligned());
       ok('potloodletters blijven vrij van de ruimtenamen', await ev(p, () => {
         const labels = [...document.querySelectorAll('#pdLabels rect, #pdLabels text')].map(e => e.getBoundingClientRect());
         const notes = [...document.querySelectorAll('#pdGrid .pd-notes i')];
@@ -177,6 +187,14 @@ async function controleren() {
       await p.locator('#pd .pd-result').count() === 0 && await p.locator('#pdCheck').getAttribute('aria-pressed') === 'false' &&
       (await text()).includes('Plaats eerst een poppetje'));
   }
+  await ev(p, () => {
+    __pd.begin(3, 77); __pd.setMode('note');
+    for (let q = 0; q < 9; q++) {
+      __pd.pick(q);
+      for (let k = q; k < 9; k++) __pd.tapCell(__pd.P.sol[k]);
+    }
+  });
+  ok('één tot negen potloodletters delen dezelfde onderste regel', await p.locator('#pdGrid .pd-notes i').count() === 45 && await aligned());
   await p.context().close();
 }
 async function maten() {                                            // elke maat: niets buiten beeld, vakjes groot genoeg
