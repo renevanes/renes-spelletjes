@@ -1,13 +1,18 @@
 {
   "app": "Spelletjes",
-  "versionName": "1.138",
-  "versionCode": 139,
+  "versionName": "1.139",
+  "versionCode": 140,
   "nativeLevel": 20,
   "web": "index.html",
-  "webSha256": "a7fe97333c082ce0fb6b0b538d158d324cc569d58ab2579c739d34fc40568eed",
-  "apkSha256": "df2544a44fd27e341a17af639a57e1944d11027d717b47ef63f77da6132d6554",
+  "webSha256": "b19bea1fb1f6894c6c8e5c14fe0984b13bae1a28bf67da9bf189f803aa65002e",
+  "apkSha256": "74cb13a8340eb3e5db4768f68e17192ba2f7435a4fad2f339fe9d01e29488588",
   "apkBytes": 2520859,
   "changelog": [
+    {
+      "v": "1.139",
+      "date": "2027-01-01",
+      "notes": "Plaats Delict maakt nu duidelijk of je precies één kolom of ook verder naar links of rechts mag kijken. Hetzelfde geldt voor rijen. Bij een voorwerp staat er nu expliciet dat het vakje direct ernaast, erboven of eronder ligt.\nIn Plaats Delict kijkt Controleer alleen geplaatste poppetjes na. Je kunt overal potloodletters en kruisjes zetten zonder dat de controle de oplossing verklapt."
+    },
     {
       "v": "1.138",
       "date": "2027-01-01",
@@ -102,13 +107,8 @@
       "v": "1.120",
       "date": "2026-12-26",
       "notes": "Nieuw spel: Plaats Delict! Los moordmysteries op door iedereen met behulp van aanwijzingen op de juiste plek in de plattegrond te zetten en ontmasker daarna de dader. Met 80 zaken op 8 locaties, een zaak van de dag, losse zaken van Makkelijk tot Expert en hints die uitleggen waarom."
-    },
-    {
-      "v": "1.119",
-      "date": "2026-12-25",
-      "notes": "Kleine verbeteringen en reparaties."
     }
   ],
-  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-139-df2544a44fd2.apk",
-  "webSig2": "Sp5Ny2651QDBVNRbp/9hCwVU0cATsepcRwe7wUxONQHvjDV9zoln7fQbP8s6wu/w7lmY7RHLGiXxOCxS7mu3iENas4ZQ6UTAbpyDPCHIaGiJBDVPkaoyHv3NBvKF1ygcBycjMVsCym82i4mbV6agxoMijgN6bV9ymyF8zZGf0N2tdl0ntG9cAU9iaq4+2MklPHL29o+SxlfsshJLTqBPoFg9sn5YVtn2Bf951KSf4Vv0NAV0Ei4mKXcBcikyRIr6Zhqfk3g+0f3zWoWMEzTklUI4/U1ePDsllxB6aRDTwpT67PEpdc2i+e1Xys+KIW96QsGp47bhgjUwBJ2XM8rW4w=="
+  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-140-74cb13a8340e.apk",
+  "webSig2": "PLhmGp+uwurnNP4bz6+nSJGQge8deM9oCqvUPU3p7IfWbTcwL6LKA2OvHWfNndPhtTARffWSkiq6cYZtx2+lHCguaDh/BOeSS2yp95MP+PTIGbnb5SKUWixishtTZW1TXOPixG1dmcMc40hK50JISf3ZhPFwKqH/TLNnwCmrlL6Jf23ti6TrMEZJ3PVrrIewoa+cphQWaVajZx+zR0fGjpkcQGZrgd02lMhVeJV1h5nmBbkIMSfP/hBgQCLpUPRfatm+ynPOjVadHXTqpZbuOso1m2KoOmrL/exYUR18MQsEOLRD0GPlMOPcZ5piMrfjxHGXvOWLSGnBiWmknX2FnA=="
 }

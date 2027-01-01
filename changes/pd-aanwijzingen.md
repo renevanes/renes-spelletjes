@@ -1,1 +1,0 @@
-Plaats Delict maakt nu duidelijk of je precies één kolom of ook verder naar links of rechts mag kijken. Hetzelfde geldt voor rijen. Bij een voorwerp staat er nu expliciet dat het vakje direct ernaast, erboven of eronder ligt.

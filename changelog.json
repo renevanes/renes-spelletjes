@@ -693,5 +693,10 @@
   "v": "1.138",
   "date": "2027-01-01",
   "notes": "Met Zaak bekijken kun je de plattegrond en alle aanwijzingen terugzien vóór de daderkeuze en na de uitslag. Tik veilig op een poppetje om de aanwijzing te lezen en kies de dader in de verdachtenlijst. Je kunt ook je laatst opgeloste zaak terugkijken vanuit het startscherm van Plaats Delict."
+ },
+ {
+  "v": "1.139",
+  "date": "2027-01-01",
+  "notes": "Plaats Delict maakt nu duidelijk of je precies één kolom of ook verder naar links of rechts mag kijken. Hetzelfde geldt voor rijen. Bij een voorwerp staat er nu expliciet dat het vakje direct ernaast, erboven of eronder ligt.\nIn Plaats Delict kijkt Controleer alleen geplaatste poppetjes na. Je kunt overal potloodletters en kruisjes zetten zonder dat de controle de oplossing verklapt."
  }
 ]
