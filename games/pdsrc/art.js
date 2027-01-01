@@ -128,16 +128,18 @@
     }
     for (const o of P.objs) { const c = o.c[0]; ob += `<g transform="translate(${c % n * 100 + 6 * o.c.length} ${Math.floor(c / n) * 100 + 8}) scale(.88)">${ART[o.t]}</g>`; }
     // naam op de langste bovenmuur van de ruimte
-    const fs = n > 7 ? 25 : 23, aboveLabel = new Set();
+    const fs = n > 7 ? 25 : 23, aboveLabel = new Set(), belowLabel = new Set();
     P.rn.forEach((_, i) => {
       let best = null; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (at(y, x) === i && at(y - 1, x) !== i && !(at(y, x - 1) === i && at(y - 1, x - 1) !== i)) { let w = 1; while (at(y, x + w) === i && at(y - 1, x + w) !== i) w++; if (!best || w > best.w) best = { x, y, w }; }
       const t = roomOf(P, i).n, w = t.length * fs * .6 + 24, cx = Math.max(w / 2 + 6, Math.min(W - w / 2 - 6, best.x * 100 + best.w * 50)), y = best.y * 100;
-      // Houd de letters van de poppetjes vrij van het naambordje op de muur eronder.
-      if (best.y) for (let x = 0; x < n; x++) {
-        if (x * 100 + 100 >= cx - w / 2 && x * 100 + 48 <= cx + w / 2) aboveLabel.add((best.y - 1) * n + x);
+      // Het bordje ligt óp de muur. Houd in beide rijen de hele breedte vrij, ook bij een gedeeltelijke overlap.
+      for (let x = 0; x < n; x++) {
+        if (x * 100 + 100 < cx - w / 2 - 2 || x * 100 > cx + w / 2 + 2) continue;
+        if (best.y) aboveLabel.add((best.y - 1) * n + x);
+        belowLabel.add(best.y * n + x);
       }
       lab += `<g><rect x="${(cx - w / 2).toFixed(1)}" y="${y - fs / 2 - 5}" width="${w.toFixed(1)}" height="${fs + 10}" rx="${fs / 2 + 5}" fill="#fffdf7" stroke="${INK}" stroke-width="3"/><text x="${cx.toFixed(1)}" y="${y + fs * .35}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${INK}">${t}</text></g>`;
     });
-    return { aboveLabel, base: `<svg viewBox="0 0 ${W} ${W}" aria-hidden="true"><defs>${defs}</defs>${fl}<path d="${thin}" stroke="${INK}" stroke-opacity=".3" stroke-width="2.5" fill="none"/><g ${STR}>${ob}</g><path d="${wall}" stroke="${INK}" stroke-width="9" stroke-linecap="square" fill="none"/></svg>`,
+    return { aboveLabel, belowLabel, base: `<svg viewBox="0 0 ${W} ${W}" aria-hidden="true"><defs>${defs}</defs>${fl}<path d="${thin}" stroke="${INK}" stroke-opacity=".3" stroke-width="2.5" fill="none"/><g ${STR}>${ob}</g><path d="${wall}" stroke="${INK}" stroke-width="9" stroke-linecap="square" fill="none"/></svg>`,
       labels: `<svg viewBox="0 0 ${W} ${W}" aria-hidden="true">${lab}</svg>` };
   }

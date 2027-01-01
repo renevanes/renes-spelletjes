@@ -117,6 +117,10 @@ async function herkenning() {
 async function controleren() {
   const p = await page(360, 740);
   const sol = await ev(p, () => { document.getElementById('tilePd').click(); __pd.begin(3, 77); return __pd.P.sol; });
+  ok('hint en alle vijf gereedschappen hebben een eigen tekening zonder lettertype', await ev(p, () => {
+    const buttons = [...document.querySelectorAll('#pdTools button,#pdHint')];
+    return buttons.length === 6 && buttons.every(b => b.querySelector('svg path')?.getBoundingClientRect().width > 5);
+  }));
   const check = () => p.tap('#pdCheck'), text = () => p.locator('#pdToast').innerText();
   const snapshot = () => ev(p, () => JSON.stringify([__pd.G.at, __pd.G.x, __pd.G.notes, __pd.G.undo, __pd.G.hints, __pd.G.miss, __pd.G.phase, __pd.sel]));
   // Vergelijk ook de voorleestekst en alle markeringen van de genoteerde vakjes.
@@ -157,6 +161,16 @@ async function controleren() {
       for (let c = 0; c < __pd.P.n ** 2; c++) __pd.tapCell(c);
     }, mode);
     const all = await marks(), saved = await snapshot();
+    if (mode === 'note') {
+      ok('potloodletters blijven vrij van de ruimtenamen', await ev(p, () => {
+        const labels = [...document.querySelectorAll('#pdLabels rect, #pdLabels text')].map(e => e.getBoundingClientRect());
+        const notes = [...document.querySelectorAll('#pdGrid .pd-notes i')];
+        return labels.length && notes.some(i => i.closest('[data-above-label]')) && notes.every(i => {
+          const r = i.getBoundingClientRect();
+          return r.height > 0 && labels.every(l => l.bottom <= r.top || l.top >= r.bottom || l.right <= r.left || l.left >= r.right);
+        });
+      }));
+    }
     await check();
     ok(`overal ${mode === 'note' ? 'dezelfde letter' : 'een kruisje'} verklapt geen enkel vakje`,
       await p.locator('#pdGrid .pd-notes,#pdGrid .pd-x').count() > 5 && all === await marks() && saved === await snapshot() &&

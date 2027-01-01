@@ -4,7 +4,7 @@
     <button class="iconbtn" id="pdBack" aria-label="Terug">‹</button>
     <div class="pd-head"><b id="pdTitle">Plaats Delict</b><small id="pdSub"></small></div>
     <span class="pd-pill" id="pdClock" aria-label="Tijd">0:00</span>
-    <button class="iconbtn" id="pdHint" aria-label="Hint">💡</button>
+    <button class="iconbtn" id="pdHint" aria-label="Hint" data-pd-icon="bulb"></button>
     <button class="iconbtn" id="pdMenu" aria-label="Menu">☰</button>
   </div>
   <div id="pdMain">
@@ -12,12 +12,12 @@
     <div id="pdSide">
       <div id="pdTools">
         <div class="pd-modes" role="group" aria-label="Wat een tik doet">
-          <button data-m="put"><b aria-hidden="true">📍</b>Plaats</button>
-          <button data-m="note"><b aria-hidden="true">✎</b>Potlood</button>
-          <button data-m="x"><b aria-hidden="true">✕</b>Kruisje</button>
+          <button data-m="put" data-pd-icon="marker">Plaats</button>
+          <button data-m="note" data-pd-icon="pencil">Potlood</button>
+          <button data-m="x" data-pd-icon="cross">Kruisje</button>
         </div>
-        <button id="pdCheck" aria-pressed="false" aria-label="Controleer geplaatste poppetjes"><b aria-hidden="true">☑</b>Controleer</button>
-        <button id="pdUndo" aria-label="Ongedaan maken"><b aria-hidden="true">↶</b>Terug</button>
+        <button id="pdCheck" aria-pressed="false" aria-label="Controleer geplaatste poppetjes" data-pd-icon="checked">Controleer</button>
+        <button id="pdUndo" aria-label="Ongedaan maken" data-pd-icon="undo">Terug</button>
       </div>
       <button id="pdReturn" hidden></button>
       <div id="pdList"></div>

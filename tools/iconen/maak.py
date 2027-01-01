@@ -15,7 +15,6 @@ from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.svgLib.path import parse_path
-from fontTools.ttLib.tables import otTables as ot
 import pathops
 from tekeningen import NAMEN, TEKENS, VLAGGEN, SMAL, BALK
 
@@ -73,7 +72,6 @@ def svg(tekening):
 
 def lettertype():
     glyfs, breed, kaart, kleur, palet = {}, {}, {}, {}, []
-    P = ot.PaintFormat
     leeg = lambda: TTGlyphPen(None).glyph()
     glyfs['.notdef'], breed['.notdef'] = leeg(), 1000
     al, samen = {}, []
@@ -95,10 +93,12 @@ def lettertype():
             g = f'{naam}_{i}'; pen = TTGlyphPen(None)
             p.draw(TransformPen(Cu2QuPen(pen, 1.2, reverse_direction=False), (s, 0, 0, -s, w / 2 - 12 * s, midden + 12 * s)))
             glyfs[g] = pen.glyph(); breed[g] = w
-            if k and k not in palet: palet.append(k)
-            verf.append((P.PaintGlyph, (P.PaintSolid, palet.index(k) if k else 0xFFFF, a), g))
+            # Alle vormen hebben een effen kleur. COLR v0 bewaart alle lagen ook op iOS
+            # zonder COLR v1. De dekking hoort bij de paletkleur, 0xFFFF volgt de tekstkleur.
+            if k and (k, a) not in palet: palet.append((k, a))
+            verf.append((g, palet.index((k, a)) if k else 0xFFFF))
         glyfs[naam] = glyfs[f'{naam}_0']; breed[naam] = w
-        kleur[naam] = (P.PaintColrLayers, verf) if len(verf) > 1 else verf[0]
+        kleur[naam] = verf
     fb = FontBuilder(1000, isTTF=True)
     fb.setupGlyphOrder(list(glyfs)); fb.setupCharacterMap(kaart); fb.setupGlyf(glyfs)
     fb.setupHorizontalMetrics({g: (breed[g], getattr(glyfs[g], 'xMin', 0) or 0) for g in glyfs})
@@ -106,7 +106,8 @@ def lettertype():
     fb.setupNameTable({'familyName': 'Games Iconen', 'styleName': 'Regular'})
     fb.setupOS2(sTypoAscender=930, sTypoDescender=-240, sTypoLineGap=0, usWinAscent=930, usWinDescent=240); fb.setupPost(keepGlyphNames=False)
     addOpenTypeFeaturesFromString(fb.font, 'feature ccmp {' + ''.join(f"sub {' '.join(f'v{ord(c):X}' for c in t)} by {g};" for t, g in samen) + '} ccmp;')
-    fb.setupCOLR(kleur); fb.setupCPAL([[tuple(int(k[i:i + 2], 16) / 255 for i in (1, 3, 5)) + (1,) for k in palet]])
+    fb.setupCOLR(kleur, version=0)
+    fb.setupCPAL([[tuple(int(k[i:i + 2], 16) / 255 for i in (1, 3, 5)) + (a,) for k, a in palet]])
     fb.font['head'].created = fb.font['head'].modified = 3900000000; fb.font.recalcTimestamp = False
     b = io.BytesIO(); fb.font.flavor = 'woff2'; fb.save(b)
     return b.getvalue(), len(al)

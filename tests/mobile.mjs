@@ -23,6 +23,11 @@ async function run(w, h) {
     return { cols: new Set(r.map(x => Math.round(x.left))).size, even: Math.max(...wd) - Math.min(...wd) < 1, tall: Math.max(...r.map(x => x.height)), nav: Math.abs(nav.bottom - innerHeight) < 1, wide: document.getElementById('menu').scrollWidth <= innerWidth,
       cut: [...document.querySelectorAll('.games .tile h2')].filter(x => x.scrollWidth > x.clientWidth + 1).map(x => x.textContent) }; });
   ok(`${n} tegels even groot, minstens drie naast elkaar`, m.even && m.cols >= 3 && m.tall < 170, JSON.stringify(m));
+  ok(`${n} alle zichtbare speliconen laden met een eigen formaat`, await ev(async () => {
+    const images = [...document.querySelectorAll('.games .tile:not([hidden]) .tile-img')];
+    await Promise.all(images.map(i => i.decode().catch(() => {})));
+    return images.length > 0 && images.every(i => i.complete && i.naturalWidth > 0 && i.naturalHeight > 0);
+  }));
   ok(`${n} onderbalk onderaan, niets steekt uit, geen naam afgekapt`, m.nav && m.wide && !m.cut.length, m.cut.join());
   await ev(() => { document.getElementById('menu').scrollTop = 9999; }); await p.tap('.dash-nav-mobile [data-dash="games"]'); await p.waitForTimeout(900);
   ok(`${n} Spellen gaat terug naar boven`, (await ev(() => document.getElementById('menu').scrollTop)) === 0);

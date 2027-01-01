@@ -34,7 +34,9 @@
   const colOf = p => p === P.n - 1 ? RING[8] : RING[p], who = c => G.at.indexOf(c), row = c => Math.floor(c / P.n), col = c => c % P.n;
   const titleOf = (p = P) => SCENES[p.sc].cases[p.no >= 0 ? p.no : p.seed % 10];
   const portrait = p => FACE[p] + (opt.initials ? `<span class="pd-initial" aria-hidden="true" style="background:${shade(colOf(p), -.4)}">${letterOf(P, p)}</span>` : '');
-  const eye = window.ReneGlyphs.icon('eye');
+  const icon = window.ReneGlyphs.icon, eye = icon('eye');
+  // Gebruik de eigen tekeningen ook als de browser het pictogramlettertype niet laadt.
+  scr.querySelectorAll('[data-pd-icon]').forEach(b => b.insertAdjacentHTML('afterbegin', icon(b.dataset.pdIcon)));
   $('#pdEndView').innerHTML = eye + '<span>Zaak bekijken</span>';
   // De fase blijft 'ask' of 'done'. Terugkijken is alleen een andere weergave.
   let looking = false;
@@ -64,13 +66,13 @@
     const b = boardSvg(P); $('#pdBase').innerHTML = b.base; $('#pdLabels').innerHTML = b.labels;
     grid.style.gridTemplate = `repeat(${P.n},1fr)/repeat(${P.n},1fr)`;
     box.style.setProperty('--n', P.n);
-    grid.innerHTML = Array.from({ length: P.n * P.n }, (_, c) => `<button data-c="${c}"${b.aboveLabel.has(c) ? ' data-above-label' : ''}></button>`).join('');
+    grid.innerHTML = Array.from({ length: P.n * P.n }, (_, c) => `<button data-c="${c}"${b.aboveLabel.has(c) ? ' data-above-label' : ''}${b.belowLabel.has(c) ? ' data-below-label' : ''}></button>`).join('');
   }
   // Beoordeel alleen geplaatste personen. Notities op alle vakjes zouden de oplossing verraden.
   let reviewing = false;
   const verdict = p => reviewing && p >= 0 && G.at[p] >= 0 ? (G.at[p] === P.sol[p] ? 'right' : 'wrong') : '';
   const verdictText = v => v === 'right' ? ', goed' : v === 'wrong' ? ', fout' : '';
-  const resultIcon = v => v ? `<span class="pd-result ${v}" role="img" aria-label="${v === 'right' ? 'Goed' : 'Fout'}">${v === 'right' ? '✓' : '✕'}</span>` : '';
+  const resultIcon = v => v ? `<span class="pd-result ${v}" role="img" aria-label="${v === 'right' ? 'Goed' : 'Fout'}">${icon(v === 'right' ? 'check' : 'cross')}</span>` : '';
   function clearReview() {
     if (!reviewing) return;
     reviewing = false; clearTimeout(toastT); $('#pdToast').classList.remove('show');
@@ -94,7 +96,7 @@
       b.className = [dim ? 'dim' : '', p >= 0 && p === sel ? 'sel' : '', p >= 0 && (reviewing ? v === 'wrong' : bad.includes(p)) ? 'bad' : '', hint && hint.start && hint.start.includes(c) && p < 0 ? 'can' : ''].join(' ').trim();
       const piece = p >= 0 ? `<span class="pd-piece${fresh === p ? ' new' : ''}">${portrait(p)}</span>` : G.x[c] ? '<span class="pd-x"></span>' : '';
       const pencil = notes.map(q => `<i style="--c:${shade(colOf(q), -.22)}">${letterOf(P, q)}</i>`).join('');
-      b.innerHTML = piece + (pencil ? `<span class="pd-notes">${pencil}</span>` : '') + resultIcon(v);
+      b.innerHTML = piece + (pencil ? `<span class="pd-notes" style="--lines:${Math.ceil(notes.length / 3)}">${pencil}</span>` : '') + resultIcon(v);
       const noteText = notes.map(q => `, potlood ${nameOf(P, q)}`).join('');
       b.setAttribute('aria-label', `Rij ${row(c) + 1}, kolom ${col(c) + 1}, ${roomOf(P, P.rooms[c]).n}${ob ? ', ' + OBJ[ob.t].a.replace(/^een /, '') : ''}${p >= 0 ? ', ' + nameOf(P, p) : ''}${G.x[c] ? ', kruisje' : ''}${verdictText(v)}${noteText}`);
     });
@@ -117,7 +119,7 @@
       el.innerHTML = [...Array(n).keys()].map(p => {
         const placed = G.at[p] >= 0, v = verdict(p);
         const state = reviewing ? (v === 'wrong' ? ' bad' : v ? ' good' : '') : bad.includes(p) ? ' bad' : '';
-        const status = resultIcon(v) || (placed && !looking ? '<span class="ok" role="img" aria-label="Geplaatst">📍</span>' : '');
+        const status = resultIcon(v) || (placed && !looking ? `<span class="ok" role="img" aria-label="Geplaatst">${icon('marker')}</span>` : '');
         const role = p === n - 1 ? ' · Slachtoffer' : G.phase === 'done' && p === G.res.k ? ' · Dader' : '';
         const place = looking ? `<span class="pd-place">${roomOf(P, P.rooms[G.at[p]]).n}${role}</span>` : '';
         return `<button class="pd-row${p === sel ? ' on' : ''}${placed ? ' done' : ''}${state}${p === n - 1 ? ' vic' : ''}" data-p="${p}" aria-pressed="${p === sel}"><span class="fc">${portrait(p)}</span><span class="tx"><b>${nameOf(P, p)}</b> ${esc(clueText(P, p))}.${place}</span>${status}</button>`;
