@@ -698,5 +698,10 @@
   "v": "1.139",
   "date": "2027-01-01",
   "notes": "Plaats Delict maakt nu duidelijk of je precies één kolom of ook verder naar links of rechts mag kijken. Hetzelfde geldt voor rijen. Bij een voorwerp staat er nu expliciet dat het vakje direct ernaast, erboven of eronder ligt.\nIn Plaats Delict kijkt Controleer alleen geplaatste poppetjes na. Je kunt overal potloodletters en kruisjes zetten zonder dat de controle de oplossing verklapt."
+ },
+ {
+  "v": "1.140",
+  "date": "2027-01-01",
+  "notes": "De speliconen zijn aangepast voor de iPhone. Plaats Delict tekent de knoppen ook als het pictogramlettertype niet laadt.\nIn Plaats Delict blijven je potloodletters zichtbaar boven en onder een ruimtenaam, ook als je meerdere personen in hetzelfde vakje noteert."
  }
 ]
