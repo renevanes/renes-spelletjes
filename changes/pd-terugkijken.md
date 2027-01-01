@@ -1,0 +1,1 @@
+Met Zaak bekijken kun je de plattegrond en alle aanwijzingen terugzien vóór de daderkeuze en na de uitslag. Tik veilig op een poppetje om de aanwijzing te lezen en kies de dader in de verdachtenlijst. Je kunt ook je laatst opgeloste zaak terugkijken vanuit het startscherm van Plaats Delict.

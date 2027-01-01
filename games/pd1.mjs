@@ -36,9 +36,38 @@ async function spelen() {
   ok('verder na opnieuw starten', await ev(p, () => __pd.G.at.filter(c => c >= 0).length === 2 && __pd.G.hints === 1 && !document.querySelector('.modal.show')));
   for (let q = 0; q < n; q++) if (await ev(p, q => __pd.G.at[q] < 0, q)) { await person(p, q); await cell(p, sol[q]); }
   ok('alles goed: wie is de dader?', await ev(p, () => __pd.G.phase === 'ask')); await p.waitForTimeout(400); await p.shot('dader');
+  const unchanged = () => ev(p, () => JSON.stringify([__pd.P, __pd.G.at, __pd.G.x, __pd.G.notes, __pd.G.no, __pd.G.miss, __pd.G.hints, __pd.G.res, __pd.stats()]));
+  const before = await unchanged();
+  await p.tap('#pdView'); await cell(p, sol[killer]); await cell(p, sol[killer]); await person(p, n - 1);
+  ok('terugkijken vóór de keuze is alleen-lezen en verklapt de dader niet', before === await unchanged() && await ev(p, () =>
+    __pd.G.phase === 'ask' && document.querySelector('#pdTools').hidden && document.querySelector('#pdAsk').hidden &&
+    document.querySelectorAll('#pdList .pd-place').length === __pd.P.n && !document.querySelector('#pdList').textContent.includes('· Dader') &&
+    document.querySelector('#pdList .on.vic') && document.querySelector('#pdGrid .sel .pd-piece') && __pd.clockOn()));
+  await p.shot('aanwijzingen'); await p.tap('#pdReturn');
+  await cell(p, sol[killer]);
+  ok('tik op de plattegrond opent de aanwijzing zonder beschuldiging', await p.locator('#pdReturn').isVisible() && await ev(p, k => __pd.sel === k && __pd.G.miss === 0, killer));
+  await ev(p, () => window.appBack());
+  ok('terugknop herstelt daderkeuze', await p.locator('#pdView').isVisible() && before === await unchanged());
   await p.tap(`#pdAsk [data-p="${(killer + 1) % (n - 1)}"]`); ok('verkeerd beschuldigd', await ev(p, () => __pd.G.miss === 1 && __pd.G.phase === 'ask'));
+  await p.tap('#pdView'); await p.tap('#pdBack');
+  ok('eerdere verdenking blijft staan', await p.locator('#pdAsk .no').count() === 1 && await ev(p, () => __pd.G.miss === 1));
   await p.tap(`#pdAsk [data-p="${killer}"]`); await p.waitForTimeout(1200); await p.shot('ontmaskerd'); await p.waitForTimeout(1700);
   ok('zaak opgelost', await shown(p, 'pdEndModal') && await ev(p, () => __pd.stats().cases['0-0'].s === 2 && !localStorage.getItem('pd.save') && !Object.keys(localStorage).some(k => k.endsWith('pd.save')))); await p.shot('einde');
+  const solved = await unchanged(), time = await ev(p, () => __pd.G.time);
+  await p.tap('#pdEndView'); await cell(p, sol[killer]); await p.waitForTimeout(350); await p.shot('opgelost');
+  ok('opgeloste zaak zonder verduistering, met dader en stilstaande klok', await ev(p, time =>
+    __pd.G.phase === 'done' && __pd.G.time === time && !__pd.clockOn() && !document.querySelector('#pdSpot').getClientRects().length &&
+    document.querySelector('#pdList .on .pd-place').textContent.includes('· Dader') && !document.querySelector('.modal.show'), time));
+  await ev(p, () => window.appBack()); await p.tap('#pdEndView'); await p.tap('#pdReturn');
+  ok('uitslag blijft gelijk na herhaald terugkijken', await shown(p, 'pdEndModal') && solved === await unchanged());
+  const saved = await ev(p, () => Object.assign({}, localStorage));
+  const other = await page(740, 360, undefined, saved);
+  await ev(other, () => document.getElementById('tilePd').click()); await other.tap('#pdLast'); await other.shot('laatste');
+  ok('laatste zaak na herstart zonder nieuwe score of open spel', await ev(other, sol =>
+    __pd.G.phase === 'done' && __pd.stats().solved === 1 && __pd.G.at.every((c, i) => c === sol[i]) &&
+    !__pd.clockOn() && !Object.keys(localStorage).some(k => k.endsWith('pd.save')), sol));
+  await other.tap('#pdReturn'); await other.tap('#pdEndMenu');
+  ok('terug naar de zaken', await shown(other, 'pdStartModal')); await other.context().close();
   await p.tap('#pdEndNext'); await p.waitForTimeout(500); ok('volgende zaak', await ev(p, () => __pd.P.no === 1)); await p.context().close();
 }
 async function herkenning() {

@@ -72,6 +72,19 @@ html.big-text #pdName{font-size:19px}
 .pd-row.vic{background:rgba(0,0,0,.2)}.pd-row.vic.on{background:var(--accent)}
 #pdAsk{flex:1;min-height:0;overflow-y:auto;text-align:center;padding-bottom:12px}
 #pdAsk h4{margin:6px 0 2px;font-size:20px}#pdAsk p{margin:0 0 12px;font-size:14.5px;color:#d3c8e6}
+.pd-question{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+#pdAsk .pd-question h4{margin:0;font-size:17px}
+#pdView,#pdReturn,#pdEndView{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;font-weight:700}
+#pdView,#pdReturn{padding:6px 12px;border-radius:14px;font-size:14px;background:rgba(var(--accent-rgb),.17);color:#fff}
+#pdReturn{flex:none;background:var(--accent);color:var(--on-accent);min-height:48px;font-size:16px}
+#pdReturn[hidden],#pd.looking :is(#pdHint,#pdMenu,#pdSpot){display:none}
+#pdEndView{width:100%;margin-bottom:10px}
+#pdView .glyph,#pdReturn .glyph,#pdEndView .glyph,#pdLast .glyph{width:20px;height:20px;flex:none}
+#pd.looking .pd-row.done:not(.on){color:#f3eefb;background:rgba(255,255,255,.075)}
+#pd.looking .pd-row.done svg{opacity:1}
+.pd-place{display:block;font-size:.92em;font-weight:650;margin-top:3px;color:var(--accent)}
+.pd-row.on .pd-place{color:inherit}
+html.big-text #pdView{font-size:15px}html.big-text #pdReturn{font-size:17px}
 .pd-sus{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .pd-sus button{padding:8px 2px;border-radius:18px;background:rgba(255,255,255,.09);font-size:14px;font-weight:700}.pd-sus .fc{position:relative;display:block;width:min(58px,80%);margin:0 auto 4px}.pd-sus svg{display:block;width:100%}
 .pd-sus button:active{background:rgba(255,255,255,.2)}.pd-sus button.no{opacity:.35}

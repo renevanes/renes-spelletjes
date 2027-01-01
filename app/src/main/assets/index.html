@@ -3795,6 +3795,19 @@ html.big-text #pdName{font-size:19px}
 .pd-row.vic{background:rgba(0,0,0,.2)}.pd-row.vic.on{background:var(--accent)}
 #pdAsk{flex:1;min-height:0;overflow-y:auto;text-align:center;padding-bottom:12px}
 #pdAsk h4{margin:6px 0 2px;font-size:20px}#pdAsk p{margin:0 0 12px;font-size:14.5px;color:#d3c8e6}
+.pd-question{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+#pdAsk .pd-question h4{margin:0;font-size:17px}
+#pdView,#pdReturn,#pdEndView{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;font-weight:700}
+#pdView,#pdReturn{padding:6px 12px;border-radius:14px;font-size:14px;background:rgba(var(--accent-rgb),.17);color:#fff}
+#pdReturn{flex:none;background:var(--accent);color:var(--on-accent);min-height:48px;font-size:16px}
+#pdReturn[hidden],#pd.looking :is(#pdHint,#pdMenu,#pdSpot){display:none}
+#pdEndView{width:100%;margin-bottom:10px}
+#pdView .glyph,#pdReturn .glyph,#pdEndView .glyph,#pdLast .glyph{width:20px;height:20px;flex:none}
+#pd.looking .pd-row.done:not(.on){color:#f3eefb;background:rgba(255,255,255,.075)}
+#pd.looking .pd-row.done svg{opacity:1}
+.pd-place{display:block;font-size:.92em;font-weight:650;margin-top:3px;color:var(--accent)}
+.pd-row.on .pd-place{color:inherit}
+html.big-text #pdView{font-size:15px}html.big-text #pdReturn{font-size:17px}
 .pd-sus{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .pd-sus button{padding:8px 2px;border-radius:18px;background:rgba(255,255,255,.09);font-size:14px;font-weight:700}.pd-sus .fc{position:relative;display:block;width:min(58px,80%);margin:0 auto 4px}.pd-sus svg{display:block;width:100%}
 .pd-sus button:active{background:rgba(255,255,255,.2)}.pd-sus button.no{opacity:.35}
@@ -5039,6 +5052,7 @@ html.big-text .sheet .recent-count{display:grid;grid-template-columns:repeat(3,m
         <button id="pdCheck" aria-pressed="false"><b aria-hidden="true">☑</b>Controleer</button>
         <button id="pdUndo" aria-label="Ongedaan maken"><b aria-hidden="true">↶</b>Terug</button>
       </div>
+      <button id="pdReturn" hidden></button>
       <div id="pdList"></div>
       <div id="pdAsk" hidden></div>
     </div>
@@ -5985,6 +5999,7 @@ html.big-text .sheet .recent-count{display:grid;grid-template-columns:repeat(3,m
   <div class="sheet">
     <div class="wz-hero"><img id="pdHeroImg" alt=""><div><h3>Plaats Delict</h3><small>Zet iedereen op de juiste plek en ontmasker de dader</small></div></div>
     <button id="pdCont" class="wz-cont" hidden></button>
+    <button id="pdLast" class="wz-cont" hidden></button>
     <button id="pdDaily" class="wz-daily"></button>
     <div class="opt-label">Locatie</div>
     <div id="pdScenes"></div>
@@ -6023,6 +6038,7 @@ html.big-text .sheet .recent-count{display:grid;grid-template-columns:repeat(3,m
     <div class="pd-stars" id="pdEndStars"></div>
     <p id="pdEndText"></p>
     <div class="pd-endstats" id="pdEndStats"></div>
+    <button class="btn" id="pdEndView">Zaak bekijken</button>
     <div class="row"><button class="btn primary" id="pdEndNext">Volgende zaak ▶</button><button class="btn" id="pdEndMenu">Zaken</button></div>
   </div>
 </div>
@@ -16500,6 +16516,7 @@ const PlaatsDelict = (() => {
     'Kies een persoon en tik op een vakje. Tik op een geplaatst poppetje om het te kiezen en nog eens om het weg te halen.',
     'Met <b>Potlood</b> zet je een letter neer voor wie er misschien staat. Een vakje lang ingedrukt houden doet hetzelfde. Een <b>Kruisje</b> betekent dat hier niemand staat.',
     'Tik op <b>☑ Controleer</b> om je poppetjes, kruisjes en zichtbare potloodletters na te kijken. Groen is goed, rood is fout. Foute letters zijn doorgestreept. Tik opnieuw of doe een zet om de controle te sluiten. Dit kost geen hint of ster.',
+    'Staat iedereen goed? Met <b>Zaak bekijken</b> kun je alle aanwijzingen teruglezen. Tik op een poppetje om de aanwijzing te zien. Alleen in de verdachtenlijst kun je iemand beschuldigen.',
     'Vast? <b>💡</b> legt uit wie je nu kunt plaatsen en waarom. Je hoeft nooit te gokken.'
   ];
 
@@ -16511,13 +16528,17 @@ const PlaatsDelict = (() => {
   const live = () => !!(P && G && G.phase !== 'done');
   const started = () => live() && (G.undo.length > 0 || G.phase === 'ask');
   const colOf = p => p === P.n - 1 ? RING[8] : RING[p], who = c => G.at.indexOf(c), row = c => Math.floor(c / P.n), col = c => c % P.n;
-  const titleOf = () => P.no >= 0 ? SCENES[P.sc].cases[P.no] : SCENES[P.sc].cases[P.seed % 10];
+  const titleOf = (p = P) => SCENES[p.sc].cases[p.no >= 0 ? p.no : p.seed % 10];
   const portrait = p => FACE[p] + (opt.initials ? `<span class="pd-initial" aria-hidden="true" style="background:${shade(colOf(p), -.4)}">${letterOf(P, p)}</span>` : '');
+  const eye = window.ReneGlyphs.icon('eye');
+  $('#pdEndView').innerHTML = eye + '<span>Zaak bekijken</span>';
+  // De fase blijft 'ask' of 'done'. Terugkijken is alleen een andere weergave.
+  let looking = false;
 
   let nameTimer;
   function showName(p) {
     clearTimeout(nameTimer); tag.hidden = true;
-    if (!opt.names || p < 0 || G.at[p] < 0 || G.phase !== 'play') return;
+    if (!opt.names || p < 0 || G.at[p] < 0 || (!looking && G.phase !== 'play')) return;
     const c = G.at[p];
     tag.textContent = nameOf(P, p);
     tag.style.setProperty('--center', col(c) + .5);
@@ -16567,7 +16588,7 @@ const PlaatsDelict = (() => {
     if (!P || !G) return;
     const n = P.n, rows = new Set(), cols = new Set(); G.at.forEach(c => { if (c >= 0) { rows.add(row(c)); cols.add(col(c)); } });
     [...grid.children].forEach((b, c) => {
-      const p = who(c), dim = p < 0 && opt.dim && (rows.has(row(c)) || cols.has(col(c))), notes = p < 0 && !dim ? (G.notes[c] || []).filter(q => G.at[q] < 0) : [], ob = P.objs.find(o => o.c.includes(c));
+      const p = who(c), dim = !looking && p < 0 && opt.dim && (rows.has(row(c)) || cols.has(col(c))), notes = p < 0 && !dim ? (G.notes[c] || []).filter(q => G.at[q] < 0) : [], ob = P.objs.find(o => o.c.includes(c));
       const v = p >= 0 ? verdict(P.sol[p] === c) : G.x[c] ? verdict(!P.sol.includes(c)) : '';
       b.className = [dim ? 'dim' : '', p >= 0 && p === sel ? 'sel' : '', p >= 0 && (reviewing ? v === 'wrong' : bad.includes(p)) ? 'bad' : '', hint && hint.start && hint.start.includes(c) && p < 0 ? 'can' : ''].join(' ').trim();
       const piece = p >= 0 ? `<span class="pd-piece${fresh === p ? ' new' : ''}">${portrait(p)}</span>` : G.x[c] ? `<span class="pd-x ${v}"></span>` : '';
@@ -16580,7 +16601,14 @@ const PlaatsDelict = (() => {
     $('#pdTitle').textContent = titleOf()[0];
     $('#pdSub').textContent = G.daily ? `Zaak van de dag · ${SCENES[P.sc].name}` : P.no >= 0 ? `${SCENES[P.sc].name} · zaak ${P.no + 1}` : `${SCENES[P.sc].name} · ${LEVELS[P.lv].name.toLowerCase()}`;
     if (opt.names && sel >= 0 && G.phase === 'play') $('#pdSub').textContent = `${nameOf(P, sel)} geselecteerd`;
-    const ask = G.phase !== 'play'; $('#pdList').hidden = $('#pdTools').hidden = ask; $('#pdAsk').hidden = !ask;
+    const ask = !looking && G.phase !== 'play';
+    scr.classList.toggle('looking', looking);
+    $('#pdList').hidden = ask; $('#pdTools').hidden = G.phase !== 'play'; $('#pdAsk').hidden = !ask;
+    $('#pdReturn').hidden = !looking;
+    if (looking) {
+      $('#pdSub').textContent = opt.names && sel >= 0 ? `${nameOf(P, sel)} · ${roomOf(P, P.rooms[G.at[sel]]).n}` : 'Tik op een persoon voor de aanwijzing';
+      $('#pdReturn').innerHTML = window.ReneGlyphs.icon('chevron') + (G.phase === 'done' ? 'Terug naar uitslag' : 'Terug naar daderkeuze');
+    }
     document.querySelectorAll('#pdTools [data-m]').forEach(b => { b.classList.toggle('on', b.dataset.m === mode); b.setAttribute('aria-pressed', b.dataset.m === mode); }); $('#pdUndo').disabled = !G.undo.length;
     $('#pdCheck').setAttribute('aria-pressed', String(reviewing));
     if (!ask) {
@@ -16588,14 +16616,19 @@ const PlaatsDelict = (() => {
       el.innerHTML = [...Array(n).keys()].map(p => {
         const placed = G.at[p] >= 0, v = placed ? verdict(G.at[p] === P.sol[p]) : '';
         const state = reviewing ? (v === 'wrong' ? ' bad' : v ? ' good' : '') : bad.includes(p) ? ' bad' : '';
-        const status = resultIcon(v) || (placed ? '<span class="ok" role="img" aria-label="Geplaatst">📍</span>' : '');
-        return `<button class="pd-row${p === sel ? ' on' : ''}${placed ? ' done' : ''}${state}${p === n - 1 ? ' vic' : ''}" data-p="${p}" aria-pressed="${p === sel}"><span class="fc">${portrait(p)}</span><span class="tx"><b>${nameOf(P, p)}</b> ${esc(clueText(P, p))}.</span>${status}</button>`;
+        const status = resultIcon(v) || (placed && !looking ? '<span class="ok" role="img" aria-label="Geplaatst">📍</span>' : '');
+        const role = p === n - 1 ? ' · Slachtoffer' : G.phase === 'done' && p === G.res.k ? ' · Dader' : '';
+        const place = looking ? `<span class="pd-place">${roomOf(P, P.rooms[G.at[p]]).n}${role}</span>` : '';
+        return `<button class="pd-row${p === sel ? ' on' : ''}${placed ? ' done' : ''}${state}${p === n - 1 ? ' vic' : ''}" data-p="${p}" aria-pressed="${p === sel}"><span class="fc">${portrait(p)}</span><span class="tx"><b>${nameOf(P, p)}</b> ${esc(clueText(P, p))}.${place}</span>${status}</button>`;
       }).join('');
       el.scrollTop = top;
       if (selected && sel >= 0 && opt.follow) el.children[sel].scrollIntoView({ block: 'nearest', inline: 'nearest' });
-    } else {
+    } else if (G.phase === 'ask') {
       const v = nameOf(P, n - 1);
-      $('#pdAsk').innerHTML = `<h4>Wie is de dader?</h4><p>Iedereen staat op de juiste plek. Wie was er alleen met ${v}?</p><div class="pd-sus">${[...Array(n - 1).keys()].map(p => `<button data-p="${p}" class="${(G.no || []).includes(p) ? 'no' : ''}"><span class="fc">${portrait(p)}</span>${nameOf(P, p)}</button>`).join('')}</div>`;
+      $('#pdAsk').innerHTML = `<div class="pd-question"><h4>Wie is de dader?</h4><button id="pdView">${eye}Zaak bekijken</button></div><p>Kies hieronder wie er alleen was met ${v}.</p><div class="pd-sus">${[...Array(n - 1).keys()].map(p => `<button data-p="${p}" class="${(G.no || []).includes(p) ? 'no' : ''}"><span class="fc">${portrait(p)}</span>${nameOf(P, p)}</button>`).join('')}</div>`;
+    } else if (G.res) {
+      const k = G.res.k, r = P.rooms[P.sol[n - 1]];
+      $('#pdAsk').innerHTML = `<h4>${nameOf(P, k)} is de dader!</h4><p>${cap1(roomOf(P, r).l)} waren alleen ${nameOf(P, k)} en ${nameOf(P, n - 1)}.</p>`;
     }
     clockText();
   }
@@ -16615,7 +16648,7 @@ const PlaatsDelict = (() => {
     clearTimeout(endT); P = p; G = newG(daily); sel = -1; mode = 'put'; clean(); buildBoard(); fit(); render(); $('#pdList').scrollTop = 0; startClock(); save();
     if (!silent) openCase();
   }
-  function clean() { clearReview(); hint = null; bad = []; $('#pdHintBox').classList.remove('show'); $('#pdSpot').className = ''; $('#pdSpot').innerHTML = ''; $('#pdConf').innerHTML = ''; clearTimeout(toastT); $('#pdToast').classList.remove('show'); }
+  function clean() { looking = false; clearReview(); hint = null; bad = []; $('#pdHintBox').classList.remove('show'); $('#pdSpot').className = ''; $('#pdSpot').innerHTML = ''; $('#pdConf').innerHTML = ''; clearTimeout(toastT); $('#pdToast').classList.remove('show'); }
   function make(fn, daily) { closeModals(); toast('Het dossier wordt klaargelegd…', 4000); setTimeout(() => { if (current === 'pd') begin(fn(), daily); }, 40); }
   const startCase = (sc, no) => make(() => caseOf(CASES, sc, no));
   const startFree = lv => make(() => generate(lv, (Math.random() * 4294967296) >>> 0));
@@ -16629,7 +16662,7 @@ const PlaatsDelict = (() => {
   const snap = () => { G.undo.push(JSON.stringify([G.at, G.notes, G.x])); if (G.undo.length > 60) G.undo.shift(); };
   function change(fn) { clearReview(); snap(); fn(); bad = []; hideHint(); render(); save(); }
   function undo() { if (!G || G.phase !== 'play' || !G.undo.length) return; clearReview(); [G.at, G.notes, G.x] = JSON.parse(G.undo.pop()); bad = []; hideHint(); sfx('Note'); render(); save(); }
-  function pick(p) { if (!G || G.phase !== 'play') return; sel = sel === p ? -1 : p; sfx('Pick'); render(true); }
+  function pick(p) { if (!G || (!looking && G.phase !== 'play')) return; sel = sel === p ? -1 : p; sfx('Pick'); render(true); }
   function put(p, c) {
     if (X.block[c]) { const o = P.objs.find(o => o.c.includes(c)); refuse(c, `Hier staat ${OBJ[o.t].a}. Daar kan niemand staan.`); return false; }
     const q = G.at.findIndex((d, i) => d >= 0 && i !== p && (row(d) === row(c) || col(d) === col(c)));
@@ -16640,7 +16673,9 @@ const PlaatsDelict = (() => {
   function note(p, c) { if (X.block[c] || who(c) >= 0) return; change(() => { const l = G.notes[c] || []; G.notes[c] = l.includes(p) ? l.filter(q => q !== p) : [...l, p].sort((a, b) => a - b); if (!G.notes[c].length) delete G.notes[c]; }); sfx('Note'); }
   function tapCell(c, long) {
     if (!G || !P) return; const p = who(c);
-    if (G.phase === 'ask') { if (p >= 0 && p < P.n - 1) accuse(p); return; } if (G.phase !== 'play') return;
+    if (looking) { if (p >= 0) pick(p); return; }
+    if (G.phase === 'ask') { if (p >= 0) lookAtCase(p); return; }
+    if (G.phase !== 'play') return;
     if (mode === 'x' && !long) { if (p >= 0) return; if (X.block[c]) { refuse(c, 'Hier kan toch al niemand staan.'); return; } change(() => { if (G.x[c]) delete G.x[c]; else G.x[c] = 1; }); sfx('Note'); return; }
     if (p >= 0 && !long) { if (p === sel) { change(() => { G.at[p] = -1; }); sfx('Note'); } else pick(p); return; }
     if (sel < 0) { toast('Kies eerst een persoon in de lijst.'); return; }
@@ -16650,10 +16685,10 @@ const PlaatsDelict = (() => {
   function full() {
     if (G.at.some(c => c < 0)) return; bad = G.at.flatMap((c, p) => c !== P.sol[p] ? [p] : []);
     if (bad.length) { sfx('No'); render(); toast(`Nog niet alles klopt. Kijk nog eens naar ${bad.length > 3 ? 'de aanwijzingen met een rode rand' : list(bad.map(p => nameOf(P, p)))}.`, 4200); return; }
-    G.phase = 'ask'; sel = -1; sfx('Full'); render(); save();
+    G.phase = 'ask'; sel = -1; sfx('Full'); render(); $('#pdAsk').scrollTop = 0; save();
   }
   function accuse(p) {
-    if (!G || G.phase !== 'ask') return;
+    if (!G || looking || G.phase !== 'ask') return;
     if (p !== killerOf(P)) { if ((G.no = G.no || []).includes(p)) return; G.no.push(p); G.miss++; sfx('No'); render(); shake($(`#pdAsk [data-p="${p}"]`)); toast(`${nameOf(P, p)} was ${roomOf(P, P.rooms[P.sol[p]]).l}, niet bij ${nameOf(P, P.n - 1)}.`); save(); return; }
     finish(p);
   }
@@ -16663,13 +16698,39 @@ const PlaatsDelict = (() => {
     G.phase = 'done'; stopClock(); stats.solved++; stats.time += t; if (st === 3) stats.clean++; if (P.lv === 3) stats.expert++;
     if (!prev || t < prev) stats.best[lv] = t; if (P.no >= 0) { const id = P.sc + '-' + P.no, o = stats.cases[id]; stats.cases[id] = { s: Math.max(st, o ? o.s : 0), t: Math.min(t, o ? o.t : t) }; }
     if (G.daily && !stats.daily[G.daily]) { stats.daily[G.daily] = t; stats.dailyWon++; const l = Object.keys(stats.daily).sort(); while (l.length > 60) delete stats.daily[l.shift()]; }
-    saveStats(); clearTimeout(saveT); store.del('pd.save'); G.res = { t, st, k, rec: !!prev && t < prev };
+    G.res = { t, st, k, rec: !!prev && t < prev };
+    stats.lastSolved = { P, res: G.res, daily: G.daily, hints: G.hints, miss: G.miss, x: G.x };
+    saveStats(); clearTimeout(saveT); store.del('pd.save');
     const n = P.n, r = P.rooms[P.sol[n - 1]]; let d = ''; for (let c = 0; c < n * n; c++) if (P.rooms[c] !== r) d += `M${col(c) * 100} ${row(c) * 100}h100v100h-100z`;
     $('#pdSpot').innerHTML = `<svg viewBox="0 0 ${n * 100} ${n * 100}"><path d="${d}" fill="#140d24" fill-opacity=".72"/></svg>`; requestAnimationFrame(() => { $('#pdSpot').className = 'on'; });
-    $('#pdAsk').innerHTML = `<h4>${nameOf(P, k)} is de dader!</h4><p>${cap1(roomOf(P, r).l)} waren alleen ${nameOf(P, k)} en ${nameOf(P, n - 1)}.</p>`;
+    render();
     $('#pdToast').classList.remove('show'); sfx('Win'); vibrate(30); glans(); endT = setTimeout(() => { if (G === g && current === 'pd') openEnd(); }, 2400);
   }
   const glans = () => WinGlans($('#pdConf'));
+  function lookAtCase(p = -1) {
+    if (!G || (G.phase !== 'ask' && !(G.phase === 'done' && G.res))) return;
+    clearTimeout(endT); clearTimeout(toastT); $('#pdToast').classList.remove('show');
+    closeModals(); looking = true; sel = p; render(p >= 0);
+    if (p < 0) $('#pdList').scrollTop = 0;
+    $('#pdReturn').focus({ preventScroll: true });
+  }
+  function returnFromCase() {
+    if (!looking) return;
+    looking = false; sel = -1; render();
+    if (G.phase === 'done') openEnd();
+    else { $('#pdAsk').scrollTop = 0; $('#pdView').focus({ preventScroll: true }); }
+  }
+  function lastSolved() {
+    const s = stats.lastSolved;
+    if (live() || !s?.res || verify(s.P).length || !titleOf(s.P) || s.res.k !== killerOf(s.P)) return null;
+    if (![s.hints, s.miss, s.res.t, s.res.st].every(v => Number.isInteger(v) && v >= 0)) return null;
+    return s;
+  }
+  function lookAtLast() {
+    const s = lastSolved(); if (!s) return;
+    P = s.P; G = { ...newG(s.daily), phase: 'done', at: P.sol.slice(), x: s.x || {}, time: s.res.t, res: s.res, hints: s.hints, miss: s.miss };
+    clean(); buildBoard(); fit(); lookAtCase();
+  }
   const nextNo = sc => { for (let i = 0; i < 10; i++) if (!stats.cases[sc + '-' + i]) return i; return -1; }, doneIn = sc => [...Array(10).keys()].filter(i => stats.cases[sc + '-' + i]).length;
   function openEnd() {
     const { t, st, k, rec } = G.res, c = castOf(P, k), next = P.no >= 0 ? nextNo(P.sc) : -1;
@@ -16681,7 +16742,7 @@ const PlaatsDelict = (() => {
 
   /* ================= hint: wie kun je nu plaatsen, en waarom ================= */
   function useHint() {
-    if (!live() || anyModal() || hint) return; clearReview(); clearTimeout(toastT); $('#pdToast').classList.remove('show');
+    if (looking || !live() || anyModal() || hint) return; clearReview(); clearTimeout(toastT); $('#pdToast').classList.remove('show');
     if (G.phase === 'ask') { G.hints++; toast(`Zoek ${nameOf(P, P.n - 1)} op de plattegrond. Wie staat er in dezelfde ruimte?`, 4000); save(); return; }
     const h = nextHint(P, G.at); if (!h) return; G.hints++; hint = h; sel = h.wrong ?? h.p; sfx('Hint'); render(true);
     const fc = p => FACE[p]; $('#pdHintBox').innerHTML = h.wrong !== undefined
@@ -16694,13 +16755,16 @@ const PlaatsDelict = (() => {
 
   /* ================= bediening ================= */
   let holdT = 0, held = false, hp = null;
-  grid.addEventListener('pointerdown', e => { const b = e.target.closest('[data-c]'); held = false; clearTimeout(holdT); if (!b) return; hp = [e.clientX, e.clientY]; holdT = setTimeout(() => { held = true; vibrate(12); tapCell(+b.dataset.c, true); }, 420); });
+  grid.addEventListener('pointerdown', e => { const b = e.target.closest('[data-c]'); held = false; clearTimeout(holdT); if (!b || G?.phase !== 'play') return; hp = [e.clientX, e.clientY]; holdT = setTimeout(() => { held = true; vibrate(12); tapCell(+b.dataset.c, true); }, 420); });
   grid.addEventListener('pointermove', e => { if (hp && Math.hypot(e.clientX - hp[0], e.clientY - hp[1]) > 12) clearTimeout(holdT); });
   for (const t of ['pointerup', 'pointercancel', 'pointerleave']) grid.addEventListener(t, () => clearTimeout(holdT));
   grid.addEventListener('contextmenu', e => e.preventDefault());
   grid.addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (held) { held = false; return; } if (b) tapCell(+b.dataset.c); });
   $('#pdList').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) { hideHint(); pick(+b.dataset.p); } });
-  $('#pdAsk').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) accuse(+b.dataset.p); });
+  $('#pdAsk').addEventListener('click', e => { if (e.target.closest('#pdView')) { lookAtCase(); return; } const b = e.target.closest('[data-p]'); if (b) accuse(+b.dataset.p); });
+  $('#pdEndView').addEventListener('click', () => lookAtCase());
+  $('#pdReturn').addEventListener('click', returnFromCase);
+  $('#pdLast').addEventListener('click', lookAtLast);
   $('#pdTools').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) { mode = b.dataset.m; sfx('Pick'); render(); } });
   $('#pdCheck').addEventListener('click', checkMoves);
   $('#pdUndo').addEventListener('click', undo); $('#pdHint').addEventListener('click', useHint); $('#pdBack').addEventListener('click', () => leave());
@@ -16729,6 +16793,9 @@ const PlaatsDelict = (() => {
   ].map(([k, l]) => `<div class="opt"><div class="opt-label">${l}</div><div class="seg">${[[true, 'Aan'], [false, 'Uit']].map(([v, t]) => `<button data-k="${k}" data-v="${v}" class="${(opt[k] !== false) === v ? 'on' : ''}">${t}</button>`).join('')}</div></div>`).join('');
   const renderOpts = () => { $('#pdOpts').innerHTML = $('#pdPOpts').innerHTML = optHtml(); };
   function renderStart() {
+    const lastCase = lastSolved();
+    $('#pdLast').hidden = !lastCase;
+    if (lastCase) $('#pdLast').innerHTML = `${eye}<span class="tx"><b>Laatste zaak terugkijken</b><small>${esc(titleOf(lastCase.P)[0])} · ${fmtTime(lastCase.res.t)}</small></span>`;
     const img = $('#pdHeroImg'); if (!img.src && typeof GameIcons !== 'undefined') img.src = GameIcons.url('pd');
     const lv = live(); $('#pdCont').hidden = !lv; if (lv) $('#pdCont').innerHTML = `<span class="ic">🕵️</span><span class="tx"><b>Verder met de zaak</b><small>${esc(titleOf()[0])} · ${G.at.filter(c => c >= 0).length}/${P.n} geplaatst · ${fmtTime(G.time)}</small></span><em>Verder ▶</em>`;
     const d = dayStr(), done = stats.daily[d]; $('#pdDaily').innerHTML = `<span class="ic">📅</span><span class="tx"><b>Zaak van de dag</b><small>${esc(new Date().toLocaleDateString('nl-NL', { weekday: 'long', day: 'numeric', month: 'long' }))}</small></span><em>${done ? '✓ ' + fmtTime(done) : 'Speel ▶'}</em>`;
@@ -16764,6 +16831,7 @@ const PlaatsDelict = (() => {
     else { P = caseOf(CASES, opt.sc, Math.max(0, nextNo(opt.sc))); G = newG(); G.phase = 'play'; clean(); sel = -1; buildBoard(); fit(); render(); G.phase = 'done'; openStart(); }
   }
   function leave() {
+    if (looking) { returnFromCase(); return; }
     if (hint) { hideHint(); render(); return; }
     stopClock(); saveNow(); clearTimeout(endT); closeModals(); clean(); if (!live()) P = G = null; show('menu'); refreshMenu();
   }
