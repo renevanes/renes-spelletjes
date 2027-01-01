@@ -1,13 +1,18 @@
 {
   "app": "Spelletjes",
-  "versionName": "1.137",
-  "versionCode": 138,
+  "versionName": "1.138",
+  "versionCode": 139,
   "nativeLevel": 20,
   "web": "index.html",
-  "webSha256": "571b62a4223446120390952bca46b1379a4270db0738be4de0ccff7e8107a414",
-  "apkSha256": "80d2af34f036e795cbec0fb2cc7651b749776c906f88e68f08a4a5484fb41ac4",
+  "webSha256": "a7fe97333c082ce0fb6b0b538d158d324cc569d58ab2579c739d34fc40568eed",
+  "apkSha256": "df2544a44fd27e341a17af639a57e1944d11027d717b47ef63f77da6132d6554",
   "apkBytes": 2520859,
   "changelog": [
+    {
+      "v": "1.138",
+      "date": "2027-01-01",
+      "notes": "Met Zaak bekijken kun je de plattegrond en alle aanwijzingen terugzien vóór de daderkeuze en na de uitslag. Tik veilig op een poppetje om de aanwijzing te lezen en kies de dader in de verdachtenlijst. Je kunt ook je laatst opgeloste zaak terugkijken vanuit het startscherm van Plaats Delict."
+    },
     {
       "v": "1.137",
       "date": "2026-12-31",
@@ -102,13 +107,8 @@
       "v": "1.119",
       "date": "2026-12-25",
       "notes": "Kleine verbeteringen en reparaties."
-    },
-    {
-      "v": "1.118",
-      "date": "2026-12-23",
-      "notes": "Updates: wordt het downloaden van een nieuwe versie onderbroken, dan gaat het de volgende keer verder waar het gebleven was. Valt de verbinding even weg, dan zie je dat in de updatebalk en gaat het downloaden vanzelf verder."
     }
   ],
-  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-138-80d2af34f036.apk",
-  "webSig2": "PfSfxlkRy3qAcluqGxf/aPnQHL2Y35nGiRM7IBMqs2b3B0B6a/r2Lf5p2gzxbna1nuA2023CiLyMQ/xg1+Qx5tumkwACNjBfO24lZnCXEHPmvqmUjh5ezkOZQHawSMShdWGlUI5yVodv6JptNqyfM6Sz8SDOnr9PcVcbihqTxgvk/8j7NHttF7XKCZR2EJwXCFCs2IoqPrZMRwtux5z5z5iKy7LuRF3WR4TM7zIUePnPdgKMBLKk96ay7HLBGVKzV41KiTqH6HCLEiy0lmUaOXqeeGj8a8tPHxW8k4Prv/vwbjKc7COeQNx9arxweDPXz8dHXCbNSVE+FNQ6EWuK1Q=="
+  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-139-df2544a44fd2.apk",
+  "webSig2": "Sp5Ny2651QDBVNRbp/9hCwVU0cATsepcRwe7wUxONQHvjDV9zoln7fQbP8s6wu/w7lmY7RHLGiXxOCxS7mu3iENas4ZQ6UTAbpyDPCHIaGiJBDVPkaoyHv3NBvKF1ygcBycjMVsCym82i4mbV6agxoMijgN6bV9ymyF8zZGf0N2tdl0ntG9cAU9iaq4+2MklPHL29o+SxlfsshJLTqBPoFg9sn5YVtn2Bf951KSf4Vv0NAV0Ei4mKXcBcikyRIr6Zhqfk3g+0f3zWoWMEzTklUI4/U1ePDsllxB6aRDTwpT67PEpdc2i+e1Xys+KIW96QsGp47bhgjUwBJ2XM8rW4w=="
 }
