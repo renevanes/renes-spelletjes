@@ -221,12 +221,12 @@
   /* ---------- tekst ---------- */
   const LINE = { 0: ['de bovenste rij', 'de linkerkolom'], 1: ['de onderste rij', 'de rechterkolom'] };
   function partText(P, k) {
-    const q = k.q !== undefined ? nameOf(P, k.q) : '', a = Math.abs(k.d || 0), many = (s, m) => `precies ${a} ${a === 1 ? s : m}`;
+    const q = k.q !== undefined ? nameOf(P, k.q) : '', a = Math.abs(k.d || 0), many = (s, m) => a === 1 ? `precies één ${s}` : `precies ${a} ${m}`;
     switch (k.t) {
-      case 'room': return 'was ' + roomOf(P, k.r).l; case 'either': return `was ${roomOf(P, k.r).l} of ${roomOf(P, k.r2).l}`; case 'on': return OBJ[k.o].on; case 'by': return 'stond naast ' + OBJ[k.o].a; case 'has': return `was in een ruimte met ${OBJ[k.o].a}`;
+      case 'room': return 'was ' + roomOf(P, k.r).l; case 'either': return `was ${roomOf(P, k.r).l} of ${roomOf(P, k.r2).l}`; case 'on': return OBJ[k.o].on; case 'by': return 'was direct naast, boven of onder ' + OBJ[k.o].a; case 'has': return `was in een ruimte met ${OBJ[k.o].a}`;
       case 'row': return 'was in ' + LINE[k.i ? 1 : 0][0]; case 'col': return 'was in ' + LINE[k.i ? 1 : 0][1]; case 'rim': return 'was aan de rand van de plattegrond'; case 'alone': return 'was helemaal alleen in een ruimte'; case 'same': return `was in dezelfde ruimte als ${q}`;
       case 'dy': return `was ${many('rij', 'rijen')} ${k.d > 0 ? 'boven' : 'onder'} ${q}`; case 'dx': return `was ${many('kolom', 'kolommen')} ${k.d > 0 ? 'links' : 'rechts'} van ${q}`;
-      case 'up': return `was in een rij boven ${q}`; case 'down': return `was in een rij onder ${q}`; case 'left': return `was in een kolom links van ${q}`; case 'right': return `was in een kolom rechts van ${q}`;
+      case 'up': return `was één of meer rijen boven ${q}`; case 'down': return `was één of meer rijen onder ${q}`; case 'left': return `was één of meer kolommen links van ${q}`; case 'right': return `was één of meer kolommen rechts van ${q}`;
     } return '';
   }
   function clueText(P, p) {
@@ -234,7 +234,7 @@
     const t = P.clues[p].map(k => partText(P, k)); if (t.length < 2) return t[0];
     const a = P.clues[p][0], b = P.clues[p][1]; if (a.t === 'room' && ['on', 'by'].includes(b.t)) return `${t[1]} ${roomOf(P, a.r).l}`;
     if (a.t === 'either') return `${t[1]}, en ${t[0]}`;                // anders is niet duidelijk waar 'of' bij hoort
-    return `${t[0]} en ${t[1].replace(/^was /, a.t === 'on' || a.t === 'by' ? 'was ' : '')}`;
+    return `${t[0]} en ${t[1].replace(/^was /, a.t === 'on' ? 'was ' : '')}`;
   }
   const list = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' en ' + l[l.length - 1], cap1 = s => s[0].toUpperCase() + s.slice(1);
   function whyText(P, p, w) {

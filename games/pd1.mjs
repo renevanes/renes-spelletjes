@@ -119,6 +119,8 @@ async function controleren() {
   const sol = await ev(p, () => { document.getElementById('tilePd').click(); __pd.begin(3, 77); return __pd.P.sol; });
   const check = () => p.tap('#pdCheck'), text = () => p.locator('#pdToast').innerText();
   const snapshot = () => ev(p, () => JSON.stringify([__pd.G.at, __pd.G.x, __pd.G.notes, __pd.G.undo, __pd.G.hints, __pd.G.miss, __pd.G.phase, __pd.sel]));
+  // Vergelijk ook de voorleestekst en alle markeringen van de genoteerde vakjes.
+  const marks = () => ev(p, () => [...document.querySelectorAll('#pdGrid button')].filter(b => b.querySelector('.pd-notes,.pd-x')).map(b => b.outerHTML).join(''));
   await check();
   ok('geen controle van een leeg bord', (await text()).includes('eerst') && await p.locator('#pdCheck').getAttribute('aria-pressed') === 'false');
   await person(p, 0); await cell(p, sol[0]);
@@ -131,15 +133,15 @@ async function controleren() {
   await person(p, 2); await cell(p, sol[2]); await person(p, 3); await cell(p, sol[2]);
   await p.tap('#pdTools [data-m="x"]'); await cell(p, sol[8]); await cell(p, 1);
   await ev(p, () => { document.querySelector('#pdList').scrollTop = 0; });
-  const before = await snapshot();
+  const before = await snapshot(), marked = await marks();
   await check(); await p.waitForTimeout(300); await p.shot('controle');
-  ok('goed en fout voor poppetjes, kruisjes en potloodletters', await ev(p, sol => {
+  ok('alleen poppetjes beoordeeld op een bord met potloodletters en kruisjes', marked === await marks() && await ev(p, sol => {
     const has = (c, s) => !!document.querySelector(`#pdGrid [data-c="${c}"] ${s}`);
     return has(sol[0], '.pd-result.right') && has(sol[7], '.pd-result.wrong') &&
-      has(1, '.pd-result.right') && has(sol[8], '.pd-result.wrong') &&
-      has(sol[2], '.pd-notes .right') && has(sol[2], '.pd-notes .wrong') &&
+      has(1, '.pd-x') && has(sol[8], '.pd-x') && has(sol[2], '.pd-notes') &&
+      document.querySelectorAll('#pdGrid .pd-result').length === 2 &&
       document.querySelector('#pdList [data-p="0"] .pd-result.right') && !!document.querySelector('#pdList [data-p="1"] .pd-result.wrong');
-  }, sol) && (await text()).includes('2 goed, 2 fout'));
+  }, sol) && (await text()).includes('1 goed, 1 fout') && !(await text()).includes('potlood'));
   ok('controle verandert geen zetten, selectie, hints of score', before === await snapshot());
   await p.tap('#pdUndo');
   ok('ongedaan maken verwijdert de echte laatste zet en de markeringen', await ev(p, () => !__pd.G.x[1] && !document.querySelector('#pd .pd-result,.pd-notes .wrong')));
@@ -149,6 +151,18 @@ async function controleren() {
   ok('verbeterd poppetje krijgt groen', (await text()).includes('2 goed, 0 fout') && await p.locator('#pdList .pd-result.right').count() === 2);
   await ev(p, () => { __pd.leave(); __pd.enter(); });
   ok('geen oude controle na hervatten', await p.locator('#pdCheck').getAttribute('aria-pressed') === 'false' && await p.locator('#pd .pd-result').count() === 0);
+  for (const mode of ['note', 'x']) {
+    await ev(p, mode => {
+      __pd.begin(0, 77); __pd.setMode(mode); __pd.pick(0);
+      for (let c = 0; c < __pd.P.n ** 2; c++) __pd.tapCell(c);
+    }, mode);
+    const all = await marks(), saved = await snapshot();
+    await check();
+    ok(`overal ${mode === 'note' ? 'dezelfde letter' : 'een kruisje'} verklapt geen enkel vakje`,
+      await p.locator('#pdGrid .pd-notes,#pdGrid .pd-x').count() > 5 && all === await marks() && saved === await snapshot() &&
+      await p.locator('#pd .pd-result').count() === 0 && await p.locator('#pdCheck').getAttribute('aria-pressed') === 'false' &&
+      (await text()).includes('Plaats eerst een poppetje'));
+  }
   await p.context().close();
 }
 async function maten() {                                            // elke maat: niets buiten beeld, vakjes groot genoeg

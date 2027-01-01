@@ -2,6 +2,29 @@
 // Elke puzzel wordt nageteld door een tweede, domme zoeker die alle opstellingen probeert: er moet precies één oplossing zijn.
 import fs from 'fs'; import assert from 'node:assert'; import { load } from './pdsrc/load.mjs';
 const D = load(), CASES = JSON.parse(fs.readFileSync(new URL('./pdsrc/cases.json', import.meta.url)));
+// De twee delen van één aanwijzing kunnen verschillende soorten afstand bedoelen.
+{
+  const P = { n: 5, who: [0, 0, 0, 0, 0], rooms: Array(25).fill(0), rn: [0, 1], objs: [{ t: 'stoel', c: [12] }] };
+  const text = (...parts) => D.clueText({ ...P, clues: [parts] }, 0);
+  const by = { t: 'by', o: 'stoel' }, X = D.ctx(P);
+  assert.deepEqual(P.rooms.map((_, i) => i).filter(i => D.unary(X, by, i)), [7, 11, 13, 17]);
+  P.rooms[7] = 1;
+  assert(!D.unary(D.ctx(P), by, 7), 'niet door een muur');
+  assert.equal(text(by, { t: 'right', q: 1 }), 'was direct naast, boven of onder een stoel en één of meer kolommen rechts van Bram');
+  for (const [t, axis, sign, dir, near, far] of [
+    ['right', 'dx', -1, 'rechts van', 8, 4], ['left', 'dx', 1, 'links van', 6, 0],
+    ['up', 'dy', 1, 'boven', 6, 0], ['down', 'dy', -1, 'onder', 16, 20]
+  ]) {
+    const any = { t, q: 1 }, one = { t: axis, q: 1, d: sign }, two = { ...one, d: 2 * sign };
+    const [unit, plural] = axis === 'dx' ? ['kolom', 'kolommen'] : ['rij', 'rijen'];
+    assert.equal(text(any), `was één of meer ${plural} ${dir} Bram`);
+    assert.equal(text(one), `was precies één ${unit} ${dir} Bram`);
+    assert.equal(text(two), `was precies 2 ${plural} ${dir} Bram`);
+    assert(D.pair(X, any, near, 12) && D.pair(X, any, far, 12) && !D.pair(X, any, 12, near));
+    assert(D.pair(X, one, near, 12) && !D.pair(X, one, far, 12));
+    assert(!D.pair(X, two, near, 12) && D.pair(X, two, far, 12));
+  }
+}
 function count(P) {                                                 // tel oplossingen (stopt bij 2)
   const X = D.ctx(P), n = P.n, V = n - 1, N = n * n, dom = P.clues.map(ks => [...Array(N).keys()].filter(c => !X.block[c] && ks.every(k => D.REL[k.t] || k.t === 'alone' || D.unary(X, k, c))));
   const at = Array(n).fill(-1), rows = new Set(), cols = new Set(); let found = 0;

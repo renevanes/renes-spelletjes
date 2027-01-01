@@ -9,11 +9,17 @@
   const dayStr = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const fmtTime = s => { s = Math.max(0, Math.round(Number.isFinite(s) ? s : 0)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
   const starsHtml = k => [1, 2, 3].map(i => `<i class="${i <= k ? 'on' : ''}">★</i>`).join('');
-  const RULES = ['In elke <b>rij</b> en elke <b>kolom</b> staat precies één persoon, het slachtoffer telt mee.', 'Elke <b>aanwijzing</b> is waar. Naast betekent: links, rechts, boven of onder, in dezelfde ruimte.', 'Op een stoel, bank, bed, kleed of in een plas kan iemand staan. Andere voorwerpen houden een vakje <b>bezet</b>.', 'De <b>dader</b> is de enige die samen met het slachtoffer in één ruimte was.'];
+  const RULES = [
+    'In elke <b>rij</b> en elke <b>kolom</b> staat precies één persoon. Het slachtoffer telt mee.',
+    'Elke <b>aanwijzing</b> is waar. Bij <b>direct naast, boven of onder</b> delen de vakjes een rand in dezelfde ruimte. Schuin telt niet.',
+    'Staat Bram in kolom 3? <b>Precies één kolom rechts</b> betekent kolom 4. <b>Eén of meer kolommen rechts</b> betekent kolom 4, 5 of verder. Voor rijen werkt het net zo.',
+    'Op een stoel, bank, bed, ligstoel, troon, kussen of kleed en in een plas mag iemand staan. Andere voorwerpen houden een vakje <b>bezet</b>.',
+    'De <b>dader</b> is de enige die samen met het slachtoffer in één ruimte was.'
+  ];
   const MORE = [
     'Kies een persoon en tik op een vakje. Tik op een geplaatst poppetje om het te kiezen en nog eens om het weg te halen.',
     'Met <b>Potlood</b> zet je een letter neer voor wie er misschien staat. Een vakje lang ingedrukt houden doet hetzelfde. Een <b>Kruisje</b> betekent dat hier niemand staat.',
-    'Tik op <b>☑ Controleer</b> om je poppetjes, kruisjes en zichtbare potloodletters na te kijken. Groen is goed, rood is fout. Foute letters zijn doorgestreept. Tik opnieuw of doe een zet om de controle te sluiten. Dit kost geen hint of ster.',
+    '<b>☑ Controleer</b> kijkt alleen geplaatste poppetjes na. Groen is goed, rood is fout. Potloodletters en kruisjes blijven je eigen notities. Tik opnieuw of doe een zet om de controle te sluiten. Dit kost geen hint of ster.',
     'Staat iedereen goed? Met <b>Zaak bekijken</b> kun je alle aanwijzingen teruglezen. Tik op een poppetje om de aanwijzing te zien. Alleen in de verdachtenlijst kun je iemand beschuldigen.',
     'Vast? <b>💡</b> legt uit wie je nu kunt plaatsen en waarom. Je hoeft nooit te gokken.'
   ];
@@ -60,9 +66,9 @@
     box.style.setProperty('--n', P.n);
     grid.innerHTML = Array.from({ length: P.n * P.n }, (_, c) => `<button data-c="${c}"${b.aboveLabel.has(c) ? ' data-above-label' : ''}></button>`).join('');
   }
-  // Een controle geldt alleen voor de huidige zetten en verandert de spelstand niet.
+  // Beoordeel alleen geplaatste personen. Notities op alle vakjes zouden de oplossing verraden.
   let reviewing = false;
-  const verdict = correct => reviewing ? (correct ? 'right' : 'wrong') : '';
+  const verdict = p => reviewing && p >= 0 && G.at[p] >= 0 ? (G.at[p] === P.sol[p] ? 'right' : 'wrong') : '';
   const verdictText = v => v === 'right' ? ', goed' : v === 'wrong' ? ', fout' : '';
   const resultIcon = v => v ? `<span class="pd-result ${v}" role="img" aria-label="${v === 'right' ? 'Goed' : 'Fout'}">${v === 'right' ? '✓' : '✕'}</span>` : '';
   function clearReview() {
@@ -73,26 +79,23 @@
     if (!G || G.phase !== 'play' || anyModal()) return;
     hideHint();
     if (reviewing) { clearReview(); render(); return; }
-    if (!grid.querySelector('.pd-piece,.pd-x,.pd-notes')) { render(); toast('Plaats eerst een poppetje, kruisje of potloodletter.'); return; }
+    const placed = G.at.filter(c => c >= 0).length;
+    if (!placed) { render(); toast('Plaats eerst een poppetje. Potloodletters en kruisjes tellen niet mee.'); return; }
     reviewing = true; render();
-    const count = selector => grid.querySelectorAll(selector).length;
-    const good = count('.pd-result.right'), wrong = count('.pd-result.wrong');
-    const letters = count('.pd-notes i'), correct = count('.pd-notes .right');
-    const moves = good + wrong ? `${good} goed, ${wrong} fout.` : '';
-    const notes = letters === 1 ? `Potloodletter ${correct ? 'goed' : 'fout'}.` : letters ? `${correct} van ${letters} potloodletters goed.` : '';
-    toast([moves, notes].filter(Boolean).join(' '), 3500);
+    const good = G.at.filter((_, p) => verdict(p) === 'right').length;
+    toast(`Geplaatste poppetjes · ${good} goed, ${placed - good} fout.`, 3500);
   }
   function render(selected = false) {
     if (!P || !G) return;
     const n = P.n, rows = new Set(), cols = new Set(); G.at.forEach(c => { if (c >= 0) { rows.add(row(c)); cols.add(col(c)); } });
     [...grid.children].forEach((b, c) => {
       const p = who(c), dim = !looking && p < 0 && opt.dim && (rows.has(row(c)) || cols.has(col(c))), notes = p < 0 && !dim ? (G.notes[c] || []).filter(q => G.at[q] < 0) : [], ob = P.objs.find(o => o.c.includes(c));
-      const v = p >= 0 ? verdict(P.sol[p] === c) : G.x[c] ? verdict(!P.sol.includes(c)) : '';
+      const v = verdict(p);
       b.className = [dim ? 'dim' : '', p >= 0 && p === sel ? 'sel' : '', p >= 0 && (reviewing ? v === 'wrong' : bad.includes(p)) ? 'bad' : '', hint && hint.start && hint.start.includes(c) && p < 0 ? 'can' : ''].join(' ').trim();
-      const piece = p >= 0 ? `<span class="pd-piece${fresh === p ? ' new' : ''}">${portrait(p)}</span>` : G.x[c] ? `<span class="pd-x ${v}"></span>` : '';
-      const pencil = notes.map(q => `<i class="${verdict(P.sol[q] === c)}" style="--c:${shade(colOf(q), -.22)}">${letterOf(P, q)}</i>`).join('');
+      const piece = p >= 0 ? `<span class="pd-piece${fresh === p ? ' new' : ''}">${portrait(p)}</span>` : G.x[c] ? '<span class="pd-x"></span>' : '';
+      const pencil = notes.map(q => `<i style="--c:${shade(colOf(q), -.22)}">${letterOf(P, q)}</i>`).join('');
       b.innerHTML = piece + (pencil ? `<span class="pd-notes">${pencil}</span>` : '') + resultIcon(v);
-      const noteText = notes.map(q => `, potlood ${nameOf(P, q)}${verdictText(verdict(P.sol[q] === c))}`).join('');
+      const noteText = notes.map(q => `, potlood ${nameOf(P, q)}`).join('');
       b.setAttribute('aria-label', `Rij ${row(c) + 1}, kolom ${col(c) + 1}, ${roomOf(P, P.rooms[c]).n}${ob ? ', ' + OBJ[ob.t].a.replace(/^een /, '') : ''}${p >= 0 ? ', ' + nameOf(P, p) : ''}${G.x[c] ? ', kruisje' : ''}${verdictText(v)}${noteText}`);
     });
     showName(selected ? sel : fresh); fresh = -1;
@@ -112,7 +115,7 @@
     if (!ask) {
       const el = $('#pdList'), top = el.scrollTop;
       el.innerHTML = [...Array(n).keys()].map(p => {
-        const placed = G.at[p] >= 0, v = placed ? verdict(G.at[p] === P.sol[p]) : '';
+        const placed = G.at[p] >= 0, v = verdict(p);
         const state = reviewing ? (v === 'wrong' ? ' bad' : v ? ' good' : '') : bad.includes(p) ? ' bad' : '';
         const status = resultIcon(v) || (placed && !looking ? '<span class="ok" role="img" aria-label="Geplaatst">📍</span>' : '');
         const role = p === n - 1 ? ' · Slachtoffer' : G.phase === 'done' && p === G.res.k ? ' · Dader' : '';
@@ -160,7 +163,12 @@
   const snap = () => { G.undo.push(JSON.stringify([G.at, G.notes, G.x])); if (G.undo.length > 60) G.undo.shift(); };
   function change(fn) { clearReview(); snap(); fn(); bad = []; hideHint(); render(); save(); }
   function undo() { if (!G || G.phase !== 'play' || !G.undo.length) return; clearReview(); [G.at, G.notes, G.x] = JSON.parse(G.undo.pop()); bad = []; hideHint(); sfx('Note'); render(); save(); }
-  function pick(p) { if (!G || (!looking && G.phase !== 'play')) return; sel = sel === p ? -1 : p; sfx('Pick'); render(true); }
+  function pick(p) {
+    if (!G || (!looking && G.phase !== 'play')) return;
+    // Laat de starttip de gekozen aanwijzing op kleine schermen niet bedekken.
+    if (!reviewing) { clearTimeout(toastT); $('#pdToast').classList.remove('show'); }
+    sel = sel === p ? -1 : p; sfx('Pick'); render(true);
+  }
   function put(p, c) {
     if (X.block[c]) { const o = P.objs.find(o => o.c.includes(c)); refuse(c, `Hier staat ${OBJ[o.t].a}. Daar kan niemand staan.`); return false; }
     const q = G.at.findIndex((d, i) => d >= 0 && i !== p && (row(d) === row(c) || col(d) === col(c)));
