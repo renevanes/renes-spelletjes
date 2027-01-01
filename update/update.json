@@ -1,13 +1,18 @@
 {
   "app": "Spelletjes",
-  "versionName": "1.140",
-  "versionCode": 141,
+  "versionName": "1.141",
+  "versionCode": 142,
   "nativeLevel": 20,
   "web": "index.html",
-  "webSha256": "2360ac315c5b3b07740c9af3a5d169d66922505e7babf77ed52ae74f8adfe8d9",
-  "apkSha256": "df959213ba34bc1b9480fc1fe2d57350c6f88dab489cfb3f976ee7ece5878512",
+  "webSha256": "ec0df4533de2a43dcdc189e39b41018050c5ae05f9669852b5435ad725715dcc",
+  "apkSha256": "3cf8e1f0c642d01415178a2873b8a364a0d26bf2b217728c3fd3df18a2eae660",
   "apkBytes": 2520859,
   "changelog": [
+    {
+      "v": "1.141",
+      "date": "2027-01-01",
+      "notes": "In Plaats Delict staan potloodletters in alle vakjes op dezelfde hoogte. Extra regels komen erboven, zodat ook de kamernamen leesbaar blijven."
+    },
     {
       "v": "1.140",
       "date": "2027-01-01",
@@ -102,13 +107,8 @@
       "v": "1.122",
       "date": "2026-12-26",
       "notes": "Nieuwe spellen herken je nu aan het label \"Nieuw\" op het hoofdscherm. Het label blijft 30 dagen staan, en met de knop Nieuw boven de spellen zie je alleen de nieuwste.\nAlle spellen staan nu ook onder hun eigen soort, zoals Puzzels, Actie en Strategie. Acht spellen ontbraken daar nog."
-    },
-    {
-      "v": "1.121",
-      "date": "2026-12-26",
-      "notes": "De back-up bewaart nu ook je voortgang in Woordzoeker, Logigram, Zandrijk, Woef tegen Karel, Dakrenner, Planetensmelt, Bergkoerier en Spinnezwaai. Maak een nieuwe back-up om ze mee te nemen. Zet je een oudere back-up terug, dan blijft je voortgang in deze spellen staan."
     }
   ],
-  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-141-df959213ba34.apk",
-  "webSig2": "IErFCCuUhnVUqsUGVgyNu1cnHDBOB6sMA2Q6rELvttviuRJ6cMdUwXxeRsf/t/sLAEz0tjYFmgC+YLG2GLGALpU3etDiMq33bcbG/FQBTiSlNc1Gz3cLAqksmLiwLyRe3fhj5+nIue7TRewrQd2Np8LCTfiFHugmZMW1a6VK77cFB/m4NHZQJUEbXqQ1Ub/0DI3I4BTo5qNIU+LU63bCzoQRTLei2pO8Dmcdvf6IGm97nImMXQF3WPwWkvqNkCtjUNQpzmKJjH7hmcPGMoGI3OI57p/E2/4hVuEvyc+MrpCdpADt8O4kV9sXqxkNK45YbKJjTwItJQVjHLqk/CF6Cg=="
+  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-142-3cf8e1f0c642.apk",
+  "webSig2": "PJd5R+Tt4c3V1E6LZ8E2vVuRlViXNo1dC+wrVm+xo2M1HAw9U5s5jts5pOQordd2CPKCCRhNMZUKIkMktdOGVuNe9uPlpbqyw81NEzvmRU5mmT5M8hrkKgi/mHkRdkztEHeDVP54RuocItd2CTLeRKZeVf5veLP+8zmXx8gPEEA7zZmCAaWG/W3JuMA630IIjlK0xW6GgfyRgyPgwuvvKvrDEOn/whJ9U3D5OQTwqEpb2nRQwPF/mtxgfHQn5LYJ78tJ6JGRrrD2e90iEhYDnmOWN4X+hOFAnjBGgWsUZWFBgdDr7Q8V1fhICh2NkC3tKy0jDkC2F0tPD2Dr6qb41Q=="
 }

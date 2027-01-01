@@ -703,5 +703,10 @@
   "v": "1.140",
   "date": "2027-01-01",
   "notes": "De speliconen zijn aangepast voor de iPhone. Plaats Delict tekent de knoppen ook als het pictogramlettertype niet laadt.\nIn Plaats Delict blijven je potloodletters zichtbaar boven en onder een ruimtenaam, ook als je meerdere personen in hetzelfde vakje noteert."
+ },
+ {
+  "v": "1.141",
+  "date": "2027-01-01",
+  "notes": "In Plaats Delict staan potloodletters in alle vakjes op dezelfde hoogte. Extra regels komen erboven, zodat ook de kamernamen leesbaar blijven."
  }
 ]
