@@ -1,8 +1,28 @@
 // Check the hand-off without sending a report, touching the real clipboard or opening an external site.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { appBrowser, appPage } from './browser-util.mjs';
 
+// On Android 11+ the root consumes the insets, so it must include the keyboard when sizing the WebView.
+const java = readFileSync(new URL('../app/src/main/java/nl/rene/spelletjes/MainActivity.java', import.meta.url), 'utf8');
+assert(/insets\.getInsets\([^;]*WindowInsets\.Type\.ime\(\)/.test(java), 'Toetsenbord ontbreekt bij de schermranden');
+
 const browser = await appBrowser();
+async function checkKeyboard(p, height) {
+  const original = p.viewportSize();
+  await p.tap('#fbText');
+  // Simulate the smaller WebView. Playwright would scroll an obscured field into view on fill/tap.
+  await p.setViewportSize({ width: original.width, height });
+  await p.waitForFunction(h => {
+    const field = document.getElementById('fbText'), r = field.getBoundingClientRect();
+    const sheet = field.closest('.sheet').getBoundingClientRect();
+    return innerHeight === h && document.activeElement === field && r.height > 0 &&
+      r.top >= Math.max(0, sheet.top) && r.bottom <= Math.min(innerHeight, sheet.bottom);
+  }, height);
+  await p.keyboard.insertText('Eerste regel\nTweede regel');
+  await p.setViewportSize(original);
+  assert.equal(await p.inputValue('#fbText'), 'Eerste regel\nTweede regel');
+}
 async function checkFit(p) {
   await p.waitForSelector('#feedbackModal.show');
   const clipped = await p.locator('#feedbackModal .sheet').evaluate(s => {
@@ -29,6 +49,7 @@ try {
   assert.equal(await p.locator('#fbGame option').count(), await p.evaluate(() => GAMES.length + 1));
   assert.deepEqual(await p.locator('#fbKinds button').allTextContents(), ['Bug', 'Idee', 'Vraag', 'Anders']);
   await checkFit(p);
+  await checkKeyboard(p, 320);
   await p.fill('#fbText', '   ');
   assert(await p.isDisabled('#fbNext'));
   await p.tap('#fbKinds [data-kind="1"]');
@@ -71,6 +92,7 @@ try {
   await p.tap('#setBtn');
   await p.tap('#fbOpenSettings');
   await checkFit(p);
+  await checkKeyboard(p, 150);
   await p.fill('#fbText', 'Het geluid stopt.');
   await p.tap('#fbNext');
   await p.tap('#fbShare');

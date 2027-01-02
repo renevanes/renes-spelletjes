@@ -72,7 +72,7 @@ public class MainActivity extends Activity {
         root.addView(web, new FrameLayout.LayoutParams(-1, -1));
         setContentView(root);
 
-        // Keep the game clear of status bar, navigation bar and camera cutout
+        // Keep the WebView clear of the system bars, camera cutout and on-screen keyboard.
         root.setOnApplyWindowInsetsListener(new InsetsHandler());
 
         if (Build.VERSION.SDK_INT >= 33) registerBack();
@@ -229,7 +229,9 @@ public class MainActivity extends Activity {
         @SuppressWarnings("deprecation")
         public WindowInsets onApplyWindowInsets(View v, WindowInsets insets) {
             if (Build.VERSION.SDK_INT >= 30) {
-                Insets i = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+                // We consume these insets here. Reserve the larger of the keyboard and navigation bar, not both.
+                Insets i = insets.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout()
+                        | WindowInsets.Type.ime());
                 v.setPadding(i.left, i.top, i.right, i.bottom);
                 return WindowInsets.CONSUMED;
             }

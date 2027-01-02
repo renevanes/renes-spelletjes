@@ -10,7 +10,7 @@ html.st-kleur.light #feedbackModal{--accent:#b23a2a;--accent-rgb:178,58,42}
 #fbOpenSettings{padding-inline:6px;min-width:0;overflow-wrap:anywhere}
 #tileFeedback{overflow-wrap:anywhere}
 @media (max-width:380px){#fbOpenSettings .glyph{display:none}}
-#feedbackModal .sheet{padding-top:14px;max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px)}
+#feedbackModal .sheet{padding-top:14px;max-height:calc(100% - 16px)}
 .fb-head,.fb-label{display:flex;align-items:center;gap:8px}
 .fb-head{margin-bottom:14px}
 #feedbackModal .fb-head h3{margin:0;flex:1}
@@ -27,6 +27,7 @@ html.st-kleur.light #feedbackModal{--accent:#b23a2a;--accent-rgb:178,58,42}
 #feedbackModal :is(textarea,select){display:block;width:100%;margin:0;padding:11px 12px;border:1px solid rgba(135,148,174,.55);border-radius:13px;color:var(--ink);background:var(--s2);font:inherit;font-size:16px;line-height:1.4;user-select:text;-webkit-user-select:text}
 #feedbackModal select{min-height:48px;text-overflow:ellipsis}
 #feedbackModal textarea{resize:vertical;min-height:88px;max-height:36vh}
+#feedbackModal #fbText{min-height:min(88px,50vh)}
 #feedbackModal textarea::placeholder{color:var(--muted);opacity:1}
 #feedbackModal p{font-size:14px;margin:10px 0 14px}
 #feedbackModal #fbOther{margin:18px 0 8px}
