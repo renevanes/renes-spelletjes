@@ -124,6 +124,10 @@
     if (b) selectKind(+b.dataset.kind);
   });
   input.addEventListener('input', count);
+  // The keyboard can leave less room than the top half of the form, especially in landscape.
+  window.addEventListener('resize', () => {
+    if (document.activeElement === input) input.scrollIntoView({ block: 'center' });
+  });
   $('#fbClose').addEventListener('click', close);
   modal.addEventListener('click', e => { if (e.target === modal && !input.value.trim()) close(); });
   $('#fbBack').addEventListener('click', () => page(false));
