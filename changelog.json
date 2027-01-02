@@ -708,5 +708,10 @@
   "v": "1.141",
   "date": "2027-01-01",
   "notes": "In Plaats Delict staan potloodletters in alle vakjes op dezelfde hoogte. Extra regels komen erboven, zodat ook de kamernamen leesbaar blijven."
+ },
+ {
+  "v": "1.142",
+  "date": "2027-01-02",
+  "notes": "Op Android blijft het tekstvak voor feedback boven het toetsenbord in beeld, ook als je je telefoon liggend gebruikt."
  }
 ]

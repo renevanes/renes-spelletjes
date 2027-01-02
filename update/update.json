@@ -1,13 +1,18 @@
 {
   "app": "Spelletjes",
-  "versionName": "1.141",
-  "versionCode": 142,
-  "nativeLevel": 20,
+  "versionName": "1.142",
+  "versionCode": 143,
+  "nativeLevel": 21,
   "web": "index.html",
-  "webSha256": "ec0df4533de2a43dcdc189e39b41018050c5ae05f9669852b5435ad725715dcc",
-  "apkSha256": "3cf8e1f0c642d01415178a2873b8a364a0d26bf2b217728c3fd3df18a2eae660",
+  "webSha256": "0a25498bc78447240a72c94fe797d01fae7d8e1be25382da38850427d7b66d74",
+  "apkSha256": "e6e9d92bd785e7434c301804fcb3dba21b03faa0b58d6fcdb05527fe1a33b9f6",
   "apkBytes": 2520859,
   "changelog": [
+    {
+      "v": "1.142",
+      "date": "2027-01-02",
+      "notes": "Op Android blijft het tekstvak voor feedback boven het toetsenbord in beeld, ook als je je telefoon liggend gebruikt."
+    },
     {
       "v": "1.141",
       "date": "2027-01-01",
@@ -102,13 +107,8 @@
       "v": "1.123",
       "date": "2026-12-26",
       "notes": "Vier nieuwe puzzelspellen: Sommen invullen, Getallen wegstrepen, Wolkenkrabbers en Vakjes kleuren. Elk spel heeft 60 vaste puzzels in vier niveaus, een puzzel van de dag en eindeloos veel losse puzzels. Kom je er niet uit, dan legt de hint uit waar je moet kijken en waarom."
-    },
-    {
-      "v": "1.122",
-      "date": "2026-12-26",
-      "notes": "Nieuwe spellen herken je nu aan het label \"Nieuw\" op het hoofdscherm. Het label blijft 30 dagen staan, en met de knop Nieuw boven de spellen zie je alleen de nieuwste.\nAlle spellen staan nu ook onder hun eigen soort, zoals Puzzels, Actie en Strategie. Acht spellen ontbraken daar nog."
     }
   ],
-  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-142-3cf8e1f0c642.apk",
-  "webSig2": "PJd5R+Tt4c3V1E6LZ8E2vVuRlViXNo1dC+wrVm+xo2M1HAw9U5s5jts5pOQordd2CPKCCRhNMZUKIkMktdOGVuNe9uPlpbqyw81NEzvmRU5mmT5M8hrkKgi/mHkRdkztEHeDVP54RuocItd2CTLeRKZeVf5veLP+8zmXx8gPEEA7zZmCAaWG/W3JuMA630IIjlK0xW6GgfyRgyPgwuvvKvrDEOn/whJ9U3D5OQTwqEpb2nRQwPF/mtxgfHQn5LYJ78tJ6JGRrrD2e90iEhYDnmOWN4X+hOFAnjBGgWsUZWFBgdDr7Q8V1fhICh2NkC3tKy0jDkC2F0tPD2Dr6qb41Q=="
+  "apkUrl": "https://github.com/renevanes/renes-spelletjes/releases/download/app/Renes-spelletjes-143-e6e9d92bd785.apk",
+  "webSig2": "Qjlfkogau94IYtVuejjEZhHjx0UCvbet3wtGP8lpX1TkmDQC/yaCi2iH7nOMPzrf3Kg8yEAo0IOdcNLaNXN6g5DJaPtMcTUy9Y4NF++Aa2+nKjA/1c2BrJK7z7iyofIe3PGohmfYSV5lCF3RNpvr03mTqI5imYPRgF+0/wfgfXNUwkMOIWey83bmy370NAFCPDC1q+ZnLv2DIPzuK3pnBErtdoEtGppHMFKQOYzUcsf27M7bEptcLZ8LPs4gvVgwFgEx1zwKvRY8+AJBXIGEVLxvNnWk8pEpM5KRscg0fk6lW3zs7objKkMHDfDR/gzGys3jURsxuDVkHq4AHketXg=="
 }
